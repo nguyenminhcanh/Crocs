@@ -1,0 +1,831 @@
+{{ 'cart.css' | asset_url | stylesheet_tag }}
+<script class="cartFlagX"></script>
+<div class="page-width page-content">
+
+  {%- render 'breadcrumbs' -%}
+
+  <header class="section-header text-left{% if cart.item_count == 0 %} section-header--404{% endif %}">
+    <h1 class="section-header__title">{{ 'cart.general.title' | t }}</h1>
+    {%- if cart.item_count == 0 -%}
+      <div class="rte text-spacing">
+        <p>{{ 'cart.general.empty' | t }}</p>
+      </div>
+    {%- endif -%}
+  </header>
+  <style>
+    .spps-ubar {
+  display: none;
+}
+  </style>
+  <div class="main-cart-custom  {% unless cart.item_count > 0 %} cart-empty {% endunless %}">
+    {%- if cart.item_count > 0 -%}
+      <div class="cart__page">
+
+        <form action="{{ routes.cart_url }}" method="post" novalidate data-location="page" id="CartPageForm">
+          <div class="cart-total-main" id="cart_totals" >
+            <div class="main-box-total" style="--accent-color-color: #9fd06e">
+              <div class="aaa-loyalty-cartredeem-widget"></div>
+              <div class="cart__item-row cart__checkout-wrapper small--hide">
+                  <button type="submit" name="checkout"
+                          data-terms-required="{{ settings.cart_terms_conditions_enable }}" class="btn cart__checkout">
+                    <svg width="24" height="24" viewBox="0 0 24 24" role="img" class="ok-icon ok-icon--inline" aria-label="decorative" inline="true" focusable="false"><path fill-rule="evenodd" clip-rule="evenodd" d="M18.5113 6.47379V8.30082C20.0379 8.43193 21.24 9.73111 21.24 11.3095V20.9811C21.24 22.6463 19.9034 24 18.2591 24H5.98088C4.3366 24 3 22.6463 3 20.9811V11.3095C3 9.73111 4.2021 8.43193 5.72869 8.30082V6.47379C5.72869 2.90316 8.59692 0 12.1208 0C15.6448 0 18.5113 2.90316 18.5113 6.47379ZM16.6434 6.47379C16.6434 3.9895 14.5721 1.89173 12.1208 1.89173C9.66788 1.89173 7.59657 3.9895 7.59657 6.47379V8.2906H16.6434V6.47379ZM5.98088 10.1823C5.30501 10.1823 4.86788 10.625 4.86788 11.3095V20.9811C4.86788 21.6656 5.30501 22.1066 5.98088 22.1066H18.2591C18.935 22.1066 19.3721 21.6656 19.3721 20.9811V11.3095C19.3721 10.625 18.935 10.1823 18.2591 10.1823H5.98088ZM13.0539 18.9071V16.8673C14.177 16.353 14.6965 15.1424 14.2661 13.9828C13.8038 12.733 12.5495 12.1337 11.3491 12.5883C10.1201 13.0565 9.5283 14.3183 9.9688 15.5306C10.1167 16.101 10.6278 16.6595 11.186 16.8826V18.9071C11.186 19.4656 11.571 19.8538 12.1208 19.8538C12.6706 19.8538 13.0539 19.4656 13.0539 18.9071Z"></path></svg>
+                    {{ 'cart.general.checkout' | t }}
+                  </button>
+
+                </div>
+              <span class="cart-checkout-title">{{ 'cart.general.order_summary' | t }}</span>
+              <div class="cart__item-sub cart__item-row cart-checkout-line">
+                <div>{{ 'cart.general.subtotal' | t }}</div>
+                <div data-subtotal><span style="display:none"
+                                         class="tdf-cart-total-flag text-right"></span>{{ cart.total_price | money }}</div>
+              </div>
+              <div class="cart__item-sub cart__item-row cart-checkout-line discount-box">
+                <div>{{ 'cart.general.discount_box' | t }}:</div>
+               <div class="tdfPlaceDiscountBox"></div>
+              </div>
+              <div class="cart__item-sub cart__item-row cart-checkout-line">
+                <div>{{ 'cart.general.sales_tax' | t }}:</div>
+                <div class="light-text text-right">{{ 'cart.general.sales_tax_description' | t }}</div>
+              </div>
+              <div class="cart__item-sub cart__item-row cart-checkout-line">
+                <div>{{ 'cart.general.shipping' | t }}</div>
+                <div class="light-text text-right">{{ 'cart.general.shipping_description' | t }}</div>
+              </div>
+              
+              {%  comment %}
+                <div class="cart__item-sub cart__item-row cart-checkout-line">
+                <div>{{ 'cart.general.estimated_total' | t }}</div>
+                <div data-subtotalfooter><span style="display:none"
+                                               class="tdf-cart-total-flag text-right"></span>{{ cart.total_price | money }}</div>
+              </div>
+              {% endcomment %}
+              
+              
+              {% comment %}<div class="afterpay">
+              <script src="https://js.afterpay.com/afterpay-1.x.js" data-analytics-enabled async></script>
+      <afterpay-placement style="margin: 0;" data-locale="en_US" data-currency="{{ shop.currency }}" data-amount="{{ current_variant.price | money }}"></afterpay-placement>
+              </div> {% endcomment %}
+            {% if shop.locale == 'en' %}
+              <p style="font-size:12px; margin-top: 10px;">Or 0% Interest is applicable for payments from VND 3,000,000
+                at Onepay<a target="_blank" href="https://www.crocs.com.vn/en/pages/chinh-sach-tra-gop"
+                            class="size-guide" style="color:#006da4; padding:0">ⓘ</a><p>
+            {% else %}
+              <p style="font-size:12px;  margin-top: 10px;">Hoặc thanh toán lãi suất 0% cho đơn hàng từ 3 triệu với
+                Onepay<a target="_blank" class="size-guide" style="color:#006da4; padding:0"
+                         href="https://www.crocs.com.vn/pages/chinh-sach-tra-gop">ⓘ</a>
+              <p>
+                {% endif %}
+                {% if settings.cart_notes_enable %}
+              <div>
+                <label for="CartNote">{{ 'cart.general.note' | t }}</label>
+                <textarea name="note" class="input-full cart-notes" id="CartNote">{{ cart.note }}</textarea>
+              </div>
+              {% endif %}
+
+              <div data-discounts>
+                {% if cart.cart_level_discount_applications != blank %}
+                  <div class="cart__discounts cart__item-sub cart__item-row">
+                    <div>{{ 'cart.general.discounts' | t }}</div>
+                    <div class="text-right">
+                      {% for cart_discount in cart.cart_level_discount_applications %}
+                        <div class="cart__discount">
+                          <span>{{ cart_discount.title }}</span> (-{{ cart_discount.total_allocated_amount | money }})
+                        </div>
+                      {% endfor %}
+                    </div>
+                  </div>
+                {% endif %}
+              </div>
+              {% if settings.cart_terms_conditions_enable %}
+                <div class="cart__item-row cart__terms">
+                  <input type="checkbox" id="CartTerms" checked class="cart__terms-checkbox">
+                  <label for="CartTerms">
+                    {% if settings.cart_terms_conditions_link != blank %}
+                      {{ 'cart.general.terms_html' | t: url: settings.cart_terms_conditions_link }}
+                    {% else %}
+                      {{ 'cart.general.terms' | t }}
+                    {% endif %}
+                  </label>
+                </div>
+              {% endif %}
+              <div class="stick-mobile">
+                <div class="hidden cart__item-row cart-checkout-line">
+                  <div>{{ 'cart.general.subtotal' | t }}</div>
+                  <div data-subtotal-sticky><span style="display:none"
+                                           class="tdf-cart-total-flag text-right"></span>{{ cart.total_price | money }}</div>
+                </div>
+                <div class="cart__item-row cart__checkout-wrapper">
+                  <button type="submit" name="checkout"
+                          data-terms-required="{{ settings.cart_terms_conditions_enable }}" class="btn cart__checkout">
+                    <svg width="24" height="24" viewBox="0 0 24 24" role="img" class="ok-icon ok-icon--inline" aria-label="decorative" inline="true" focusable="false"><path fill-rule="evenodd" clip-rule="evenodd" d="M18.5113 6.47379V8.30082C20.0379 8.43193 21.24 9.73111 21.24 11.3095V20.9811C21.24 22.6463 19.9034 24 18.2591 24H5.98088C4.3366 24 3 22.6463 3 20.9811V11.3095C3 9.73111 4.2021 8.43193 5.72869 8.30082V6.47379C5.72869 2.90316 8.59692 0 12.1208 0C15.6448 0 18.5113 2.90316 18.5113 6.47379ZM16.6434 6.47379C16.6434 3.9895 14.5721 1.89173 12.1208 1.89173C9.66788 1.89173 7.59657 3.9895 7.59657 6.47379V8.2906H16.6434V6.47379ZM5.98088 10.1823C5.30501 10.1823 4.86788 10.625 4.86788 11.3095V20.9811C4.86788 21.6656 5.30501 22.1066 5.98088 22.1066H18.2591C18.935 22.1066 19.3721 21.6656 19.3721 20.9811V11.3095C19.3721 10.625 18.935 10.1823 18.2591 10.1823H5.98088ZM13.0539 18.9071V16.8673C14.177 16.353 14.6965 15.1424 14.2661 13.9828C13.8038 12.733 12.5495 12.1337 11.3491 12.5883C10.1201 13.0565 9.5283 14.3183 9.9688 15.5306C10.1167 16.101 10.6278 16.6595 11.186 16.8826V18.9071C11.186 19.4656 11.571 19.8538 12.1208 19.8538C12.6706 19.8538 13.0539 19.4656 13.0539 18.9071Z"></path></svg>
+                    {{ 'cart.general.checkout' | t }}
+                  </button>
+
+                </div>
+                <div class="ultimate-badges"></div>
+
+                <div class="cart__item-row cart__checkout-wrapper payment-method">
+                  <ul class="inline-list payment-icons footer__section" style="justify-content: center;">
+
+                    {% assign enabled_payment_types = 'visa,master,cod,atm,momo,zalo' | remove: ' ' | split: ',' %}
+                    {% for type in enabled_payment_types %}
+                      {% case type %}
+                        {% when 'visa' %}
+                          <li class="icon--payment">
+                            {% render 'icon' with 'visa' %}
+                          </li>
+                        {% when 'master' %}
+                          <li class="icon--payment">
+                            {% render 'icon' with 'master' %}
+                          </li>
+                        {% when 'cod' %}
+                          <li class="icon--payment">
+                            {% render 'icon' with 'cod' %}
+                          </li>
+                        {% when 'atm' %}
+                          <li class="icon--payment">
+                            {% render 'icon' with 'atm' %}
+                          </li>
+                        {% when 'momo' %}
+                          <li class="icon--payment">
+                            {% render 'icon' with 'momo' %}
+                          </li>
+                        {% when 'zalo' %}
+                          <li class="icon--payment">
+                            <img
+                                src="https://cdn.shopify.com/s/files/1/0585/8181/1355/files/zalo-pay-logo-png-1.png?v=1700721186"
+                                alt="Zalo Pay"/>
+                          </li>
+                      {% endcase %}
+                    {% endfor %}
+                  </ul>
+                </div>
+                <div class="cart__item-row cart__checkout-wrapper notification-box">
+                  <p style="text-align: center;">{{ 'cart.general.notification_message' | t }}</p>
+                </div>
+              </div>
+
+            </div>
+          </div>
+          <div class="cart-item-main" >
+            <div data-products>
+              {% for item in cart.items %}
+                {%- render 'cart-item', product: item -%}
+              {%- endfor -%}
+            </div>
+            <div class="custom-box">
+          {%- for block in section.blocks -%}
+            {% case block.type %}
+              {% when 'collection' %}
+
+                {%- liquid
+                  assign per_row = block.settings.per_row
+                  assign product_limit = per_row | times: block.settings.rows
+                  assign home_featured_products = block.settings.home_featured_products
+                  assign title = block.settings.title
+                  assign view_all = block.settings.view_all
+                  assign align_text = block.settings.align_text
+                  assign rows = block.settings.rows
+                  assign divider = block.settings.divider
+                  assign mobile_scrollable = block.settings.mobile_scrollable
+                  assign desk_scrollable = block.settings.desk_scrollable
+                  assign cl = block.settings.cl
+
+                  assign product_tags = product.tags | join: ','
+                  assign current_pid = product.id
+                  assign has_personalize = false
+                  if product_tags contains '_personalize_' and block.settings.use_tag
+                    for tag in product.tags
+                      if tag contains '_personalize_'
+                        assign tag_starts_with = tag | slice: 0
+                        if tag_starts_with == '_'
+                          assign has_personalize = true
+                          assign handle_coll = tag | replace: '_personalize_', ''
+                          assign home_featured_products = handle_coll
+                        endif
+                      endif
+                    endfor
+                  endif
+
+                  assign collection = collections[home_featured_products]
+                -%}
+
+                <style>.personalize {
+                        background-color: {{block.settings.bg}};
+                        padding: 15px;
+                    }</style>
+
+                {%- render 'personalize-cart',
+                    cl: cl,
+                    rows: rows,
+                    title: title,
+                    per_row: per_row,
+                    divider: divider,
+                    view_all: view_all,
+                    align_text: align_text,
+                    collection: collection,
+                    quick_shop_enable: true,
+                    current_pid: current_pid,
+                    product_limit: product_limit,
+                    desk_scrollable: desk_scrollable,
+                    mobile_scrollable: mobile_scrollable,
+                    home_featured_products: home_featured_products
+                -%}
+                <div class="ajaxloaderbox">
+                  <span class="cx-brand-font bold text-gray-dark">Loading...</span>
+                </div>
+
+              {% when 'feature_collection' %}
+
+                {%- assign per_row_col = block.settings.per_row_col -%}
+                {%- assign product_limit_col = per_row_col | times: block.settings.rows_col -%}
+                {%- assign collection_col = collections[block.settings.home_featured_products_col] -%}
+                <div
+                    id="CollectionSection-{{ block.id }}"
+                    data-section-id="{{ block.id }}"
+                    data-section-type="collection-template" class="small--hide">
+                  <div
+                      class="page-width{% if block.settings.mobile_scrollable_col %} page-width--flush-small{% endif %}">
+                    <div
+                        class="cart_featured-products {% if block.settings.mobile_scrollable_col %}grid-overflow-wrapper{% endif %}">
+
+                      {%- if block.settings.title_col != blank -%}
+                        <div
+                            class="section-header{% if block.settings.view_all_col %}{% unless block.type_headers_align_text_col %} section-header--with-link{% endunless %}{% endif %} text-{{ block.settings.align_text_col }}">
+                          <h2 class="section-header__title">
+                            {{ block.settings.title_col }}
+                          </h2>
+
+                        </div>
+                      {%- endif -%}
+
+                      <div
+                          class="grid grid--uniform {% if block.settings.desk_scrollable_col %}carousel{% endif %}"{% if block.settings.mobile_scrollable_col %} data-aos="overflow__animation"{% endif %}>
+                        {%- liquid
+                          assign grid_item_width = 'small--one-half medium-up--one-third'
+
+                          case per_row_col
+                            when 1
+                              assign grid_item_width = ''
+                            when 2
+                              assign grid_item_width = 'medium-up--one-half'
+                            when 3
+                              assign grid_item_width = 'small--one-half medium-up--one-third'
+                            when 4
+                              assign grid_item_width = 'small--one-half medium-up--one-quarter'
+                            when 5
+                              assign grid_item_width = 'small--one-half medium-up--one-fifth'
+                          endcase
+                        -%}
+
+                        {%- if block.settings.home_featured_products_col == blank or collections[block.settings.home_featured_products_col].empty? or collections[block.settings.home_featured_products_col].products_count == 0 -%}
+
+                          {%- unless emptyState -%}
+                            {%- assign emptyState = true -%}
+                          {%- endunless -%}
+
+                          <div class="grid__item">
+                            <div class="grid grid--uniform">
+                              {%- for i in (1..product_limit_col) -%}
+                                <div class="grid__item grid-product carousel-cell {{ grid_item_width }}"
+                                     data-aos="row-of-{{ per_row }}">
+                                  <div class="grid-product__content">
+                                    <a href="{{ product.url | within: collection_col }}" class="grid-product__link">
+                                      <div class="grid-product__image-mask">
+                                        {%- capture current -%}{% cycle 1, 2, 3, 4, 5, 6 %}{%- endcapture -%}
+                                        <div
+                                            class="image-wrap">{{ 'product-' | append: current | placeholder_svg_tag: 'placeholder-svg' }}</div>
+                                      </div>
+                                      <div class="grid-product__meta">
+                                        <div
+                                            class="grid-product__title">{{ 'home_page.onboarding.product_title' | t }}</div>
+                                        <div class="grid-product__price">$29</div>
+                                      </div>
+                                    </a>
+                                  </div>
+                                </div>
+                              {%- endfor -%}
+                            </div>
+                          </div>
+
+                        {%- else -%}
+
+                          {%- for product_col in collections[block.settings.home_featured_products_col].products limit: product_limit_col -%}
+                            {%- render 'cart-product-grid-item', product: product_col, grid_item_width: grid_item_width, per_row: per_row_col -%}
+                          {%- endfor -%}
+
+                          {%- if block.settings.view_all_col -%}
+
+                            {%- if block.settings.rows_col > 1 -%}
+                              <div
+                                  class="grid__item text-center{% if block.settings.mobile_scrollable_col %} small--hide{% endif %}">
+                                <a href="{{ collections[block.settings.home_featured_products_col].url }}"
+                                   class="btn">{{ 'collections.general.all_of_collection' | t }}</a>
+                              </div>
+                            {%- endif -%}
+
+                            {%- if block.settings.mobile_scrollable_col -%}
+                              <div
+                                  class="grid__item grid__item--view-all text-center {{ grid_item_width }} medium-up--hide">
+                                <a href="{{ collections[block.settings.home_featured_products_col].url }}"
+                                   class="grid-product__see-all">
+                                  {{ 'collections.general.all_of_collection' | t }}
+                                </a>
+                              </div>
+                            {%- endif -%}
+
+                          {%- endif -%}
+
+                        {%- endif -%}
+                      </div>
+                      {%- if block.settings.view_all_col and block.settings.rows_col == 1 -%}
+                        <a href="{{ collections[block.settings.home_featured_products_col].url }}"
+                           class="btn btn-view-all">{{ 'collections.general.all_of_collection' | t }}</a>
+                      {%- endif -%}
+                    </div>
+                  </div>
+                </div>
+
+            {% endcase %}
+          {%- endfor -%}
+        </div>
+          </div>
+        </form>
+     <div class="custom-box medium-up--hide">
+          {%- for block in section.blocks -%}
+            {% case block.type %}
+             
+
+              {% when 'feature_collection' %}
+
+                {%- assign per_row_col = block.settings.per_row_col -%}
+                {%- assign product_limit_col = per_row_col | times: block.settings.rows_col -%}
+                {%- assign collection_col = collections[block.settings.home_featured_products_col] -%}
+                <div
+                    id="CollectionSection-{{ block.id }}"
+                    data-section-id="{{ block.id }}"
+                    data-section-type="collection-template">
+                  <div
+                      class="page-width{% if block.settings.mobile_scrollable_col %} page-width--flush-small{% endif %}">
+                    <div
+                        class="cart_featured-products {% if block.settings.mobile_scrollable_col %}grid-overflow-wrapper{% endif %}">
+
+                      {%- if block.settings.title_col != blank -%}
+                        <div
+                            class="section-header{% if block.settings.view_all_col %}{% unless block.type_headers_align_text_col %} section-header--with-link{% endunless %}{% endif %} text-{{ block.settings.align_text_col }}">
+                          <h2 class="section-header__title">
+                            {{ block.settings.title_col }}
+                          </h2>
+
+                        </div>
+                      {%- endif -%}
+
+                      <div
+                          class="grid grid--uniform {% if block.settings.desk_scrollable_col %}carousel{% endif %}"{% if block.settings.mobile_scrollable_col %} data-aos="overflow__animation"{% endif %}>
+                        {%- liquid
+                          assign grid_item_width = 'small--one-half medium-up--one-third'
+
+                          case per_row_col
+                            when 1
+                              assign grid_item_width = ''
+                            when 2
+                              assign grid_item_width = 'medium-up--one-half'
+                            when 3
+                              assign grid_item_width = 'small--one-half medium-up--one-third'
+                            when 4
+                              assign grid_item_width = 'small--one-half medium-up--one-quarter'
+                            when 5
+                              assign grid_item_width = 'small--one-half medium-up--one-fifth'
+                          endcase
+                        -%}
+
+                        {%- if block.settings.home_featured_products_col == blank or collections[block.settings.home_featured_products_col].empty? or collections[block.settings.home_featured_products_col].products_count == 0 -%}
+
+                          {%- unless emptyState -%}
+                            {%- assign emptyState = true -%}
+                          {%- endunless -%}
+
+                          <div class="grid__item">
+                            <div class="grid grid--uniform">
+                              {%- for i in (1..product_limit_col) -%}
+                                <div class="grid__item grid-product carousel-cell {{ grid_item_width }}"
+                                     data-aos="row-of-{{ per_row }}">
+                                  <div class="grid-product__content">
+                                    <a href="{{ product.url | within: collection_col }}" class="grid-product__link">
+                                      <div class="grid-product__image-mask">
+                                        {%- capture current -%}{% cycle 1, 2, 3, 4, 5, 6 %}{%- endcapture -%}
+                                        <div
+                                            class="image-wrap">{{ 'product-' | append: current | placeholder_svg_tag: 'placeholder-svg' }}</div>
+                                      </div>
+                                      <div class="grid-product__meta">
+                                        <div
+                                            class="grid-product__title">{{ 'home_page.onboarding.product_title' | t }}</div>
+                                        <div class="grid-product__price">$29</div>
+                                      </div>
+                                    </a>
+                                  </div>
+                                </div>
+                              {%- endfor -%}
+                            </div>
+                          </div>
+
+                        {%- else -%}
+
+                          {%- for product_col in collections[block.settings.home_featured_products_col].products limit: product_limit_col -%}
+                            {%- render 'cart-product-grid-item', product: product_col, grid_item_width: grid_item_width, per_row: per_row_col -%}
+                          {%- endfor -%}
+
+                          {%- if block.settings.view_all_col -%}
+
+                            {%- if block.settings.rows_col > 1 -%}
+                              <div
+                                  class="grid__item text-center{% if block.settings.mobile_scrollable_col %} small--hide{% endif %}">
+                                <a href="{{ collections[block.settings.home_featured_products_col].url }}"
+                                   class="btn">{{ 'collections.general.all_of_collection' | t }}</a>
+                              </div>
+                            {%- endif -%}
+
+                            {%- if block.settings.mobile_scrollable_col -%}
+                              <div
+                                  class="grid__item grid__item--view-all text-center {{ grid_item_width }} medium-up--hide">
+                                <a href="{{ collections[block.settings.home_featured_products_col].url }}"
+                                   class="grid-product__see-all">
+                                  {{ 'collections.general.all_of_collection' | t }}
+                                </a>
+                              </div>
+                            {%- endif -%}
+
+                          {%- endif -%}
+
+                        {%- endif -%}
+                      </div>
+                      {%- if block.settings.view_all_col and block.settings.rows_col == 1 -%}
+                        <a href="{{ collections[block.settings.home_featured_products_col].url }}"
+                           class="btn btn-view-all">{{ 'collections.general.all_of_collection' | t }}</a>
+                      {%- endif -%}
+                    </div>
+                  </div>
+                </div>
+
+            {% endcase %}
+          {%- endfor -%}
+        </div>
+      </div>
+
+    {% else %}
+    <div class="cart__page">
+      <div class="custom-box">
+      {%- for block in section.blocks -%}
+        {%- if block.type == 'collection' -%}
+          {%- liquid
+            assign per_row = block.settings.per_row
+            assign product_limit = per_row | times: block.settings.rows
+            assign home_featured_products = block.settings.home_featured_products
+            assign title = block.settings.title
+            assign view_all = block.settings.view_all
+            assign align_text = block.settings.align_text
+            assign rows = block.settings.rows
+            assign divider = block.settings.divider
+            assign mobile_scrollable = block.settings.mobile_scrollable
+            assign desk_scrollable = block.settings.desk_scrollable
+            assign cl = block.settings.cl
+
+            assign product_tags = product.tags | join: ','
+            assign current_pid = product.id
+            assign has_personalize = false
+            if product_tags contains '_personalize_' and block.settings.use_tag
+              for tag in product.tags
+                if tag contains '_personalize_'
+                  assign tag_starts_with = tag | slice: 0
+                  if tag_starts_with == '_'
+                    assign has_personalize = true
+                    assign handle_coll = tag | replace: '_personalize_', ''
+                    assign home_featured_products = handle_coll
+                  endif
+                endif
+              endfor
+            endif
+
+            assign collection = collections[home_featured_products]
+          -%}
+
+          <style>.personalize {
+                  background-color: {{block.settings.bg}};
+                  padding: 15px;
+              }</style>
+
+          {%- render 'personalize',
+              cl: cl,
+              rows: rows,
+              title: title,
+              per_row: per_row,
+              divider: divider,
+              view_all: view_all,
+              align_text: align_text,
+              quick_shop_enable: true,
+              collection: collection,
+              current_pid: current_pid,
+              product_limit: product_limit,
+              desk_scrollable: desk_scrollable,
+              mobile_scrollable: mobile_scrollable,
+              home_featured_products: home_featured_products
+          -%}
+          <div class="ajaxloaderbox">
+            <span class="cx-brand-font bold text-gray-dark">Loading...</span>
+          </div>
+        {% endif %}
+        {%- if block.type == 'feature_collection' -%}
+          {%- assign per_row_col = block.settings.per_row_col -%}
+          {%- assign product_limit_col = per_row_col | times: block.settings.rows_col -%}
+          {%- assign collection_col = collections[block.settings.home_featured_products_col] -%}
+          <div
+              id="CollectionSection-{{ block.id }}"
+              data-section-id="{{ block.id }}"
+              data-section-type="collection-template">
+            <div class="page-width{% if block.settings.mobile_scrollable_col %} page-width--flush-small{% endif %}">
+              <div
+                  class="cart_featured-products {% if block.settings.mobile_scrollable_col %}grid-overflow-wrapper{% endif %}">
+
+                {%- if block.settings.title_col != blank -%}
+                  <div
+                      class="section-header{% if block.settings.view_all_col %}{% unless block.type_headers_align_text_col %} section-header--with-link{% endunless %}{% endif %} text-{{ block.settings.align_text_col }}">
+                    <h2 class="section-header__title">
+                      {{ block.settings.title_col }}
+                    </h2>
+
+                  </div>
+                {%- endif -%}
+
+                <div
+                    class="grid grid--uniform {% if block.settings.desk_scrollable_col %}carousel{% endif %}"{% if block.settings.mobile_scrollable_col %} data-aos="overflow__animation"{% endif %}>
+                  {%- liquid
+                    assign grid_item_width = 'small--one-half medium-up--one-third'
+
+                    case per_row_col
+                      when 1
+                        assign grid_item_width = ''
+                      when 2
+                        assign grid_item_width = 'medium-up--one-half'
+                      when 3
+                        assign grid_item_width = 'small--one-half medium-up--one-third'
+                      when 4
+                        assign grid_item_width = 'small--one-half medium-up--one-quarter'
+                      when 5
+                        assign grid_item_width = 'small--one-half medium-up--one-fifth'
+                    endcase
+                  -%}
+
+                  {%- for product_col in block.settings.home_featured_products_col.products limit: product_limit_col -%}
+                    {%- render 'cart-product-grid-item', product: product_col, grid_item_width: grid_item_width, per_row: per_row_col -%}
+                  {%- endfor -%}
+
+                  {%- if block.settings.view_all_col -%}
+
+                    {%- if block.settings.rows_col > 1 -%}
+                      <div
+                          class="grid__item text-center{% if block.settings.mobile_scrollable_col %} small--hide{% endif %}">
+                        <a href="{{ collections[block.settings.home_featured_products_col].url }}"
+                           class="btn">{{ 'collections.general.all_of_collection' | t }}</a>
+                      </div>
+                    {%- endif -%}
+
+                    {%- if block.settings.mobile_scrollable_col -%}
+                      <div class="grid__item grid__item--view-all text-center {{ grid_item_width }} medium-up--hide">
+                        <a href="{{ collections[block.settings.home_featured_products_col].url }}"
+                           class="grid-product__see-all">
+                          {{ 'collections.general.all_of_collection' | t }}
+                        </a>
+                      </div>
+                    {%- endif -%}
+
+                  {%- endif -%}
+
+                </div>
+                {%- if block.settings.view_all_col and block.settings.rows_col == 1 -%}
+                  <a href="{{ collections[block.settings.home_featured_products_col].url }}"
+                     class="btn btn-view-all">{{ 'collections.general.all_of_collection' | t }}</a>
+                {%- endif -%}
+              </div>
+            </div>
+          </div>
+        {%- endif %}
+      {%- endfor -%}
+      </div>
+    </div>
+    {%- endif -%}
+
+  </div>
+
+
+</div>
+
+<script>
+
+   $('.main-cart-custom.cart-empty .custom-box .grid-product__quick-add').click(function() {
+     setTimeout(function() { 
+        location.reload();
+    }, 1000);
+    
+});
+
+ 
+
+
+</script>
+
+{% schema %}
+{
+  "name": "Cart page",
+  "max_blocks": 2,
+  "settings": [
+  ],
+  "blocks": [
+    {
+      "type": "collection",
+      "name": "Collection",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Heading",
+          "default": "Featured collection"
+        },
+        {
+          "type": "color",
+          "id": "bg",
+          "label": "Background",
+          "default": "#f7f5f8"
+        },
+        {
+          "type": "color",
+          "id": "cl",
+          "label": "Color",
+          "default": "#006da4"
+        },
+        {
+          "type": "select",
+          "id": "align_text",
+          "label": "Text alignment",
+          "default": "left",
+          "options": [
+            {
+              "value": "left",
+              "label": "Left"
+            },
+            {
+              "value": "center",
+              "label": "Centered"
+            },
+            {
+              "value": "right",
+              "label": "Right"
+            }
+          ]
+        },
+        {
+          "type": "collection",
+          "id": "home_featured_products",
+          "label": "Collection"
+        },
+        {
+          "type": "range",
+          "id": "per_row",
+          "label": "Products per row",
+          "default": 4,
+          "min": 1,
+          "max": 5,
+          "step": 1
+        },
+        {
+          "type": "range",
+          "id": "rows",
+          "label": "Rows of products",
+          "default": 1,
+          "min": 1,
+          "max": 5,
+          "step": 1
+        },
+        {
+          "type": "checkbox",
+          "id": "use_tag",
+          "label": "Use Tag Show collection",
+          "info": "use tag '_personalize_' + 'handle collection', vd: _personalize_kids",
+          "default": true
+        },
+        {
+          "type": "checkbox",
+          "id": "desk_scrollable",
+          "label": "Enable swipe on desk",
+          "default": true
+        },
+        {
+          "type": "checkbox",
+          "id": "mobile_scrollable",
+          "label": "Enable swipe on mobile",
+          "default": true
+        },
+        {
+          "type": "checkbox",
+          "id": "view_all",
+          "label": "Show 'View all' link",
+          "default": true
+        },
+        {
+          "type": "checkbox",
+          "id": "divider",
+          "label": "Show section divider",
+          "default": false
+        }
+      ]
+    },
+    {
+      "type": "feature_collection",
+      "name": "Featured collection",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title_col",
+          "label": "Heading",
+          "default": "Featured collection"
+        },
+        {
+          "type": "select",
+          "id": "align_text_col",
+          "label": "Text alignment",
+          "default": "left",
+          "options": [
+            {
+              "value": "left",
+              "label": "Left"
+            },
+            {
+              "value": "center",
+              "label": "Centered"
+            },
+            {
+              "value": "right",
+              "label": "Right"
+            }
+          ]
+        },
+        {
+          "type": "collection",
+          "id": "home_featured_products_col",
+          "label": "Collection"
+        },
+        {
+          "type": "range",
+          "id": "per_row_col",
+          "label": "Products per row",
+          "default": 4,
+          "min": 1,
+          "max": 5,
+          "step": 1
+        },
+        {
+          "type": "range",
+          "id": "rows_col",
+          "label": "Rows of products",
+          "default": 1,
+          "min": 1,
+          "max": 5,
+          "step": 1
+        },
+        {
+          "type": "checkbox",
+          "id": "desk_scrollable_col",
+          "label": "Enable swipe on desk",
+          "default": true
+        },
+        {
+          "type": "checkbox",
+          "id": "mobile_scrollable_col",
+          "label": "Enable swipe on mobile",
+          "default": true
+        },
+        {
+          "type": "checkbox",
+          "id": "view_all_col",
+          "label": "Show 'View all' link",
+          "default": true
+        },
+        {
+          "type": "checkbox",
+          "id": "divider_col",
+          "label": "Show section divider",
+          "default": false
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}
+
+<script id="docapp-discount-speedup">
+    (() => {
+        if (!document.documentElement.innerHTML.includes('\\/shop' + '\\/js' + '\\/discount-on-cart-pro.min.js') || window.discountOnCartProAppLoaded) return;
+        let script = document.createElement('script');
+        script.src = "https://d9fvwtvqz2fm1.cloudfront.net/shop/js/discount-on-cart-pro.min.js?shop=crocsvietnam.myshopify.com";
+        document.getElementById('docapp-discount-speedup').after(script);
+    })();
+</script>

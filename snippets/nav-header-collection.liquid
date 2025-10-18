@@ -1,0 +1,28 @@
+<ul
+class="site-nav site-navigation"
+{% unless disable_aria %}
+role="navigation" aria-label="Primary"
+{% endunless %}>
+  <li
+  class="site-nav__item {{ link.handle }}-item site-nav__expanded-item{% if has_dropdown %} site-nav--has-dropdown{% endif %}{% if is_megamenu %} site-nav--is-megamenu{% endif %}  custom-active "
+  {% if has_dropdown %}aria-haspopup="true"{% endif %}>
+  
+  <div class=" site-nav__inner">
+    <div class="swiperCollection">
+      <div class="swiper-button swiper-button-next">{% render 'icon-arrow' %}</div>
+      <div class="swiper-button swiper-button-prev">{% render 'icon-arrow' %}</div>
+        <div class="swiper-wrapper ">
+          {% assign category_item = collection.metafields.custom.category_list.value %}
+          {% for item in category_item.category_list.value %}
+               <div class="swiper-slide">
+                  <a href="{{ item.collection.value.url }}/{{ item.tag | handle }}" class=" site-nav__dropdown-link {{item.categrory_title | handle }} cx-icon-style-{{item.categrory_title | handle}}">
+                    <img width="{{ item.category_image.width }}" height="{{ item.category_image.height }}" crossorigin="anonymous" class="nav-child-link-image" src="{{item.category_image.value | img_url: 'master' }}" alt="{{ item.categrory_title}}"  loading="lazy".>
+                    <div class="text">{{item.categrory_title }} </div>
+                  </a>
+              </div>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+  </li>  
+</ul>

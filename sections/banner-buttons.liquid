@@ -1,0 +1,274 @@
+<div id="test-home-promo-{{ section.id }}">
+ <style>
+   #test-home-promo-{{ section.id }}{
+     background-color: {{ section.settings.bg }};
+   }
+    .us-21-bf-pb {
+      min-height: 1px;
+      overflow: hidden;
+      -webkit-font-smoothing: antialiased; 
+      height: 250px;
+    }
+    .us-21-bf-pb .cx_container-crocs {
+      min-width: 100%;
+      max-width: 100%;
+      height: 100%;
+    }
+    .us-21-bf-pb .button-box {
+      width: 70%;
+    }
+    .us-21-bf-pb .cx-button-link {
+      width: 165px;
+      font-size: 17px;
+      line-height: 1;
+      padding: 8px;
+      text-decoration: underline;
+      border:1px solid transparent;
+    }
+  
+
+    .us-21-bf-pb .text-disclaimer {
+      color: {{ section.settings.subtext_color }};
+      font-size: 14px;
+      line-height: 1;
+      margin-bottom: 15px;
+    }
+    .us-21-bf-pb img {
+      margin-top: 15px;
+    }
+    .align-items-center {
+      -ms-flex-align: center!important;
+      align-items: center!important;
+    }
+    .justify-content-center {
+      -ms-flex-pack: center!important;
+      justify-content: center!important;
+    }
+    .flex-column {
+      -ms-flex-direction: column!important;
+      flex-direction: column!important;
+    }
+    .d-flex {
+      display: -ms-flexbox!important;
+      display: flex!important;
+    }
+    .cx_container, .cx_container-crocs {
+      width: 100%;
+      padding-right: 15px;
+      padding-left: 15px;
+      margin-right: auto;
+      margin-left: auto;
+    }
+    .justify-content-around {
+      -ms-flex-pack: distribute!important;
+      justify-content: space-around!important;
+    }
+    .flex-wrap {
+      -ms-flex-wrap: wrap!important;
+      flex-wrap: wrap!important;
+    }
+    .cx_container-crocs {
+      padding: 10px 0;
+    }
+    @media (min-width: 768px){
+      .flex-md-row {
+        -ms-flex-direction: row!important;
+        flex-direction: row!important;
+      }
+    }
+    @media (max-width : 480px) {
+      .us-21-bf-pb{
+        height:auto;
+      }
+      .us-21-bf-pb .button-box {
+        margin-top: 10%;
+      }
+      img.img-fluid.mx-auto {
+        max-width: 225px;
+      }
+
+      .us-21-bf-pb .cx_container-fluid {
+        min-width: 60%;
+        max-width: 60%;
+        margin:0 auto;
+      }
+      .us-21-bf-pb .cx-button-link {
+        width: 40vw;
+        font-size: 4vw;
+        padding: 2vw;
+      }
+      .us-21-bf-pb .button-box {
+        min-width: 220px;
+        width: 80vw;
+      }
+
+    }
+    @media (min-width : 550px) {
+      .us-21-bf-pb .button-box {
+        width: 60%;
+      }
+    }
+    @media (min-width : 768px) {
+      .us-21-bf-pb {
+        background-color: unset;
+        height: unset;
+      }
+       #test-home-promo-{{ section.id }} .us-21-bf-pb .cx_container-fluid {
+         background-color: {{ section.settings.bg }};
+       }
+      .us-21-bf-pb .cx_container-fluid {
+        height: 150px;
+      }
+      .us-21-bf-pb .cx_container-crocs {
+        min-width: 800px;
+        max-width: 800px;
+      }
+      .us-21-bf-pb .button-box {
+        width: 50%;
+      }
+    }
+    .mt-10, .my-10 {
+      margin-top: 10px!important;
+    }
+    @media (min-width : 960px) {
+      .us-21-bf-pb .text-disclaimer {
+        margin-bottom: 0px;
+      }
+      .us-21-bf-pb img {
+        margin-top: 0px;
+      }
+      .us-21-bf-pb .button-box {
+        min-width: 330px;
+        width: 30%;
+      }
+
+    }
+  </style>
+
+  <div id="target-home-promo-{{ section.id }}">
+    <div class="us-21-bf-pb mb-15">
+      <div class="cx_container-fluid p-0">
+        <div class="cx_container-crocs d-flex flex-column flex-md-row align-items-center justify-content-around text-center p-0">
+          <div class="img-container align-items-center justify-content-center text-uppercase">
+            {%- assign img_url = section.settings.image -%}
+            <img class="feature-row__image lazyload img-fluid mx-auto" 
+                 src="{{ img_url }}"  
+                 alt="Take up to 50% off select styles and colors."> 
+          </div>
+
+          <div class="button-box align-items-center justify-content-center d-flex flex-column text-center p-0">
+            <div class="button-width-div d-flex flex-wrap justify-content-around">
+              {%- if section.blocks.size > 0 -%}
+              {%- for block in section.blocks -%}
+              <style>
+                .us-21-bf-pb .cx-button-link.cx-button-link-{{ block.id }} {
+                  color: {{ block.settings.btn_color }};
+                }
+                .us-21-bf-pb .cx-button-link.cx-button-link-{{ block.id }}:active,
+                .us-21-bf-pb .cx-button-link.cx-button-link-{{ block.id }}:hover {
+                  color: {{ block.settings.btn_color }};
+                  text-decoration: none;
+                  border: 1px solid {{ block.settings.btn_color }};
+                }
+
+              </style>
+              <a href="{{ block.settings.button_link }}" class="cx-button-link cx-button-link-{{ block.id }}">
+                <span class="cx-heavy-brand-font text-uppercase">{{ block.settings.button_label }}<span class="sr-only">.</span></span>
+              </a>
+              {%- endfor -%}
+              {%- endif -%}
+            </div>
+            <p class="cx-brand-font mt-10 text-disclaimer"><span aria-hidden="true">*</span>{{ section.settings.subtext }}</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+{% schema %}
+  {
+    "name": "Banner with buttons",
+	"max_blocks":4,
+    "settings": [
+	  {
+        "type": "color",
+        "id": "bg",
+        "label": "Background",
+        "default": "#594984"
+      },
+      {
+        "type":"header",
+        "content":"Image"
+      },
+      {
+        "type": "text",
+        "id": "image",
+        "label": "Image link"
+      },
+	  {
+        "type":"header",
+        "content":"Subtext"
+      },
+      {
+        "type": "text",
+        "id": "subtext",
+        "label": "Subtext",
+        "default": "Frequently asked question"
+      },
+	 {
+            "type": "color",
+            "id": "subtext_color",
+            "label": "Subtext color",
+            "default": "#F8D929"
+       }, 
+      {
+        "type":"header",
+        "content":"Buttons"
+      }
+	],
+    "blocks": [
+      {
+      "type": "button",
+      "name": "Button",
+      "settings": [
+ 		{
+            "type": "text",
+            "id": "button_label",
+            "label": "Button label",
+            "default": "Optional button"
+          },
+          {
+            "type": "url",
+            "id": "button_link",
+            "label": "Link"
+          },
+          {
+            "type":"header",
+            "content":"Button style"
+          },
+          {
+            "type": "color",
+            "id": "btn_color",
+            "label": "Button color",
+            "default": "#F8D929"
+          } 
+      	]
+      }
+    ],
+    "presets": [
+      {
+      "name": "Banner with buttons",
+      "settings": {
+
+      	}
+      }
+    ]
+  }
+{% endschema %}
+
+{% stylesheet %}
+{% endstylesheet %}
+
+{% javascript %}
+{% endjavascript %}

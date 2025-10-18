@@ -1,0 +1,64 @@
+{%- assign newsletter_form_id = 'newsletter-' | append: section_id -%}
+{% form 'customer', id: newsletter_form_id %}
+{%- if form.posted_successfully? -%}
+<div class="note note--success">
+  {{ 'general.newsletter_form.newsletter_confirmation' | t }}
+</div>
+{%- endif -%}
+{%- if form.errors and form.context == snippet_context -%}
+{{ form.errors | default_errors }}
+{%- endif -%}
+
+{%- unless form.posted_successfully? -%}
+<label for="Email-{{ section_id }}" class="hidden-label">{{ 'general.newsletter_form.newsletter_email' | t }}</label>
+<input type="hidden" name="contact[tags]" value="prospect,newsletter">
+<input type="hidden" name="contact[context]" value="{{ snippet_context }}">
+<div class="d-flex align-items-end justify-content-center">
+  <div class="header-email-signup-form-birthday d-none d-lg-flex px-15 input-group">
+    <fieldset>
+      <legend>
+      {% if shop.locale == 'en'%}
+        <span>Birthday</span>
+	{% else%}
+	    <span>Sinh nhật</span>
+	{% endif %}
+      </legend>
+      {% if shop.locale == 'vi'%}
+      <div class="row__1">
+        <div class="d-inline-block">
+          <label for="header-email-signup-form-birthday-day" class="sr-only">Ngày</label>
+          <input name="contact[Day]" id="header-email-signup-form-birthday-day" class="header-email-signup-form-birthday-day" name="day" value="" type="text" pattern="(?!00)[0-3][0-9]" maxlength="2" placeholder="DD" title="Day (DD)">
+        </div>
+        <div class="d-inline-block">
+          <label for="header-email-signup-form-birthday-month" class="sr-only">Tháng</label>
+          <input name="contact[Month]" id="header-email-signup-form-birthday-month" class="header-email-signup-form-birthday-month" name="month" value="" type="text" pattern="(?!00)[0-1][0-9]" maxlength="2" placeholder="MM" title="Month (MM)">
+        </div> 
+      </div>
+      {%- else -%}
+      <div class="row__1">
+        <div class="d-inline-block">
+          <label for="header-email-signup-form-birthday-month" class="sr-only">Tháng</label>
+          <input name="contact[Month]" id="header-email-signup-form-birthday-month" class="header-email-signup-form-birthday-month" name="month" value="" type="text" pattern="(?!00)[0-1][0-9]" maxlength="2" placeholder="MM" title="Month (MM)">
+        </div>
+        <div class="d-inline-block">
+          <label for="header-email-signup-form-birthday-day" class="sr-only">Ngày</label>
+          <input name="contact[Day]" id="header-email-signup-form-birthday-day" class="header-email-signup-form-birthday-day" name="day" value="" type="text" pattern="(?!00)[0-3][0-9]" maxlength="2" placeholder="DD" title="Day (DD)">
+        </div>
+      </div>
+      {%- endif -%}
+    </fieldset>
+  </div>
+  <div class="input-group newsletter__input-group">
+    <input type="email" value="{% if customer %}{{ customer.email }}{% endif %}" placeholder="{{ 'general.newsletter_form.newsletter_email' | t }}" name="contact[email]" id="Email-{{ section_id }}" class="input-group-field newsletter__input" autocorrect="off" autocapitalize="off">
+    <div class="input-group-btn">
+      <button type="submit" class="btn" name="commit">
+        <span class="form__submit--large">{{ 'general.newsletter_form.submit' | t }}</span>
+        <span class="form__submit--small">
+          <svg aria-hidden="true" focusable="false" role="presentation" class="icon icon--wide icon-arrow-right" viewBox="0 0 50 15"><path d="M0 9.63V5.38h35V0l15 7.5L35 15V9.63z"/></svg>
+        </span>
+      </button>
+    </div>
+  </div>
+</div>
+{%- endunless -%}
+{% endform %}

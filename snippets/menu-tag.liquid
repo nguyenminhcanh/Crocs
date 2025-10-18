@@ -1,0 +1,18 @@
+{%- comment -%}
+Hiển thị tag hoặc label cho menu item
+Input: title, label
+{%- endcomment -%}
+{%- if title contains ']' -%}
+  {%- assign link_text_f = title | split: "]" | first | append: ']' -%}
+  {%- assign link_text_l = title | split: "]" | last -%}
+  {%- assign tag = title | split: "]" | first | remove: '[' | downcase -%}
+  <strong class="{{ tag }}__tag menu__tag">{{ link_text_f }}</strong>
+  <span>{{ link_text_l }}</span>
+{%- elsif title contains '|' -%}
+  {{ label }}
+{%- elsif title contains ')' -%}
+  {%- assign text_f = title | split: ")" | first | remove: '(' -%}
+  {{ text_f }}
+{%- else -%}
+  {{ title }}
+{%- endif -%}

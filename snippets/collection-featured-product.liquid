@@ -1,0 +1,40 @@
+{%- liquid
+  assign fixed_aspect_ratio = false
+  unless settings.product_grid_image_size == 'natural'
+	assign fixed_aspect_ratio = false
+  endunless
+  assign width = block.settings.width
+  assign offset = block.settings.offset
+  assign cl = block.settings.cl
+  assign ps_hor = block.settings.ps_hor
+  assign ps_ver = block.settings.ps_ver
+-%}
+
+{% if featured_image_link != blank %}
+{%- assign img_url = featured_image_link -%}
+{% endif %}
+
+
+<div class="grid__item promotion_block grid-product product small--one-half medium-up--one-quarter aos-init aos-animate mb-30" data-aos="row-of-{{ per_row }}" data-product-handle="{{ product.handle }}" data-product-id="{{ product.id }}" >
+  
+  <a href="{{ product.url | within: collection }}">
+ 
+  <div class="grid-product__content" style="background:url({{ img_url }}); 
+                                            background-repeat: no-repeat;
+                                            background-size: cover;
+                                            background-position: center;
+                                            display:flex;
+                                            height:100%;
+                                            align-items: {{ps_ver}};
+                                            ">
+    {% if featured_link == blank or featured_image_link == blank %}
+   
+    <div class="grid-product__meta {{ps_hor}} w-100">
+    </div>
+
+    {% endif %}
+  </div>
+     
+  </a>
+ 
+</div>

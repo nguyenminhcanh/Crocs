@@ -1,0 +1,48 @@
+{% comment %} Please don’t update this content {% endcomment %}
+
+{% layout none %}
+{
+  "product":
+    {
+      "id":{{ product.id }},
+      "metafields":[
+        
+              {% comment %}
+                Single Metafield
+              {% endcomment %}
+              {% assign v_product_colors_group = product.metafields.my_fields["product_colors_group"] %}
+              {% if v_product_colors_group != blank %}
+                {
+                  "namespace": "my_fields",
+                  "key": "product_colors_group",
+                  "value": {{ v_product_colors_group | json }}
+                },
+              {% endif %}
+        
+              {% comment %}
+                Single Metafield
+              {% endcomment %}
+              {% assign v_promotion_title = product.metafields.my_fields["promotion_title"] %}
+              {% if v_promotion_title != blank %}
+                {
+                  "namespace": "my_fields",
+                  "key": "promotion_title",
+                  "value": {{ v_promotion_title | json }}
+                },
+              {% endif %}
+        
+              {% comment %}
+                Single Metafield
+              {% endcomment %}
+              {% assign v_promotion_content = product.metafields.my_fields["promotion_content"] %}
+              {% if v_promotion_content != blank %}
+                {
+                  "namespace": "my_fields",
+                  "key": "promotion_content",
+                  "value": {{ v_promotion_content | json }}
+                },
+              {% endif %}
+        
+      ]
+    }
+}

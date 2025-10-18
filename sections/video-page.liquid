@@ -1,0 +1,65 @@
+{%- if section.settings.divider -%}<div class="section--divider">{%- endif -%}
+
+{%- unless section.settings.nospacing %}
+<div class="index-section">
+{%- endunless -%}
+  <div class="page-width videoPage feature-row-wrapper{% if section.settings.full_phone %} full_width_phone{% endif %}">
+    {%- capture image_layout -%}
+    <div class="feature-row__video" data-aos>
+      {%- if section.settings.link_video != blank -%}
+      <video preload="none" autoplay muted loop controls playsinline id="myVideo" poster="{{ section.settings.image | img_url:'800x' }}" class="desktopVideo">
+        <source src="{{- section.settings.link_video -}}" type="video/mp4">
+      </video>
+      {%- endif -%}
+    </div>
+    {%- endcapture -%}
+
+    <div class="feature-video">
+        {{ image_layout }}
+    </div>
+  </div>
+
+  {%- unless section.settings.nospacing %}
+</div>
+{%- endunless -%}
+{%- if section.settings.divider -%}</div>{%- endif -%}
+{% schema %}
+  {
+    "name": "Video page",
+    "settings": [
+ 	  {
+         "type":"text",
+         "id":"link_video",
+         "label":"Link video"
+      },
+	  {
+        "type": "image_picker",
+        "id": "image",
+        "label": "Image"
+      },
+      {
+        "type": "checkbox",
+        "id": "divider",
+        "label": "Show section divider",
+        "default": false
+      },
+	  {
+        "type": "checkbox",
+        "id": "nospacing",
+        "label": "Remove all spacing",
+        "default": false
+      },
+	  {
+        "type": "checkbox",
+        "id": "full_phone",
+        "label": "Full width in mobile",
+        "default": false
+      }
+    ],
+    "presets": [
+      {
+        "name": "Video page"
+      }
+    ]
+  }
+{% endschema %}

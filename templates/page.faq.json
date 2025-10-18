@@ -1,0 +1,398 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "blocks": {
+        "398cea1c-6148-44b4-9905-29abc903caa9": {
+          "type": "page",
+          "settings": {
+            "cl": ""
+          }
+        }
+      },
+      "block_order": [
+        "398cea1c-6148-44b4-9905-29abc903caa9"
+      ],
+      "settings": {
+        "enable_title": false,
+        "enable_breadcrumb": false,
+        "enable_narrow_page": false
+      }
+    },
+    "faq": {
+      "type": "faq",
+      "blocks": {
+        "decfe636-f15d-4e37-b3c5-decff85d3be3": {
+          "type": "html",
+          "settings": {
+            "title": "Có nên đăng ký tài khoản mua hàng trên website Crocs Việt Nam không?",
+            "html": "<style>\n<!--\n.ul-mini-faq {\n    padding-left: 30px;\n    margin-top: 0;\n    margin-bottom: 0;\n    list-style: disc outside none;\n}\n\n.ul-mini-faq li {\n    list-style: disc outside none;\n}\n-->\n<\/style>\n<p><span>Quý khách có thể đặt mua hàng trên website của Crocs chính hãng với tư cách là \"Tài khoản khách\". Tuy nhiên, để tăng độ trải nghiệm cao trong mua sắm và tận hưởng các ưu đãi độc quyền, chúng tôi khuyến nghị về việc <\/span><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https:\/\/www.crocs.com.vn\/account\/login\"><span style=\"color:#0d47a1;\"><span>đăng ký tài khoản<\/span><\/span><\/a><span> và trở thành thành viên Crocs.<\/span><br><span>Quyền lợi dành cho thành viên bao gồm:<\/span><\/p>\n<ul class=\"ul-mini-faq\">\n    <li><span data-mce-fragment=\"1\">Biết trước thông tin khuyến mãi, sản phẩm mới của Crocs Việt Nam.<\/span><\/li>\n    <li><span data-mce-fragment=\"1\">Sở hữu độc quyền: Mua được những sản phẩm phiên bản giới hạn.<\/span><\/li>\n    <li><span>Đổi quà sinh nhật, nhận điểm thưởng.<\/span><\/li>\n    <li><span>Danh sách địa chỉ - thông tin nhận hàng của Quý khách sẽ được lưu lại sẵn.<\/span><\/li>\n    <li><span data-mce-fragment=\"1\">Xem lại các đơn hàng đã mua trong quá khứ tại mục “Đơn hàng của tôi”.<\/span><\/li>\n<\/ul>\n<p><span>Điều này sẽ giúp Quý khách tiết kiệm thời gian khi đặt hàng tại cửa hàng trực tuyến của Crocs Việt Nam!<\/span><\/p>",
+            "show": false
+          }
+        },
+        "d6c5076c-cb5f-4545-9c65-5f069a727528": {
+          "type": "html",
+          "settings": {
+            "title": "Hướng dẫn cách tạo tài khoản trên website Crocs Việt Nam",
+            "html": "<p data-mce-fragment=\"1\">Hướng dẫn đăng ký thành viên Crocs:<\/p>\n<p>1. <strong>Đăng ký<\/strong>: <a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https:\/\/www.crocs.com.vn\/account\/register\"><span style=\"color:#0d47a1;\">Nhấp vào<\/span><\/a> liên kết đăng ký.<br>2. <strong>Xác nhận Email<\/strong>: Nhận Email từ Crocs Việt Nam và bấm \"kích hoạt tài khoản của bạn\".<br>3. <strong>Hoàn tất<\/strong>: Thao tác sau khi kích hoạt và quay trở lại website Crocs Việt Nam<\/p>\n<p>Chi tiết và hình ảnh hướng dẫn: Xem <a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https:\/\/www.crocs.com.vn\/pages\/huong-dan-tao-tai-khoan-crocs-vietnam\"><span style=\"color:#0d47a1;\">tại đây<\/span><\/a> .<\/p>",
+            "show": false
+          }
+        },
+        "ef1749d8-1545-4299-926d-66350b942abf": {
+          "type": "html",
+          "settings": {
+            "title": "Làm thế nào để thêm\/xóa địa chỉ của tôi?",
+            "html": "<p>Để thêm hoặc xóa địa chỉ nhận hàng, bạn có thể:<\/p>\n<p>1. Truy cập vào tài khoản.<br>2. Nhập thông tin địa chỉ.<br>3. Lưu lại thông tin.<\/p>\n<p>*Mọi hướng dẫn chi tiết có kèm hình ảnh hướng dẫn (<a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https:\/\/www.crocs.com.vn\/pages\/huong-dan-them-xoa-dia-chi-tren-website-crocs-viet-nam\"><span style=\"color:#0d47a1;\">xem tại đây<\/span><\/a>).<\/p>",
+            "show": false
+          }
+        },
+        "048b2f82-8eb0-4c65-82f3-a6a8e16bc140": {
+          "type": "html",
+          "settings": {
+            "title": "Làm gì nếu quên mật khẩu đăng nhập?",
+            "html": "<p><u>Hướng dẫn nhanh cách lấy lại mật khẩu:<\/u><\/p>\n<p>- Mở mục <a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https:\/\/www.crocs.com.vn\/account\/login\"><span style=\"color:#0d47a1;\">Đăng nhập<\/span><\/a> (góc phải màn hình), chọn Quên Mật Khẩu.<\/p>\n<p>- Nhập địa chỉ Email đã đăng ký trên website Crocs Việt Nam để nhận thông báo khôi phục mật khẩu.<\/p>\n<p>- Mở hộp thư điện tử, tìm tiêu đề thư “<i>Crocs.com.vn - Đặt lại mật khẩu<\/i>”, chọn Đặt lại mật khẩu.<\/p>\n<p>- Nhập Mật khẩu mới.<\/p>\n<p>*Xem hướng dẫn chi tiết <a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https:\/\/www.crocs.com.vn\/pages\/huong-dan-thao-tac-khi-quen-mat-khau-dang-nhap\"><span style=\"color:#0d47a1;\">tại đây<\/span><\/a>.<\/p>",
+            "show": true
+          }
+        }
+      },
+      "block_order": [
+        "decfe636-f15d-4e37-b3c5-decff85d3be3",
+        "d6c5076c-cb5f-4545-9c65-5f069a727528",
+        "ef1749d8-1545-4299-926d-66350b942abf",
+        "048b2f82-8eb0-4c65-82f3-a6a8e16bc140"
+      ],
+      "settings": {
+        "title": "TÀI KHOẢN",
+        "narrow_width": true
+      }
+    },
+    "1637669617d6406bbe": {
+      "type": "faq",
+      "blocks": {
+        "a50353c5-977d-40bb-9d40-50b0b496e982": {
+          "type": "html",
+          "settings": {
+            "title": "Làm thế nào để đặt hàng?",
+            "html": "<p data-mce-fragment=\"1\">Quý khách vui lòng xem hướng dẫn chi tiết <a href=\"https:\/\/www.crocs.com.vn\/pages\/huong-dan-mua-hang\" data-mce-fragment=\"1\" data-mce-href=\"https:\/\/www.crocs.com.vn\/pages\/huong-dan-mua-hang\" target=\"_blank\"><strong data-mce-fragment=\"1\">TẠI ĐÂY.<\/strong><\/a><\/p>",
+            "show": false
+          }
+        },
+        "c5d53174-b06d-49b2-9d1d-0c8c4b2029f7": {
+          "type": "html",
+          "settings": {
+            "title": "Làm thế nào để hủy đơn hàng đã đặt?",
+            "html": "<style><!--\n.ul-mini-faq {\n    padding-left: 30px;\n    margin-top: 0;\n    margin-bottom: 0;\n    list-style: disc outside none;\n}\n.ul-mini-faq li{ list-style: disc outside none;}\n--><\/style>\n<p>Quý khách có thể hủy đơn hàng đã đặt nếu đơn hàng của Quý khách <em data-mce-fragment=\"1\"><strong data-mce-fragment=\"1\">chưa bắt đầu được vận chuyển.<\/strong><\/em><br data-mce-fragment=\"1\"><br data-mce-fragment=\"1\">Xin vui lòng liên hệ với <em data-mce-fragment=\"1\">Bộ phận Chăm Sóc Khách Hàng<\/em> của chúng tôi nếu Quý khách cần kiểm tra trạng thái đơn hàng hoặc cần trợ giúp hủy đơn:<\/p>\n<ul class=\"ul-mini-faq\">\n<li>Tổng đài: <strong>1900 63 64 01<\/strong> (từ 09h00 đến 18h00 hàng ngày)<\/li>\n<\/ul>\n<ul class=\"ul-mini-faq\">\n<li><em>Email: <strong>CrocsVietnam@crocs.com.vn<br><br><\/strong><\/em><\/li>\n<\/ul>\n<p data-mce-fragment=\"1\">Sau khi đơn hàng đã được hủy, Quý khách sẽ nhận được email xác nhận của Crocs Việt Nam. Vui lòng lưu ý rằng chúng tôi sẽ không thể thay đổi trạng thái của đơn hàng sau khi đã hủy.<\/p>",
+            "show": false
+          }
+        },
+        "b4c13eb5-69f5-4102-86d4-3bfaa235ffd6": {
+          "type": "html",
+          "settings": {
+            "title": "Làm thế nào để biết được đơn hàng đã được đặt thành công?",
+            "html": "<p>Sau khi hoàn tất đặt hàng, Quý khách sẽ nhận được Email Xác Nhận Đặt Hàng từ Crocs Việt Nam cùng với thông tin chi tiết của đơn hàng Quý khách đã đặt.<\/p>\n<p>Nếu Quý khách chưa nhận được email từ Crocs Việt Nam, vui lòng kiểm tra lại tất cả thư mục Spam, Quảng cáo, ... và địa chỉ email mà Quý khách đã dùng để đăng ký tài khoản.<\/p>\n<p>Nếu tất cả thông tin đã chính xác và Quý khách vẫn chưa nhận được Email Xác Nhận Đặt Hàng từ Crocs Việt Nam, vui lòng liên hệ với <em>Bộ phận Chăm sóc Khách hàng<\/em> của chúng tôi để được hỗ trợ:<\/p>\n<ul class=\"ul-mini-faq\">\n<li>Tổng đài: <strong>1900 63 64 01<\/strong> (từ 09h00 đến 18h00 hàng ngày)<\/li>\n<li><em>Email: <strong>CrocsVietnam@crocs.com.vn<\/strong><\/em><\/li>\n<\/ul>",
+            "show": false
+          }
+        },
+        "7be258b6-2bd2-4cdb-b046-2a250d935e9e": {
+          "type": "html",
+          "settings": {
+            "title": "Tôi có thể đổi sản phẩm trong đơn hàng sau khi đã đặt hàng thành công không?",
+            "html": "<p data-mce-fragment=\"1\">Sau khi Quý khách đặt xong đơn hàng, hệ thống của Crocs Việt Nam sẽ ghi nhận và tự động gửi thông tin đơn hàng của Quý khách xuống kho để xử lý. Do đó, rất tiếc rằng Crocs Việt Nam không thể thay đổi chi tiết các sản phẩm trong đơn hàng ngay cả khi đơn hàng của bạn chưa được chuyển đi. Tuy nhiên, Quý khách có thể liên hệ với Crocs Việt Nam để được hỗ trợ hủy đơn và đặt lại một đơn hàng mới.<\/p>\n<p data-mce-fragment=\"1\">Nếu bất kỳ chi tiết nào trong đơn hàng của Quý khách không chính xác, vui lòng liên hệ với <em data-mce-fragment=\"1\">Bộ phận Chăm Sóc Khách Hàng<\/em> của Crocs Việt Nam tại đây:<\/p>\n<ul class=\"ul-mini-faq\">\n<li>Tổng đài: <strong data-mce-fragment=\"1\">1900 63 64 01<\/strong> (từ 09h00 đến 18h00 hàng ngày)<\/li>\n<li><em data-mce-fragment=\"1\">Email: <strong>CrocsVietnam@crocs.com.vn<\/strong><\/em><\/li>\n<\/ul>",
+            "show": false
+          }
+        },
+        "7b6c8070-1b62-4ff8-bad9-eec73a1fcb25": {
+          "type": "html",
+          "settings": {
+            "title": "Tại sao đơn hàng của tôi bị hủy?",
+            "html": "<p data-mce-fragment=\"1\">Crocs Việt Nam rất tiếc không thể tiến hành giao đơn hàng Quý khách đã đặt nếu đơn hàng gặp phải một trong các trường hợp dưới đây:<\/p>\n<ul class=\"ul-mini-faq\">\n<li>Chất lượng sản phẩm không đạt tiêu chuẩn: Sau quy trình kiểm tra chất lượng sản phẩm trước khi đóng gói, nếu phát hiện sản phẩm gặp vấn đề từ phía nhà sản xuất hoặc không đủ tiêu chuẩn để giao đến cho Quý khách, Crocs Việt Nam sẽ tiến hành xử lý sản phẩm. Trong trường hợp sản phẩm đã hết size của Quý khách, Crocs Việt Nam sẽ liên hệ trao đổi phương án giải quyết phù hợp với đơn hàng mà Quý khách đã đặt.<\/li>\n<li>Các vấn đề về thanh toán: Thanh toán của Quý khách chưa được thực hiện hoặc chúng tôi không thể xác minh chi tiết thanh toán của Quý khách.<\/li>\n<li>Vấn đề về địa chỉ giao hàng: Có thể Quý khách đã vô tình nhập sai địa chỉ nhận hàng hoặc không đầy đủ thông tin để Crocs Việt Nam có thể xử lý đơn hàng của Quý khách.<\/li>\n<\/ul>\n<p data-mce-fragment=\"1\">Tuy nhiên, Crocs Việt Nam sẽ luôn liên hệ với Quý khách để thông báo lý do trước khi hủy đơn. Nếu cần hỗ trợ thêm bất kỳ thông tin nào về đơn hàng hủy, Quý khách có thể liên hệ <em data-mce-fragment=\"1\">Bộ phận Chăm Sóc Khách Hàng<\/em> của Crocs Việt Nam qua:<\/p>\n<ul class=\"ul-mini-faq\">\n<li>Tổng đài: <strong data-mce-fragment=\"1\">1900 63 64 01<\/strong> (từ 09h00 đến 18h00 hàng ngày)<\/li>\n<li><em data-mce-fragment=\"1\">Email: <strong>CrocsVietnam@crocs.com.vn<\/strong><\/em><\/li>\n<\/ul>",
+            "show": false
+          }
+        }
+      },
+      "block_order": [
+        "a50353c5-977d-40bb-9d40-50b0b496e982",
+        "c5d53174-b06d-49b2-9d1d-0c8c4b2029f7",
+        "b4c13eb5-69f5-4102-86d4-3bfaa235ffd6",
+        "7be258b6-2bd2-4cdb-b046-2a250d935e9e",
+        "7b6c8070-1b62-4ff8-bad9-eec73a1fcb25"
+      ],
+      "settings": {
+        "title": "ĐẶT HÀNG",
+        "narrow_width": true
+      }
+    },
+    "163721856318a77dee": {
+      "type": "faq",
+      "blocks": {
+        "f293a3d6-c0f6-40e2-8c5a-5ef7c07882ab": {
+          "type": "html",
+          "settings": {
+            "title": "Có những phương thức thanh toán nào?",
+            "html": "<p>Có 2 hình thức thanh toán tại Crocs Việt Nam:<br><strong>1. Thanh toán khi giao hàng (COD):<\/strong><\/p>\n<ul class=\"ul-mini-faq\">\n    <li>\n<span data-mce-fragment=\"1\">Thanh toán trực tiếp cho người giao hàng khi nhận sản phẩm. <\/span><br><i>*Cập nhật nội dung chi tiết khi nhận hàng <\/i><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https:\/\/www.crocs.com.vn\/pages\/chinh-sach-giao-hang\"><span style=\"color:#0d47a1;\"><i>tại đây<\/i><\/span><\/a><i>.<\/i>\n<\/li>\n<\/ul>\n<p><strong>2. Thanh toán trực tuyến:<\/strong><br>Thanh toán nhanh chóng và tiện lợi qua 2 cổng thanh toán hiện có tại Crocs Việt Nam:<\/p>\n<ul class=\"ul-mini-faq\">\n    <li><span data-mce-fragment=\"1\">Cổng thanh toán OnePay<\/span><\/li>\n    <li>Cổng thanh toán ZaloPay<\/li>\n<\/ul>\n<p><u>Thanh toán trực tuyến đa dạng bao gồm:<\/u> Thẻ ngân hàng (thẻ nội địa hoặc quốc tế Visa, Mastercard), Ngân hàng trực tuyến (qua tài khoản ngân hàng liên kết), Ví điện tử (Momo, VNPay và nhiều ví khác).<\/p>\n<p style=\"margin-left:40px;\"><i>*Tại cổng OnePay có hỗ trợ thanh toán trả góp 0% (<\/i><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https:\/\/www.crocs.com.vn\/pages\/chinh-sach-tra-gop\"><span style=\"color:#0d47a1;\"><i>xem thêm<\/i><\/span><\/a><i>)<\/i><\/p>\n<p data-mce-fragment=\"1\"><span style=\"color:#b71c1c;\"><strong data-mce-fragment=\"1\">Lưu ý:<\/strong><\/span><strong data-mce-fragment=\"1\"> <\/strong>Crocs Việt Nam tuyệt đối <strong>không hỗ trợ cho những giao dịch sử dụng các hình thức thanh toán khác không được liệt kê ở trên<\/strong> hoặc giao dịch ngoài Crocs Việt Nam, như chuyển khoản hoặc đặt cọc, v.v... Chúng tôi sẽ có biện pháp xử lý nếu phát hiện hành vi gian lận hoặc giao dịch ngoài làm ảnh hưởng đến quyền lợi khách hàng.<\/p>",
+            "show": true
+          }
+        },
+        "6274e1c5-24a6-4f18-9cce-4de962ccdf64": {
+          "type": "html",
+          "settings": {
+            "title": "Tại sao tôi không thể thanh toán đơn hàng bằng Thẻ Tín dụng\/Ghi nợ?",
+            "html": "<p data-mce-fragment=\"1\">Nếu Quý khách không thể thanh toán đơn hàng thông qua phương thức thanh toán bằng Thẻ Tín dụng\/Ghi nợ, nguyên nhân có thể là vì một số lý do sau:<br data-mce-fragment=\"1\"><br data-mce-fragment=\"1\"><strong data-mce-fragment=\"1\">1. Giới hạn thanh toán<\/strong><br data-mce-fragment=\"1\"><br data-mce-fragment=\"1\">Mỗi Thẻ tín dụng\/Thẻ ghi nợ đều có giới hạn thanh toán nhất định được quy định bởi đơn vị phát hành thẻ. Nếu thẻ của Quý khách đã đạt giới hạn thanh toán này, thì Quý khách không thể tiếp tục sử dụng thẻ để tiến hành thanh toán.<br data-mce-fragment=\"1\"><br data-mce-fragment=\"1\"><strong data-mce-fragment=\"1\"> 2. Lỗi thẻ<\/strong><br data-mce-fragment=\"1\"><\/p>\n<ul class=\"ul-mini-faq\">\n<li>Thẻ không hiển thị<br>Nếu Thẻ tín dụng\/Thẻ ghi nợ Quý khách liên kết không hiển thị tại trang thanh toán, vui lòng thoát và truy cập lại website crocs.com.vn.<br>Nếu thẻ của Quý khách vẫn không hiển thị sau khi đã truy cập lại, vui lòng thử thanh toán bằng những phương thức khác.<br><br>\n<\/li>\n<li>Thanh toán chưa hoàn tất<br>Nếu thanh toán của Quý khách đã được xử lý nhưng quá trình thanh toán chưa hoàn tất, vui lòng liên hệ với đơn vị phát hành thẻ để xác nhận liệu giá trị đơn hàng đã được trừ vào số dư tài khoản của Quý khách hay chưa trước khi cố gắng thực hiện thanh toán tiếp.<\/li>\n<\/ul>\n<p data-mce-fragment=\"1\"><br data-mce-fragment=\"1\">Ngoài ra, Quý khách cũng có thể liên hệ bộ phận Hỗ trợ khách hàng của Crocs Việt Nam Online để được hỗ trợ.<br data-mce-fragment=\"1\"><br data-mce-fragment=\"1\"><strong data-mce-fragment=\"1\">3. Thẻ không được chấp nhận trên Crocs Việt Nam<\/strong><br data-mce-fragment=\"1\"><br data-mce-fragment=\"1\">Crocs Việt Nam có thể không chấp nhận thanh toán đơn hàng bằng Thẻ tín dụng và Thẻ ghi nợ được phát hành tại một số quốc gia ngoài Việt Nam, hoặc được phát hành bởi một số ngân hàng trong nước và ngoài nước.<br data-mce-fragment=\"1\"><br data-mce-fragment=\"1\"><strong data-mce-fragment=\"1\">4. Thẻ bị giới hạn thanh toán<\/strong><br data-mce-fragment=\"1\"><br data-mce-fragment=\"1\">Mọi thanh toán sử dụng Thẻ tín dụng\/Thẻ ghi nợ đều phải tuân thủ các chính sách về thanh toán được đưa ra bởi đơn vị phát hành thẻ tương ứng. Nếu hành vi sử dụng thẻ của Quý khách bị nghi ngờ là vi phạm các chính sách này, thì việc thanh toán có thể phải chịu những hạn chế nhất định, bao gồm cả khả năng thanh toán đơn hàng trên Crocs Việt Nam.<br data-mce-fragment=\"1\"><br data-mce-fragment=\"1\">Trong trường hợp này, Quý khách có thể thử thanh toán bằng Thẻ tín dụng\/Thẻ ghi nợ khác, hoặc thử những hình thức thanh toán khác.<br data-mce-fragment=\"1\"><br data-mce-fragment=\"1\">Ngoài ra, Quý khách cũng có thể liên hệ đơn vị phát hành thẻ, hoặc bộ phận Hỗ trợ khách hàng của Crocs Việt Nam Online để được hỗ trợ - đặc biệt trong trường hợp gần đây trên thẻ của bạn không phát sinh bất kỳ giao dịch bất thường nào.<\/p>",
+            "show": false
+          }
+        },
+        "a66e0984-7ca6-419e-9324-034a08c55208": {
+          "type": "html",
+          "settings": {
+            "title": "Tôi có phải trả thêm phí gì khi thanh toán bằng thẻ Tín dụng\/Ghi nợ không?",
+            "html": "<p data-mce-fragment=\"1\">Quý khách hàng sẽ <strong>không phải trả thêm bất kỳ phí<\/strong> phát sinh nào khi thực hiện thanh toán bằng Thẻ Tín dụng\/Ghi nợ trên Crocs Việt Nam .<\/p>\n<ul class=\"ul-mini-faq\">\n    <li><span data-mce-fragment=\"1\">Ngoại trừ giao dịch chuyển đổi trả góp trên Thẻ Tín dụng - Khi lựa chọn sử dụng phương thức thanh toán này, Quý khách có thể sẽ trả thêm một khoản phí xử lý tùy theo quy định của Ngân hàng\/Đơn vị cung cấp dịch vụ trả góp.<\/span><\/li>\n<\/ul>\n<p><strong data-mce-fragment=\"1\">Lưu ý:<\/strong><br>Nếu tài khoản thẻ Tín dụng\/Ghi nợ của Quý khách bị trừ nhiều hơn giá trị hiển thị tại trang Thanh toán, hãy liên hệ bộ phận Hỗ trợ khách hàng của Crocs Việt Nam Online để được giúp đỡ.<\/p>\n<ul class=\"ul-mini-faq\">\n    <li><span data-mce-fragment=\"1\">Tổng đài: <strong>1900 63 64 01<\/strong> (09h00 - 18h00, hàng ngày)<\/span><\/li>\n    <li>\n<span data-mce-fragment=\"1\">Email: <\/span><a href=\"mailto:CrocsVietnam@crocs.com.vn\"><span style=\"color:#0d47a1;\"><span data-mce-fragment=\"1\">CrocsVietnam@crocs.com.vn<\/span><\/span><\/a>\n<\/li>\n<\/ul>",
+            "show": false
+          }
+        },
+        "d645737c-9b0d-4d2b-8d29-1b42e23845b5": {
+          "type": "html",
+          "settings": {
+            "title": "Thanh toán bằng Thẻ Tín dụng\/Ghi nợ như thế nào?",
+            "html": "<p>Tại Crocs Việt Nam, bạn có thể chọn 1 trong 2 cổng thanh toán trực tuyến (OnePay hoặc ZaloPay) để bắt đầu<strong> thanh toán bằng thẻ tín dụng\/ghi nợ<\/strong>:<\/p>\n<ul class=\"ul-mini-faq\">\n    <li><span data-mce-fragment=\"1\">Chọn cổng thanh toán phù hợp: <strong>OnePay<\/strong> hoặc <strong>ZaloPay<\/strong><\/span><\/li>\n    <li><span data-mce-fragment=\"1\">Kiểm tra và chọn địa chỉ thanh toán, sau đó bấm “Hoàn Tất Đơn Hàng”<\/span><\/li>\n    <li>Nhập thông tin thẻ<br><i>*Hướng dẫn chi tiết <\/i><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https:\/\/www.crocs.com.vn\/pages\/huong-dan-thanh-toan-bang-the-tin-dung-ghi-no\"><span style=\"color:#0d47a1;\"><i>tại đây<\/i><\/span><\/a><i>.<\/i>\n<\/li>\n<\/ul>",
+            "show": true
+          }
+        },
+        "0d31776b-4f34-48a7-907a-ad2320922a4b": {
+          "type": "html",
+          "settings": {
+            "title": "Làm thế nào để thanh toán đơn hàng bằng phương thức Trả góp bằng Thẻ Ngân Hàng?",
+            "html": "<p>Để thanh toán đơn hàng bằng phương thức <strong>Trả góp bằng Thẻ Ngân Hàng<\/strong> trên website Crocs Việt Nam, bạn cần lưu ý tại mục thanh toán:<\/p>\n<p>1. Chọn \"<strong>Onepay - Installment (Credit Card)<\/strong>\" tại trang thanh toán.<\/p>\n<p><i>    (Mục thanh toán này được mở ra khi hóa đơn &gt; 3 triệu VNĐ)<\/i><\/p>\n<p>2. Điền đầy đủ thông tin yêu cầu về chủ thẻ.<br>3. Xác nhận thanh toán.<\/p>\n<p><i>   *Xem hướng dẫn chi tiết <\/i><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https:\/\/www.crocs.com.vn\/pages\/huong-dan-thanh-toan-theo-hinh-thuc-tra-gop-bang-the-ngan-hang\"><span style=\"color:#0d47a1;\"><i>tại đây<\/i><\/span><\/a><i>.<\/i><\/p>",
+            "show": true
+          }
+        },
+        "d97ea83e-0048-44ff-a138-34d6077b8c2d": {
+          "type": "html",
+          "settings": {
+            "title": "Điều kiện để thanh toán đơn hàng bằng phương thức Trả góp bằng Thẻ Ngân Hàng là gì?",
+            "html": "<p data-mce-fragment=\"1\"><strong data-mce-fragment=\"1\">1. Điều kiện áp dụng<br><\/strong><\/p>\n<p data-mce-fragment=\"1\">Quý khách có thể thanh toán đơn hàng bằng phương thức Trả góp lãi suất 0% qua Thẻ tín dụng cho các sản phẩm có giá trị thanh toán cuối cùng từ 03 triệu đồng trở lên. (<span style=\"color: #ff2a00;\" data-mce-fragment=\"1\" data-mce-style=\"color: #ff2a00;\"><em data-mce-fragment=\"1\">sau khi đã áp dụng các chương trình giảm giá - nếu có<\/em><\/span>)<br data-mce-fragment=\"1\"> <\/p>\n<p data-mce-fragment=\"1\"><strong data-mce-fragment=\"1\">2. Đối tượng áp dụng<br><\/strong><\/p>\n<p data-mce-fragment=\"1\">Chương trình Trả góp lãi suất 0% áp dụng cho các chủ thẻ tín dụng Visa\/Mastercard\/JCB\/American Express (AMEX) thuộc danh sách các ngân hàng tham gia chương trình.<\/p>\n<p data-mce-fragment=\"1\"><img src=\"https:\/\/cdn.shopify.com\/s\/files\/1\/0456\/5070\/6581\/files\/Logo-Bank_600x600.jpg?v=1636108488\" alt=\"\" style=\"display: block; margin-left: auto; margin-right: auto;\" data-mce-fragment=\"1\" data-mce-style=\"display: block; margin-left: auto; margin-right: auto;\" data-mce-src=\"https:\/\/cdn.shopify.com\/s\/files\/1\/0456\/5070\/6581\/files\/Logo-Bank_600x600.jpg?v=1636108488\"><\/p>\n<p data-mce-fragment=\"1\"> <br data-mce-fragment=\"1\"><span style=\"color: #ff2a00;\" data-mce-fragment=\"1\" data-mce-style=\"color: #ff2a00;\"><strong data-mce-fragment=\"1\"> Lưu ý :<\/strong><\/span><\/p>\n<ul class=\"ul-mini-faq\">\n<li data-mce-fragment=\"1\">Chương trình Trả góp lãi suất 0% chỉ hỗ trợ phương thức thanh toán qua Thẻ tín dụng.<br><br>\n<\/li>\n<li data-mce-fragment=\"1\">Quý khách chỉ có thể yêu cầu hủy đơn hàng trước khi Crocs Việt Nam giao hàng cho Đơn vị vận chuyển. Mọi yêu cầu hủy\/đổi\/trả sẽ không được hỗ trợ sau khi đơn hàng đã được ngân hàng chuyển đổi giao dịch trả góp thành công (<em data-mce-fragment=\"1\">sau khi đơn vị vận chuyển lấy hàng thành công từ Người bán<\/em>).<br><br>\n<\/li>\n<li data-mce-fragment=\"1\"> Phí xử lý có thể được áp dụng khi lựa chọn hình thức Trả góp với một số loại thẻ nhất định.<\/li>\n<\/ul>\n<p>Để tìm hiểu thêm các thông tin khác, Quý khách vui truy cập trang chi tiết<span style=\"color: #00aaff;\" data-mce-fragment=\"1\" data-mce-style=\"color: #00aaff;\"> <a href=\"https:\/\/www.crocs.com.vn\/pages\/chinh-sach-tra-gop%22\" style=\"color: #00aaff;\" data-mce-fragment=\"1\" data-mce-style=\"color: #00aaff;\" data-mce-href='https:\/\/www.crocs.com.vn\/pages\/chinh-sach-tra-gop\"' target=\"_blank\"><em data-mce-fragment=\"1\">Chính sách Trả góp<\/em><\/a>.<\/span><\/p>",
+            "show": false
+          }
+        },
+        "5ad7306a-e5d1-4be2-a7d3-92ecf2c23319": {
+          "type": "html",
+          "settings": {
+            "title": "Làm thế nào để thanh toán trước hạn khi đang tham gia chương trình Trả góp lãi suất 0% trên Crocs Việt Nam?",
+            "html": "<p data-mce-fragment=\"1\">Trong trường hợp khách hàng muốn thanh toán trước hạn cho sản phẩm khách hàng đã đăng ký Trả góp bằng Thẻ Tín dụng trên Crocs Việt Nam, hãy liên hệ Ngân hàng\/Đơn vị cung cấp dịch vụ thẻ mà anh\/chị đã đăng ký trả góp. Quý khách có thể đọc thêm điều kiện\/điều khoản trả góp của các Ngân hàng tham gia Chương trình Trả góp lãi suất 0% để biết thêm thông tin.<br data-mce-fragment=\"1\"><br data-mce-fragment=\"1\"><strong data-mce-fragment=\"1\">Lưu ý:<\/strong><\/p>\n<ul class=\"ul-mini-faq\">\n<li>Yêu cầu thanh toán trước hạn sẽ được xem xét và xử lý bởi Ngân hàng\/Đơn vị cung cấp dịch vụ thẻ Quý khách đã đăng ký trả góp.<\/li>\n<li>Phí thanh toán trước hạn có thể sẽ được áp dụng theo quy định của một (số) Ngân hàng\/Đơn vị cung cấp dịch vụ thẻ.<\/li>\n<li>Hãy tìm hiểu các điều kiện\/điều khoản quan trọng trước khi yêu cầu thanh toán trước hạn.<\/li>\n<\/ul>",
+            "show": false
+          }
+        },
+        "5596531a-a7e0-4896-8a01-99a174d76f1b": {
+          "type": "html",
+          "settings": {
+            "title": "Tại sao Ngân hàng vẫn yêu cầu tôi thanh toán tổng giá trị đơn hàng mặc dù tôi đã đăng ký Trả góp bằng Thẻ tín dụng?",
+            "html": "<p data-mce-fragment=\"1\">Quý khách được yêu cầu thanh toán tổng giá trị đơn hàng dù đã đăng ký Trả góp bằng Thẻ tín dụng có thể là vì yêu cầu chuyển đổi giao dịch trả góp vẫn đang được xét duyệt bởi Ngân hàng\/Đơn vị cung cấp dịch vụ trả góp.<\/p>\n<p data-mce-fragment=\"1\"> <\/p>\n<p data-mce-fragment=\"1\">Để kiểm tra liệu đơn hàng của Quý khách đã được đăng ký thanh toán Trả góp bằng Thẻ tín dụng hay chưa, hãy chắc chắn Quý khách đã chọn Trả góp bằng Thẻ tín dụng là phương thức thanh toán cho đơn hàng của mình<\/p>\n<p data-mce-fragment=\"1\"><br data-mce-fragment=\"1\">Kiểm tra bằng cách truy cập mục <em data-mce-fragment=\"1\">Tài khoản<\/em> -&gt; Chọn <em data-mce-fragment=\"1\">Xem lịch sử mua hàng<\/em> -&gt; Chọn <em data-mce-fragment=\"1\">đơn hàng cần kiểm tra<\/em> -&gt; Xem mục <em data-mce-fragment=\"1\">Phương thức thanh toán<\/em> tại trang Thông tin đơn hàng.<\/p>\n<p data-mce-fragment=\"1\"> <br data-mce-fragment=\"1\">Đối với các giao dịch chuyển đổi trả góp mà Khách hàng đã nhận được hàng nhưng sao kê vẫn thể hiện tổng giá trị sản phẩm, hãy làm theo hướng dẫn sau:<\/p>\n<p data-mce-fragment=\"1\">Trường hợp đơn hàng có phát sinh yêu cầu Trả hàng\/Hoàn tiền nhưng yêu cầu đó không hợp lệ<\/p>\n<p data-mce-fragment=\"1\"><em data-mce-fragment=\"1\"><strong data-mce-fragment=\"1\">Vui lòng liên hệ bộ phận Hỗ trợ khách hàng Crocs Việt Nam.<\/strong><\/em><\/p>\n<p data-mce-fragment=\"1\">Trường hợp Khách hàng chọn “Đã nhận được hàng” và không phát sinh vấn đề nào khác.<\/p>\n<p data-mce-fragment=\"1\"><em data-mce-fragment=\"1\"><strong data-mce-fragment=\"1\">Vui lòng liên hệ Ngân hàng\/Đơn vị cung cấp dịch vụ trả góp liên quan để được hỗ trợ.<\/strong><\/em><\/p>",
+            "show": false
+          }
+        },
+        "d268b451-1389-4a6d-9432-f162ab802656": {
+          "type": "html",
+          "settings": {
+            "title": "Làm thế nào để xuất hóa đơn VAT?",
+            "html": "<p>Quý khách cập nhật thông tin đề <strong>xuất hóa đơn VAT tại bước \"Thanh toán\"<\/strong>. <\/p>\n<p>Bấm chọn “<i>Yêu cầu xuất thông tin VAT<\/i>” và nhập thông tin trước khi hoàn tất đặt đơn hàng.<\/p>\n<ul class=\"ul-mini-faq\">\n    <li>\n<span data-mce-fragment=\"1\">Đối với trường hợp quên cập nhật thông tin đề xuất VAT sau thao tác hoàn tất đơn hàng. Quý khách có thể cập nhật bổ sung thông tin <\/span><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https:\/\/docs.google.com\/forms\/d\/e\/1FAIpQLSclOnkam0W7FB_9IEC2IXa9PauB33Ta0DStGqkRVPJqsSdCLw\/viewform\"><span style=\"color:#0d47a1;\"><span data-mce-fragment=\"1\">tại đây<\/span><\/span><\/a><span data-mce-fragment=\"1\">.<\/span>\n<\/li>\n<\/ul>\n<figure class=\"table\">\n    <table>\n        <tbody>\n            <tr>\n                <td>\n<strong>Khuyến cáo: <\/strong><br>▪️ Thời gian xuất hóa đơn: từ 10 - 15 ngày (kể từ ngày đăng ký xuất hóa đơn). <br>▪️ Điều kiện hỗ trợ xuất hóa đơn VAT: trước khi nhận hàng thành công (Sau thời gian này, yêu cầu xuất hóa đơn sẽ không được xử lý).<\/td>\n            <\/tr>\n        <\/tbody>\n    <\/table>\n<\/figure>\n<p><i>*Xem hướng dẫn chi tiết <\/i><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https:\/\/www.crocs.com.vn\/pages\/huong-dan-xuat-hoa-don-vat\"><span style=\"color:#0d47a1;\"><i>tại đây<\/i><\/span><\/a><i>.<\/i><\/p>",
+            "show": true
+          }
+        }
+      },
+      "block_order": [
+        "f293a3d6-c0f6-40e2-8c5a-5ef7c07882ab",
+        "6274e1c5-24a6-4f18-9cce-4de962ccdf64",
+        "a66e0984-7ca6-419e-9324-034a08c55208",
+        "d645737c-9b0d-4d2b-8d29-1b42e23845b5",
+        "0d31776b-4f34-48a7-907a-ad2320922a4b",
+        "d97ea83e-0048-44ff-a138-34d6077b8c2d",
+        "5ad7306a-e5d1-4be2-a7d3-92ecf2c23319",
+        "5596531a-a7e0-4896-8a01-99a174d76f1b",
+        "d268b451-1389-4a6d-9432-f162ab802656"
+      ],
+      "settings": {
+        "title": "THANH TOÁN",
+        "narrow_width": true
+      }
+    },
+    "1637218995e91e5e11": {
+      "type": "faq",
+      "blocks": {
+        "5fa6f711-4ad9-43c9-84ab-37ea7a7675c4": {
+          "type": "html",
+          "settings": {
+            "title": "Bao lâu thì tôi sẽ nhận được hàng?",
+            "html": "<p data-mce-fragment=\"1\">Khi mua tại website Crocs Việt Nam, đơn hàng của Quý khách sẽ có thời gian giao hàng tùy thuộc vào từng địa điểm được giao tới.<\/p>\n<ul class=\"ul-mini-faq\">\n    <li>\n<span data-mce-fragment=\"1\">Quý khách có thể tham khảo thời gian giao hàng của từng khu vực trên lãnh thổ Việt Nam <\/span><i>(xem chi tiết <\/i><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https:\/\/www.crocs.com.vn\/pages\/chinh-sach-giao-hang\"><span style=\"color:#0d47a1;\"><i><strong>tại đây<\/strong><\/i><\/span><\/a><i>)<\/i>:<\/li>\n<\/ul>\n<figure class=\"table\" style=\"width:77.17%;\">\n    <table class=\"table table-bordered ck-table-resized\" style='-webkit-text-stroke-width:0px;background-attachment:initial !important;background-clip:initial !important;background-color:rgb(247, 247, 247);background-image:none !important;background-origin:initial !important;background-position:initial !important;background-repeat:initial !important;background-size:initial !important;border-spacing:1px;box-sizing:border-box !important;color:rgb(28, 29, 29);font-family:Nunito, \"Helvetica Neue\", Arial, \"Lucida Grande\", sans-serif;font-size:16px;font-style:normal;font-variant-caps:normal;font-variant-ligatures:normal;font-weight:400;letter-spacing:normal;margin-top:20px;orphans:2;position:relative;text-align:start;text-decoration-color:initial;text-decoration-style:initial;text-decoration-thickness:initial;text-transform:none;white-space:normal;widows:2;word-spacing:0px;'>\n        <colgroup>\n            <col style=\"width:57.86%;\">\n            <col style=\"width:42.14%;\">\n        <\/colgroup>\n        <tbody style=\"box-sizing:border-box !important;\">\n            <tr style=\"box-sizing:border-box !important;height:22px;\" data-mce-style=\"height: 22px;\">\n                <td style=\"background-color:rgb(247, 247, 247);border:1px solid rgb(232, 233, 235);box-sizing:border-box !important;height:22px;padding:10px 15px;text-align:left;\" width=\"212\" data-mce-style=\"height: 22px;\">\n                    <p style=\"text-align:center;\"><span style=\"color:#558b2f;\"><strong style=\"box-sizing:border-box !important;font-family:var(--typeHeaderPrimary),var(--typeHeaderFallback) !important;text-transform:none;\">Khu vực<\/strong><\/span><\/p>\n                <\/td>\n                <td style=\"background-color:rgb(247, 247, 247);border:1px solid rgb(232, 233, 235);box-sizing:border-box !important;height:22px;padding:10px 15px;text-align:left;\" width=\"212\" data-mce-style=\"height: 22px;\">\n                    <p style=\"text-align:center;\"><span style=\"color:#558b2f;\"><strong style=\"box-sizing:border-box !important;font-family:var(--typeHeaderPrimary),var(--typeHeaderFallback) !important;text-transform:none;\">Giao hàng tiêu chuẩn<\/strong><\/span><\/p>\n                <\/td>\n            <\/tr>\n            <tr style=\"box-sizing:border-box !important;height:22px;\" data-mce-style=\"height: 22px;\">\n                <td style=\"background-color:rgb(247, 247, 247);border:1px solid rgb(232, 233, 235);box-sizing:border-box !important;height:22px;padding:10px 15px;text-align:left;\" width=\"212\" data-mce-style=\"height: 22px;\">Nội thành Hồ Chí Minh (HCM)<\/td>\n                <td style=\"background-color:rgb(247, 247, 247);border:1px solid rgb(232, 233, 235);box-sizing:border-box !important;height:22px;padding:10px 15px;text-align:left;\" width=\"212\" data-mce-style=\"height: 22px;\">1-2 ngày làm việc <\/td>\n            <\/tr>\n            <tr style=\"box-sizing:border-box !important;height:22px;\" data-mce-style=\"height: 22px;\">\n                <td style=\"background-color:rgb(247, 247, 247);border:1px solid rgb(232, 233, 235);box-sizing:border-box !important;height:22px;padding:10px 15px;text-align:left;\" width=\"212\" data-mce-style=\"height: 22px;\">Nội vùng<\/td>\n                <td style=\"background-color:rgb(247, 247, 247);border:1px solid rgb(232, 233, 235);box-sizing:border-box !important;height:22px;padding:10px 15px;text-align:left;\" width=\"212\" data-mce-style=\"height: 22px;\">1-3 ngày làm việc<\/td>\n            <\/tr>\n            <tr style=\"box-sizing:border-box !important;height:53px;\" data-mce-style=\"height: 53px;\">\n                <td style=\"background-color:rgb(247, 247, 247);border:1px solid rgb(232, 233, 235);box-sizing:border-box !important;height:53px;padding:10px 15px;text-align:left;\" width=\"212\" data-mce-style=\"height: 53px;\">\n                    <p>Liên vùng <\/p>\n                    <p>(giữa 3 thành phố HCM, Hà Nội và Đà Nẵng)<\/p>\n                <\/td>\n                <td style=\"background-color:rgb(247, 247, 247);border:1px solid rgb(232, 233, 235);box-sizing:border-box !important;height:53px;padding:10px 15px;text-align:left;\" width=\"212\" data-mce-style=\"height: 53px;\">3-5 ngày làm việc<\/td>\n            <\/tr>\n            <tr style=\"box-sizing:border-box !important;height:66px;\" data-mce-style=\"height: 66px;\">\n                <td style=\"background-color:rgb(247, 247, 247);border:1px solid rgb(232, 233, 235);box-sizing:border-box !important;height:66px;padding:10px 15px;text-align:left;\" width=\"212\" data-mce-style=\"height: 66px;\">\n                    <p>Liên vùng <\/p>\n                    <p>(từ 3 thành phố lớn HCM, Hà Nội, Đà Nẵng đến các thành phố khác thuộc vùng khác)<\/p>\n                <\/td>\n                <td style=\"background-color:rgb(247, 247, 247);border:1px solid rgb(232, 233, 235);box-sizing:border-box !important;height:66px;padding:10px 15px;text-align:left;\" width=\"212\" data-mce-style=\"height: 66px;\">5-7 ngày làm việc<\/td>\n            <\/tr>\n            <tr style=\"box-sizing:border-box !important;height:46px;\" data-mce-style=\"height: 46px;\">\n                <td style=\"background-color:rgb(247, 247, 247);border:1px solid rgb(232, 233, 235);box-sizing:border-box !important;height:46px;padding:10px 15px;text-align:left;\" width=\"212\" data-mce-style=\"height: 46px;\">Huyện Côn Đảo (Bà Rịa - Vũng Tàu) - Huyện Phú Quý (Bình Thuận)<\/td>\n                <td style=\"background-color:rgb(247, 247, 247);border:1px solid rgb(232, 233, 235);box-sizing:border-box !important;height:46px;padding:10px 15px;text-align:left;\" width=\"212\" data-mce-style=\"height: 46px;\"><span style=\"box-sizing:border-box !important;\">7-10 ngày làm việc (do phải kết nối tàu)<\/span><\/td>\n            <\/tr>\n        <\/tbody>\n    <\/table>\n<\/figure>\n<ul class=\"ul-mini-faq\">\n    <li>\n        <p>Đối với đơn hàng từ 500.000 VNĐ trở lên sẽ <strong>MIỄN PHÍ GIAO HÀNG<\/strong> (<i>Còn lại, phí giao hạng được tính mức phí đồng giá là 40.000 VNĐ\/đơn hàng<\/i>)<\/p>\n        <p> <\/p>\n    <\/li>\n<\/ul>\n<p data-mce-fragment=\"1\"><strong><u>Lưu ý:<\/u><\/strong><\/p>\n<p data-mce-fragment=\"1\">Thời gian giao hàng có thể chậm hơn so với dự kiến đối với các đơn hàng được đặt vào: <em data-mce-fragment=\"1\"><i>ngày lễ\/tuần lễ khuyến mãi\/một số sự kiện<\/i><\/em> ảnh hưởng đến việc giao hàng hoặc khi <em data-mce-fragment=\"1\"><i>Crocs Việt Nam có quá nhiều đơn hàng.<\/i><\/em><\/p>",
+            "show": false
+          }
+        },
+        "2bb4c9f6-afb4-4b38-b54d-5b41640bb5f6": {
+          "type": "html",
+          "settings": {
+            "title": "Chi phí vận chuyển là bao nhiêu?",
+            "html": "<p data-mce-fragment=\"1\">Khi thanh toán, website sẽ hiển thị các phương thức giao hàng cho đơn hàng của Quý khách. Tổng chi phí vận chuyển của đơn hàng sẽ được tính toán tự động và hiển thị trong phần thanh toán trước khi Quý khách hoàn thành đơn hàng.<\/p>",
+            "show": false
+          }
+        },
+        "231b8163-f02d-4a6f-ada4-358e004db5dc": {
+          "type": "html",
+          "settings": {
+            "title": "Tôi có thể thay đổi địa chỉ nhận hàng đã đặt không?",
+            "html": "<p data-mce-fragment=\"1\">Đối với <strong data-mce-fragment=\"1\">đơn hàng chưa được vận chuyển<\/strong>, Quý khách có thể liên hệ với <em data-mce-fragment=\"1\">Bộ phận Chăm sóc Khách Hàng<\/em> của Crocs Việt Nam để chúng tôi thay đổi thông tin địa chỉ nhận hàng.<\/p>\n<p data-mce-fragment=\"1\">Trường hợp <strong data-mce-fragment=\"1\">đơn hàng của Quý khách đang được vận chuyển<\/strong>: <\/p>\n<ul class=\"ul-mini-faq\">\n<li>Nếu thông tin địa chỉ Quý khách muốn thay đổi ở cùng tỉnh \/ thành phố, Crocs Việt Nam sẽ hỗ trợ đổi thông tin trên hệ thống giao nhận cho Quý khách.<\/li>\n<li>Nếu địa chỉ Quý khách muốn thay đổi ở khác tỉnh \/ thành phố, Crocs Việt Nam buộc phải tính thêm phí theo bảng phí quy định của công ty giao nhận.<\/li>\n<\/ul>\n<p data-mce-fragment=\"1\">Nếu cần hỗ trợ thêm thông tin, Quý khách có thể liên hệ Bộ phận Chăm sóc Khách hàng của Crocs Việt Nam qua: <\/p>\n<ul class=\"ul-mini-faq\">\n<li>Tổng đài: <strong data-mce-fragment=\"1\">1900 63 64 01<\/strong> (từ 09h00 đến 18h00 hàng ngày)<\/li>\n<li><em data-mce-fragment=\"1\">Email: <strong>CrocsVietnam@crocs.com.vn<\/strong><\/em><\/li>\n<\/ul>",
+            "show": false
+          }
+        },
+        "35c7c091-bab5-4331-ae72-4e15ab673010": {
+          "type": "html",
+          "settings": {
+            "title": "Tôi có được kiểm tra sản phẩm khi nhận hàng không?",
+            "html": "<p data-mce-fragment=\"1\">Nhằm đáp ứng nhu cầu và bảo vệ tối đa quyền lợi khách hàng của Crocs Việt Nam, chúng tôi đã triển khai chính sách hỗ trợ việc xem và kiểm tra hàng hóa khi giao hàng.<br data-mce-fragment=\"1\"><br data-mce-fragment=\"1\">Quý khách khi nhận hàng từ nhân viên vận chuyển <strong data-mce-fragment=\"1\">có thể mở niêm phong thùng hàng của Crocs Việt Nam để kiểm tra ngoại quan hàng hóa<\/strong>. Trường hợp không đúng hoặc không đủ số lượng với sản phẩm mình đã đặt, xin vui lòng từ chối nhận và gửi lại cho nhân viên giao hàng.<\/p>",
+            "show": false
+          }
+        },
+        "492e907f-c586-48aa-952d-0734a29787eb": {
+          "type": "html",
+          "settings": {
+            "title": "Tôi nên làm gì nếu không nhận được đúng sản phẩm hoặc đơn hàng đã đặt?",
+            "html": "<p data-mce-fragment=\"1\">Nếu Quý khách nhận được các sản phẩm mà quý khách <strong data-mce-fragment=\"1\">không đặt hàng<\/strong> hoặc <strong data-mce-fragment=\"1\">sản phẩm bị hỏng\/bị lỗi<\/strong>, vui lòng không tháo bỏ bất kỳ tem mác nào, giữ nguyên bao bì gốc và gửi trả lại cho nhân viên vận chuyển.<\/p>",
+            "show": false
+          }
+        },
+        "a91da929-7e49-4b00-b666-e93dca3a7389": {
+          "type": "html",
+          "settings": {
+            "title": "Tôi nên làm gì khi không nhận đủ hàng?",
+            "html": "<p data-mce-fragment=\"1\">Khi đồng kiểm đơn hàng với nhân viên vận chuyển, nếu sản phẩm Quý khách nhận chưa đúng với số lượng trong đơn hàng đã đặt:<\/p>\n<p data-mce-fragment=\"1\">Quý khách có thể từ chối nhận hàng mà không cần thanh toán thêm bất kỳ chi phí nào.<\/p>\n<p data-mce-fragment=\"1\">Hoặc Quý khách có thể nhận hàng và liên hệ với <em data-mce-fragment=\"1\">Bộ phận Chăm Sóc Khách Hàng<\/em> của Crocs Việt Nam để được hỗ trợ kiểm tra: <\/p>\n<ul class=\"ul-mini-faq\">\n<li>Tổng đài: <strong data-mce-fragment=\"1\">1900 63 64 01<\/strong> (từ 09h00 đến 18h00 hàng ngày)<\/li>\n<li><em data-mce-fragment=\"1\">Email: <strong>CrocsVietnam@crocs.com.vn<\/strong><\/em><\/li>\n<\/ul>\n<p data-mce-fragment=\"1\">Sau khi kiểm tra và đối chiếu các bằng chứng với bộ phận kho:<\/p>\n<ul class=\"ul-mini-faq\">\n<li>Trường hợp Crocs Việt Nam xảy ra sơ suất trong quá trình soạn hàng dẫn đến đơn hàng của Quý khách không đủ các sản phẩm đã đặt, chúng tôi sẽ tiến hành giao bù sản phẩm còn thiếu theo địa chỉ ghi nhận trên đơn hàng và Quý khách sẽ không phải trả thêm bất cứ chi phí nào.<\/li>\n<li>Trường hợp Crocs Việt Nam có thể cung cấp được những bằng chứng cho thấy đã giao đầy đủ các sản phẩm trong đơn hàng, chúng tôi xin phép được từ chối giải quyết khiếu nại của Quý khách.<\/li>\n<\/ul>",
+            "show": false
+          }
+        }
+      },
+      "block_order": [
+        "5fa6f711-4ad9-43c9-84ab-37ea7a7675c4",
+        "2bb4c9f6-afb4-4b38-b54d-5b41640bb5f6",
+        "231b8163-f02d-4a6f-ada4-358e004db5dc",
+        "35c7c091-bab5-4331-ae72-4e15ab673010",
+        "492e907f-c586-48aa-952d-0734a29787eb",
+        "a91da929-7e49-4b00-b666-e93dca3a7389"
+      ],
+      "settings": {
+        "title": "GIAO NHẬN",
+        "narrow_width": true
+      }
+    },
+    "163721938899e43281": {
+      "type": "faq",
+      "blocks": {
+        "8e95fb53-5550-44d3-8f5e-5f815471f762": {
+          "type": "html",
+          "settings": {
+            "title": "Tôi nên làm gì nếu sản phẩm của tôi bị hỏng, lỗi, hoặc không phải như tôi đã đặt hàng?",
+            "html": "<p data-mce-fragment=\"1\">Crocs Việt Nam chấp nhận trả hàng - nhận hoàn tiền hoặc đổi lại sản phẩm khác cho Quý khách. Quý khách có thể xem chi tiết Chính Sách Đổi Trả &amp; Hoàn Tiền <a href=\"https:\/\/www.crocs.com.vn\/pages\/chinh-sach-doi-tra\" data-mce-fragment=\"1\" data-mce-href=\"https:\/\/www.crocs.com.vn\/pages\/chinh-sach-doi-tra\" target=\"_blank\"><strong data-mce-fragment=\"1\">TẠI ĐÂY.<\/strong><\/a><br data-mce-fragment=\"1\"><br data-mce-fragment=\"1\">Để được Crocs Việt Nam chấp nhận hàng trả lại, sản phẩm phải đáp ứng đủ các điều kiện sau:<\/p>\n<ul class=\"ul-mini-faq\">\n<li>Sản phẩm chưa qua sử dụng, chưa qua giặt ủi, không có mùi lạ.<\/li>\n<li>Sản phẩm phải ở trạng thái ban đầu và bao bì vẫn còn đính kèm nhãn mác gốc.<\/li>\n<li>Khách hàng có thông tin đơn hàng trên website.<\/li>\n<li>Hàng không bị lỗi do quá trình lưu giữ, vận chuyển của người sử dụng.<\/li>\n<li>Giày dép phải ở trong hộp giày ban đầu có gắn nhãn mác gốc. Không được gỡ bỏ các nhãn dán, không dán băng keo lên hộp giày hoặc thay đổi tình trạng gốc của sản phẩm dưới mọi hình thức.<\/li>\n<li>Bắt buộc sử dụng lại hộp giao hàng của Crocs Việt Nam để đóng gói bảo vệ và hoàn trả sản phẩm.<\/li>\n<\/ul>\n<p data-mce-fragment=\"1\">Xin vui lòng giữ bọc gói hàng gốc của sản phẩm và liên hệ với <em data-mce-fragment=\"1\">Bộ phận Chăm Sóc Khách Hàng<\/em> của chúng tôi nếu Quý khách cần hoàn trả sản phẩm.<\/p>",
+            "show": false
+          }
+        },
+        "b30d8d0b-4313-43e8-a266-b6852681994b": {
+          "type": "html",
+          "settings": {
+            "title": "Tôi muốn trả\/đổi hàng thì phải làm gì?",
+            "html": "<p data-mce-fragment=\"1\">Quý khách liên hệ với <em data-mce-fragment=\"1\">Bộ phận Chăm Sóc Khách hàng<\/em> khi có phát sinh nhu cầu đổi\/trả để được phản hồi hướng xử lý phù hợp:<\/p>\n<ul class=\"ul-mini-faq\">\n<li>Tổng đài: <strong data-mce-fragment=\"1\">1900 63 64 01<\/strong> (từ 09h00 đến 18h00 hàng ngày)<\/li>\n<li><em data-mce-fragment=\"1\">Email: <strong>CrocsVietnam@crocs.com.vn<\/strong><\/em><\/li>\n<\/ul>\n<p data-mce-fragment=\"1\">Khách hàng bắt buộc phải hoàn trả sản phẩm đổi về hoặc Crocs Việt Nam sẽ tiến hành thu hồi hàng hóa đổi về kho để kiểm định chất lượng sản phẩm, sau đó chúng tôi mới tiến hành vận chuyển và giao sản phẩm muốn đổi cho Quý khách.<\/p>",
+            "show": false
+          }
+        },
+        "41004dec-c156-4eee-8611-cf4ad2bdbfd5": {
+          "type": "html",
+          "settings": {
+            "title": "Tại sao yêu cầu đổi\/trả của tôi bị từ chối?",
+            "html": "<p data-mce-fragment=\"1\">Các sản phẩm hoàn trả lại sẽ được kiểm tra bởi Bộ phận Đánh Giá Chất lượng Sản Phẩm của Crocs Việt Nam. <\/p>\n<p data-mce-fragment=\"1\">Nếu sản phẩm có lỗi sản xuất hoặc sai lệch so với thông số kỹ thuật, Crocs Việt Nam cam kết hoàn trả lại đầy đủ giá trị đơn hàng cho Quý khách.<\/p>\n<p data-mce-fragment=\"1\">Nếu lỗi sản phẩm phát sinh từ phía khách hàng, Crocs Việt Nam rất tiếc phải từ chối và sẽ hoàn trả lại sản phẩm theo địa chỉ của Quý khách.<\/p>\n<p data-mce-fragment=\"1\">Crocs Việt Nam xin phép từ chối hoàn tiền đối với các sản phẩm\/đơn hàng trong các trường hợp sau:<\/p>\n<ul class=\"ul-mini-faq\">\n<li>Không đáp ứng đủ điều kiện đổi\/trả sản phẩm. (<em data-mce-fragment=\"1\">Quý khách có thể đọc thêm <\/em><em data-mce-fragment=\"1\"><strong data-mce-fragment=\"1\">Quy định đổi\/trả sản phẩm <\/strong><\/em><a data-mce-fragment=\"1\" href=\"https:\/\/www.crocs.com.vn\/pages\/chinh-sach-doi-tra\" target=\"_blank\" data-mce-href=\"https:\/\/www.crocs.com.vn\/pages\/chinh-sach-doi-tra\"><strong data-mce-fragment=\"1\">TẠI ĐÂY<\/strong><\/a>).<\/li>\n<li>Bị hỏng do sơ suất của quý khách. (<em data-mce-fragment=\"1\">Ví dụ: có mùi mồ hôi cơ thể, sản phẩm tiếp xúc với hóa chất, chất ăn mòn, ngọn lửa, nhiệt độ cao, vật sắc nhọn, v.v.<\/em>).<\/li>\n<li>Bị hỏng do sử dụng sai mục đích hoặc các hoạt động khác ngoài mục đích đã định. (<em data-mce-fragment=\"1\">Ví dụ: sử dụng giày chạy bộ cho các môn thể thao đối kháng hoặc sử dụng giày đi bộ đường dài làm giày đi làm, v.v...<\/em>)<\/li>\n<\/ul>",
+            "show": false
+          }
+        },
+        "2b1e0905-d155-4831-b524-d558d7a7bb65": {
+          "type": "html",
+          "settings": {
+            "title": "Tôi muốn đổi sản phẩm nhưng sản phẩm muốn đổi không còn size?",
+            "html": "<p data-mce-fragment=\"1\">Crocs Việt Nam sẽ hỗ trợ Quý khách đổi sang một sản phẩm khác có giá trị bằng hoặc cao hơn so với sản phẩm ban đầu theo thống nhất với khách hàng.<\/p>\n<p data-mce-fragment=\"1\">Trường hợp Quý khách chọn sản phẩm có giá trị thấp hơn, Crocs Việt Nam sẽ không hoàn lại phần tiền chênh lệch.<\/p>\n<p data-mce-fragment=\"1\">Trường hợp Quý khách chưa tìm được sản phẩm ưng ý, Crocs Việt Nam sẽ hoàn lại phiếu mua hàng có giá trị tương đương với sản phẩm ban đầu để quý khách có thể mua hàng cho lần sau.<\/p>\n<p data-mce-fragment=\"1\">Quý khách cũng có thể trả sản phẩm và nhận hoàn tiền, thời gian nhận hoàn tiền sẽ phụ thuộc vào ngân hàng phát hành thẻ. Để biết thêm chi tiết về Hoàn Tiền, bạn vui lòng tham khảo <a href=\"https:\/\/www.crocs.com.vn\/pages\/chinh-sach-doi-tra\" data-mce-fragment=\"1\" data-mce-href=\"https:\/\/www.crocs.com.vn\/pages\/chinh-sach-doi-tra\" target=\"_blank\"><strong data-mce-fragment=\"1\">TẠI ĐÂY<\/strong><\/a>.<\/p>",
+            "show": false
+          }
+        },
+        "36f9cd3a-b0e7-4d44-bf65-4576fa89d977": {
+          "type": "html",
+          "settings": {
+            "title": "Crocs Việt Nam có hỗ trợ phí trả hàng không?",
+            "html": "<p data-mce-fragment=\"1\">Trường hợp sản phẩm bị trả lại do lỗi từ nhà sản xuất hoặc sai lệch so với thông số kỹ thuật, Crocs Việt Nam sẽ chịu hoàn toàn chi phí trả hàng.<\/p>\n<p data-mce-fragment=\"1\">Ngoài ra, đối với trường hợp đổi trả hàng vì lý do \/ yêu cầu cá nhân của Quý khách, Quý khách vui lòng thanh toán chi phí trả hàng cho nhà vận chuyển. Crocs Việt Nam có quyền từ chối nhận hàng nếu đơn hàng của Quý khách chưa được thanh toán cước phí trước.<\/p>",
+            "show": false
+          }
+        }
+      },
+      "block_order": [
+        "8e95fb53-5550-44d3-8f5e-5f815471f762",
+        "b30d8d0b-4313-43e8-a266-b6852681994b",
+        "41004dec-c156-4eee-8611-cf4ad2bdbfd5",
+        "2b1e0905-d155-4831-b524-d558d7a7bb65",
+        "36f9cd3a-b0e7-4d44-bf65-4576fa89d977"
+      ],
+      "settings": {
+        "title": "ĐỔI TRẢ",
+        "narrow_width": true
+      }
+    },
+    "163721991211a32155": {
+      "type": "faq",
+      "blocks": {
+        "259c8b11-bc8f-42b0-87f1-b3abfbb37ad8": {
+          "type": "html",
+          "settings": {
+            "title": "Tôi nhận được hoàn tiền như thế nào?",
+            "html": "<p data-mce-fragment=\"1\"><strong data-mce-fragment=\"1\">Hoàn tiền thông qua cổng thanh toán online:<\/strong><\/p>\n<ul class=\"ul-mini-faq\">\n<li>Nếu Quý khách đã thanh toán qua cổng thanh toán online, Crocs Việt Nam sẽ hoàn tiền thông qua cổng thanh toán online về tài khoản ban đầu mà Quý khách đã dùng để thanh toán.<\/li>\n<li><em data-mce-fragment=\"1\">Thời gian hoàn tiền từ 7-10 ngày làm việc.<\/em><\/li>\n<\/ul>\n<p data-mce-fragment=\"1\"><strong data-mce-fragment=\"1\">Hoàn tiền thông qua số tài khoản cá nhân:<\/strong><\/p>\n<ul class=\"ul-mini-faq\">\n<li>Nếu Quý khách thanh toán bằng tiền mặt, Crocs Việt Nam sẽ hoàn tiền cho Quý khách thông qua tài khoản ngân hàng mà quý khách cung cấp.<\/li>\n<li><em data-mce-fragment=\"1\">Thời gian hoàn tiền từ 10-14 ngày làm việc.<\/em><\/li>\n<\/ul>",
+            "show": false
+          }
+        },
+        "0ff1e54e-f907-4595-a578-ac39243e78d5": {
+          "type": "html",
+          "settings": {
+            "title": "Tại sao tôi phải đợi Crocs Việt Nam nhận (các) sản phẩm trả lại trước khi tôi có thể được hoàn tiền?",
+            "html": "<p data-mce-fragment=\"1\">Sau khi Crocs Việt Nam nhận được hàng hoàn trả, chúng tôi sẽ tiến hành kiểm tra sản phẩm.<\/p>\n<ul class=\"ul-mini-faq\">\n<li>Trong trường hợp sản phẩm đạt điều kiện đổi trả theo quy định, chúng tôi sẽ tiến hành xử lý theo quy trình và sẽ tiến hành hoàn tiền cho Quý khách trong thời gian sớm nhất.<\/li>\n<li>Nếu sản phẩm không đạt điều kiện đổi trả, chúng tôi sẽ xử lý hoàn trả lại cho khách hàng theo quy định.<\/li>\n<\/ul>",
+            "show": false
+          }
+        }
+      },
+      "block_order": [
+        "259c8b11-bc8f-42b0-87f1-b3abfbb37ad8",
+        "0ff1e54e-f907-4595-a578-ac39243e78d5"
+      ],
+      "settings": {
+        "title": "HOÀN TIỀN",
+        "narrow_width": true
+      }
+    },
+    "1637220381bbfced45": {
+      "type": "faq",
+      "blocks": {
+        "c3b82a15-9a76-4665-a742-9a430e851207": {
+          "type": "html",
+          "settings": {
+            "title": "Liên hệ",
+            "html": "<p data-mce-fragment=\"1\">Nếu Quý khách không tìm thấy câu hỏi của mình tại đây, hãy liên hệ ngay với Crocs Việt Nam qua:<\/p>\n<ul class=\"ul-mini-faq\">\n<li>\n<em data-mce-fragment=\"1\">Tổng đài: <\/em><strong data-mce-fragment=\"1\">1900 63 64 01<\/strong> (từ 09h00 đến 18h00 hàng ngày)<\/li>\n<li><em data-mce-fragment=\"1\">Email: <strong>CrocsVietnam@crocs.com.vn<\/strong><\/em><\/li>\n<\/ul>",
+            "show": true
+          }
+        }
+      },
+      "block_order": [
+        "c3b82a15-9a76-4665-a742-9a430e851207"
+      ],
+      "settings": {
+        "title": "HỖ TRỢ KHÁC",
+        "narrow_width": true
+      }
+    }
+  },
+  "order": [
+    "main",
+    "faq",
+    "1637669617d6406bbe",
+    "163721856318a77dee",
+    "1637218995e91e5e11",
+    "163721938899e43281",
+    "163721991211a32155",
+    "1637220381bbfced45"
+  ]
+}

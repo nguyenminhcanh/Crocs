@@ -1,0 +1,160 @@
+{%- if is_color -%}
+<div class="ProductGroup selector-wrapper variant-wrapper js swatch clearfix Color_swatch Color">
+  <label class="option_title variant__label" for="ProductSelect-{{ section_id }}-{{ product.id }}-option-{{ forloop.index0 }}">{{ option.name }}:
+    <span id="select_value_color"> {{ option.selected_value }}</span>
+  </label>
+     <div id="ProductGroupThumbnails" class="test-id">
+      {% liquid
+        assign show_line_product = true
+        for tag in product.tags
+          if tag contains 'Jibbitz™ Charms'
+            assign show_line_product = false
+          endif
+        endfor
+      %}
+      {% if show_line_product == true %}
+          <div class="product-has-sale"></div>
+        <div class="product-no-sale">
+                      <div class="product-block--price price-box" style="margin-bottom: 0; color: #006da4;">
+
+                      </div>
+
+        </div>
+       <div class="product-has-b1g1" style="order: 10;">
+         <div class="product-id-1"></div>
+         <div class="product-id-2"></div>
+         <div class="product-id-3"></div>
+         <div class="product-id-4"></div>
+         <div class="product-id-5"></div>
+         <div class="product-id-6"></div>
+         <div class="product-id-7"></div>
+         <div class="product-id-8"></div>
+         <div class="product-id-9"></div>
+         <div class="product-id-10"></div>
+       </div>
+
+      {% else %}
+      {% endif %}
+    </div>
+    </div>
+    {% endif %}
+    {% liquid
+      assign option_name_custom = option.name | handle
+      if option_name_custom == 'kich-thước'
+        assign option_name_custom = 'size'
+      endif
+    %}
+<div class="variant-wrapper js {{ option.name | handle }} {{ option_name_custom }} " data-type="button">
+  <label class="variant__label{% if option.name == 'Default' or option.name == 'Title' %} hidden-label{% endif %}{% unless variant_labels %} hidden-label{% endunless %}"
+         for="ProductSelect-{{ section_id }}-{{ product.id }}-option-{{ forloop.index0 }}">
+    {{ option.name }}
+    {%- if is_color -%}
+    <span class="variant__label-info">
+     :
+      <span
+            data-variant-color-label
+            data-index="{{ forloop.index0 }}"
+            data-option-index="{{ color_option_index }}">
+        {{ option.selected_value }}
+      </span>
+    </span>
+    {%- endif -%}
+  </label>
+
+   {% if option_name_custom contains 'size' and size_note == true  %}
+    {% render 'size-note', 
+    size_note: size_note,
+     background_note: background_note,
+      color_note: color_note,
+      border_radius_note: border_radius_note
+    %}
+  {% endif %}
+
+  {%- assign option_index = forloop.index -%}
+  <fieldset class="variant-input-wrap"
+            name="{{ option.name }}"
+            data-index="option{{ option_index }}"
+            data-handle="{{ option.name | handleize }}"
+            id="ProductSelect-{{ section_id }}-{{ product.id }}-option-{{ forloop.index0 }}">
+    <legend class="hide">{{ option.name }}</legend>
+    {%- capture option_name -%}option{{ option.position }}{%- endcapture -%}
+
+    {%- for value in option.values -%}
+    {%- liquid
+        assign product_available = true
+        if product.options.size == 1
+          assign product_available = product.variants[forloop.index0].available
+        endif
+      -%}
+
+
+    {%- if is_color -%}
+
+    {%- capture variant_swatch_id -%}{{ option_name }}-{{ forloop.index }}{%- endcapture -%}
+    {%- for variant in product.variants -%}
+    {%- if variant[option_name] == value and variant.image -%}
+
+    <div
+         class="variant-input"
+         data-index="option{{ option_index }}"
+         data-value="{{ value | escape }}">
+      <input type="radio"
+             form="{{ form_id }}"
+             {% if option.selected_value == value %} checked="checked"{% endif %}
+             value="{{ value | escape }}"
+             data-index="option{{ option_index }}"
+             name="{{ option.name }}"
+             data-variant-input
+             class="{% unless product_available %} disabled{% endunless %}{% if is_color %} variant__input--color-swatch{% endif %}"
+             {% if is_color %} data-color-name="{{ value | escape }}"{% endif %}
+             {% if is_color %} data-color-index="{{ color_option_index }}"{% endif %}
+             id="ProductSelect-{{ section_id }}-{{ product.id }}-option-{{ option.name | handleize }}-{{ value | url_encode }}">
+      {%- if is_color -%}
+
+      <label
+             for="ProductSelect-{{ section_id }}-{{ product.id }}-option-{{ option.name | handleize }}-{{ value | url_encode }}"
+             class="variant__button-label color-swatch color-swatch--{{ value | handle }}{% unless product_available %} disabled{% endunless %}"
+             style="background-image: url('{{ variant.image | img_url: '120x' }}');"
+             >
+        {{ value | escape }}
+      </label>
+      {%- else -%}
+      <label
+             for="ProductSelect-{{ section_id }}-{{ product.id }}-option-{{ option.name | handleize }}-{{ value | url_encode }}"
+             class="variant__button-label{% unless product_available %} disabled{% endunless %}">{{ value | escape }}</label>
+      {%- endif -%}
+    </div>
+
+
+    {%- break -%}
+    {%- endif -%}
+    {%- endfor -%}
+    {%- else -%}
+
+
+
+    <div
+         class="variant-input"
+         data-index="option{{ option_index }}"
+         data-value="{{ value | escape }}">
+      <input type="radio"
+             form="{{ form_id }}"
+             {% if option.selected_value == value %} checked="checked"{% endif %}
+             value="{{ value | escape }}"
+             data-index="option{{ option_index }}"
+             name="{{ option.name }}"
+             data-variant-input
+             class="{% unless product_available %} disabled{% endunless %}{% if is_color %} variant__input--color-swatch{% endif %}"
+             id="ProductSelect-{{ section_id }}-{{ product.id }}-option-{{ option.name | handleize }}-{{ value | url_encode }}">
+
+      <label
+             for="ProductSelect-{{ section_id }}-{{ product.id }}-option-{{ option.name | handleize }}-{{ value | url_encode }}"
+             class="variant__button-label{% unless product_available %} disabled{% endunless %}">{{ value | escape }}</label>
+
+    </div>
+    {%- endif -%}
+    {%- endfor -%}
+  </fieldset>
+
+</div>
+

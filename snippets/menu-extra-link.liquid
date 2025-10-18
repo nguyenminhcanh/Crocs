@@ -1,0 +1,30 @@
+{%- comment -%}
+Hiển thị các extra link cho childlink
+Input: block, childlink
+{%- endcomment -%}
+{%- assign items = "item1,item2,item3" | split: "," -%}
+{%- for item in items -%}
+  {%- if block.settings[item] contains childlink.title -%}
+    {%- assign idx = forloop.index -%}
+    {%- assign extralink1 = "extralink" | append: idx | append: "_1" -%}
+    {%- assign extralink2 = "extralink" | append: idx | append: "_2" -%}
+    {%- assign color1 = "color" | append: idx | append: "_1" -%}
+    {%- assign color2 = "color" | append: idx | append: "_2" -%}
+    {%- assign text1 = "extralink" | append: idx | append: "_text1" -%}
+    {%- assign text2 = "extralink" | append: idx | append: "_text2" -%}
+    {%- if block.settings[extralink1] != blank -%}
+      <div>
+        <a href="{{ block.settings[extralink1] }}" class="site-nav__dropdown-link" style="color:{{ block.settings[color1] }}">
+          {{ block.settings[text1] }}
+        </a>
+      </div>
+    {%- endif -%}
+    {%- if block.settings[extralink2] != blank -%}
+      <div>
+        <a href="{{ block.settings[extralink2] }}" class="site-nav__dropdown-link" style="color:{{ block.settings[color2] }}">
+          {{ block.settings[text2] }}
+        </a>
+      </div>
+    {%- endif -%}
+  {%- endif -%}
+{%- endfor -%}

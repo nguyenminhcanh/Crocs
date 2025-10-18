@@ -1,0 +1,29 @@
+<button
+  type="button"
+  class="collapsible-trigger collapsible-trigger-btn collapsible--auto-height{% unless collapsed_state %} is-open{% endunless %} tag-list__header"
+  aria-controls="{{ location }}-{{ index }}{% if id %}-{{ id }}{% endif %}"
+  data-collapsible-id="{{ id }}">
+  {% if title == 'Màu sắc' or title == 'Kích thước'%}
+  
+            {% if title == 'Màu sắc' %}
+            {% if shop.locale == 'vi'%}
+            Màu sắc
+            {% else %}
+            Color
+            {% endif %}
+            {% endif %}
+  
+            {% if title == 'Kích thước' %}
+            {% if shop.locale == 'vi'%}
+            Kích thước
+            {% else %}
+            Size
+            {% endif %}
+            {% endif %}
+  
+    {% else %}  
+    {{ title | escape }}
+  {% endif %}
+ 
+  {%- render 'collapsible-icons' -%}
+</button>

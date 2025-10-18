@@ -1,0 +1,118 @@
+<div class="page-width page-content cs_container-crocs">
+  {%- render 'breadcrumbs', show_breadcrumbs:true -%}
+
+  <header class="section-header">
+    {% if section.settings.title != blank %}
+    {% assign title = section.settings.title | escape%}
+    {% else %}
+    {% assign title = page.title %}
+    {% endif %}
+    <h1 class="page-header__title">{{- title -}}</h1>
+    <div class="rte page_description">
+      {{-  section.settings.text -}}
+    </div>
+  </header>
+
+  <div class="grid">
+    <div class="grid__item page_content medium-up--three-fifths">
+      {%- if section.blocks.size > 0 -%}
+      <nav aria-label="Frequently asked questions">
+        {% if section.settings.title_content != blank %}
+        <h2 class="cx-heading cx-heavy-brand-font">{{ section.settings.title_content }}</h2>
+        {% endif %}
+        <ul class="fnav">
+          {%- for block in section.blocks -%}
+          <li class="fnav__btn fnav__btn--{{ forloop.index }}"><a class="js-skip-link fnav__link stretched-link" href="#{{ block.settings.link_text | handle }}">{{ block.settings.link_text }}</a></li>
+          {%- endfor -%}
+        </ul>
+      </nav>
+
+      {%- for block in section.blocks -%}
+      {%- unless block.settings.addsidebar -%}
+      <section id="{{ block.settings.link_text | handle }}" class="py-15 my-15">
+        <h2 class="sheader sheader--{{ forloop.index }} cx-heading cx-heavy-brand-font">{{ block.settings.link_text }}</h2>        
+        {{ block.settings.content_html }}
+      </section>
+      {%- endunless -%}
+      {%- endfor -%}
+      {%- endif -%}
+
+    </div>
+    <div class="grid__item page_sidebar medium-up--two-fifths">
+      {%- if section.blocks.size > 0 -%}
+      {%- for block in section.blocks -%}
+      {%- if block.settings.addsidebar -%}
+      <div class="find-order find-order--sidebar d-none d-lg-block mb-15 px-15">
+        <section id="{{ block.settings.link_text | handle }}" class="py-15 my-15">
+          <h2 class="sheader sheader--{{ forloop.index }} cx-heading cx-heavy-brand-font">{{ block.settings.link_text }}</h2>
+          {{ block.settings.content_html }}
+        </section>
+      </div>
+      {%- endif -%}
+      {%- endfor -%}
+      {%- endif -%}
+    </div>
+
+  </div>
+</div>
+
+{% schema %}
+  {
+    "name": "Section name",
+	"max_blocks": 5,
+    "settings": [     
+      {
+        "type": "header",
+        "content": "Header"
+      },
+      {
+        "type": "text",
+        "id": "title",
+        "label": "Heading",
+        "default": "Crocs FAQs"
+      },
+      {
+        "id": "text",
+        "type": "richtext",
+        "label": "Text",
+        "default": "<p>Use this text to share information about your brand with your customers. Describe a product, share announcements, or welcome customers to your store.</p>"
+      },
+	{
+        "type": "header",
+        "content": "Content"
+      },
+      {
+        "type": "text",
+        "id": "title_content",
+        "label": "Heading",
+        "default": "What is your question related to?"
+      }
+     
+	],
+	"blocks": [
+      {
+        "type": "content",
+        "name": "Content",
+        "settings": [ 
+          {
+            "type": "text",
+            "id": "link_text",
+            "label": "Title",
+            "default": "Your Order"
+          },
+ 		  {
+            "type":"html",
+            "id":"content_html",
+            "label":"Content(HTML)"
+          },
+          {
+            "type": "checkbox",
+            "id": "addsidebar",
+            "label": "Add content in sidebar",
+            "default": false
+          }
+        ]
+      }
+    ]
+  }
+{% endschema %}

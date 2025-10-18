@@ -1,0 +1,21 @@
+{
+  "sections": {
+    "main": {
+      "type": "page-order-tracking",
+      "custom_css": [
+        ".order-tracking .order-tracking__content .heading {color: white;}",
+        ".order-tracking .order-tracking__content .sub-heading {color: white;}",
+        ".order-tracking .order-tracking__content {background-color: rgb(126 118 118 \/ 30%);}",
+        ".order-tracking {height: 700px;}"
+      ],
+      "settings": {
+        "background_image": "shopify:\/\/shop_images\/OrderTrackingBG_PC-min.webp",
+        "heading": "Tra cứu đơn hàng",
+        "sub_heading": "Kiểm tra đơn hàng mọi lúc, mọi nơi và nhanh chóng"
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

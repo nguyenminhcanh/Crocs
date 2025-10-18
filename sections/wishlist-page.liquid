@@ -1,0 +1,101 @@
+<div class="page-width">
+  <div class="wishlist">
+    <h2 class="wishlist-heading">{{ page_title }}</h2>
+    <div class="wishlist-content" style="display: none;">
+      {%- for product in collections.all.products -%}
+      <div class="wishlist-product" data-product-id="{{ product.id }}" data-product-variant="{{ product.first_available_variant.id  }}">
+        <a href="{{ product.url | within: collection }}" class="grid-product__link">
+          <div class="grid-product__content">
+            <div class="wishlist-product__image">
+              <img src="{{- product.featured_media.preview_image | img_url: 'large' -}}" alt="">
+            </div>
+            <div class="product-meta grid-product__meta">
+              <div class="wishlist-text meta_content">
+                <div class="wishlist-product__title grid-product__title">
+                  {{- product.title -}}
+                </div>
+                <div class="whistlist-product__price grid-product__price">
+                  {{- product.price  | money -}}
+                </div>
+              </div>
+
+              {% comment %}
+              <div class="meta__wishlist wishlist_checked" data-product-id="{{ product.id }}" data-product-variant="{{ product.first_available_variant  }}">
+                <a href="javascript:;" class="add_wishlist" data-wishlist-handle="active-{{ product.id }}">
+                  {%- render 'icon-meowcart', icon: 'heart' -%}
+                </a>
+                <a href="javascript:;" class="remove_wishlist" data-wishlist-handle="remove-{{ product.id }}">
+                  {%- render 'icon-meowcart', icon: 'heart-active' -%}
+                </a>
+              </div>
+              {% endcomment %}
+            </div>
+          </div>
+          </a>
+          {%- if settings.enable_size_swatches -%}
+          <div class="sizes_swatch small--hide">
+            {%- for product_option in product.options_with_values -%}
+            {%- liquid
+                  assign option_name = product_option.name | downcase
+              assign is_color = false
+              assign is_size = false
+              if option_name contains swatch_trigger
+              assign is_color = true
+              elsif swatch_trigger == 'color' and option_name contains 'colour'
+              assign is_color = true
+              endif
+              if option_name contains 'size' or option_name contains 'Size'
+              assign is_size = true
+              endif 
+              -%}
+            {% if is_size %}
+            {%- assign option_index = forloop.index0 -%}
+            {%- assign values = '' -%}
+
+            <div class="grid-product__sizes grid-product__sizes--{{ product.id }}">
+              {%- for variant in product.variants -%}
+              {%- if variant.available -%}
+              {%- assign value = variant.options[option_index] %}
+                      {%- unless values contains value -%}
+              {%- liquid
+                          assign values = values | join: ','
+                assign values = values | append: ',' | append: value
+                assign values = values | split: ','
+
+                assign color_count = color_count | plus: 1
+                -%}
+
+              <span data-variant-id="{{ variant.id }}"
+
+                    class="size-swatch size-swatch--small size-swatch--{{ value | handle }}"
+                    >{{ value }}         
+              </span>
+              {%- endunless -%}
+              {%- endif -%}
+              {%- endfor -%}
+            </div>
+
+            {% endif %}
+
+            {%- endfor -%}
+          </div>
+          {%- endif -%}
+        
+      </div>
+      {%- endfor -%} 
+    </div>
+    
+  </div>
+  <p class="text-center wishlist-empty" style="display:none;">Empty wishlist<a href="/collections/all"> Start shopping</a> </p>
+  <!-- Loader -->
+  <div class="wishlist-loader">
+    <p class="wishlist-loader--text text-center">loading ....</p>
+  </div>
+</div>
+
+{% schema %}
+{
+"name": "Wishlist",
+"settings": []
+}
+{% endschema %}

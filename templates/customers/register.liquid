@@ -1,0 +1,98 @@
+<div class="page-width page-width--tiny page-content page_register">
+  <div class="page_register_content">
+    <div class="page_register_left page_register_item">
+      <header class="section-header">
+        <h1 class="section-header__title">{{ 'customer.register.title' | t }}</h1>
+      </header>
+      {% if shop.locale == 'vi'%}
+      <p class="subtext">Đăng ký để sử dụng các tính năng tiện lợi và thanh toán nhanh chóng. Có một tài khoản giúp bạn dễ dàng hơn trong việc theo dõi các đơn đặt hàng và trả hàng.</p>
+      {% else %}
+      <p class="subtext">Register to use convenient features and quickly checkout. Having an account makes it easier to track orders and make returns.</p>
+      {% endif %}
+      <div class="form-vertical">
+        {% render "customer-fields", form_id: "yLtKnV" %}
+      </div>
+    </div>
+    <div class="page_register_right page_register_item">
+      <div id="target-club-landing-main-hero">
+        <div class="cc-right-section mx-auto">
+
+          <div class="cc-padding">
+            <h3 class="cx-heavy-brand-font">
+              Tham gia CLB Crocs và nhận ngay voucher 100.000 VNĐ cho đơn hàng đầu tiên!</h3>
+            <p class="cx-brand-font">Áp dụng cho tất cả sản phẩm</p>
+          </div>
+
+          <div class="d-flex flex-column">
+            <div class="d-flex flex-row cc-padding">
+              <div class="img-wrap">
+                <img class="img-responsive" src="https://www.crocs.com/on/demandware.static/-/Sites/default/dw863de3d4/CC_2.0/CC_NEWEMAIL_ICON.png" alt="">
+              </div>
+              <div class="d-flex flex-column ">
+                <h3 class="cx-heavy-brand-font text-uppercase">ƯU TIÊN MUA SẮM</h3>
+                <p class="cx-brand-font">Bạn sẽ là người đầu tiên được chiêm ngưỡng những sản phẩm mới nhất ngay khi Bộ sưu tập ra mắt.</p>
+              </div>
+            </div>
+            <div class="d-flex flex-row cc-padding">
+              <div class="img-wrap">
+                <img class="img-responsive" src="https://www.crocs.com/on/demandware.static/-/Sites/default/dw8940a0ba/CC_2.0/CC_NEWMEMBER_ICON.png" alt="">
+              </div>
+              <div class="d-flex flex-column ">
+                <h3 class="cx-heavy-brand-font text-uppercase">ƯU ĐÃI ĐỘC QUYỀN</h3>
+                <p class="cx-brand-font">Thường xuyên theo dõi hộp thư để cập nhật các chương trình giảm giá dành riêng cho bạn.</p>
+              </div>
+            </div>
+            <div class="d-flex flex-row cc-padding">
+              <div class="img-wrap">
+                <img class="img-responsive" src="https://www.crocs.com/on/demandware.static/-/Sites/default/dw30defd10/CC_2.0/CC_EarlySaleAccess.png" alt="">
+              </div>
+              <div class="d-flex flex-column ">
+                <h3 class="cx-heavy-brand-font text-uppercase">ƯU TIÊN TRUY CẬP</h3>
+                <p class="cx-brand-font">Bạn sẽ là người đầu tiên được ưu tiên mua sắm Bộ sưu tập mới và các chương trình sale hấp dẫn nhất.</p>
+              </div>
+            </div>
+            <div class="d-flex flex-row cc-padding">
+              <div class="img-wrap">
+                <img class="img-responsive" src="https://www.crocs.com/on/demandware.static/-/Sites/default/dw8343cdbd/CC_2.0/CC_SpecialShippingOfferes.png" alt="">
+              </div>
+              <div class="d-flex flex-column ">
+                <h3 class="cx-heavy-brand-font text-uppercase">ƯU ĐÃI GIAO HÀNG</h3>
+                <p class="cx-brand-font">Ưu đãi miễn phí giao hàng cũng như hỗ trợ dịch vụ vận chuyển xuyên suốt trong năm.</p>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="banner_footer">
+    {% section 'advanced-content' %}
+  </div>
+</div>
+<style>
+  .cc-right-section h3{
+    font-size: 18px;
+    line-height: 22px;
+    color: #004976;
+    margin:0;
+  }
+  .cc-right-section p{
+    font-size: 14px;
+    line-height: 18px;
+    color: #444;
+  }
+  .cc-right-section .cc-padding{
+    padding-bottom: 25px;
+  }
+  .cc-right-section .img-wrap{
+    max-width: 50px;
+    margin-right: 20px;
+    width:100px
+  }
+  .img-fluid, .img-responsive {
+    max-width: 100%;
+    height: auto;
+    display: block;
+  }
+</style>

@@ -1,0 +1,580 @@
+{%- assign animation_row = 1 -%}
+{%- assign drawer_position = 'top' -%}
+{% if logo_alignment == 'center' %}
+  {%- assign drawer_position = 'left' -%}
+{% endif %}
+
+<style>
+    span.custom-color-menu, button.custom-color-menu span {
+        color: {{ settings.color_main_menu }} !important;
+    }
+</style>
+
+<div id="NavDrawer" class="md-hidden collapsible-content collapsible-nav ">
+  <div  class="drawer__container">
+  <div class="drawer__scrollable" style="--colorDrawers: #F2F2F2">
+    <ul class="mobile-nav{% if settings.type_navigation_style == 'heading' %} mobile-nav--heading-style{% endif %}" role="navigation" aria-label="Primary">
+      {%- for link in main_menu.links -%}
+      {%- assign animation_row = animation_row | plus: 1 -%}
+      {%- assign child_list_handle = link.url | handleize | append: forloop.index -%}
+      {%- assign has_dropdown = false -%}
+      {%- if link.links != blank -%}
+      {%- assign has_dropdown = true -%}
+      {%- endif -%}
+
+       {% assign name_parts = link.title | split: '|' %}
+      {% assign label = name_parts[0] %}
+      {% assign color = name_parts[1] | default: '' %}
+
+      <li class="mobile-nav__item not-secondary">
+        {%- if has_dropdown -%}
+        {%- if link.url == '#' -%}
+        <div class="mobile-nav__has-sublist">
+          <button type="button"
+                  aria-controls="Linklist-{{ child_list_handle }}"
+                  class="mobile-nav__link--button mobile-nav__link--top-level collapsible-trigger collapsible--auto-height{% if link.active or link.child_active %} is-open{% endif %}">
+            <span class="mobile-nav__faux-link  {% if  link.title contains ']'%} custom-color-menu {% endif %}"
+                {% if color != '' %}style="color: {{ color }};"{% endif %}
+              >
+              {%- render 'menu-title', title: link.title, label: label -%}       
+            </span>
+            <div class="mobile-nav__toggle">
+              <span class="faux-button">
+                {%- render 'collapsible-icons' -%}
+              </span>
+            </div>
+          </button>
+        </div>
+        {%- else -%}
+        <button type="button" aria-scroll="true" aria-controls="Linklist-{{ child_list_handle }}" aria-labelledby="Label-{{ child_list_handle }}" class="collapsible-trigger collapsible--auto-height nav-link {% if  link.title contains ']'%} custom-color-menu {% endif %}">
+          <span  {% if color != '' %}style="color: {{ color }};"{% endif %}> 
+             {%- render 'menu-title', title: link.title, label: label -%}   
+          </span> 
+          {%- render 'arrow-right-icon' -%}
+        </button>
+        {%- endif -%}
+        {%- else -%}
+        <a href="{{ link.url }}" class="mobile-nav__link nav-link mobile-nav__link-parent  mobile-nav__link--top-level"
+           {% if color != '' %}style="color: {{ color }};"{% endif %}
+          >
+          {%- render 'menu-title', title: link.title, label: label -%}       
+        </a>
+        {%- endif -%}
+
+        {%- if has_dropdown -%}
+        <div id="Linklist-{{ child_list_handle }}"
+             class="mobile-nav__sublist collapsible-content collapsible-content--all"
+             >
+          <div class="collapsible-content__inner {{ link.title | handle }}">
+            <div class="extralink__top">
+              {%- for block in section.blocks -%}
+                {%- if block.type == 'linkextra' and block.settings.item contains link.title -%}
+                  {%- render 'menu-extra-link', block: block, childlink: childlink -%}
+                {%- endif -%}
+              {%- endfor -%}
+            </div>
+            <ul class="mobile-nav__sublist 1">
+              <li class="mobile-nav__item">
+                {%- assign is_collections =  false -%}
+                {%- assign heading_collections =  'POPULAR COLLECTIONS' -%}
+              {%- for block in section.blocks -%}
+                 {% if  link.title contains ']'%}
+                    {% assign mainmenu_r = link.title | split: "]" | first | remove: '['  %}
+                    {% if block.type == 'megamenuimage' and  block.settings.item contains mainmenu_r %}
+                  {%- if block.settings.show_collections -%}
+                    {%- assign is_collections = true -%}
+                    {%- assign heading_collections =   block.settings.heading -%}
+                  {% endif %}
+                {% endif %}
+                {% elsif link.title contains '|' %}
+                    {% if block.type == 'megamenuimage' and  block.settings.item contains label %}
+                          {%- if block.settings.show_collections -%}
+                            {%- assign is_collections = true -%}
+                            {%- assign heading_collections =   block.settings.heading -%}
+                          {% endif %}
+                    {% endif %}
+                {% else %}
+                {% if block.type == 'megamenuimage' and  block.settings.item contains link.title %}
+                  {%- if block.settings.show_collections -%}
+                    {%- assign is_collections = true -%}
+                    {%- assign heading_collections =   block.settings.heading -%}
+                  {% endif %}
+                {% endif %}
+                   {% endif %}
+              {% endfor %}
+          {% comment %}
+                Collection banner
+           {% endcomment %}
+               {%- assign raw_title = link.title -%}
+                {%- if raw_title contains ']' -%}
+                  {%- assign menu_title = raw_title | split: ']' | first | remove: '[' -%}
+                {%- else -%}
+                  {%- assign menu_title = raw_title -%}
+                {%- endif -%}
+                
+              {%- for block in section.blocks -%}
+  {%- assign show_extra_links = false -%}
+  {%- capture extra_links -%}
+    {%- if block.settings.extralink_text1 -%}
+      {%- assign show_extra_links = true -%}
+      <li class="collection_link" style="--color-text: {{ block.settings.color_1 }}"><a href="{{ block.settings.extralink_1 }}">{{ block.settings.extralink_text1 }}</a></li>
+    {%- endif -%}
+    {%- if block.settings.extralink_text2 -%}
+      {%- assign show_extra_links = true -%}
+      <li class="collection_link" style="--color-text: {{ block.settings.color_2 }}"><a href="{{ block.settings.extralink_2 }}">{{ block.settings.extralink_text2 }}</a></li>
+    {%- endif -%}
+  {%- endcapture -%}
+
+  {%- if block.type == 'megamenuimage' and block.settings.item contains menu_title -%}
+    {%- if block.settings.collection_banner != blank -%}
+      <div class="collection_banner">
+        <a href="{{ block.settings.collection_link }}" aria-label="Minecraft" class="p-0 m-0 position-relative">
+          <img src="{{ block.settings.collection_banner | img_url: 'master' }}" alt="{{ block.settings.collection_btn_text }}">
+          {%- if block.settings.collection_btn_text -%}
+            <div class="text-box">
+              <p>{{ block.settings.collection_btn_text }}</p>
+            </div>
+          {%- endif -%}
+        </a>
+      </div>
+    {%- endif -%}
+
+    {%- if show_extra_links -%}
+      <ul class="collection_links">
+        {{ extra_links }}
+      </ul>
+    {%- endif -%}
+  {%- endif -%}
+{%- endfor -%}
+
+
+
+                  {%- if is_collections -%}
+                     {% if heading_collections != blank %}
+                     <div class="mobile-nav__child-item">
+                          <a href="#" class="mobile-nav__link">{{ heading_collections }}</a>
+                        </div>
+                      {% endif %}
+                  <div class="popular_collections">
+                    <div class="">
+                      {%- for block in section.blocks -%}  
+                              {% if  link.title contains ']'%}
+                              {% assign mainmenu_r = link.title | split: "]" | first | remove: '['  %}
+                                {% if block.type == 'megamenuimage' and  block.settings.item contains mainmenu_r %}
+                                 {%- render 'collection_list_menu', block: block -%}
+                                  {% endif %}
+                                  {% elsif link.title contains '|' %}
+                                {% if block.type == 'megamenuimage' and  block.settings.item contains label %}
+                                 {%- render 'collection_list_menu', block: block -%}
+                                  {% endif %}
+                                {% else %}
+                                {% if block.type == 'megamenuimage' and  block.settings.item contains link.title %}
+                                 {%- render 'collection_list_menu', block: block -%}
+                                  {% endif %}
+                                {% endif %}
+                      {% endfor %}
+                      {{ 'popular-collections.css' | asset_url | stylesheet_tag }}
+                    </div>
+                  </div>
+                  {% endif %}
+
+              </li>
+              {%- for childlink in link.links -%}
+              {%- assign has_sub_dropdown = false -%}
+              {%- assign grand_child_list_handle = childlink.url | handleize | append: forloop.index -%}
+              {%- if childlink.links != blank -%}
+              {%- assign has_sub_dropdown = true -%}
+              {%- endif -%}
+
+              <li class="mobile-nav__item">
+                <div class="mobile-nav__child-item">
+                  {%- if childlink.title == 'Bé Gái' or childlink.title == 'Bé Trai' -%}
+                  <button type="button"
+                          aria-controls="Sublinklist-{{ grand_child_list_handle }}"
+                          class="mobile-nav__link--button mobile-nav__link--top-level collapsible-trigger collapsible--auto-height">
+                    <span>
+                      {{ childlink.title }}
+                    </span>
+                    <div class="mobile-nav__toggle">
+                      <span class="faux-button">
+                        {%- render 'collapsible-icons' -%}
+                      </span>
+                    </div>
+                  </button>
+                  {% else %}
+                  {%- if childlink.url == '#' and has_sub_dropdown -%}
+                    <a href="{{ childlink.url }}"
+                     class="mobile-nav__link"
+                     id="Sublabel-{{ grand_child_list_handle }}"
+                     {% if childlink.active %}data-active="true"{% endif %}>
+                    {{ childlink.title | escape }}
+                  </a>
+                  {%- else -%}
+                  <a href="{{ childlink.url }}"
+                     class="mobile-nav__link"
+                     id="Sublabel-{{ grand_child_list_handle }}"
+                     {% if childlink.active %}data-active="true"{% endif %}>
+                    {{ childlink.title | escape }}
+                  </a>
+                  {%- endif -%}
+                  {%- if childlink.url != '#' and has_sub_dropdown -%}
+                  {%- endif -%}
+                  {%- endif -%}
+
+                </div>
+
+                {%- if has_sub_dropdown -%}
+                 {%- if childlink.title == 'Bé Gái' or childlink.title == 'Bé Trai' -%}
+                <div
+                     id="Sublinklist-{{ grand_child_list_handle }}"
+                     aria-labelledby="Sublabel-{{ grand_child_list_handle }}"
+                     class="mobile-nav__sublist collapsible-content collapsible-content--all"
+                     >
+                  <div class="collapsible-content__inner">
+                    <div class="extralink__top">
+                      {%- for block in section.blocks -%}
+                      {% if block.type == 'linkextra' and block.settings.item contains link.title  %}
+                      {% if block.settings.item1 contains childlink.title  %}
+                      {% if block.settings.extralink1_1 != blank %}
+                      <div>
+                        <a href="{{ block.settings.extralink1_1 }}" class="site-nav__dropdown-link" style="color:{{ block.settings.color1_1 }}">
+                          {{ block.settings.extralink1_text1 }}
+                        </a>
+                      </div>
+                      {% endif %}
+                      {% if block.settings.extralink1_2 != blank %}
+                      <div>
+                        <a href="{{ block.settings.extralink1_2 }}" class="site-nav__dropdown-link" style="color:{{ block.settings.color1_2 }}">
+                          {{ block.settings.extralink1_text2 }}
+                        </a>
+                      </div>
+                      {% endif %}
+
+                      {% endif %}
+                      {% if  block.settings.item2 contains childlink.title  %}
+                      {% if block.settings.extralink2_1 != blank %}
+                      <div>
+                        <a href="{{ block.settings.extralink2_1 }}" class="site-nav__dropdown-link" style="color:{{ block.settings.color2_1 }}">
+                          {{ block.settings.extralink2_text1 }}
+                        </a>
+                      </div>
+                      {% endif %}
+                      {% if block.settings.extralink2_2 != blank %}
+                      <div>
+                        <a href="{{ block.settings.extralink2_2 }}" class="site-nav__dropdown-link" style="color:{{ block.settings.color2_2 }}">
+                          {{ block.settings.extralink2_text2 }}
+                        </a>
+                      </div>
+                      {% endif %}
+                      {% endif %}
+                      {% if  block.settings.item3 contains childlink.title  %}
+                      {% if block.settings.extralink3_1 != blank %}
+                      <div>
+                        <a href="{{ block.settings.extralink3_1 }}" class="site-nav__dropdown-link" style="color:{{ block.settings.color3_1 }}">
+                          {{ block.settings.extralink3_text1 }}
+                        </a>
+                      </div>
+                      {% endif %}
+                      {% if block.settings.extralink3_2 != blank %}
+                      <div>
+                        <a href="{{ block.settings.extralink3_2 }}" class="site-nav__dropdown-link" style="color:{{ block.settings.color3_2 }}">
+                          {{ block.settings.extralink3_text2 }}
+                        </a>
+                      </div>
+                      {% endif %}
+                      {% endif %}
+                      {% endif %}
+                      {%- endfor -%}
+                    </div>
+                    <ul class="mobile-nav__grandchildlist {{childlink.title | handle }}">
+                      {%- for grandchildlink in childlink.links -%}
+                        <li class="mobile-nav__item">
+                          <a href="{{ grandchildlink.url }}" class="mobile-nav__link {{ childlink.title | handle }} cx-icon-style-{{grandchildlink.title | handle}}"{% if grandchildlink.active %} data-active="true"{% endif %}>
+                               
+                                {%- assign icon = grandchildlink.handle %}
+                                {%- case icon -%}
+                                  {%- when 'giay-clogs' -%}      {% assign icon = 'clogs' %}
+                                  {%- when 'dep-xỏ-ngon' -%}     {% assign icon = 'flip-flops' %}
+                                  {%- when 'dep-quai-ngang' -%}  {% assign icon = 'slide' %}
+                                  {%- when 'giay-bệt' -%}        {% assign icon = 'flats' %}
+                                  {%- when 'giay-dế-xuồng' -%}   {% assign icon = 'platforms-and-wedges' %}
+                                  {%- when 'giay-thời-trang' -%} {% assign icon = 'sneakers' %}
+                                  {%- when 'phụ-kiện-jibbitz™' -%} {% assign icon = 'jibbitz' %}
+                                  {%- when 'giay-boots' -%}      {% assign icon = 'boots' %}
+                                {%- endcase -%}
+                                {%- render 'menu-icon', icon: icon -%}
+                            
+                              {%- render 'menu-tag', title: grandchildlink.title, label: label -%}
+                          </a>
+                        </li>
+                      {%- endfor -%}
+                    </ul>
+                  </div>
+                </div>
+                {%- else -%}
+                <div
+                     id="Sublinklist-{{ child_list_handle }}-{{ grand_child_list_handle }}"
+                     aria-labelledby="Sublabel-{{ grand_child_list_handle }}"
+                     class="mobile-nav__sublist collapsible-content{% if childlink.active or childlink.child_active %} is-open{% endif %}"
+                     {% if childlink.active or childlink.child_active %}style="height: auto;"{% endif %}>
+                  <div class="collapsible-content__inner">
+
+                    <div class="extralink__top">
+                      {%- for block in section.blocks -%}
+                      {% if block.type == 'linkextra' and block.settings.item contains link.title  %}
+                      {% if block.settings.item1 contains childlink.title  %}
+                      {% if block.settings.extralink1_1 != blank %}
+                      <div>
+                        <a href="{{ block.settings.extralink1_1 }}" class="site-nav__dropdown-link" style="color:{{ block.settings.color1_1 }}">{{ block.settings.extralink1_text1 }}</a>
+                      </div>
+                      {% endif %}
+                      {% if block.settings.extralink1_2 != blank %}
+                      <div>
+                        <a href="{{ block.settings.extralink1_2 }}" class="site-nav__dropdown-link" style="color:{{ block.settings.color1_2 }}">
+                          {{ block.settings.extralink1_text2 }}
+                        </a>
+                      </div>
+                      {% endif %}
+
+                      {% endif %}
+                      {% if  block.settings.item2 contains childlink.title  %}
+                      {% if block.settings.extralink2_1 != blank %}
+                      <div>
+                        <a href="{{ block.settings.extralink2_1 }}" class="site-nav__dropdown-link" style="color:{{ block.settings.color2_1 }}">{{ block.settings.extralink2_text1 }}</a>
+                      </div>
+                      {% endif %}
+                      {% if block.settings.extralink2_2 != blank %}
+                      <div>
+                        <a href="{{ block.settings.extralink2_2 }}" class="site-nav__dropdown-link" style="color:{{ block.settings.color2_2 }}">
+                          {{ block.settings.extralink2_text2 }}
+                        </a>
+                      </div>
+                      {% endif %}
+                      {% endif %}
+                      {% if  block.settings.item3 contains childlink.title  %}
+                      {% if block.settings.extralink3_1 != blank %}
+                      <div>
+                        <a href="{{ block.settings.extralink3_1 }}" class="site-nav__dropdown-link" style="color:{{ block.settings.color3_1 }}">
+                          {{ block.settings.extralink3_text1 }}
+                        </a>
+                      </div>
+                      {% endif %}
+                      {% if block.settings.extralink3_2 != blank %}
+                      <div>
+                        <a href="{{ block.settings.extralink3_2 }}" class="site-nav__dropdown-link" style="color:{{ block.settings.color3_2 }}">
+                          {{ block.settings.extralink3_text2 }}
+                        </a>
+                      </div>
+                      {% endif %}
+                      {% endif %}
+                      {% endif %}
+                      {%- endfor -%}
+                    </div>
+
+                    <ul class="mobile-nav__grandchildlist {{childlink.title | handle }}">
+                      {%- for grandchildlink in childlink.links -%}
+                        
+                            {% assign name_parts = grandchildlink.title | split: '|' %}
+                            {% assign label = name_parts[0] %}
+                            {% assign color = name_parts[1] | default: '' %}
+                        
+                            {% if color contains ')' %}
+                              {% assign color = color | remove: ')' %}
+                            {% endif %}
+                            {% if label contains '(' %}
+                              {% assign label = label | remove: '(' %}
+                            {% endif %}
+                        
+                            <li class="mobile-nav__item{% if grandchildlink.title contains ')' %} link__all{% endif %}">
+                              <a href="{{ grandchildlink.url }}" class="mobile-nav__link {{ childlink.title | handle }} cx-icon-style-{{grandchildlink.title | handle}}"{% if grandchildlink.active %} data-active="true"{% endif %}
+                                {% if color != '' %}style="color: {{ color }};"{% endif %}
+                                >                 
+                                  {%- assign icon = grandchildlink.handle %}
+                                  {%- case icon -%}
+                                    {%- when 'giay-clogs' -%}      {% assign icon = 'clogs' %}
+                                    {%- when 'dep-xỏ-ngon' -%}     {% assign icon = 'flip-flops' %}
+                                    {%- when 'dep-quai-ngang' -%}  {% assign icon = 'slide' %}
+                                    {%- when 'giay-bệt' -%}        {% assign icon = 'flats' %}
+                                    {%- when 'giay-dế-xuồng' -%}   {% assign icon = 'platforms-and-wedges' %}
+                                    {%- when 'giay-thời-trang' -%} {% assign icon = 'sneakers' %}
+                                    {%- when 'phụ-kiện-jibbitz™' -%} {% assign icon = 'jibbitz' %}
+                                    {%- when 'giay-boots' -%}      {% assign icon = 'boots' %}
+                                  {%- endcase -%}
+                                  {%- render 'menu-icon', icon: icon -%}
+                              
+                                {%- render 'menu-tag', title: grandchildlink.title, label: label -%}
+                              </a>
+                            </li>
+                      
+                      {%- endfor -%}
+                    </ul>
+                  </div>
+                </div>
+                 {%- endif -%}
+                {%- endif -%}
+              </li>
+              {%- endfor -%}
+              <li class="mobile-nav__item mt-15 megaImagemenu">
+          {% assign name_parts = link.title | split: '|' %}
+                    {% assign label = name_parts[0] %}
+                    {% assign color = name_parts[1] | default: '' %}
+              	{%- for block in section.blocks -%}
+                 {% if  link.title contains ']'%}
+                    {% assign mainmenu_r = link.title | split: "]" | first | remove: '['  %}
+                    {% if block.type == 'megamenuimage' and block.settings.item contains mainmenu_r %}
+                    <div class="megamenuimage">
+                      <!-- SHOP WOMENS getway -->
+                      {% if block.settings.image1 != blank %}
+                        <a href="{{ block.settings.link1 }}" class="promo-wrap">
+                             {%- assign img_url = block.settings.image1 | img_url: '1x1' | replace: '_1x1.', '_{width}x.' -%}
+                                  <img class="feature-row__image lazyload"
+                             data-src="{{ img_url }}"
+                             data-widths="[180, 360, 540, 750]"
+                             data-aspectratio="{{ block.settings.image1.aspect_ratio }}"
+                             data-sizes="auto"
+                                   width="{{ block.settings.image1.width }}"
+                                  height="{{ block.settings.image1.height }}"
+                             alt="{{ block.settings.image1.alt }}">
+                            <p class="cx-brand-font"><u>{{ block.settings.link_text1 }}</u><span class="sr-only">.</span></p>
+                        </a>
+                      {% endif %}
+                                       
+                      {% if block.settings.image2 != blank %}
+                        <a href="{{ block.settings.link2 }}" class="promo-wrap">
+                           {%- assign img_url = block.settings.image2 | img_url: '1x1' | replace: '_1x1.', '_{width}x.' -%}
+                                <img class="feature-row__image lazyload"
+                           data-src="{{ img_url }}"
+                           data-widths="[180, 360, 540, 750]"
+                           data-aspectratio="{{ block.settings.image2.aspect_ratio }}"
+                           data-sizes="auto"
+                                 width="{{ block.settings.image2.width }}"
+                                height="{{ block.settings.image2.height }}"
+                           alt="{{ block.settings.image2.alt }}">
+                                    <p class="cx-brand-font"><u>{{ block.settings.link_text2 }}</u><span class="sr-only">.</span></p>
+                        </a>
+                      {% endif %}
+                    </div>
+                  {%- endif -%}
+                  {% elsif link.title contains '|' %}
+                   {% if block.type == 'megamenuimage' and  block.settings.item contains label %}
+                           <div class="col-1 cx_col-xs-12 {{ width_class_custom }} d-flex {{ flex_class_custom }} w100 p-0">
+                          <!-- SHOP WOMENS getway -->
+                          {% if block.settings.image1 != blank %}
+                            <a href="{{ block.settings.link1 }}" class="promo-wrap d-flex w100 flex-column align-items-center text-center ps-10 px-md-0 mr-lg-15 mb-lg-15">
+                              {%- assign img_url = block.settings.image1 | img_url: '1x1' | replace: '_1x1.', '_{width}x.' -%}
+                              <img class="feature-row__image lazyload"
+                                   data-src="{{ img_url }}"
+                                   data-widths="[180, 360, 540, 750]"
+                                   data-aspectratio="{{ block.settings.image1.aspect_ratio }}"
+                                   data-sizes="auto"
+                                   width="{{ block.settings.image2.width }}"
+                                   height="{{ block.settings.image2.height }}"
+                                   alt="{{ block.settings.image1.alt }}">
+                              <p class="cx-brand-font"><u>{{ block.settings.link_text1 }}</u><span class="sr-only">.</span></p>
+                            </a>
+                          {% endif %}
+                          {% if block.settings.image2 != blank %}
+                            <a href="{{ block.settings.link2 }}" class="promo-wrap d-flex w100 flex-column align-items-center text-center ps-10 px-md-0 mr-lg-15 mb-lg-15">
+                              {%- assign img_url = block.settings.image2 | img_url: '1x1' | replace: '_1x1.', '_{width}x.' -%}
+                              <img class="feature-row__image lazyload"
+                                   data-src="{{ img_url }}"
+                                   data-widths="[180, 360, 540, 750]"
+                                   data-aspectratio="{{ block.settings.image2.aspect_ratio }}"
+                                   data-sizes="auto"
+                                   width="{{ block.settings.image2.width }}"
+                                   eight="{{ block.settings.image2.height }}"
+                                   alt="{{ block.settings.image2.alt }}">
+
+                              <p class="cx-brand-font"><u>{{ block.settings.link_text2 }}</u><span class="sr-only">.</span></p>
+                            </a>
+                          {% endif %}
+                        </div>
+                        {%- endif -%}
+                {% else %}
+                  {% if block.type == 'megamenuimage' and block.settings.item contains link.title %}
+                    <div class="megamenuimage">
+                      <!-- SHOP WOMENS getway -->
+                      {% if block.settings.image1 != blank %}
+                        <a href="{{ block.settings.link1 }}" class="promo-wrap">
+                             {%- assign img_url = block.settings.image1 | img_url: '1x1' | replace: '_1x1.', '_{width}x.' -%}
+                              <img class="feature-row__image lazyload"
+                         data-src="{{ img_url }}"
+                         data-widths="[180, 360, 540, 750]"
+                         data-aspectratio="{{ block.settings.image1.aspect_ratio }}"
+                         data-sizes="auto"
+                               width="{{ block.settings.image1.width }}"
+                              height="{{ block.settings.image1.height }}"
+                         alt="{{ block.settings.image1.alt }}">
+                          <p class="cx-brand-font"><u>{{ block.settings.link_text1 }}</u><span class="sr-only">.</span></p>
+                        </a>
+                      {% endif %}
+                      {% if block.settings.image2 != blank %}
+                        <a href="{{ block.settings.link2 }}" class="promo-wrap">
+
+                           {%- assign img_url = block.settings.image2 | img_url: '1x1' | replace: '_1x1.', '_{width}x.' -%}
+                              <img class="feature-row__image lazyload"
+                         data-src="{{ img_url }}"
+                         data-widths="[180, 360, 540, 750]"
+                         data-aspectratio="{{ block.settings.image2.aspect_ratio }}"
+                         data-sizes="auto"
+                               width="{{ block.settings.image2.width }}"
+                              height="{{ block.settings.image2.height }}"
+                         alt="{{ block.settings.image2.alt }}">
+                          <p class="cx-brand-font"><u>{{ block.settings.link_text2 }}</u><span class="sr-only">.</span></p>
+                        </a>
+                      {% endif %}
+                    </div>
+                  {%- endif -%}
+                   {% endif %}
+                {%- endfor -%}
+              </li>
+            </ul>
+          </div>
+        </div>
+        {%- endif -%}
+      </li>
+      {%- endfor -%}
+    </ul>
+    {%- assign animation_row = animation_row | plus: 1 -%}
+  </div>
+  <div class="drawer__footer">
+        <div class="drawer__footer--container">
+            <div class="button-row">
+                {% assign tracking_page = pages['tra-cuu-don-hang'] %}
+                <a class="order-tracking" href="{{ tracking_page.url }}"  style="--bg: #fff; --color: #000; --border: #000;">
+                    <svg width="24" height="25" viewBox="0 0 24 25" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M16.893 17.5866L19.973 20.6666M19 12.1666C19 14.1557 18.2098 16.0634 16.8033 17.4699C15.3968 18.8764 13.4891 19.6666 11.5 19.6666C9.51088 19.6666 7.60322 18.8764 6.1967 17.4699C4.79018 16.0634 4 14.1557 4 12.1666C4 10.1775 4.79018 8.26985 6.1967 6.86333C7.60322 5.4568 9.51088 4.66663 11.5 4.66663C13.4891 4.66663 15.3968 5.4568 16.8033 6.86333C18.2098 8.26985 19 10.1775 19 12.1666Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    <span>{{ 'menu.track_order' | t}}</span>
+                </a>
+                
+                {%- if shop.customer_accounts_enabled -%}
+                {%- assign animation_row = animation_row | plus: 1 -%}
+                  <a class="account-link" style="--bg: #000000; --color: #fff; --border: #000;" href="{{ routes.account_url }}">
+                    <svg width="24" height="25" viewBox="0 0 24 25" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <path d="M12 12.0518C11.1753 12.0518 10.469 11.7578 9.881 11.1698C9.293 10.5818 8.99933 9.87576 9 9.05176C9.00067 8.22776 9.29433 7.5211 9.881 6.93176C10.4677 6.34243 11.174 6.04943 12 6.05276C12.826 6.0561 13.5323 6.34943 14.119 6.93276C14.7057 7.5161 14.9993 8.22276 15 9.05276C15.0007 9.88276 14.707 10.5888 14.119 11.1708C13.531 11.7528 12.8247 12.0458 12 12.0518ZM5 18.2448V17.6368C5 17.2241 5.12 16.8381 5.36 16.4788C5.60067 16.1188 5.924 15.8394 6.33 15.6408C7.274 15.1881 8.21867 14.8488 9.164 14.6228C10.1087 14.3961 11.054 14.2828 12 14.2828C12.946 14.2828 13.8917 14.3961 14.837 14.6228C15.7823 14.8494 16.7263 15.1888 17.669 15.6408C18.0757 15.8394 18.399 16.1188 18.639 16.4788C18.8797 16.8381 19 17.2241 19 17.6368V18.2448C19 18.5381 18.9003 18.7848 18.701 18.9848C18.5017 19.1834 18.255 19.2828 17.961 19.2828H6.04C5.746 19.2828 5.49933 19.1831 5.3 18.9838C5.10067 18.7844 5.00067 18.5388 5 18.2448ZM6 18.2828H18V17.6358C18 17.4144 17.9283 17.2061 17.785 17.0108C17.6423 16.8161 17.4447 16.6514 17.192 16.5168C16.3693 16.1181 15.5207 15.8128 14.646 15.6008C13.7713 15.3888 12.8893 15.2828 12 15.2828C11.1107 15.2828 10.2287 15.3888 9.354 15.6008C8.47933 15.8128 7.63067 16.1181 6.808 16.5168C6.55467 16.6514 6.357 16.8161 6.215 17.0108C6.07167 17.2061 6 17.4148 6 17.6368V18.2828ZM12 11.0518C12.55 11.0518 13.021 10.8558 13.413 10.4638C13.805 10.0718 14.0007 9.60076 14 9.05076C13.9993 8.50076 13.8037 8.0301 13.413 7.63876C13.0223 7.24743 12.5513 7.05143 12 7.05076C11.4487 7.0501 10.978 7.2461 10.588 7.63876C10.198 8.03143 10.002 8.5021 10 9.05076C9.998 9.59943 10.194 10.0704 10.588 10.4638C10.982 10.8571 11.4527 11.0528 12 11.0508" fill="white"/>
+                    </svg>
+                    <span>
+                      {%- if customer -%}
+                      {{ 'layout.customer.account' | t }}
+                      {%- else -%}
+                      {{ 'layout.customer.log_in' | t }}
+                      {%- endif -%}
+                  </span>
+                  </a>
+                {%- endif -%}
+            </div>
+
+            {% assign storelist = pages['he-thong-cua-hang-crocs-vietnam'] %}
+            <a class="store-list" href="{{ storelist.url }}">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M12 6.5C12.663 6.5 13.2989 6.76339 13.7678 7.23223C14.2366 7.70107 14.5 8.33696 14.5 9C14.5 9.3283 14.4353 9.65339 14.3097 9.95671C14.1841 10.26 13.9999 10.5356 13.7678 10.7678C13.5356 10.9999 13.26 11.1841 12.9567 11.3097C12.6534 11.4353 12.3283 11.5 12 11.5C11.337 11.5 10.7011 11.2366 10.2322 10.7678C9.76339 10.2989 9.5 9.66304 9.5 9C9.5 8.33696 9.76339 7.70107 10.2322 7.23223C10.7011 6.76339 11.337 6.5 12 6.5ZM12 2C13.8565 2 15.637 2.7375 16.9497 4.05025C18.2625 5.36301 19 7.14348 19 9C19 14.25 12 22 12 22C12 22 5 14.25 5 9C5 7.14348 5.7375 5.36301 7.05025 4.05025C8.36301 2.7375 10.1435 2 12 2ZM12 4C10.6739 4 9.40215 4.52678 8.46447 5.46447C7.52678 6.40215 7 7.67392 7 9C7 10 7 12 12 18.71C17 12 17 10 17 9C17 7.67392 16.4732 6.40215 15.5355 5.46447C14.5979 4.52678 13.3261 4 12 4Z" fill="currentColor"/>
+                </svg>
+                <span>{{ 'menu.stores' | t}}</span>
+            </a>
+        </div>
+    </div>
+    </div>
+</div>
+
+      

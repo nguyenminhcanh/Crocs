@@ -1,0 +1,99 @@
+<style>  
+  @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@700&display=swap');
+  {% if shop.locale == 'vi'%}
+  @import url('https://fonts.googleapis.com/css2?family=Nunito&display=swap');
+  {% else %}  
+  @font-face {
+    font-family: proxima_novaregular;
+    src: url({{'proximanova-regular.ttf' | asset_url }}) format("opentype");
+  }
+  @font-face {
+    font-family: proxima_novabold;
+    src: url({{'proximanova-bold.ttf' | asset_url }}) format("opentype");
+    font-weight:700
+  }
+   @font-face {
+    font-family: proxima_novablack;
+    src: url({{'ProximaNova-Xbold.ttf' | asset_url }}) format("opentype");
+    font-weight:700
+  }
+  {% endif %}
+
+  @font-face {
+    font-family: 'NunitoCustom';
+    font-style: normal;
+    font-weight: 400;
+    src: url({{ 'Nunito-Regular.ttf' | asset_url }}) format('truetype'), url({{ 'Nunito-Regular.woff2' | asset_url }}) format('woff2');
+  }
+
+  @font-face {
+    font-family: 'NunitoCustom';
+    font-style: normal;
+    font-weight: 500;
+    src: url({{ 'Nunito-Medium.ttf' | asset_url }}) format('truetype'), url({{ 'Nunito-Medium.woff2' | asset_url }}) format('woff2');;
+  }
+
+  @font-face {
+    font-family: 'NunitoCustom';
+    font-style: normal;
+    font-weight: 600;
+    src: url({{ 'Nunito-SemiBold.ttf' | asset_url }}) format('truetype'), url({{ 'Nunito-SemiBold.woff2' | asset_url }}) format('woff2');;
+  }
+
+  @font-face {
+    font-family: 'NunitoCustom';
+    font-style: normal;
+    font-weight: 700;
+    src: url({{ 'Nunito-Bold.ttf' | asset_url }}) format('truetype'), url({{ 'Nunito-Bold.woff2' | asset_url }}) format('woff2');;
+  }
+
+</style>
+{%- style -%}
+{% if shop.locale == 'vi'%}
+  :root {
+  --typeHeaderPrimary: Montserrat;
+  --typeHeaderPrimaryBlod: Montserrat;
+  --typeBasePrimary:Nunito;
+  }
+  {% else %}
+  :root {
+  --typeHeaderPrimary: proxima_novabold;
+  --typeHeaderPrimaryBlod: proxima_novablack;
+  --typeBasePrimary:proxima_novaregular;
+  }
+  {% endif %}
+  :root {
+  
+    --typeHeaderFallback: {{ settings.type_header_font_family.fallback_families }};
+    --typeHeaderSize: {{ settings.type_header_base_size | default: '32' | append: 'px' }};
+    --typeHeaderWeight: 600;
+    --typeHeaderLineHeight: {{ settings.type_header_line_height | default: 1.4 }};
+    --typeHeaderSpacing: {{ settings.type_header_spacing | default: '25' | divided_by: 1000.00 | append: 'em' }};
+
+    
+    --typeBaseFallback:{{ settings.type_base_font_family.fallback_families }};
+    --typeBaseSize: {{ settings.type_base_size | default: 16 | append: 'px' }};
+    --typeBaseWeight: {{ settings.type_base_font_family.weight }};
+    --typeBaseSpacing: {{ settings.type_base_spacing | default: '50' | divided_by: 1000.00 | append: 'em' }};
+    --typeBaseLineHeight: 21px;
+
+    --typeCollectionTitle: {{ settings.type_collection_size | append: 'px' }};
+
+    --iconWeight: {{ settings.icon_weight | default: '5px' }};
+    --iconLinecaps: {{ settings.icon_linecaps | default: 'miter' }};
+
+    {% if settings.button_style == 'round-slight' %}
+      --buttonRadius: 3px;
+    {% elsif settings.button_style == 'round' %}
+      --buttonRadius: 50px;
+    {% else %}
+      --buttonRadius: 0px;
+    {% endif %}
+
+    --colorGridOverlayOpacity: {{ settings.collection_grid_opacity | divided_by: 100.0 }};
+  }
+
+  .placeholder-content {
+    background-image: linear-gradient(100deg, {{ settings.color_small_image_bg }} 40%, {{ settings.color_small_image_bg | color_darken: 3 }} 63%, {{ settings.color_small_image_bg }} 79%);
+  }
+{%- endstyle -%}

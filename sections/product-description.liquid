@@ -1,0 +1,484 @@
+{% capture product-details %}
+  <div class="grid">
+  {%- for block in section.blocks -%}
+    {%- case block.type -%}
+      {%- when 'description' -%}
+      {% if product.description != blank %}
+      <div class="grid__item {{block.settings.cl}}">
+        <div class="product-details__des" style="padding-left: 10px;">
+          <h4 class="mb-15">{{product.title}}</h4>
+          {{ product.description }}
+        </div>
+      </div>
+      {% endif %}
+      {%- when 'product-badges' -%}
+    
+    {%- assign product_badges_1 = product.metafields.my_fields.product_badges_1 -%}
+    {%- assign product_badges_2 = product.metafields.my_fields.product_badges_2 -%}
+    {%- assign product_badges_3 = product.metafields.my_fields.product_badges_3 -%}
+    {%- assign product_badges_4 = product.metafields.my_fields.product_badges_4 -%}
+    
+      <div class="product-badges grid__item {% if product.description != blank %}{{block.settings.cl}} {{block.settings.offset}}{% endif %}">
+        {% if product_badges_1 != true or product_badges_2 != true or product_badges_3 != true  or product_badges_4 != true  %}
+        
+        {% if product_badges_1 == true %}
+        {%- render 'product_badges', i:'1', block:block -%}
+        {% endif %}
+
+        {% if product_badges_2 == true %}
+        {%- render 'product_badges', i:'2', block:block -%}
+        {% endif %}
+
+        {% if product_badges_3 == true %}
+        {%- render 'product_badges', i:'3', block:block -%}
+        {% endif %}
+
+        {% if product_badges_4 == true %}
+        {%- render 'product_badges', i:'4', block:block -%}
+        {% endif %}
+       
+        {% else %}
+        {% for i in (1..5) %}
+        {%- render 'product_badges', i:i, block:block -%}
+        {% endfor %}
+ 		{% endif %}
+      </div>
+    {%- endcase -%}
+  {%- endfor -%}
+  </div>
+{% endcapture %}
+
+
+<div class="product-details">
+  <div class="page-width">
+    <div class="xs-hidden">{{product-details}}</div>
+    
+    <div class="md-hidden">
+      {% assign tab_id = section.id | append: product.id %}
+      {%- render 'tab', id: tab_id, title: 'Products details', content: product-details, show: true, des: true -%}
+    </div>
+  </div>
+</div>
+{% comment %}
+<div class="product__review small--hide" id="product__review-desktop"> 
+  <div class="page-width">
+    <div id="shopify-product-reviews" data-id="{{product.id}}">{{ product.metafields.spr.reviews }}</div>
+  </div>
+</div>
+{% endcomment %}
+{% schema %}
+  {
+    "name": "Product Description",
+    "settings": [],
+	"blocks": [
+	  {
+        "type": "description",
+        "name": "Description",
+        "limit": 1,
+        "settings": [
+		  {
+          	"type": "header",
+           	"content": "== Width settings"
+	      },
+		  {
+            "type": "select",
+            "id": "cl",
+            "label": "Container width",
+            "default": "",
+            "options": [
+              {
+                "value": "",
+                "label": "100%"
+              },
+              {
+                "value": "medium-up--three-quarters",
+                "label": "75%"
+              },
+              {
+                "value": "medium-up--two-thirds",
+                "label": "66%"
+              },
+              {
+                "value": "medium-up--three-fifths",
+                "label": "60%"
+              },
+              {
+                "value": "medium-up--one-half",
+                "label": "50%"
+              },
+              {
+                "value": "medium-up--two-fifths",
+                "label": "40%"
+              },
+              {
+                "value": "medium-up--one-third",
+                "label": "33%"
+              },
+              {
+                "value": "medium-up--one-quarter",
+                "label": "25%"
+              },
+              {
+                "value": "medium-up--one-fifth",
+                "label": "20%"
+              },
+              {
+                "value": "medium-up--one-sixth",
+                "label": "16%"
+              }
+		    ]
+	      },
+		  {
+            "type": "select",
+            "id": "offset",
+            "label": "Offset",
+            "default": "",
+            "options": [
+              {
+                "value": "",
+                "label": "Normal"
+              },
+              {
+                "value": "offset-md-9",
+                "label": "75%"
+              },
+              {
+                "value": "offset-md-8",
+                "label": "66%"
+              },
+              {
+                "value": "offset-md-7",
+                "label": "60%"
+              },
+              {
+                "value": "offset-md-6",
+                "label": "50%"
+              },
+              {
+                "value": "offset-md-5",
+                "label": "40%"
+              },
+              {
+                "value": "offset-md-4",
+                "label": "33%"
+              },
+              {
+                "value": "offset-md-3",
+                "label": "25%"
+              },
+              {
+                "value": "offset-md-2",
+                "label": "16.666667%"
+              },
+              {
+                "value": "offset-md-1",
+                "label": "10%"
+              }
+		    ]
+	      }
+		]
+	  },
+	  {
+        "type": "product-badges",
+        "name": "Product badges",
+        "limit": 1,
+        "settings": [
+		  {
+          	"type": "header",
+           	"content": "== Width settings"
+	      },
+		  {
+            "type": "select",
+            "id": "cl",
+            "label": "Container width",
+            "default": "",
+            "options": [
+              {
+                "value": "",
+                "label": "100%"
+              },
+              {
+                "value": "medium-up--three-quarters",
+                "label": "75%"
+              },
+              {
+                "value": "medium-up--two-thirds",
+                "label": "66%"
+              },
+              {
+                "value": "medium-up--three-fifths",
+                "label": "60%"
+              },
+              {
+                "value": "medium-up--one-half",
+                "label": "50%"
+              },
+              {
+                "value": "medium-up--two-fifths",
+                "label": "40%"
+              },
+              {
+                "value": "medium-up--one-third",
+                "label": "33%"
+              },
+              {
+                "value": "medium-up--one-quarter",
+                "label": "25%"
+              },
+              {
+                "value": "medium-up--one-fifth",
+                "label": "20%"
+              },
+              {
+                "value": "medium-up--one-sixth",
+                "label": "16%"
+              }
+		    ]
+	      },
+		  {
+            "type": "select",
+            "id": "offset",
+            "label": "Offset",
+            "default": "",
+            "options": [
+              {
+                "value": "",
+                "label": "Normal"
+              },
+              {
+                "value": "offset-md-9",
+                "label": "75%"
+              },
+              {
+                "value": "offset-md-8",
+                "label": "66%"
+              },
+              {
+                "value": "offset-md-7",
+                "label": "60%"
+              },
+              {
+                "value": "offset-md-6",
+                "label": "50%"
+              },
+              {
+                "value": "offset-md-5",
+                "label": "40%"
+              },
+              {
+                "value": "offset-md-4",
+                "label": "33%"
+              },
+              {
+                "value": "offset-md-3",
+                "label": "25%"
+              },
+              {
+                "value": "offset-md-2",
+                "label": "16.666667%"
+              },
+              {
+                "value": "offset-md-1",
+                "label": "10%"
+              }
+		    ]
+	      },
+		  {
+          	"type": "header",
+           	"content": "Block 1"
+	      },
+		  {
+            "type": "text",
+            "id": "title_1",
+            "label": "Title"
+          },
+          {
+            "type": "richtext",
+            "id": "content_1",
+            "label": "Content"
+          },
+		  
+          {
+            "type": "image_picker",
+            "id": "image_1",
+            "label": "IMAGE"
+          },
+          {
+            "type": "url",
+            "id": "link_1",
+            "label": "Link"
+          },
+          {
+            "type": "range",
+            "id": "width_1",
+            "label": "Max Width Image",
+            "min": 50,
+            "max": 550,
+            "step": 5,
+            "unit": "px",
+            "default": 100
+          },
+		  {
+          	"type": "header",
+           	"content": "Block 2"
+	      },
+		  {
+            "type": "text",
+            "id": "title_2",
+            "label": "Title"
+          },
+          {
+            "type": "richtext",
+            "id": "content_2",
+            "label": "Content"
+          },
+		 
+          {
+            "type": "image_picker",
+            "id": "image_2",
+            "label": "IMAGE"
+          },
+          {
+            "type": "url",
+            "id": "link_2",
+            "label": "Link"
+          },
+          {
+            "type": "range",
+            "id": "width_2",
+            "label": "Max Width Image",
+            "min": 50,
+            "max": 550,
+            "step": 5,
+            "unit": "px",
+            "default": 100
+          },
+		  {
+          	"type": "header",
+           	"content": "Block 3"
+	      },
+		  {
+            "type": "text",
+            "id": "title_3",
+            "label": "Title"
+          },
+          {
+            "type": "richtext",
+            "id": "content_3",
+            "label": "Content"
+          },
+		  
+          {
+            "type": "image_picker",
+            "id": "image_3",
+            "label": "IMAGE"
+          },
+          {
+            "type": "url",
+            "id": "link_3",
+            "label": "Link"
+          },
+          {
+            "type": "range",
+            "id": "width_3",
+            "label": "Max Width Image",
+            "min": 50,
+            "max": 550,
+            "step": 5,
+            "unit": "px",
+            "default": 100
+          },
+		  {
+          	"type": "header",
+           	"content": "Block 4"
+	      },
+		  {
+            "type": "text",
+            "id": "title_4",
+            "label": "Title"
+          },
+          {
+            "type": "richtext",
+            "id": "content_4",
+            "label": "Content"
+          },
+		  
+          {
+            "type": "html",
+            "id": "sub_4",
+            "label": "Sub Text"
+          },
+          {
+            "type": "image_picker",
+            "id": "image_4",
+            "label": "IMAGE"
+          },
+          {
+            "type": "url",
+            "id": "link_4",
+            "label": "Link"
+          },
+          {
+            "type": "range",
+            "id": "width_4",
+            "label": "Max Width Image",
+            "min": 50,
+            "max": 550,
+            "step": 5,
+            "unit": "px",
+            "default": 100
+          },
+		  {
+          	"type": "header",
+           	"content": "Block 5"
+	      },
+		  {
+            "type": "text",
+            "id": "title_5",
+            "label": "Title"
+          },
+          {
+            "type": "richtext",
+            "id": "content_5",
+            "label": "Content"
+          },
+		 
+          {
+            "type": "html",
+            "id": "sub_5",
+            "label": "Sub Text"
+          },
+          {
+            "type": "image_picker",
+            "id": "image_5",
+            "label": "IMAGE"
+          },
+          {
+            "type": "url",
+            "id": "link_5",
+            "label": "Link"
+          },
+          {
+            "type": "range",
+            "id": "width_5",
+            "label": "Max Width Image",
+            "min": 50,
+            "max": 550,
+            "step": 5,
+            "unit": "px",
+            "default": 100
+          }
+		]
+	  }
+	],
+    "presets": [{
+      "name": "Product Description"
+    }]
+  }
+{% endschema %}
+
+{% stylesheet %}
+{% endstylesheet %}
+
+{% javascript %}
+{% endjavascript %}

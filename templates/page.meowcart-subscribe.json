@@ -1,0 +1,119 @@
+{
+  "sections": {
+    "main": {
+      "type": "meowcart-subscribe",
+      "blocks": {
+        "ac9b4f32-c199-462d-aaa0-831d4153da3a": {
+          "type": "link",
+          "settings": {
+            "url": "",
+            "title": "<p>Voucher <strong>200,000đ<\/strong><\/p>",
+            "highlight": true
+          }
+        },
+        "0b77af2e-39a1-4329-841b-644e6882a7ca": {
+          "type": "link",
+          "settings": {
+            "url": "",
+            "title": "<p>Chương trình <strong>khuyến mãi<\/strong><\/p>",
+            "highlight": false
+          }
+        },
+        "b6942e2f-1604-4085-85d9-67d5d916dfe9": {
+          "type": "link",
+          "settings": {
+            "url": "",
+            "title": "<p>Bộ sưu tập <strong>Mới<\/strong><\/p>",
+            "highlight": false
+          }
+        },
+        "b18ca5af-e673-4521-b22b-93c43ce037da": {
+          "type": "link",
+          "settings": {
+            "url": "",
+            "title": "<p><strong>Ưu đãi độc quyền<\/strong> thành viên<\/p>",
+            "highlight": false
+          }
+        },
+        "58030214-77e1-4de6-b82a-4b0ef8decbbc": {
+          "type": "newsletter",
+          "settings": {
+            "message": "<p>Đăng ký nhận email thông báo từ Crocs để cập nhật ngay hàng ngàn ưu đãi độc quyền thành viên.<\/p><p>.........<\/p><p>Kiểm tra hộp thư đến ( hoặc mục Spam - Quảng cáo ) để nhận mã giảm giá. Vui lòng liên hệ tổng đài hỗ trợ nếu không tìm thấy mã ưu đãi của bạn sau 15p đăng ký.<\/p><p>……….<\/p><p>*Mỗi khách hàng chỉ được sử dụng ưu đãi này cho lần đầu đăng ký theo dõi Crocs.<\/p>"
+          }
+        }
+      },
+      "block_order": [
+        "ac9b4f32-c199-462d-aaa0-831d4153da3a",
+        "0b77af2e-39a1-4329-841b-644e6882a7ca",
+        "b6942e2f-1604-4085-85d9-67d5d916dfe9",
+        "b18ca5af-e673-4521-b22b-93c43ce037da",
+        "58030214-77e1-4de6-b82a-4b0ef8decbbc"
+      ],
+      "settings": {
+        "url": "",
+        "image_desktop": "shopify:\/\/shop_images\/2509_SUBSCRIBE200_MINI_VN.webp",
+        "image_mobile": "shopify:\/\/shop_images\/2509_SUBSCRIBE200_MB_VN.webp",
+        "btn_text": "Nhận Voucher 200,000Đ*"
+      }
+    },
+    "c5dffa96-67f2-4cd0-8617-97477a6d0860": {
+      "type": "hero-video",
+      "disabled": true,
+      "settings": {
+        "title": "CROCTOBER",
+        "title_size": 80,
+        "subheading": "Hân hoan vì chính BẠN",
+        "link_text": "HỘI YÊU CROCS",
+        "link": "",
+        "color_accent": "rgba(0,0,0,0)",
+        "text_align": "vertical-center horizontal-center",
+        "video_url": "https:\/\/cdn.shopify.com\/videos\/c\/o\/v\/2656a35a384849bab8d99ff0ae190117.mp4",
+        "overlay_opacity": 0,
+        "section_height": "450px",
+        "mobile_height": "auto"
+      }
+    },
+    "f44d6f69-0491-4c94-97aa-bda399bdf32a": {
+      "type": "advanced-content",
+      "blocks": {
+        "template--15816472854683__f44d6f69-0491-4c94-97aa-bda399bdf32a-image-1": {
+          "type": "image",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/TUESDAY_SUBPAGE_VN.webp",
+            "image_mobile": "shopify:\/\/shop_images\/TUESDAY_MB_VN.webp",
+            "title": "",
+            "text": "",
+            "btn": "",
+            "link": "shopify:\/\/collections\/happy-tuesday",
+            "width": "100%",
+            "alignment": "center"
+          }
+        },
+        "template--15816472854683__f44d6f69-0491-4c94-97aa-bda399bdf32a-liquid-1": {
+          "type": "liquid",
+          "disabled": true,
+          "settings": {
+            "code": "<h2>Custom content<\/h2><p>Use this advanced section to build your own layouts or to add custom HTML, Liquid, or scripts.<\/p>",
+            "width": "100%",
+            "alignment": "center"
+          }
+        }
+      },
+      "block_order": [
+        "template--15816472854683__f44d6f69-0491-4c94-97aa-bda399bdf32a-image-1",
+        "template--15816472854683__f44d6f69-0491-4c94-97aa-bda399bdf32a-liquid-1"
+      ],
+      "disabled": true,
+      "settings": {
+        "full_width": true,
+        "space_around": true,
+        "title": ""
+      }
+    }
+  },
+  "order": [
+    "main",
+    "c5dffa96-67f2-4cd0-8617-97477a6d0860",
+    "f44d6f69-0491-4c94-97aa-bda399bdf32a"
+  ]
+}

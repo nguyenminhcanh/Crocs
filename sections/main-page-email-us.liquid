@@ -1,0 +1,536 @@
+<div class="page-width page-content cs_container-crocs">
+  {%- render 'breadcrumbs', show_breadcrumbs:true -%}
+  <div class="grid">
+    <div class="grid__item page_sidebar medium-up--one-quarter">
+      <div class="customer-service-nav-links small--hide">         
+        <div class="js-cx-subnav">
+
+          {% assign main_menu = linklists[section.settings.main_menu_link_list] %}
+          <ul class="cx-subnav cx-copy">
+
+            <li class="active">
+              {%- for link in main_menu.links limit:1  -%}
+              <a href="{{ link.url }}" class="cx-heading cx-brand-font text-bold {% if link.active %}selected{% endif %} ">{{ link.title }}</a>
+              {%- endfor -%}
+              <ul class="cx-subnav">
+                {%- for link in main_menu.links  -%}
+                 {%- liquid
+                 if link.links != blank
+        			assign has_dropdown = true
+           		 endif
+    			 -%}
+                {% unless forloop.first == true %}
+                 <li {% if link.active %}class="active"{% endif %}><a {% if link.active %}class="selected"{% endif %} href="{{ link.url }}">{{ link.title }}</a>
+                   {% if has_dropdown %}
+                   <ul class="cx-subnav">
+                     {%- for childlink in link.links -%}                
+                     <li {% if childlink.active %}class="active"{% endif %}><a {% if childlink.active %}class="selected"{% endif %} href="{{ childlink.url }}">{{ childlink.title }}</a></li>                    
+                     {%- endfor -%}
+                   </ul>
+                   {% endif %}
+                 </li>   
+               {% endunless %}
+                {%- endfor -%}               
+              </ul>
+            </li>
+            {%- if shop.customer_accounts_enabled -%}
+            <li>
+              <a class="site-nav__link site-nav__link--icon small--hide" href="{{ routes.account_url }}">
+                <span>
+                  My account
+                </span>              
+                <span class="icon__fallback-text">
+                  {%- if customer -%}
+                  {{ 'layout.customer.account' | t }}
+                  {%- else -%}
+                  {{ 'layout.customer.log_in' | t }}
+                  {%- endif -%}
+                </span>
+              </a>
+            </li>
+            {%- endif -%}
+
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="grid__item page_content medium-up--three-quarters">
+
+  <div class="page-width">
+    {%- if section.settings.title != blank -%}
+      <div class="section-header">
+        <h2 class="section-header__title">
+          {{ section.settings.title }}
+        </h2>
+        {%- if section.settings.text != blank -%}
+          <div class="rte section-header__rte">{{ section.settings.text }}</div>
+        {%- endif -%}
+      </div>
+    {% endif %}
+
+    <div class="form-vertical cs_row">
+      {%- assign form_id = 'contact-' | append: section.id -%}
+      {%- form 'contact', id: form_id -%}
+      <div class="col-xs-12 col-md-8">
+        {%- if form.posted_successfully? -%}
+        <p class="note note--success">
+          {{ 'contact.form.post_success' | t }}
+        </p>
+        {%- endif -%}
+
+        {{ form.errors | default_errors }}
+
+        <ul class="cs_row">
+          <li class="col-xs-12">
+            <div class="js-cx-control cx-control js-cx-control-select cx-control-select   minimize-label js-inited focus">
+              <div class="cx-control-border d-flex align-items-center">
+                <div class="cx-control-contents flex-fill">
+                  <label class="cx-label" for="dwfrm_contactus_topic">
+                    Topic
+                    <span class="js-cx-control-required cx-control-required" aria-hidden="true">*</span>
+                  </label>
+                  <div class="cx-control-element-wrapper">
+                    <select class="dw-selectbox js-cx-control-element cx-control-element noSuperCute js-first-focus js-form-contactus-topic form-contactus-topic required" id="dwfrm_contactus_topic" name="contact[contactus_topic]" data-webtocaseid="00N60000002gJvc" aria-required="true">
+                      <option class="dw-option" label="Select from the following ..." value="">Select from the following ...</option>
+                      <option class="dw-option" label="Order Status" value="option045">Order Status</option>
+                      <option class="dw-option" label="Return" value="option004">Return</option>
+                      <option class="dw-option" label="Gift Exchange" value="option034">Gift Exchange</option>
+                      <option class="dw-option" label="Crocs Club" value="option043">Crocs Club</option>
+                      <option class="dw-option" label="Product / Sizing" value="option046">Product / Sizing</option>
+                      <option class="dw-option" label="Warranty" value="option041">Warranty</option>
+                      <option class="dw-option" label="Price Adjustment" value="option047">Price Adjustment</option>
+                      <option class="dw-option" label="Wholesale" value="option040">Wholesale</option>
+                      <option class="dw-option" label="International Inquiry" value="option012">International Inquiry</option>
+                    </select>
+                    <div class="cx-control-select-icon"></div>
+                  </div>
+                </div>
+                <div class="cx-control-icon cx-validation-icon"></div>
+              </div>
+            </div>
+          </li>
+          <li class="col-xs-12">
+            <div class="js-cx-control cx-control js-inited">
+              <div class="cx-control-border d-flex align-items-center">
+                <div class="cx-control-contents flex-fill">
+                  <label class="cx-label" for="dwfrm_contactus_firstname">
+                    First Name
+                    <span class="js-cx-control-required cx-control-required" aria-hidden="true">*</span>
+                    <em class="js-cx-control-note cx-control-note">(15 characters maximum)</em>
+                  </label>
+                  <input data-cs-mask="" class="dw-input js-cx-control-element cx-control-element noSuperCute form-contactus-firstname required" id="ContactFormName-{{ section.id }}" type="text"  name="contact[firstname]" value="" maxlength="15" data-webtocaseid="00N0z000003Reym" aria-required="true">
+                </div>
+                <div class="cx-control-icon cx-validation-icon"></div>
+              </div>
+            </div>
+          </li>
+          <li class="col-xs-12">
+            <div class="js-cx-control cx-control js-inited">
+              <div class="cx-control-border d-flex align-items-center">
+                <div class="cx-control-contents flex-fill">
+                  <label class="cx-label" for="dwfrm_contactus_lastname">
+                    Last Name
+                    <span class="js-cx-control-required cx-control-required" aria-hidden="true">*</span>
+                    <em class="js-cx-control-note cx-control-note">(19 characters maximum)</em>
+                  </label>
+                  <input data-cs-mask="" class="dw-input js-cx-control-element cx-control-element noSuperCute form-contactus-lastname required" id="dwfrm_contactus_lastname" type="text"  name="contact[lastname]" value="" maxlength="25" data-webtocaseid="00N0z000003Reyn" aria-required="true">
+                </div>
+                <div class="cx-control-icon cx-validation-icon"></div>
+              </div>
+            </div>
+          </li>
+          <li class="col-xs-12">
+            <div class="js-cx-control cx-control js-inited">
+              <div class="cx-control-border d-flex align-items-center">
+                <div class="cx-control-contents flex-fill">
+                  <label class="cx-label" for="dwfrm_contactus_phone">
+                    Phone number
+                    <span class="js-cx-control-required cx-control-required" aria-hidden="true">*</span>
+                  </label>
+                  <input data-cs-mask="" class="dw-input js-cx-control-element cx-control-element noSuperCute noSuperCute form-contactus-phone required" id="dwfrm_contactus_phone" type="tel" name="contact[phone]" value="" maxlength="2147483647" data-webtocaseid="00N60000002CNOJ" aria-required="true">
+                </div>
+                <div class="cx-control-icon cx-validation-icon"></div>
+              </div>
+            </div>
+          </li>
+          <li class="col-xs-12">
+            <div class="js-cx-control cx-control js-inited">
+              <div class="cx-control-border d-flex align-items-center">
+                <div class="cx-control-contents flex-fill">
+                  <label class="cx-label" for="dwfrm_contactus_email">
+                    Email address
+                    <span class="js-cx-control-required cx-control-required" aria-hidden="true">*</span>
+                  </label>
+                  <input data-cs-mask="" class="dw-input js-cx-control-element cx-control-element noSuperCute form-contactus-email required" id="dwfrm_contactus_email" type="email" name="contact[email]" value="" maxlength="50" data-webtocaseid="email" aria-required="true">
+                </div>
+                <div class="cx-control-icon cx-validation-icon"></div>
+              </div>
+            </div>
+          </li>
+          <li class="col-xs-12">
+            <div class="js-cx-control cx-control js-inited">
+              <div class="cx-control-border d-flex align-items-center">
+                <div class="cx-control-contents flex-fill">
+                  <label class="cx-label" for="dwfrm_contactus_street">
+                    Address
+                    <em class="js-cx-control-note cx-control-note">(35 character limit per line)</em>
+                  </label>
+                  <input data-cs-mask="" class="dw-input js-cx-control-element cx-control-element noSuperCute form-contactus-street" id="dwfrm_contactus_street" type="text" name="contact[contactus_street]" value="" maxlength="40" data-webtocaseid="00N0z000003ReyV">
+                </div>
+                <div class="cx-control-icon cx-validation-icon"></div>
+              </div>
+            </div>
+          </li>
+          <li class="col-xs-12">
+            <div class="js-cx-control cx-control js-inited">
+              <div class="cx-control-border d-flex align-items-center">
+                <div class="cx-control-contents flex-fill">
+                  <label class="cx-label" for="dwfrm_contactus_apartment">
+                  </label>
+                  <input data-cs-mask="" class="dw-input js-cx-control-element cx-control-element noSuperCute form-contactus-apartment" id="dwfrm_contactus_apartment" type="text" name="contact[contactus_apartment]" value="" maxlength="40" data-webtocaseid="00N60000002CBtF">
+                </div>
+                <div class="cx-control-icon cx-validation-icon"></div>
+              </div>
+            </div>
+          </li>
+          <li class="col-xs-12">
+            <div class="js-cx-control cx-control js-cx-control-select cx-control-select   minimize-label validation-valid js-inited">
+              <div class="cx-control-border d-flex align-items-center">
+                <div class="cx-control-contents flex-fill">
+                  <label class="cx-label" for="dwfrm_contactus_country">
+                    Country
+                  </label>
+                  <div class="cx-control-element-wrapper">
+                    <select class="dw-selectbox js-cx-control-element cx-control-element noSuperCute js-form-contactus-country form-contactus-country" id="dwfrm_contactus_country" name="contact[contactus_country]" data-webtocaseid="00N60000002CVbk">
+                      <option class="dw-option" label="Select from the following ..." value="">Select from the following ...</option>
+                      <option class="dw-option" label="Australia" value="au">Australia</option>
+                      <option class="dw-option" label="Austria" value="at">Austria</option>
+                      <option class="dw-option" label="Belgium" value="be">Belgium</option>
+                      <option class="dw-option" label="Brazil" value="br">Brazil</option>
+                      <option class="dw-option" label="Canada" value="ca">Canada</option>
+                      <option class="dw-option" label="Chile" value="ch">Chile</option>
+                      <option class="dw-option" label="Cayman Islands" value="ci">Cayman Islands</option>
+                      <option class="dw-option" label="Curacao" value="cu">Curacao</option>
+                      <option class="dw-option" label="Germany" value="de">Germany</option>
+                      <option class="dw-option" label="Denmark" value="dm">Denmark</option>
+                      <option class="dw-option" label="Ecuador" value="ec">Ecuador</option>
+                      <option class="dw-option" label="Finland" value="fi">Finland</option>
+                      <option class="dw-option" label="France" value="fr">France</option>
+                      <option class="dw-option" label="Greece" value="gr">Greece</option>
+                      <option class="dw-option" label="Hong Kong" value="hk">Hong Kong</option>
+                      <option class="dw-option" label="Indonesia" value="in">Indonesia</option>
+                      <option class="dw-option" label="Iraq" value="iq">Iraq</option>
+                      <option class="dw-option" label="Ireland" value="ir">Ireland</option>
+                      <option class="dw-option" label="Israel" value="is">Israel</option>
+                      <option class="dw-option" label="Italy" value="it">Italy</option>
+                      <option class="dw-option" label="Japan" value="jp">Japan</option>
+                      <option class="dw-option" label="Korea" value="kr">Korea</option>
+                      <option class="dw-option" label="Malaysia" value="ma">Malaysia</option>
+                      <option class="dw-option" label="Mexico" value="mx">Mexico</option>
+                      <option class="dw-option" label="The Netherlands" value="nl">The Netherlands</option>
+                      <option class="dw-option" label="Norway" value="no">Norway</option>
+                      <option class="dw-option" label="New Zealand" value="nz">New Zealand</option>
+                      <option class="dw-option" label="Panama" value="pa">Panama</option>
+                      <option class="dw-option" label="Portugal" value="pg">Portugal</option>
+                      <option class="dw-option" label="Philippines" value="ph">Philippines</option>
+                      <option class="dw-option" label="Pakistan" value="pk">Pakistan</option>
+                      <option class="dw-option" label="Singapore" value="sg">Singapore</option>
+                      <option class="dw-option" label="Spain" value="es">Spain</option>
+                      <option class="dw-option" label="Taiwan" value="tw">Taiwan</option>
+                      <option class="dw-option" label="United Kingdom" value="gb">United Kingdom</option>
+                      <option class="dw-option" selected="selected" label="United States" value="us">United States</option>
+                      <option class="dw-option" label="Venezuela" value="vz">Venezuela</option>
+                      <option class="dw-option" label="South Africa" value="za">South Africa</option>
+                    </select>
+                    <div class="cx-control-select-icon"></div>
+                  </div>
+                </div>
+                <div class="cx-control-icon cx-validation-icon"></div>
+              </div>
+            </div>
+          </li>
+          <li class="col-xs-12 col-md-6">
+            <div class="js-cx-control cx-control js-inited">
+              <div class="cx-control-border d-flex align-items-center">
+                <div class="cx-control-contents flex-fill">
+                  <label class="cx-label" for="dwfrm_contactus_zip">
+                    Zip/Postal code
+                  </label>
+                  <input data-cs-mask="" class="dw-input js-cx-control-element cx-control-element noSuperCute form-contactus-zip" id="dwfrm_contactus_zip" type="text" name="contact[contactus_zip]"  value="" maxlength="10" data-webtocaseid="00N60000002CBtU">
+                </div>
+                <div class="cx-control-icon cx-validation-icon"></div>
+              </div>
+            </div>
+          </li>
+          <li class="col-xs-12 col-md-6">
+            <div class="js-cx-control cx-control js-cx-control-select cx-control-select   minimize-label js-inited">
+              <div class="cx-control-border d-flex align-items-center">
+                <div class="cx-control-contents flex-fill">
+                  <label class="cx-label" for="dwfrm_contactus_states_state">
+                    State
+                    <span class="js-cx-control-required cx-control-required" aria-hidden="true">*</span>
+                  </label>
+                  <div class="cx-control-element-wrapper">
+                    <select class="dw-selectbox js-cx-control-element cx-control-element noSuperCute form-contactus-state required" id="dwfrm_contactus_states_state" name="contact[contactus_states_state]" data-webtocaseid="00N60000002CBtB" aria-required="true">
+                      <option class="dw-option" label="- -" value="">- -</option>
+                      <option class="dw-option" label="AL" value="AL">AL</option>
+                      <option class="dw-option" label="AK" value="AK">AK</option>
+                      <option class="dw-option" label="AR" value="AR">AR</option>
+                      <option class="dw-option" label="AZ" value="AZ">AZ</option>
+                      <option class="dw-option" label="CA" value="CA">CA</option>
+                      <option class="dw-option" label="CO" value="CO">CO</option>
+                      <option class="dw-option" label="CT" value="CT">CT</option>
+                      <option class="dw-option" label="DC" value="DC">DC</option>
+                      <option class="dw-option" label="DE" value="DE">DE</option>
+                      <option class="dw-option" label="FL" value="FL">FL</option>
+                      <option class="dw-option" label="GA" value="GA">GA</option>
+                      <option class="dw-option" label="HI" value="HI">HI</option>
+                      <option class="dw-option" label="ID" value="ID">ID</option>
+                      <option class="dw-option" label="IL" value="IL">IL</option>
+                      <option class="dw-option" label="IN" value="IN">IN</option>
+                      <option class="dw-option" label="IA" value="IA">IA</option>
+                      <option class="dw-option" label="KS" value="KS">KS</option>
+                      <option class="dw-option" label="KY" value="KY">KY</option>
+                      <option class="dw-option" label="LA" value="LA">LA</option>
+                      <option class="dw-option" label="ME" value="ME">ME</option>
+                      <option class="dw-option" label="MD" value="MD">MD</option>
+                      <option class="dw-option" label="MA" value="MA">MA</option>
+                      <option class="dw-option" label="MI" value="MI">MI</option>
+                      <option class="dw-option" label="MN" value="MN">MN</option>
+                      <option class="dw-option" label="MS" value="MS">MS</option>
+                      <option class="dw-option" label="MO" value="MO">MO</option>
+                      <option class="dw-option" label="MT" value="MT">MT</option>
+                      <option class="dw-option" label="NE" value="NE">NE</option>
+                      <option class="dw-option" label="NV" value="NV">NV</option>
+                      <option class="dw-option" label="NH" value="NH">NH</option>
+                      <option class="dw-option" label="NJ" value="NJ">NJ</option>
+                      <option class="dw-option" label="NM" value="NM">NM</option>
+                      <option class="dw-option" label="NY" value="NY">NY</option>
+                      <option class="dw-option" label="NC" value="NC">NC</option>
+                      <option class="dw-option" label="ND" value="ND">ND</option>
+                      <option class="dw-option" label="OH" value="OH">OH</option>
+                      <option class="dw-option" label="OK" value="OK">OK</option>
+                      <option class="dw-option" label="OR" value="OR">OR</option>
+                      <option class="dw-option" label="PA" value="PA">PA</option>
+                      <option class="dw-option" label="PR" value="PR">PR</option>
+                      <option class="dw-option" label="RI" value="RI">RI</option>
+                      <option class="dw-option" label="SC" value="SC">SC</option>
+                      <option class="dw-option" label="SD" value="SD">SD</option>
+                      <option class="dw-option" label="TN" value="TN">TN</option>
+                      <option class="dw-option" label="TX" value="TX">TX</option>
+                      <option class="dw-option" label="UT" value="UT">UT</option>
+                      <option class="dw-option" label="VT" value="VT">VT</option>
+                      <option class="dw-option" label="VI" value="VI">VI</option>
+                      <option class="dw-option" label="VA" value="VA">VA</option>
+                      <option class="dw-option" label="WA" value="WA">WA</option>
+                      <option class="dw-option" label="WV" value="WV">WV</option>
+                      <option class="dw-option" label="WI" value="WI">WI</option>
+                      <option class="dw-option" label="WY" value="WY">WY</option>
+                      <option class="dw-option" label="AA" value="AA">AA</option>
+                      <option class="dw-option" label="AE" value="AE">AE</option>
+                      <option class="dw-option" label="AP" value="AP">AP</option>
+                    </select>
+                    <div class="cx-control-select-icon"></div>
+                  </div>
+                </div>
+                <div class="cx-control-icon cx-validation-icon"></div>
+              </div>
+            </div>
+          </li>
+          <li class="col-xs-12 clearfix">
+            <div class="js-cx-control cx-control js-inited">
+              <div class="cx-control-border d-flex align-items-center">
+                <div class="cx-control-contents flex-fill">
+                  <label class="cx-label" for="dwfrm_contactus_city">
+                    City:
+                    <em class="js-cx-control-note cx-control-note">(25 character limit)</em>
+                  </label>
+                  <input data-cs-mask="" class="dw-input js-cx-control-element cx-control-element noSuperCute form-contactus-city" id="dwfrm_contactus_city" type="text" name="contact[contactus_city]" value="" maxlength="25" data-webtocaseid="00N60000002CBtK">
+                </div>
+                <div class="cx-control-icon cx-validation-icon"></div>
+              </div>
+            </div>
+          </li>
+          <li class="col-xs-12 hidden topic-specific option041 option045 option047">
+            <div class="js-cx-control cx-control js-inited">
+              <div class="cx-control-border d-flex align-items-center">
+                <div class="cx-control-contents flex-fill">
+                  <label class="cx-label" for="dwfrm_contactus_ordernumber">
+                    Order Number
+                    <em class="js-cx-control-note cx-control-note">(if applicable)</em>
+                  </label>
+                  <input data-cs-mask="" class="dw-input js-cx-control-element cx-control-element noSuperCute form-contactus-ordernumber" id="dwfrm_contactus_ordernumber" type="text" name="contact[contactus_ordernumber]" value="" maxlength="2147483647" data-webtocaseid="00N60000002CCGT">
+                </div>
+                <div class="cx-control-icon cx-validation-icon"></div>
+              </div>
+            </div>
+          </li>
+          <li class="col-xs-12 hidden topic-specific option041">
+            <div class="js-cx-control cx-control js-cx-control-select cx-control-select   minimize-label js-inited">
+              <div class="cx-control-border d-flex align-items-center">
+                <div class="cx-control-contents flex-fill">
+                  <label class="cx-label" for="dwfrm_contactus_purchasedlast90days">
+                    Shoes purchased within last 90 days?
+                    <em class="js-cx-control-note cx-control-note">(if applicable)</em>
+                  </label>
+                  <div class="cx-control-element-wrapper">
+                    <select class="dw-selectbox js-cx-control-element cx-control-element noSuperCute form-contactus-purchasedlast90days" id="dwfrm_contactus_purchasedlast90days" name="contact[contactus_purchasedlast90days]" data-webtocaseid="00N0z000003Reyo" aria-describedby="dwfrm_contactus_purchasedlast90days-caption">
+                      <option class="dw-option" label="Select from the following ..." value="">Select from the following ...</option>
+                      <option class="dw-option" label="Yes" value="yes">Yes</option>
+                      <option class="dw-option" label="No" value="no">No</option>
+                    </select>
+                    <div class="cx-control-select-icon"></div>
+                  </div>
+                </div>
+                <div class="cx-control-icon cx-validation-icon"></div>
+              </div>
+              <span id="dwfrm_contactus_purchasedlast90days-caption" class="validation-message">If there is a quality issue with your item it may be returned for a refund or exchange within 90 days of purchase with receipt.</span>
+            </div>
+          </li>
+          <li class="col-xs-12 hidden topic-specific option004">
+            <div class="js-cx-control cx-control js-inited">
+              <div class="cx-control-border d-flex align-items-center">
+                <div class="cx-control-contents flex-fill">
+                  <label class="cx-label" for="dwfrm_contactus_trackingnumber">
+                    Tracking Number
+                    <em class="js-cx-control-note cx-control-note">(if applicable)</em>
+                  </label>
+                  <input data-cs-mask="" class="dw-input js-cx-control-element cx-control-element noSuperCute form-contactus-trackingnumber" id="dwfrm_contactus_trackingnumber" type="text" name="contact[contactus_trackingnumber]" value="" maxlength="2147483647" data-webtocaseid="00N60000002CpTQ">
+                </div>
+                <div class="cx-control-icon cx-validation-icon"></div>
+              </div>
+            </div>
+          </li>
+          <li class="col-xs-12 hidden topic-specific option004">
+            <div class="js-cx-control cx-control js-inited">
+              <div class="cx-control-border d-flex align-items-center">
+                <div class="cx-control-contents flex-fill">
+                  <label class="cx-label" for="dwfrm_contactus_rmanumber">
+                    Return Number
+                    <em class="js-cx-control-note cx-control-note">(if applicable)</em>
+                  </label>
+                  <input data-cs-mask="" class="dw-input js-cx-control-element cx-control-element noSuperCute form-contactus-rmanumber" id="dwfrm_contactus_rmanumber" type="text" name="contact[contactus_rmanumber]" value="" maxlength="2147483647" data-webtocaseid="00N60000002CCGY">
+                </div>
+                <div class="cx-control-icon cx-validation-icon"></div>
+              </div>
+            </div>
+          </li>
+          <li class="col-xs-12 hidden topic-specific option046">
+            <div class="js-cx-control cx-control js-inited">
+              <div class="cx-control-border d-flex align-items-center">
+                <div class="cx-control-contents flex-fill">
+                  <label class="cx-label" for="dwfrm_contactus_stylecolorsize">
+                    Style / Color / Size
+                    <em class="js-cx-control-note cx-control-note">(if applicable)</em>
+                  </label>
+                  <input data-cs-mask="" class="dw-input js-cx-control-element cx-control-element noSuperCute form-contactus-stylecolorsize" id="dwfrm_contactus_stylecolorsize" type="text" name="contact[contactus_stylecolorsize]" value="" maxlength="2147483647" data-webtocaseid="00N60000002CBkD">
+                </div>
+                <div class="cx-control-icon cx-validation-icon"></div>
+              </div>
+            </div>
+          </li>
+          <li class="col-xs-12 hidden topic-specific option012">
+            <div class="js-cx-control cx-control js-inited">
+              <div class="cx-control-border d-flex align-items-center">
+                <div class="cx-control-contents flex-fill">
+                  <label class="cx-label" for="dwfrm_contactus_checkoutcode">
+                    Code at Checkout
+                    <em class="js-cx-control-note cx-control-note">(if applicable)</em>
+                  </label>
+                  <input data-cs-mask="" class="dw-input js-cx-control-element cx-control-element noSuperCute form-contactus-checkoutcode" id="dwfrm_contactus_checkoutcode" type="text" name="contact[contactus_checkoutcode]" value="" maxlength="2147483647" data-webtocaseid="00N0z000003ReyP">
+                </div>
+                <div class="cx-control-icon cx-validation-icon"></div>
+              </div>
+            </div>
+          </li>
+          <li class="col-xs-12">
+            <div class="js-cx-control cx-control  js-cx-control-textarea cx-control-textarea js-inited">
+              <div class="cx-control-border d-flex align-items-center">
+                <div class="cx-control-contents flex-fill">
+                  <label class="cx-label" for="dwfrm_contactus_comment">
+                    Comments
+                    <span class="js-cx-control-required cx-control-required" aria-hidden="true">*</span>
+                  </label>
+                  <textarea data-cs-mask="" class="dw-textarea js-cx-control-element cx-control-element noSuperCute form-contactus-comment required cx-copy"  name="contact[contactus_comment]" name="dwfrm_contactus_comment" data-webtocaseid="description" aria-required="true" aria-describedby="dwfrm_contactus_comment-caption"></textarea>
+                </div>
+                <div class="cx-control-icon cx-validation-icon"></div>
+              </div>
+              <span id="dwfrm_contactus_comment-caption" class="validation-message">Please do not divulge private information (e.g., credit card number) via this form.</span>
+            </div>
+          </li>
+        </ul>
+
+
+
+
+
+
+        <button type="submit" class="btn">
+          {{ 'contact.form.send' | t }}
+        </button>
+
+        {% comment %}
+        Remove the following three lines of code to remove the note
+        about being protected by Google's reCAPTCHA service.
+        By removing it, the small reCAPTCHA widget will appear in the
+        bottom right corner of the page.
+        {% endcomment %}
+        {{ 'shopify.online_store.spam_detection.disclaimer_html' | t }}
+      </div>
+      {%- endform -%}
+    </div>
+  </div>
+
+  
+    </div>
+  </div>
+</div>
+
+{% schema %}
+  {
+    "name": "Section name",
+    "settings": [
+{
+        "type": "header",
+        "content": "Sidebar"
+      },
+ 	{
+        "type": "link_list",
+        "id": "main_menu_link_list",
+        "label": "Navigation",
+        "default": "main-menu"
+      },
+{
+        "type": "header",
+        "content": "Content"
+      },
+{
+        "type": "paragraph",
+        "content": "All submissions are sent to the customer email address of your store. [Learn more](https://help.shopify.com/en/manual/using-themes/change-the-layout/add-contact-form#view-contact-form-submissions)."
+      },
+      {
+        "type": "text",
+        "id": "title",
+        "label": "Title",
+        "default": "Contact us"
+      },
+      {
+        "type": "richtext",
+        "id": "text",
+        "label": "Text"
+      },
+      {
+        "type": "checkbox",
+        "id": "show_phone",
+        "label": "Show phone number"
+      },
+      {
+        "type": "checkbox",
+        "id": "narrow_column",
+        "label": "Narrow column",
+        "default": true
+      }
+]
+  }
+{% endschema %}
+

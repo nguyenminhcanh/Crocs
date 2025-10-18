@@ -1,0 +1,7 @@
+{%- comment -%}
+Hiển thị icon cho menu theo handle
+Input: icon (string)
+{%- endcomment -%}
+{%- if icon != blank -%}
+  {%- render 'new-icons', icon: icon -%}
+{%- endif -%}

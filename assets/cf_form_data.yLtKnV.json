@@ -1,0 +1,281 @@
+{
+  "form": {
+    "id": "yLtKnV",
+    "name": "Registration",
+    "handle": "registration-5723",
+    "theme_id": "127945015451",
+    "settings": {
+      "locales": {
+        "back": "Quay lại",
+        "next": "Tiếp theo",
+        "cancel": "Hủy",
+        "edit_link": "Edit account",
+        "fix_errors": "Vui lòng sửa lỗi trước khi tiếp tục",
+        "is_invalid": "{{label}} không hợp lệ",
+        "email_taken": "Email đã được sử dụng",
+        "phone_taken": " Số điện thoại đã được sử dụng",
+        "server_error": "Không thể lưu biểu mẫu, vui lòng thử lại sau",
+        "step_counter": "Step {{current}} of {{total}}",
+        "verify_email": "Kiểm tra email của bạn và tìm liên kết xác minh để kích hoạt tài khoản.",
+        "not_available": "Đã xảy ra lỗi khi lưu tài khoản của bạn, vui lòng thử lại sau vài phút.",
+        "create_account": "Tạo tài khoản",
+        "update_account": "Cập nhật tài khoản",
+        "recaptcha_error": "Xác minh không thành công, vui lòng thử lại",
+        "creating_account": "Đang tạo tài khoản....",
+        "updating_account": "Đang cập nhật tài khoản....",
+        "too_many_requests": "Chúng tôi đang gặp phải tình trạng lưu lượng truy cập cao, vui lòng thử lại sau",
+        "reset_password_link": "Đặt lại mật khẩu của bạn",
+        "invalid_email_domain": " Email chứa tên miền không hợp lệ",
+        "reset_password_email_sent": "Kiểm tra hộp thư đến của bạn để nhấp vào liên kết và đặt lại mật khẩu.",
+        "reset_password_too_many_attempts": "Bạn đã cố gắng đặt lại mật khẩu của mình quá nhiều lần. Vui lòng đợi và thử lại sau."
+      },
+      "whitelistedTags": "",
+      "showPasswordReset": false,
+      "markRequiredFields": true,
+      "displayCancelButton": true,
+      "goBackAfterSubmission": false,
+      "accountApprovalRequired": false,
+      "cancelButtonRedirectUrl": "\/account\/login",
+      "emailVerificationRequired": true,
+      "postSubmissionRedirectUrl": "\/account",
+      "goBackAfterCancelButtonClick": false
+    },
+    "install_locations": [
+      "register"
+    ],
+    "created_at": "2022-10-03T06:37:24Z",
+    "updated_at": "2022-10-04T08:23:00Z",
+    "revision_ids": [
+      "akTY3p5",
+      "mLTgnak",
+      "OzT2deD",
+      "VNTzoNV"
+    ]
+  },
+  "revision": {
+    "id": "akTY3p5",
+    "created_at": "2023-06-26T07:21:28Z",
+    "updated_at": "2023-06-26T07:21:28Z",
+    "embed_version": "4.14.2",
+    "published_at": null,
+    "fields": [
+      {
+        "id": 570591,
+        "dataColumn": {
+          "key": "first_name",
+          "label": "First name",
+          "dataType": "text"
+        },
+        "parentId": null,
+        "position": 0,
+        "type": "text",
+        "stepId": 621932,
+        "default": "",
+        "label": "Họ",
+        "placeholder": "",
+        "description": null,
+        "enum": null,
+        "appearance": {
+          "width": 6
+        },
+        "settings": {},
+        "validations": [
+          {
+            "operator": "not_blank",
+            "comparand": "",
+            "errorMessage": "Must not be blank",
+            "metadata": {
+              "hiddenInApp": true
+            }
+          }
+        ],
+        "sensitive": null,
+        "preset": "first_name",
+        "autotag": null
+      },
+      {
+        "id": 111731,
+        "dataColumn": {
+          "key": "last_name",
+          "label": "Last name",
+          "dataType": "text"
+        },
+        "parentId": null,
+        "position": 1,
+        "type": "text",
+        "stepId": 621932,
+        "default": "",
+        "label": "Tên",
+        "placeholder": "",
+        "description": null,
+        "enum": null,
+        "appearance": {
+          "width": 6
+        },
+        "settings": {},
+        "validations": [
+          {
+            "operator": "not_blank",
+            "comparand": "",
+            "errorMessage": "Must not be blank",
+            "metadata": {
+              "hiddenInApp": true
+            }
+          }
+        ],
+        "sensitive": null,
+        "preset": "last_name",
+        "autotag": null
+      },
+      {
+        "id": 294465,
+        "dataColumn": {
+          "key": "email",
+          "label": "Email address",
+          "dataType": "email"
+        },
+        "parentId": null,
+        "position": 2,
+        "type": "email",
+        "stepId": 621932,
+        "default": "",
+        "label": "Email",
+        "placeholder": "",
+        "description": "Dùng để đăng nhập tài khoản và thông báo đơn hàng",
+        "enum": null,
+        "appearance": {
+          "width": 12
+        },
+        "settings": {},
+        "validations": [
+          {
+            "operator": "is_valid_email",
+            "comparand": null,
+            "errorMessage": "Vui lòng cung cấp một địa chỉ email hợp lệ"
+          },
+          {
+            "operator": "not_blank",
+            "comparand": "",
+            "errorMessage": "Thông tin bắt buộc",
+            "metadata": {
+              "hiddenInApp": true
+            }
+          }
+        ],
+        "sensitive": null,
+        "preset": "email_address",
+        "autotag": null
+      },
+      {
+        "id": 150533,
+        "dataColumn": {
+          "key": "default_address.address1",
+          "label": "Address",
+          "dataType": "text"
+        },
+        "parentId": null,
+        "position": 3,
+        "type": "text",
+        "stepId": 621932,
+        "default": "",
+        "label": "Địa chỉ",
+        "placeholder": "",
+        "description": "",
+        "enum": [],
+        "appearance": {
+          "width": 12
+        },
+        "settings": {},
+        "validations": [],
+        "sensitive": null,
+        "preset": "address1",
+        "autotag": null
+      },
+      {
+        "id": 172622,
+        "dataColumn": {
+          "key": "default_address.city",
+          "label": "City",
+          "dataType": "text"
+        },
+        "parentId": null,
+        "position": 4,
+        "type": "text",
+        "stepId": 621932,
+        "default": "",
+        "label": "Tỉnh \/ Thành Phố",
+        "placeholder": "",
+        "description": "",
+        "enum": [],
+        "appearance": {
+          "width": 12
+        },
+        "settings": {},
+        "validations": [],
+        "sensitive": null,
+        "preset": "city",
+        "autotag": null
+      },
+      {
+        "id": 129234,
+        "dataColumn": {
+          "key": "phone",
+          "label": "Phone number",
+          "dataType": "phone"
+        },
+        "parentId": null,
+        "position": 5,
+        "type": "phone",
+        "stepId": 621932,
+        "default": "",
+        "label": "Số điện thoại ( tùy chọn )",
+        "placeholder": "",
+        "description": "",
+        "enum": [],
+        "appearance": {
+          "width": 12
+        },
+        "settings": {
+          "defaultCountryCode": "VN"
+        },
+        "validations": [],
+        "sensitive": null,
+        "preset": "phone_number",
+        "autotag": null
+      },
+      {
+        "id": 978737,
+        "dataColumn": {
+          "key": "accepts_marketing",
+          "label": "Accepts marketing",
+          "dataType": "boolean"
+        },
+        "parentId": null,
+        "position": 6,
+        "type": "checkbox",
+        "stepId": 621932,
+        "default": true,
+        "label": "Đăng ký nhận email quảng cáo",
+        "placeholder": null,
+        "description": "",
+        "enum": [],
+        "appearance": {
+          "width": 12
+        },
+        "settings": {},
+        "validations": [],
+        "sensitive": null,
+        "preset": "accepts_marketing",
+        "autotag": null
+      }
+    ],
+    "steps": [
+      {
+        "id": 621932,
+        "title": "Step 1",
+        "description": ""
+      }
+    ],
+    "rules": []
+  }
+}

@@ -1,0 +1,295 @@
+<script src="https://use.fontawesome.com/f522e7829b.js"></script>
+
+{% style %}
+  {% if template == 'page.order-tracking' %}
+    .aio_annBar_header_bar {
+      display: none;
+    }
+  {% endif %}
+{% endstyle %}
+
+
+<style>
+  #MainContent .order-tracking {
+    position: relative;
+    height: calc(100vh - 120px);
+    width: 100%;
+  }
+ #MainContent .order-tracking .order-tracking__bg-image {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: 0;
+  }
+  #MainContent .order-tracking .content-container {
+    padding: 90px 16px 0;
+  }
+#MainContent  .order-tracking .order-tracking__content {
+    position: relative;
+    z-index: 1;
+    padding: 40px;
+    width: fit-content;
+    border-radius: 8px;
+    backdrop-filter: saturate(180%) blur(10px);
+    background-color: rgba(255, 255, 255, 0.3);
+  }
+ #MainContent .order-tracking .order-tracking__content .heading {
+    font-weight: 600;
+    font-size: 24px;
+    line-height: 28px;
+    text-transform: uppercase;
+    text-align: center;
+  }
+ #MainContent .order-tracking .order-tracking__content .sub-heading {
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 120%;
+    text-align: center;
+    text-transform: none;
+    width: 70%;
+    margin: 16px auto 24px;
+  }
+ #MainContent  .order-tracking .order-tracking__content .searching-form {
+    display: flex;
+    flex-direction: column;
+    max-width: 358px;
+    gap: 10px;
+  }
+  #MainContent .order-tracking .order-tracking__content .searching-form .input {
+    border-radius: 8px;
+    padding: 13px 20px;
+    background-color: white;
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 100%;
+    border: none;
+    outline: none;
+    width: 100%;
+  }
+  .input-wrapper {
+    position: relative;
+    width: 100%;
+  }
+  .custom-placeholder {
+    position: absolute;
+    left: 20px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #888;
+    pointer-events: none;
+    transition: all 0.2s ease;
+  }
+  .required {
+    color: red;
+  }
+  .order-tracking .order-tracking__content .searching-form .button-search {
+    border-radius: 10px;
+    background-color: #70C028;
+    color: white;
+    font-weight: 600;
+    font-size: 16px;
+    line-height: 100%;
+    padding: 14px 32px;
+    margin-top: 6px;
+    text-transform: capitalize;
+    position: relative;
+  }
+
+  /* No result */
+  .tracking-result.no-result {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 29;
+    background-color: rgba(30, 30, 30, 0.5);
+  }
+  .tracking-result.no-result.open {
+    display: block;
+  }
+  .tracking-result.no-result.close {
+    display: none;
+  }
+  .tracking-result.no-result .popup-container {
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    padding: 0 12px;
+    justify-content: center;
+    align-items: center;
+  }
+  .tracking-result.no-result .popup-container .popup {
+    width: 458px;
+    border-radius: 8px;
+    background-color: white;
+    border: 1px solid #ccc;
+    display: flex;
+    flex-direction: column;
+    row-gap: 32px;
+    align-items: center;
+    justify-content: center;
+    padding: 50px 48px;
+    position: relative;
+  }
+  .tracking-result.no-result .popup .close-btn {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    cursor: pointer;
+    justify-content: center;
+    align-items: center;
+    border-radius: 50%;
+    border: 1px solid #E6E6E6;
+  }
+  .tracking-result.no-result .popup .not-found-message,
+  .tracking-result.no-result .popup .not-support-message {
+    font-weight: 400;
+    font-size: 14px;
+    line-height: 18px;
+    text-align: center;
+    width: 88%;
+    display: none;
+  }
+  .tracking-result.no-result .popup .not-found-message.active,
+  .tracking-result.no-result .popup .not-support-message.active {
+    display: block;
+  }
+  .loader {
+    top: 13px;
+    width: 16px;
+    height: 16px;
+    display: none;
+    position: absolute;
+    border-radius: 50%;
+    left: calc(50% + 48px);
+    animation: rotation 1s linear infinite;
+    border: 3px solid #fff;
+    border-bottom-color: transparent;
+    -webkit-animation: rotation 1s linear infinite; /* Safari */
+  }
+  /* Safari */
+  @-webkit-keyframes rotation {
+    0% {
+      -webkit-transform: rotate(0deg);
+    }
+    100% {
+      -webkit-transform: rotate(360deg);
+    }
+  }
+  @keyframes rotation {
+    0% {
+      transform: rotate(0deg);
+    }
+    100% {
+      transform: rotate(360deg);
+    }
+  }
+  
+  @media (max-width: 768px) {
+    .order-tracking .order-tracking__content {
+      padding-left: 24px;
+      padding-right: 24px;
+      width: 100%;
+    }
+    .order-tracking .order-tracking__content .searching-form {
+      max-width: 100%;
+    }
+    .order-tracking .order-tracking__content .sub-heading {
+      width: 90%;
+    }
+  }
+  @media (max-width: 768px) {
+  .order-tracking__bg-image {
+    content: url("https://cdn.shopify.com/s/files/1/0585/8181/1355/files/Mb_TrackingOrder-min.png?v=1753157763");
+  }
+}
+</style>
+
+<div class="order-tracking">
+  {% if section.settings.background_image %}
+    <img class="order-tracking__bg-image"
+      src="{{ section.settings.background_image | img_url: 'master' }}"
+      alt="{{ section.settings.background_image.alt | escape }}"
+      style="object-position: center">
+  {% endif %}
+  <div class="page-width content-container">
+    <div class="order-tracking__content">
+      {% if section.settings.heading %}
+        <h1 class="heading">
+          {{ section.settings.heading | escape }}
+        </h1>
+      {% endif %}
+      {% if section.settings.sub_heading %}
+        <h4 class="sub-heading">{{ section.settings.sub_heading }}</h4>
+      {% endif %}
+
+      <form class="searching-form">
+        <div class="input-wrapper">
+          <span class="custom-placeholder">{{ 'order_tracking.form.phone_email' | t }}<span class="required">*</span></span>
+          <input class="input" type="text" name="contact" required>
+        </div>
+        <div class="input-wrapper">
+          <span class="custom-placeholder">{{ 'order_tracking.form.order_no' | t }}<span class="required">*</span></span>
+          <input class="input" type="text" name="orderNo" required>
+        </div>
+        <button type="submit" class="button-search">
+          {{ 'order_tracking.form.submit' | t }}
+          <span class="loader"></span>
+        </button>
+      </form>
+    </div>
+  </div>
+</div>
+
+<div class="tracking-result no-result close">
+  <div class="popup-container">
+    <div class="popup">
+      <div class="close-btn">
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M15 5L5 15M5 5L15 15" stroke="#1E1E1E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <svg width="49" height="48" viewBox="0 0 49 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M24.5 48C37.7548 48 48.5 37.2548 48.5 24C48.5 10.7452 37.7548 0 24.5 0C11.2452 0 0.5 10.7452 0.5 24C0.5 37.2548 11.2452 48 24.5 48Z" fill="#FFBB33"/>
+        <path fill-rule="evenodd" clip-rule="evenodd" d="M22.0589 32.6697L21.0996 8.03516H27.8181L26.8589 32.6697H22.0589Z" fill="white"/>
+        <path fill-rule="evenodd" clip-rule="evenodd" d="M22.1475 35.0385H26.9475V39.8385H22.1475V35.0385Z" fill="white"/>
+      </svg>
+      <p class="not-found-message">{{ 'order_tracking.not_found_message' | t }}</p>
+      <p class="not-support-message">{{ 'order_tracking.not_support_message' | t }}</p>
+    </div>
+  </div>
+</div>
+
+<script src="{{ 'order-tracking.js' | asset_url }}" defer="defer"></script>
+
+{% schema %}
+  {
+    "name": "Order tracking",
+    "settings": [
+      {
+        "type": "image_picker",
+        "id": "background_image",
+        "label": "Background image"
+      },
+      {
+        "type": "text",
+        "id": "heading",
+        "label": "Heading",
+        "default": "Tra cứu đơn hàng"
+      },
+      {
+        "type": "text",
+        "id": "sub_heading",
+        "label": "Sub heading",
+        "default": "Kiểm tra đơn hàng mọi lúc, mọi nơi và nhanh chóng"
+      }
+	  ]
+  }
+{% endschema %}

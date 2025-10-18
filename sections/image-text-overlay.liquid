@@ -1,0 +1,203 @@
+<span class="ContentPaneDiv3">
+  <div id="_ctrl0_ctl51_divModuleContainer" class="module module-html module-team dark text-center">
+    <div class="module_container module_container--outer">
+      <div class="module_container module_container--inner">
+        {{ section.settings.code }}        
+      </div>
+    </div>
+  </div>
+</span>
+
+<style>
+  .module-team.module-team {
+    padding-top: 20%;
+    padding-bottom: 60px;
+    position: relative;
+  }
+  .pane--content .module {
+    margin-top: 10px;
+    margin-bottom: 10px;
+    padding-top: 70px;
+    padding-bottom: 70px;
+  }
+  .module-team.module-team:before {
+    background-image: url({{section.settings.im1}});
+    left: 0;
+    right: auto;
+  }
+  .module-team.module-team:before, .module-team.module-team:after, .module-team.module-team .module_container--inner:before {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: {{section.settings.img_show}};
+    background-repeat: no-repeat;
+    background-position: center center;
+    background-size: cover;
+  }
+  .pane--content .module_container--outer {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding-left: 15px;
+    padding-right: 15px;
+  }
+  .module-team.module-team .module_container--inner:before {
+    background-image: url({{section.settings.im2}});
+    left: 50%;
+    right: auto;
+    transform: translateX(-50%);
+  }
+  .module-team_container-content, .module-team_container-content>* {
+    position: relative;
+    z-index: 1;
+  }
+  .module-team_container-content h3 {
+    font-size: 41px;
+    color:#fff;
+     text-transform: uppercase;
+    line-height:41px;
+  }
+  .dark a:not(.button) {
+    color: #fff;
+  }
+  .module_link--underlined {
+    font-size: inherit;
+    font-weight: inherit;
+    margin: 0;
+    display: inline;
+    vertical-align: initial;
+  }
+  .module_link {
+    display: inline-block;
+    vertical-align: middle;
+    margin: 0 15px -3px 0;
+
+    font-weight: bold;
+    text-transform: uppercase;
+    color:#fff;
+  }
+   .module-team_container-content h4 {
+    font-size: 20px;
+     line-height:20px;
+    color:#fff;
+      text-transform: uppercase;
+  }
+  .module_link--underlined>.module_link-text {
+    display: inline-block;
+    vertical-align: initial;
+    border-bottom: 3px solid;
+    padding-bottom:3px;
+}
+  .module-team.module-team:after {
+    background-image: url({{section.settings.im3}});
+    left: auto;
+    right: 0;
+  }
+  .module-team_container-content {
+    max-width: 930px;
+    padding: 25px 0;
+    margin: 0 auto;
+  }
+  .module-team_container-content:before {
+    content: "";
+    background: rgba(0, 0, 0, 0.51);
+    position: absolute;
+    top: 0;
+    height: 100%;
+    left: -100000%;
+    width: 1000000%;
+  }
+  @media only screen and (max-width:768px){
+    .module-team_container-content h3 {
+      font-size: 21px;
+      line-height:21px;
+    }
+     .module-team_container-content h4 {
+       font-size: 14px;
+       line-height:14px;
+     }
+    .module-team_container-content:before {
+      content: "";
+      background: rgba(0, 0, 0, 0.51);
+      position: absolute;
+      top: 0;
+      height: 100%;
+      left: 0;
+      width: 100%;
+      max-width: 100%;
+    }
+    .module_link {
+      line-height: 2;
+    }
+    .module_link--underlined>.module_link-text{
+      padding-bottom:0px;
+    }
+  }
+</style>
+{% schema %}
+  {
+    "name": "Image text overlay",
+    "settings": [
+	{
+            "type": "select",
+            "id": "img_show",
+            "label": "Limit img",
+            "default": "33.3%",
+            "options": [
+              {
+                "value": "100%",
+                "label": "1"
+              },
+				{
+                "value": "50%",
+                "label": "2"
+              },
+              {
+                "value": "33.3%",
+                "label": "3"
+              }
+            ]
+          },
+      {
+        "type": "text",
+        "id": "im1",
+        "label": "Heading",
+        "default": "Rich text"
+      },
+      {
+        "type": "text",
+        "id": "im2",
+        "label": "Heading",
+        "default": "Rich text"
+      },
+      {
+        "type": "text",
+        "id": "im3",
+        "label": "Heading",
+        "default": "Rich text"
+      },
+      {
+      "type": "liquid",
+      "id": "code",
+      "label": "HTML",
+      "default": "<h2>Custom content</h2><p>Use this advanced section to build your own layouts or to add custom HTML, Liquid, or scripts.</p>",
+      "info": "Supports Liquid"
+      }
+
+],
+ 	"presets": [
+      {
+        "name": "Image text overlay"
+       
+      }
+    ]
+  }
+{% endschema %}
+
+{% stylesheet %}
+{% endstylesheet %}
+
+{% javascript %}
+{% endjavascript %}

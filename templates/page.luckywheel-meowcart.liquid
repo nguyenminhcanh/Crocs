@@ -1,0 +1,107 @@
+{% layout none %}
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Crocs.com.vn - Lucky wheel</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Potta+One&display=swap&subset=vietnamese" rel="stylesheet">  
+  <link rel="stylesheet" href="{{ 'crocs-luckywheel.css' | asset_url }}">
+</head>
+<body>
+  <crocs-luckywheel class="crocs__lw">
+    <div class="crocs__lw-container">
+      <div class="crocs__lw-title">VÒNG QUAY MAY MẮN!</div>
+      <div class="crocs__lw-content">
+        <div class="crocs__lw-left">
+          <div class="crocs__lw-subtitle">100% trúng thưởng</div>
+          <div class="crocs__lw-description">Nhập thông tin của bạn và bắt đầu quay số nào!</div>
+          <form class="crocs__lw-form" action="/crocs/luckywheel" method="POST">
+            <div class="crocs__lw-group">
+              <input type="text" placeholder="Tên" class="crocs__lw-input" name="crocs[name]" />
+            </div>
+            <div class="crocs__lw-group2">
+              <input type="email" placeholder="Email" class="crocs__lw-input" name="crocs[email]" />
+              <div class="crocs__lw-inputGroup">
+                <span>
+                  <svg width="34" height="16" viewBox="0 0 34 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <g clip-path="url(#clip0_1376_4559)">
+                    <path d="M6.64503 2.66675H0.5V13.3332H6.64503H16.5V2.66675H6.64503Z" fill="#D80027"/>
+                    <path d="M8.5 4.91492L9.20822 7.09451H11.5L9.64587 8.44157L10.3541 10.6212L8.5 9.27414L6.64587 10.6212L7.35413 8.44157L5.5 7.09451H7.79178L8.5 4.91492Z" fill="#FFDA44"/>
+                    </g>
+                    <path d="M24.5 6L28.5 10L32.5 6" stroke="black" stroke-width="3"/>
+                    <defs>
+                    <clipPath id="clip0_1376_4559">
+                    <rect width="16" height="16" fill="white" transform="translate(0.5)"/>
+                    </clipPath>
+                    </defs>
+                  </svg>                    
+                </span>
+                <input type="text" placeholder="Số điện thoại" value="" name="crocs[number]" />
+              </div>
+            </div>
+            <div class="crocs__lw-group" style="margin-top: 16px;">
+              <select name="crocs[store]" class="crocs__lw-input" style="appearance: auto;">
+                <option value="">Mua sắm tại</option>
+                {{ page.content }}
+              </select>
+            </div>
+            <div class="crocs__lw-checkbox accept">
+              <span class="icon-checkbox"><span class="icon-tick"><svg width="14" height="13" viewBox="0 0 14 13" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M1.75006 6.25L5.75006 10.25L12.25 1.75" stroke="black" stroke-width="3"/>
+                </svg>
+                </span></span>
+              <span class="text">Tôi đồng ý với các <a href="https://www.crocs.com.vn/pages/cac-dieu-khoan-va-dieu-kien">điều khoản và điều kiện</a> của chương trình</span>
+            </div>
+            <div class="crocs__lw-buttons">
+              <button type="submit" class="crocs__lw-button" disabled="true">ĐANG TẢI DỮ LIỆU</button>
+            </div>
+            <div class="crocs__lw-result"></div>
+          </form>
+        </div>
+        <div class="crocs__lw-right">
+          <div class="crocs__wheel">
+            <div class="crocs__wheel-img">
+              <span class="crocs__wheel-center">
+                <img src="https://cdn.shopify.com/s/files/1/0585/8181/1355/files/Wheel_center.png?v=1672775361" alt="" width="216" height="216" loading="lazy" />
+              </span>
+              <span class="crocs__wheel-cursor"><svg width="34" height="39" viewBox="0 0 34 39" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M0.117156 19.5025L33.7393 38.885L33.7393 0.0905762L0.117156 19.5025Z" fill="url(#paint0_linear_1376_4638)"/>
+                <defs>
+                <linearGradient id="paint0_linear_1376_4638" x1="12.1609" y1="19.5025" x2="111.905" y2="19.5025" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#FFFB90"/>
+                <stop offset="0.14" stop-color="#FBEA78"/>
+                <stop offset="0.24" stop-color="#F8DC65"/>
+                <stop offset="0.27" stop-color="#E6C758"/>
+                <stop offset="0.34" stop-color="#C5A041"/>
+                <stop offset="0.4" stop-color="#AD8330"/>
+                <stop offset="0.45" stop-color="#9E7226"/>
+                <stop offset="0.49" stop-color="#996C22"/>
+                <stop offset="0.52" stop-color="#9D7126"/>
+                <stop offset="0.56" stop-color="#AA8131"/>
+                <stop offset="0.6" stop-color="#BE9B42"/>
+                <stop offset="0.64" stop-color="#DABE5B"/>
+                <stop offset="0.69" stop-color="#FBE878"/>
+                <stop offset="0.77" stop-color="#FFFFAA"/>
+                <stop offset="0.83" stop-color="#FBE878"/>
+                <stop offset="1" stop-color="#A4631B"/>
+                </linearGradient>
+                </defs>
+                </svg>
+              </span>
+              <img src="https://cdn.shopify.com/s/files/1/0585/8181/1355/files/Wheel_2.png?v=1672916994" alt="" loading="lazy" width="640" height="640" class="crocs__wheel-main" />
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </crocs-luckywheel>
+
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.1/jquery.min.js"></script>
+  <script src="{{ 'luckywheel-bundle.js' | asset_url }}"></script>
+  <script src="{{ 'crocs-luckywheel.js' | asset_url }}"></script>
+</body>
+</html>

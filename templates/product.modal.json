@@ -1,0 +1,17 @@
+{
+  "layout": false,
+  "sections": {
+    "main": {
+      "type": "main-product",
+      "settings": {}
+    },
+    "alireviews-widget-166336": {
+      "type": "alireviews-widget-166336",
+      "settings": {}
+    }
+  },
+  "order": [
+    "main",
+    "alireviews-widget-166336"
+  ]
+}

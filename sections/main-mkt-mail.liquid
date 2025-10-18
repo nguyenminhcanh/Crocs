@@ -1,0 +1,47 @@
+<div class="page-width">
+  <div class="newsletterPage">
+    {% render 'footer-newsletter-page', block: section %}
+  </div>
+</div>
+<script>
+  var url_string = window.location.href;
+  var url = new URL(url_string);
+  var email = url.searchParams.get("email");
+  document.getElementById("Email-template--15318698066075__main").value = email;
+</script>
+{% schema %}
+  {
+    "name": "Mail",
+    "settings": [
+      {
+        "type": "checkbox",
+        "id": "show_footer_title",
+        "label": "Show heading",
+        "default": true
+      },
+      {
+        "type": "paragraph",
+        "content": "Any customers who sign up will have an account created for them in Shopify. [View customers](/admin/customers)."
+      },
+      {
+        "type": "text",
+        "id": "title",
+        "label": "Heading",
+        "default": "Sign up and save"
+      },
+      {
+        "type": "richtext",
+        "id": "text",
+        "label": "Text",
+        "info": "Optional",
+        "default": "<p>Subscribe to get special offers, free giveaways, and once-in-a-lifetime deals.</p>"
+      }
+    ]
+  }
+{% endschema %}
+
+{% stylesheet %}
+{% endstylesheet %}
+
+{% javascript %}
+{% endjavascript %}

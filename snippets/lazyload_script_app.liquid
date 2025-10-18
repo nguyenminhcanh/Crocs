@@ -1,0 +1,16 @@
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+	setTimeout(initScript, 3500);
+});
+
+function initScript () {
+    const scripts = ['https://www.googletagmanager.com/gtag/js?id=UA-211863945-1', '//staticxx.s3.amazonaws.com/aio_stats_lib_v1.min.js?v=1.0'];
+    scripts.forEach((_script) => {
+      const script = document.createElement('script');
+      script.type = 'text/javascript';
+      script.async = true;
+      script.src = _script ;
+      document.head.appendChild(script);
+    });
+}
+</script>

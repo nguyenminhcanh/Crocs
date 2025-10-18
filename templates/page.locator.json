@@ -1,0 +1,201 @@
+{
+  "sections": {
+    "1d1518db-cfa7-4062-be10-031879cbc0d8": {
+      "type": "text-and-image",
+      "disabled": true,
+      "settings": {
+        "image_content_width": 50,
+        "text_content_width": 50,
+        "bg_section": "#ffffff",
+        "text_color": "#000000",
+        "btn_bg": "#1c1d1d",
+        "btn_text": "#ffffff",
+        "btn_border_color": "#000000",
+        "border_radius": false,
+        "image": "shopify:\/\/shop_images\/S3_2023_Height_On_Figure_208988_2Y3_8784.jpg",
+        "image_mobile": "shopify:\/\/shop_images\/S3_2023_Height_On_Figure_208988_2Y3_8784.jpg",
+        "image2": "shopify:\/\/shop_images\/S3_2023_Height_On_Figure_208988_2Y3_8784.jpg",
+        "image2_mobile": "shopify:\/\/shop_images\/S3_2023_Height_On_Figure_208988_2Y3_8784.jpg",
+        "link_video": "",
+        "subtitle": "",
+        "title": "<p>COME AS YOU ARE<\/p><p><\/p>",
+        "text": "<p>Crocs là công ty hàng đầu thế giới về giày dép cải tiến dành cho mọi lứa tuổi, ra mắt lần đầu trên thế giới vào năm 2002. Thông qua tinh thần thương hiệu, Crocs khẳng định sự tôn vinh đối với những bản sắc khác biệt và ủng hộ sự phóng khoáng, tự do.<\/p>",
+        "note": "<p><em>*Tại Việt Nam, Crocs được phân phối độc quyền bởi Công Ty TNHH MTV Thương Mại Thời Trang Tổng Hợp (GTF), thuộc tập đoàn Central Retail Việt Nam. <\/em><\/p>",
+        "h1": false,
+        "button_label": "",
+        "button_link": "",
+        "button_style": "primary",
+        "align_text": "left",
+        "layout": "right",
+        "divider": false,
+        "nospacing": true,
+        "full_phone": true,
+        "full_desk": true
+      }
+    },
+    "slideshow_Q87WQJ": {
+      "type": "slideshow",
+      "blocks": {
+        "image_AqrHC4": {
+          "type": "image",
+          "settings": {
+            "top_subheading": "",
+            "title": "",
+            "title_size": 40,
+            "subheading": "",
+            "link": "shopify:\/\/collections\/croctober-2510",
+            "link_text": "",
+            "link_2": "",
+            "link_text_2": "",
+            "color_accent": "rgba(0,0,0,0)",
+            "text_align": "vertical-center horizontal-center",
+            "image": "shopify:\/\/shop_images\/CROCTOBER_PRO_VN.jpg",
+            "image_mobile": "shopify:\/\/shop_images\/CROCTOBER_PRO_VN.jpg",
+            "overlay_opacity": 0,
+            "focal_point": "center center"
+          }
+        },
+        "image_Yabcm4": {
+          "type": "image",
+          "settings": {
+            "top_subheading": "",
+            "title": "",
+            "title_size": 40,
+            "subheading": "",
+            "link": "https:\/\/www.crocs.com.vn\/account\/register",
+            "link_text": "",
+            "link_2": "",
+            "link_text_2": "",
+            "color_accent": "rgba(0,0,0,0)",
+            "text_align": "vertical-center horizontal-center",
+            "image": "shopify:\/\/shop_images\/2509_WELCOME100_MINI_VN.webp",
+            "image_mobile": "shopify:\/\/shop_images\/2509_WELCOME100_MINI_VN.webp",
+            "overlay_opacity": 0,
+            "focal_point": "center center"
+          }
+        },
+        "image_zEJdYY": {
+          "type": "image",
+          "settings": {
+            "top_subheading": "",
+            "title": "",
+            "title_size": 40,
+            "subheading": "",
+            "link": "https:\/\/www.crocs.com.vn\/pages\/crocs-click-and-collect",
+            "link_text": "",
+            "link_2": "",
+            "link_text_2": "",
+            "color_accent": "rgba(0,0,0,0)",
+            "text_align": "vertical-center horizontal-center",
+            "image": "shopify:\/\/shop_images\/CC_novoucher_pc_vn.png",
+            "image_mobile": "shopify:\/\/shop_images\/CC_novoucher_pc_vn.png",
+            "overlay_opacity": 0,
+            "focal_point": "center center"
+          }
+        }
+      },
+      "block_order": [
+        "image_AqrHC4",
+        "image_Yabcm4",
+        "image_zEJdYY"
+      ],
+      "settings": {
+        "content_width": false,
+        "spacing_top": false,
+        "section_height": "natural",
+        "mobile_height": "auto",
+        "parallax": false,
+        "style": "minimal",
+        "autoplay": true,
+        "autoplay_speed": 4,
+        "full_phone": true
+      }
+    },
+    "main": {
+      "type": "store-locator",
+      "settings": {
+        "title": "HỆ THỐNG CỬA HÀNG CROCS VIETNAM",
+        "store_count": "67"
+      }
+    },
+    "text_and_image_K4DPPM": {
+      "type": "text-and-image",
+      "settings": {
+        "image_content_width": 50,
+        "text_content_width": 50,
+        "bg_section": "#ffffff",
+        "text_color": "#000000",
+        "btn_bg": "#1c1d1d",
+        "btn_text": "#ffffff",
+        "btn_border_color": "#000000",
+        "border_radius": false,
+        "image": "shopify:\/\/shop_images\/S3_2023_Height_On_Figure_208988_2Y3_8784.jpg",
+        "image_mobile": "shopify:\/\/shop_images\/S3_2023_Height_On_Figure_208988_2Y3_8784.jpg",
+        "image2": "shopify:\/\/shop_images\/S3_2023_Height_On_Figure_208988_2Y3_8784.jpg",
+        "image2_mobile": "shopify:\/\/shop_images\/S3_2023_Height_On_Figure_208988_2Y3_8784.jpg",
+        "link_video": "",
+        "subtitle": "",
+        "title": "<p>COME AS YOU ARE<\/p><p><\/p>",
+        "text": "<p>Crocs là công ty hàng đầu thế giới về giày dép cải tiến dành cho mọi lứa tuổi, ra mắt lần đầu trên thế giới vào năm 2002. Thông qua tinh thần thương hiệu, Crocs khẳng định sự tôn vinh đối với những bản sắc khác biệt và ủng hộ sự phóng khoáng, tự do.<\/p>",
+        "note": "<p><em>*Tại Việt Nam, Crocs được phân phối độc quyền bởi Công Ty TNHH MTV Thương Mại Thời Trang Tổng Hợp (GTF), thuộc tập đoàn Central Retail Việt Nam. <\/em><\/p>",
+        "h1": false,
+        "button_label": "",
+        "button_link": "",
+        "button_style": "primary",
+        "align_text": "left",
+        "layout": "right",
+        "divider": false,
+        "nospacing": true,
+        "full_phone": true,
+        "full_desk": true
+      }
+    },
+    "advanced_content_rNaW77": {
+      "type": "advanced-content",
+      "blocks": {
+        "image_A4iYiE": {
+          "type": "image",
+          "settings": {
+            "enable_schedule": false,
+            "start_date": "2025-01-01 00:00",
+            "end_date": "2025-01-01 00:00",
+            "image": "shopify:\/\/shop_images\/2501_WELCOME100K_PC_VN.webp",
+            "image_mobile": "shopify:\/\/shop_images\/2501_WELCOME100K_MB_VN.webp",
+            "title": "",
+            "text": "",
+            "btn": "",
+            "link": "https:\/\/www.crocs.com.vn\/account\/register",
+            "width": "100%",
+            "alignment": "top-middle"
+          }
+        },
+        "liquid_z3NCWx": {
+          "type": "liquid",
+          "disabled": true,
+          "settings": {
+            "code": "<h2>Custom content<\/h2><p>Use this advanced section to build your own layouts or to add custom HTML, Liquid, or scripts.<\/p>",
+            "width": "100%",
+            "alignment": "center"
+          }
+        }
+      },
+      "block_order": [
+        "image_A4iYiE",
+        "liquid_z3NCWx"
+      ],
+      "disabled": true,
+      "settings": {
+        "full_width": true,
+        "space_around": false,
+        "title": ""
+      }
+    }
+  },
+  "order": [
+    "1d1518db-cfa7-4062-be10-031879cbc0d8",
+    "slideshow_Q87WQJ",
+    "main",
+    "text_and_image_K4DPPM",
+    "advanced_content_rNaW77"
+  ]
+}

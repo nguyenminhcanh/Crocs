@@ -1,0 +1,145 @@
+.mc-sl__container {
+  margin: 32px 0;
+}
+.mc-sl__title,
+.mc-sl__desc {
+  text-align: center;
+}
+.mc-sl__title {
+  font-size: 30px;
+  text-transform: uppercase;
+  font-weight: 600;
+}
+.mc-sl__desc {
+  font-size: 20px;
+  line-height: 24px;
+}
+.mc-sl__filter {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  margin-top:50px;
+}
+.mc-sl__filter-search {
+  max-width: 250px;
+  width: 100%;
+}
+.mc-sl__filter-search input {
+  padding: 10px 24px;
+  width: 100%;
+}
+.mc-sl__filter-province select {
+  padding: 10px 24px;
+  padding-right: 60px;
+  max-width: 250px;
+}
+.mc-sl__filter-button button {
+  display: inline-block;
+  padding: 8px 24px;
+  background: #000;
+  color: #fff;
+  border: 1px solid transparent;
+  height: 43px;
+}
+.mc-sl__header {
+  margin-bottom: 50px;
+}
+.mc-sl__icon {
+  width: 100%;
+  max-width: 20px;
+  height: 20px;
+  display: inline-block;
+}
+.mc-sl__address,
+.mc-sl__phone {
+  display: flex;
+  justify-content: flex-start;
+  gap: 8px;
+  max-width: 500px;
+}
+.mc-sl__city {
+  font-size: 16px;
+  line-height: 24px;
+  margin-bottom: 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items:flex-end;
+  gap: 24px;
+}
+.mc-sl__city span a{
+  font-size:12px;
+  color: red;
+  text-decoration: underline;
+}
+.mc-sl__opening {
+  font-size: 14px;
+  line-height: 20px;
+  margin-top: 16px;
+  text-align: right;
+  position: absolute;
+  bottom: 14px;
+  right: 16px;
+}
+.mc-sl__name {
+  font-size: 16px;
+  line-height: 25px;
+  margin-bottom: 16px;
+  font-weight: 700;
+}
+.mc-sl__item {
+  background: #fff;
+  padding: 16px;
+  padding-bottom: 40px;
+  position: relative;
+  border-radius:8px;
+  border: 1px solid #ccc;
+}
+.mc-sl__phone {
+  margin-top: 16px;
+}
+.mc-sl__body {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+.store_num{
+  font-weight: 900;
+  color: #4169E1;
+}
+@media (max-width: 900px) {
+  .mc-sl__body {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  .mc-sl__filter-button button {
+    white-space: nowrap;
+    font-size: 14px;
+    padding: 8px 16px;
+  }
+}
+@media (max-width: 750px) {
+  .mc-sl__desc{
+    font-size:14px;
+  }
+  .mc-sl__filter{
+    flex-direction: column;
+    align-items: center;
+    width:100%;
+  }
+  .mc-sl__filter-search {
+    max-width: 100%!important;
+  }
+  .mc-sl__filter-province, .mc-sl__filter-button, .mc-sl__filter-button button{
+    width:100%;
+  }
+  .mc-sl__filter-province select{
+    width: 100%;
+    max-width: 100%;
+  }
+  .mc-sl__filter-province select {
+    font-size: 16px!important;
+  }
+  .mc-sl__filter-search input {
+    font-size: 16px!important;
+  }
+}

@@ -1,0 +1,912 @@
+{% capture view_item %}
+<!-- generate by meowcart ecommerce -->
+<script>
+  gtag2("event", "view_item", {
+    currency: 'VND',
+    value: {{ product.price | money_without_currency | replace: '.', '' }},
+    items: [
+      {
+        item_id: {{ product.id }},
+        item_name: "{{ product.title }}",
+        affiliation: '{{ shop.name }}',
+        price: {{ product.price | money_without_currency | replace: '.', '' }}
+      }
+    ]
+  });
+</script>
+<!-- generate by meowcart ecommerce -->
+{% endcapture %}
+
+{%- liquid
+  assign isModal = false
+  if template == 'product.modal'
+    assign isModal = true
+  endif
+-%}
+
+{%- render 'product-template',
+  product: product,
+  section_id: section.id,
+  blocks: section.blocks,
+  image_position: section.settings.image_position,
+  image_container_width: section.settings.image_size,
+  product_zoom_enable: section.settings.product_zoom_enable,
+  sku_enable: section.settings.sku_enable,
+  isModal: isModal,
+  thumbnail_position: section.settings.thumbnail_position,
+  thumbnail_arrows: section.settings.thumbnail_arrows,
+  mobile_layout: section.settings.mobile_layout,
+  video_looping: section.settings.enable_video_looping,
+  video_style: section.settings.product_video_style
+-%}
+
+{{ view_item }}
+
+{% schema %}
+  {
+    "name": "Product",
+    "settings": [
+      {
+        "type": "checkbox",
+        "id": "sku_enable",
+        "label": "Show SKU"
+      },
+	  {
+        "type": "checkbox",
+        "id": "afterpay",
+        "label": "Show AfterPay",
+        "default": false
+      },
+	  {
+        "type": "checkbox",
+        "id": "breadcrumb_collection_enable",
+        "label": "Breadcrumbs Collection"
+      },
+      {
+        "type": "header",
+        "content": "Media"
+      },
+      {
+        "type": "paragraph",
+        "content": "Learn more about [media types](https://help.shopify.com/en/manual/products/product-media)"
+      },
+      {
+        "type": "select",
+        "id": "image_position",
+        "label": "Position",
+        "default": "left",
+        "options": [
+          {
+            "value": "left",
+            "label": "Left"
+          },
+          {
+            "value": "right",
+            "label": "Right"
+          }
+        ]
+      },
+      {
+        "type": "select",
+        "id": "image_size",
+        "label": "Size",
+        "default": "medium",
+        "options": [
+          {
+            "value": "small",
+            "label": "Small"
+          },
+          {
+            "value": "medium",
+            "label": "Medium"
+          },
+          {
+            "value": "large",
+            "label": "Large"
+          }
+        ]
+      },
+      {
+        "type": "checkbox",
+        "id": "product_zoom_enable",
+        "label": "Enable image zoom",
+        "default": true
+      },
+      {
+        "type": "select",
+        "id": "thumbnail_position",
+        "label": "Thumbnail position",
+        "default": "beside",
+        "options": [
+          {
+            "value": "beside",
+            "label": "Next to media"
+          },
+          {
+            "value": "below",
+            "label": "Below media"
+          }
+        ]
+      },
+      {
+        "type": "checkbox",
+        "id": "thumbnail_arrows",
+        "label": "Show thumbnail arrows"
+      },
+      {
+        "type": "select",
+        "id": "mobile_layout",
+        "label": "Mobile layout",
+        "default": "partial",
+        "options": [
+          {
+            "value": "partial",
+            "label": "75% width"
+          },
+          {
+            "value": "full",
+            "label": "Full width"
+          }
+        ]
+      },
+      {
+        "type": "checkbox",
+        "id": "enable_video_looping",
+        "label": "Enable video looping",
+        "default": true
+      },
+      {
+        "type": "select",
+        "id": "product_video_style",
+        "label": "Video style",
+        "default": "muted",
+        "options": [
+          {
+            "value": "muted",
+            "label": "Video without sound"
+          },
+          {
+            "value": "unmuted",
+            "label": "Video with sound"
+          }
+        ],
+        "info": "Video with sound will not autoplay"
+      },
+	  {
+        "type": "header",
+        "content": "Badge"
+      },
+      {
+        "label": "Badge Color",
+        "type": "color",
+        "id": "cl_badge",
+        "default": "#fff"
+      },
+      {
+        "label": "Badge Background Color",
+        "type": "color",
+        "id": "bg_badge",
+        "default": "#2A7AB0"
+      }
+    ],
+    "blocks": [
+      {
+        "type": "@app"
+      },
+      {
+  "type": "flash_sale_timer",
+  "name": "⚡ Flash Sale Timer",
+  "limit": 1,
+  "settings": [
+    {
+      "type": "header",
+      "content": "Flash Sale Settings"
+    },
+    {
+  "type": "header",
+  "content": "Schedule Display Time"
+},
+{
+  "type": "checkbox",
+  "id": "enable_schedule",
+  "label": "Enable Schedule Display",
+  "default": false,
+  "info": "Show countdown only during scheduled time"
+},
+{
+  "type": "text",
+  "id": "start_date",
+  "label": "Start Date & Time",
+  "default": "2024-01-01 00:00:00",
+  "info": "Format: YYYY-MM-DD HH:MM:SS"
+},
+{
+      "type": "text",
+      "id": "end_date",
+      "label": "End Date & Time",
+      "default": "2024-12-31 23:59:59",
+      "info": "Format: YYYY-MM-DD HH:MM:SS"
+    },
+{
+  "type": "checkbox",
+  "id": "auto_hide_expired",
+  "label": "Auto hide when expired",
+  "default": true
+},
+{
+  "type": "checkbox",
+  "id": "show_coming_soon",
+  "label": "Show 'Coming Soon' before start",
+  "default": false
+},
+{
+  "type": "text",
+  "id": "coming_soon_text",
+  "label": "Coming Soon Text",
+  "default": "⏰ Flash Sale sắp diễn ra!"
+},
+    {
+      "type": "text",
+      "id": "trigger_tag",
+      "label": "Product Tag",
+      "default": "flash-sale",
+      "info": "Only products with this tag will show the timer"
+    },
+    
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Title",
+      "default": "FLASH SALE"
+    },
+    {
+      "type": "text",
+      "id": "message",
+      "label": "Message",
+      "default": "🔥 Giảm giá đặc biệt!"
+    },
+    {
+      "type": "header",
+      "content": "Background Colors"
+    },
+    {
+      "type": "color",
+      "id": "bg_start",
+      "label": "Background Gradient Start",
+      "default": "#FF6B6B"
+    },
+    {
+      "type": "color",
+      "id": "bg_end",
+      "label": "Background Gradient End",
+      "default": "#FF8E53"
+    },
+    {
+      "type": "header",
+      "content": "Title Styling"
+    },
+    {
+      "type": "color",
+      "id": "title_color",
+      "label": "Title Color",
+      "default": "#FFFFFF"
+    },
+    {
+      "type": "range",
+      "id": "title_size",
+      "min": 12,
+      "max": 24,
+      "step": 1,
+      "unit": "px",
+      "label": "Title Font Size",
+      "default": 16
+    },
+    {
+      "type": "header",
+      "content": "Message Styling"
+    },
+    {
+      "type": "color",
+      "id": "message_color",
+      "label": "Message Color",
+      "default": "#FFFFFF"
+    },
+    {
+      "type": "range",
+      "id": "message_size",
+      "min": 10,
+      "max": 20,
+      "step": 1,
+      "unit": "px",
+      "label": "Message Font Size",
+      "default": 14
+    },
+    {
+      "type": "header",
+      "content": "Timer Box Styling"
+    },
+    {
+      "type": "color",
+      "id": "timer_box_bg",
+      "label": "Timer Box Background",
+      "default": "rgba(255, 255, 255, 0.2)"
+    },
+    {
+      "type": "color",
+      "id": "timer_box_border",
+      "label": "Timer Box Border Color",
+      "default": "rgba(255, 255, 255, 0.3)"
+    },
+    {
+      "type": "color",
+      "id": "timer_value_color",
+      "label": "Timer Numbers Color",
+      "default": "#FFFFFF"
+    },
+    {
+      "type": "color",
+      "id": "timer_label_color",
+      "label": "Timer Labels Color",
+      "default": "rgba(255, 255, 255, 0.9)"
+    },
+    {
+      "type": "header",
+      "content": "Display Options"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_days",
+      "label": "Show Days",
+      "default": true
+    }
+  ]
+},
+      {
+        "type": "@app"
+      },
+       {
+        "type": "email_subscription",
+        "name": "Email subscription",
+        "settings": [
+          {
+            "type": "text",
+            "id": "email_subscription_title",
+            "label": "Title",
+            "default": "Subscribe to our newsletter"
+          },
+          {
+            "type": "text",
+            "id": "email_subscription_button_text",
+            "label": "Button text",
+            "default": "Subscribe"
+          },
+           {
+            "type": "color",
+            "id": "email_subscription_button_color",
+            "label": "Button color",
+            "default": "#fff"
+          },
+          {
+            "type": "color",
+            "id": "email_subscription_button_bg",
+            "label": "Button background",
+            "default": "#000000"
+          }
+        ]
+      },
+      {
+        "type": "comingsoon_date",
+        "name": "Coming soon date",
+        "settings": [
+          {
+            "type": "image_picker",
+            "id": "coming_soon_image",
+            "label": "Coming soon image"
+          },
+          {
+            "type": "color",
+            "id": "coming_soon_date_color",
+            "label": "Coming soon date color",
+            "default": "#000000"
+          }
+        ]
+      },
+      {
+        "type": "price",
+        "name": "Price",
+        "limit": 1
+		
+      },
+            {
+        "type": "custom_block",
+        "name": "Custom Block",
+        "settings": [
+         {
+            "type": "text",
+            "id": "block_title",
+            "default": "Title block",
+            "label": "Title"
+          },
+                   {
+            "type": "richtext",
+            "id": "block_content",
+          
+            "label": "Content"
+          },
+          {
+            "type": "collection_list",
+            "id": "product_collection",
+            "label": "Collection"
+          }
+		]
+        
+      },
+      {
+        "type": "product_banner",
+        "name": "Product Banner",
+        "settings": [
+
+          {
+        
+          "type": "image_picker",
+          "id": "product_banners",
+          "label": "Product Banner"
+        
+          },
+                     {
+            "type": "url",
+            "id": "url_banner",
+            "label": "Banner link"
+          },
+          {
+            "type": "collection_list",
+            "id": "product_collection",
+            "label": "Collection"
+          }
+		]
+        
+      },
+      {
+        "type": "quantity_selector",
+        "name": "Quantity selector",
+        "limit": 1
+      },
+      {
+        "type": "variant_picker",
+        "name": "Variant picker",
+        "limit": 1,
+        "settings": [
+           {
+            "type": "checkbox",
+            "id": "size_note",
+            "label": "Show size note",
+            "default": false
+          },
+          {
+            "type": "color",
+            "id": "background_color",
+            "label": "Background Color",
+            "default": "#000000"
+          },
+          {
+            "type": "color",
+            "id": "text_color",
+            "label": "Text Color",
+            "default": "#ffffff"
+          },
+          {
+            "type": "range",
+            "id": "button_border_radius",
+            "label": "Button Border Radius (px)",
+            "min": 0,
+            "max": 50,
+            "step": 1,
+            "default": 30
+          },
+          {
+            "type": "checkbox",
+            "id": "variant_labels",
+            "label": "Show variant labels",
+            "default": true
+          },
+          {
+            "type": "select",
+            "id": "picker_type",
+            "label": "Type",
+            "options": [
+              {
+                "value": "button",
+                "label": "Buttons"
+              },
+              {
+                "value": "dropdown",
+                "label": "Dropdown"
+              },
+ 			{
+                "value": "image",
+                "label": "Image"
+              }
+            ],
+            "default": "button"
+          },
+          {
+            "type": "checkbox",
+            "id": "color_swatches",
+            "label": "Enable color swatches",
+            "info": "Requires type to be set to 'Buttons'. [Learn how to set up swatches](https://archetypethemes.co/blogs/impulse/how-do-i-set-up-color-swatches)"
+          }
+        ]
+      },
+      {
+        "type": "description",
+        "name": "Description",
+        "limit": 1,
+        "settings": [
+          {
+            "type": "checkbox",
+            "id": "is_tab",
+            "label": "Show as tab"
+          }
+        ]
+      },
+      {
+        "type": "buy_buttons",
+        "name": "Buy buttons",
+        "limit": 1,
+        "settings": [
+          {
+            "type": "checkbox",
+            "id": "show_dynamic_checkout",
+            "label": "Show dynamic checkout button",
+            "info": "Lets customers check out directly using a familiar payment method. [Learn more](https://help.shopify.com/manual/using-themes/change-the-layout/dynamic-checkout)",
+            "default": true
+          },
+          {
+            "type": "checkbox",
+            "id": "surface_pickup_enable",
+            "label": "Enable pickup availability feature",
+            "info": "Learn how to setup this feature [here](https://help.shopify.com/en/manual/shipping/setting-up-and-managing-your-shipping/local-methods/local-pickup)",
+            "default": true
+          }
+        ]
+      },
+      {
+        "type": "inventory_status",
+        "name": "Inventory status",
+        "limit": 1,
+        "settings": [
+          {
+            "type": "range",
+            "id": "inventory_threshold",
+            "label": "Low inventory threshold",
+            "default": 10,
+            "min": 0,
+            "max": 20,
+            "step": 2
+          },
+          {
+            "type": "checkbox",
+            "id": "inventory_transfers_enable",
+            "label": "Show inventory transfer notice",
+            "info": "Learn how to create inventory transfers [here](https://help.shopify.com/en/manual/products/inventory/transfers/create-transfer)",
+            "default": true
+          }
+        ]
+      },
+      {
+        "type": "sales_point",
+        "name": "Sales point",
+        "settings": [
+          {
+            "type": "select",
+            "id": "icon",
+            "label": "Icon",
+            "default": "globe",
+            "options": [
+              {
+                "value": "checkmark",
+                "label": "Checkmark"
+              },
+              {
+                "value": "globe",
+                "label": "Globe"
+              },
+              {
+                "value": "leaf",
+                "label": "Leaf"
+              },
+              {
+                "value": "package",
+                "label": "Package"
+              },
+              {
+                "value": "lock",
+                "label": "Lock"
+              },
+              {
+                "value": "truck",
+                "label": "Truck"
+              }
+            ]
+          },
+          {
+            "type": "text",
+            "id": "text",
+            "label": "Text",
+            "default": "Free worldwide shipping"
+          }
+        ]
+      },
+      {
+        "type": "text",
+        "name": "Text",
+        "settings": [
+          {
+            "type": "text",
+            "id": "text",
+            "default": "Text block",
+            "label": "Text"
+          }
+        ]
+      },
+      {
+        "type": "trust_badge",
+        "name": "Trust badge",
+        "settings": [
+          {
+            "type": "image_picker",
+            "id": "trust_image",
+            "label": "Image"
+          }
+        ]
+      },
+      {
+        "type": "tab",
+        "name": "Tab",
+        "settings": [
+          {
+            "type": "text",
+            "id": "title",
+            "label": "Heading",
+            "default": "Shipping information"
+          },
+          {
+            "type": "liquid",
+            "id": "code",
+            "label": "Icon"
+          },
+          {
+            "type": "checkbox",
+            "id": "show_content",
+            "label": "Show"
+          },
+          {
+            "type": "richtext",
+            "id": "content",
+            "label": "Tab content",
+            "default": "<p>Use collapsible tabs for more detailed information that will help customers make a purchasing decision.</p><p>Ex: Shipping and return policies, size guides, and other common questions.</p>"
+          },
+           {
+            "type": "url",
+            "id": "url_po",
+            "label": "Promotion link"
+          },
+          {
+            "type": "page",
+            "id": "page",
+            "label": "Tab content from page"
+          }
+        ]
+      },
+      {
+        "type": "share",
+        "name": "Share on social",
+        "limit": 1,
+        "settings": [
+          {
+            "type": "paragraph",
+            "content": "Choose which platforms to share to in global theme settings"
+          }
+        ]
+      },
+      {
+        "type": "separator",
+        "name": "Separator"
+      },
+      {
+        "type": "contact",
+        "name": "Contact form",
+        "limit": 1,
+        "settings": [
+          {
+            "type": "paragraph",
+            "content": "All submissions are sent to the customer email address of your store. [Learn more](https://help.shopify.com/en/manual/using-themes/change-the-layout/add-contact-form#view-contact-form-submissions)."
+          },
+          {
+            "type": "text",
+            "id": "title",
+            "label": "Heading",
+            "default": "Ask a question"
+          },
+          {
+            "type": "checkbox",
+            "id": "phone",
+            "label": "Add phone number field"
+          }
+        ]
+      },
+      {
+        "type": "reviews",
+        "name": "Product reviews badge",
+        "limit": 1,
+        "settings": [
+          {
+            "type": "paragraph",
+            "content": "Add reviews by installing the [Shopify Product Reviews app](https://apps.shopify.com/product-reviews) and following our [setup guide](https://archetypethemes.co/blogs/support/installing-shopifys-product-reviews-app)"
+          }
+        ]
+      },
+      {
+        "type": "custom",
+        "name": "HTML",
+        "settings": [
+          {
+            "type": "liquid",
+            "id": "code",
+            "label": "HTML",
+            "default": "<h4>Custom code block</h4><p>Use this advanced section to add custom HTML, app scripts, or liquid.</p>",
+            "info": "Supports Liquid"
+          }
+        ]
+      },
+      {
+        "type": "fit-scale-root",
+        "name": "Fit Scale Root",
+        "settings": [
+          {
+            "type": "text",
+            "id": "title",
+            "label": "Title",
+            "default": "Customer Fit Report"
+          }
+        ]
+      },
+      {
+        "type": "size-guide",
+        "name": "Size Guide",
+        "settings": [
+          {
+            "type": "text",
+            "id": "title",
+            "label": "Title",
+            "default": "Size Guide"
+          },
+          {
+            "type": "checkbox",
+            "id": "sc_enable",
+            "label": "Show Size Guide",
+            "default": true
+          },
+          {
+            "type": "checkbox",
+            "id": "sc_tags",
+            "label": "Show Size Guide By Tag",
+			"info": "Use tag '_productfeatures_' + handle page, vd:'_productfeatures_size-guide-by-tag'",
+            "default": false
+          },
+          {
+            "type": "color",
+            "id": "cl",
+            "label": "Color",
+            "default": "#006da4"
+          },
+          {
+            "type": "page",
+            "id": "sc_page",
+            "label": "Select a Page"
+          }
+        ]
+      },
+      {
+        "type": "collection",
+        "name": "Collection",
+        "settings": [
+          {
+            "type": "text",
+            "id": "title",
+            "label": "Heading",
+            "default": "Featured collection"
+          },
+          {
+            "type": "color",
+            "id": "bg",
+            "label": "Background",
+            "default": "#f7f5f8"
+          },
+          {
+            "type": "color",
+            "id": "cl",
+            "label": "Color",
+            "default": "#006da4"
+          },
+          {
+            "type": "select",
+            "id": "align_text",
+            "label": "Text alignment",
+            "default": "left",
+            "options": [
+              {
+                "value": "left",
+                "label": "Left"
+              },
+              {
+                "value": "center",
+                "label": "Centered"
+              },
+              {
+                "value": "right",
+                "label": "Right"
+              }
+            ]
+          },
+          {
+            "type": "collection",
+            "id": "home_featured_products",
+            "label": "Collection"
+          },
+          {
+            "type": "collection",
+            "id": "backer",
+            "label": "Backer"
+          },
+          {
+            "type": "collection",
+            "id": "shoelaces",
+            "label": "Shoelaces"
+          },
+          {
+            "type": "range",
+            "id": "number_products",
+            "label": "The number of products",
+            "default": 8,
+            "min": 1,
+            "max": 20,
+            "step": 1
+          },
+          {
+            "type": "checkbox",
+            "id": "use_tag",
+            "label": "Use Tag Show collection",
+			"info": "use tag '_personalize_' + 'handle collection', vd: _personalize_kids",
+            "default": true
+          },
+          {
+            "type": "checkbox",
+            "id": "desk_scrollable",
+            "label": "Enable swipe on desk",
+            "default": true
+          },
+          {
+            "type": "checkbox",
+            "id": "mobile_scrollable",
+            "label": "Enable swipe on mobile",
+            "default": true
+          },
+          {
+            "type": "checkbox",
+            "id": "view_all",
+            "label": "Show 'View all' link",
+            "default": true
+          },
+          {
+            "type": "checkbox",
+            "id": "divider",
+            "label": "Show section divider",
+            "default": false
+          }
+        ]
+      }
+
+    ]
+  }
+{% endschema %}

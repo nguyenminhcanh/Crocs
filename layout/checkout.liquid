@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html lang="{{ locale }}" dir="{{ direction }}" class="{{ checkout_html_classes }}">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, height=device-height, minimum-scale=1.0, user-scalable=0">
+    <meta name="referrer" content="origin">
+
+    <title>{{ page_title }}</title>
+   
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-MW5PLMX');</script>
+<!-- End Google Tag Manager -->
+    
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=UA-211863945-1"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'UA-211863945-1');
+</script>
+
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-C6ZHGPDZFR"></script>
+    <script>
+      dataLayer.push({ ecommerce: null })
+      window.dataLayer = window.dataLayer2 || [];
+      function gtag2(){dataLayer.push(arguments);}
+      gtag2('js', new Date());
+    
+      gtag2('config', 'G-C6ZHGPDZFR');
+    </script>
+  <!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+  })(window,document,'script','dataLayer2','GTM-KCRQKM5');</script>
+  <!-- End Google Tag Manager -->
+  
+    
+
+
+
+    {{ content_for_header }}
+
+    {{ checkout_stylesheets }}
+    {{ checkout_scripts }}
+      <style>
+      .ls__custom_filed {
+            padding: 6px;
+        }
+        .floating-labels .field--show-floating-label .field__label {
+          text-align: center;
+        }
+        .ls_requied .ls_mess_error {
+            margin-top: 8px;
+            color: #e32c2b;
+        } 
+        .ls_requied > select {
+            border: 1px solid #e32c2b !important;
+        }
+        .ls_requied > select:focus {
+            border-color: #197bbd !important;
+        } */
+        @media(max-width: 766px) {
+            .ls__custom_filed {
+                float: left;
+                width: 100%;
+            }
+        }
+        
+        .review-block__label {
+            flex: 0 1 8em;
+        }
+
+        .step__footer__previous-link-content {
+            font-weight: 600;
+        }
+      .floating-labels .field--half{
+      	float:left;
+      }
+        .order-summary__sections{
+        height:100%
+        }
+        .disclosure__toggle, select {
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+    background-position: right center;
+          background-image: url({{'ico-select-checkout.svg'| asset_url}});
+    background-repeat: no-repeat;
+    background-position: right 10px center;
+    line-height: 1.2;
+    padding-right: 28px;
+    text-indent: 0.01px;
+    text-overflow: '';
+    cursor: pointer;
+    padding: 11px 12px 10px 15px;
+}
+    </style>
+     <script>
+        var theme = {
+            breakpoints: {
+                medium: 750,
+                large: 990,
+                widescreen: 1400
+            },
+            strings: {
+                addToCart: {{ 'products.product.add_to_cart' | t | json }},
+                soldOut: {{ 'products.product.sold_out' | t | json }},
+                unavailable: {{ 'products.product.unavailable' | t | json }},
+                regularPrice: {{ 'products.product.regular_price' | t | json }},
+                salePrice: {{ 'products.product.sale_price' | t | json }},
+                sale: {{ 'products.product.on_sale' | t | json }},
+                fromLowestPrice: {{ 'products.product.from_lowest_price' | t: lowest_price: '[price]' | json }},
+                vendor: {{ 'products.product.vendor' | t | json }},
+                showMore: {{ 'general.filters.show_more' | t | json }},
+                showLess: {{ 'general.filters.show_less' | t | json }},
+                searchFor: {{ 'general.search.search_for' | t | json }},
+                addressError: {{ 'sections.map.address_error' | t | json }},
+                addressNoResults: {{ 'sections.map.address_no_results' | t | json }},
+                addressQueryLimit: {{ 'sections.map.address_query_limit_html' | t | json }},
+                authError: {{ 'sections.map.auth_error_html' | t | json }},
+                newWindow: {{ 'general.accessibility.link_messages.new_window' | t | json }},
+                external: {{ 'general.accessibility.link_messages.external' | t | json }},
+                newWindowExternal: {{ 'general.accessibility.link_messages.new_window_and_external' | t | json }},
+                removeLabel: {{ 'cart.label.remove' | t: product: '[product]' | json }},
+                update: {{ 'cart.label.update' | t | json }},
+                quantity: {{ 'cart.label.quantity' | t | json }},
+                discountedTotal: {{ 'cart.label.discounted_total' | t | json }},
+                regularTotal: {{ 'cart.label.regular_total' | t | json }},
+                priceColumn: {{ 'cart.label.price_column' | t | json }},
+                quantityMinimumMessage: {{ 'products.product.quantity_minimum_message' | t | json }},
+                cartError: {{ 'cart.general.cart_error' | t | json }},
+                removedItemMessage: {{ 'cart.general.removed_item_html' | t: quantity: '[quantity]', link: '[link]' | json }},
+                unitPrice: {{ 'products.product.unit_price_label' | t | json }},
+                unitPriceSeparator: {{ 'general.accessibility.unit_price_separator' | t | json }},
+                oneCartCount: {{ 'cart.popup.cart_count' | t: count: 1 | json }},
+                otherCartCount: {{ 'cart.popup.cart_count' | t: count: '[count]' | json }},
+                quantityLabel: {{ 'cart.popup.quantity_label' | t: quantity_count: '[count]' | json }},
+                products: {{ 'general.search.products' | t | json }},
+                loading: {{ 'general.search.loading' | t | json }},
+                number_of_results: {{ 'general.search.number_of_results' | t: result_number: '[result_number]', results_count: '[results_count]' | json }},
+                number_of_results_found: {{ 'general.search.number_of_results_found' | t: results_count: '[results_count]' | json }},
+                one_result_found: {{ 'general.search.one_result_found' | t | json }},
+                tag_new: {{ 'products.tags.new' | t | json }},
+                tag_hot: {{ 'products.tags.hot' | t | json }},
+                quickview: {{ 'collections.quickview.title' | t | json }},
+                mnc_product: {{ 'cart.minicart.product' | t | json }},
+                mnc_products: {{ 'cart.minicart.products' | t | json }},
+                coudown_day: {{ 'products.product.coudown_day' | t | json }},
+                coudown_hrs: {{ 'products.product.coudown_hrs' | t | json }},
+                coudown_min: {{ 'products.product.coudown_min' | t | json }},
+                coudown_sec: {{ 'products.product.coudown_sec' | t | json }}
+            },
+            moneyFormat: {{ shop.money_format | json }},
+            moneyFormatWithCurrency: {{ shop.money_with_currency_format | json }},
+            settings: {
+                predictiveSearchEnabled: {{ settings.predictive_search_enabled | json }},
+                predictiveSearchShowPrice: {{ settings.predictive_search_show_price | json }},
+                predictiveSearchShowVendor: {{ settings.predictive_search_show_vendor | json }},
+                miniCartType: {{ settings.minicart_type | json }},
+                quickviewLimitDesc: {{ settings.quickview_limit_desc | json }},
+                variantType: {{ settings.variant_type | json }}
+            }
+        };
+
+        document.documentElement.className = document.documentElement.className.replace('no-js', 'js');
+    </script>
+        <script src="{{ 'jquery-3.4.1.min.js' | asset_url }}" crossorigin="anonymous"></script>
+
+    {%- if checkout.total_price < 50000000 -%} 
+<!--   <style>
+    .content-box__row > [data-shipping-method="CustomShip-freeship-0.00"]{
+          display:none;
+    	}
+    [data-shipping-methods] .content-box__row{
+          border:none;
+          padding:0
+    	}
+  </style>
+  <script>
+    if(Shopify.Checkout.step == "payment_method" ){
+     	let shippingPrice = {{checkout.shipping_price}};
+         if(shippingPrice == 0)
+            {
+                 let shippingStep = location.protocol + '//' + location.host + location.pathname + '?step=shipping_method';
+                 window.location.href = shippingStep;
+            }
+    }
+  </script> -->
+ {%- endif -%}
+  </head>
+  <body>
+    {{ skip_to_content_link }}
+
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-MW5PLMX"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+    
+    <header class="banner" data-header role="banner">
+      <div class="wrap">
+        {{ content_for_logo }}
+      </div>
+    </header>
+
+    {{ order_summary_toggle }}
+    <div class="content" data-content>
+      <div class="wrap">
+        <div class="main">
+          <header class="main__header" role="banner">
+            {{ content_for_logo }}
+            {{ breadcrumb }}
+            {{ alternative_payment_methods }}
+          </header>
+          <main class="main__content" role="main">
+            {{ content_for_layout }}
+          </main>
+          <footer class="main__footer" role="contentinfo">
+            {{ content_for_footer }}
+          </footer>
+        </div>
+        <aside class="sidebar" role="complementary">
+          <div class="sidebar__header">
+            {{ content_for_logo }}
+          </div>
+          <div class="sidebar__content">
+            {{ content_for_order_summary }}
+            {% if request.locale.iso_code == 'en' %}
+               <p>Would you like us to issue VAT invoice? Please kindly click <a href="https://docs.google.com/forms/d/e/1FAIpQLSclOnkam0W7FB_9IEC2IXa9PauB33Ta0DStGqkRVPJqsSdCLw/viewform" target="_blank" style="text-decoration-line:underline; color:green;">HERE</a></p>        
+            {% else %}
+               <p>Bạn muốn xuất hóa đơn VAT? Vui lòng nhấn vào <a href="https://docs.google.com/forms/d/e/1FAIpQLSclOnkam0W7FB_9IEC2IXa9PauB33Ta0DStGqkRVPJqsSdCLw/viewform" target="_blank" style="text-decoration-line:underline; color:green;">ĐÂY</a></p>
+            {% endif %}
+          </div>
+          
+        </aside>
+      </div>
+      
+    </div>
+
+    {{ tracking_code }}
+    <script src="{{ 'vietnamlocalselector.js' | asset_url }}"></script>
+    <script>
+        var checkoutString = {
+            provinceText: {{ 'general.checkout_custom.province_label' | t | json }},
+            districtText: {{ 'general.checkout_custom.district_label' | t | json }},
+            wardText: {{ 'general.checkout_custom.ward_label' | t | json }},
+        }
+    </script>
+     <script> Shopify = window.Shopify || {}; Shopify.shop = Shopify.shop || 'crocsvietnam.myshopify.com'; (function (doc) { if (window.location.href.indexOf('checkouts') == -1) { return; } var sc, node; sc = doc.createElement("script"); sc.type = "text/javascript"; sc.async = !0; sc.src = '/apps/sap/fe/loader_2.js?shop=crocsvietnam.myshopify.com'; node = doc.getElementsByTagName("script")[0]; node.parentNode.insertBefore(sc, node); })(document); </script> 
+<script>
+
+    // Get Dom Element form Form
+    var elements = {
+        shippingForm: $('[data-shipping-address] .address-fields'),
+        companyFieldWrap: $('[data-address-field="company"]'),
+        companyFieldInput: $('#checkout_shipping_address_company'),
+        phoneFieldWrap: $('[data-address-field="phone"]'),
+        zipCodeFieldWrap: $('[data-address-field="zip"]'),
+        zipCodeFieldInput: $('#checkout_shipping_address_zip'),
+        cityFieldWrap: $('[data-address-field="city"]'),
+        cityFieldInput: $('#checkout_shipping_address_city'),
+        addressSelector: $('#checkout_shipping_address_id')
+    }
+
+    // Setup new select dom
+    var selects = {
+        province: "ls_province",
+        district: "ls_district",
+        ward: "ls_ward",
+    }
+
+    var customers = {{ customer | json }};
+
+    function addViLocalSelector() {
+        // If exist form shipping address
+        if (elements.shippingForm.length > 0) {
+            // Hide field company.
+            elements.companyFieldWrap.hide();
+            elements.zipCodeFieldWrap.hide();
+            elements.cityFieldWrap.hide();
+
+            // Create new select: Province, District, Ward.
+            var markup = `
+                <div class="field ls__custom_filed field--required field__input-wrapper field--half field__input-wrapper--select" data-address-field="${selects.province}">
+                    <select class="field__input field__input--select" name="${selects.province}" id="${selects.province}" required></select>
+                    <p class="ls_mess_error" id="error_for_province"></p>
+                </div>
+                <div class=" field ls__custom_filed field--required field__input-wrapper field--half field__input-wrapper--select" data-address-field="${selects.district}">
+                    <select class="field__input field__input--select" name="${selects.district}" id="${selects.district}" required></select>
+                    <p class="ls_mess_error" id="error_for_district"></p>
+                </div>
+                <div class=" field ls__custom_filed field--required field__input-wrapper field--half field__input-wrapper--select" data-address-field="${selects.ward}">
+                    <select class="field__input field__input--select" name="${selects.ward}" id="${selects.ward}" required></select>
+                    <p class="ls_mess_error" id="error_for_ward"></p>
+                </div>
+				
+            `;
+            var markerID = 'mark-end-of-append' + (new Date).getTime();  
+            markup += '<div id="' + markerID + '"></div>'; 
+            
+            // Append new select to Form Shipping Address.
+            elements.shippingForm.append(markup);
+            
+            // Rearrange the order of the dom element
+            elements.phoneFieldWrap.insertAfter(document.querySelector(`[data-address-field="${selects.ward}"]`));
+
+            // Init option for new select when select appended to form.
+            var initLocal = window.setInterval(() => {
+                var detected = document.getElementById(markerID);
+                if(detected){ 
+                    window.clearInterval(initLocal);
+                    $(detected).remove();
+                    var localpicker = new LocalPicker({
+                        province: selects.province,
+                        district: selects.district,
+                        ward: selects.ward,
+                        provinceText: checkoutString.provinceText,
+                        districtText: checkoutString.districtText,
+                        wardText: checkoutString.wardText
+                    });
+                }
+            }, 100);
+            
+            if (customers) {
+                checkExitsAddress();
+                elements.addressSelector.on('change', function(){
+                    checkExitsAddress();                 
+                });
+            } else {
+                var zipCodeValue = elements.zipCodeFieldInput.val();
+                if (zipCodeValue && zipCodeValue !== '100000') {
+                    autoCompleteField(zipCodeValue);
+                }        
+            }
+            
+            // Change select ward set value for zipcode field.
+            var wardElm = document.getElementById(selects.ward);
+            if (wardElm) {
+                wardElm.addEventListener('change', function(e) {
+                    elements.zipCodeFieldInput.val(e.target.value);
+                    var pTextValue = $(`#${selects.province} option:selected`).text();
+                    var dTextValue = $(`#${selects.district} option:selected`).text();
+                    var wTextValue = $(`#${selects.ward} option:selected`).text();
+                    
+                    elements.cityFieldInput.val(pTextValue + ' - ' + dTextValue + ' - ' + wTextValue);
+                });
+            }
+        };
+    };
+
+    function checkExitsAddress() {
+        var address = $('#checkout_shipping_address_id option:selected').attr('data-properties');
+        if (typeof address !== typeof undefined && address !== false) {
+            var data = JSON.parse(address);
+            var zipcode = data.zip;
+            autoCompleteField(zipcode);
+        } else {
+            $(`#${selects.province}`).val('');
+            $(`#${selects.district}`).val('');
+            $(`#${selects.ward}`).val('');
+        }
+    }
+
+    function autoCompleteField(zipCodeValue) {
+        var arrCode = zipCodeValue.toString().split('');
+        var p = arrCode.slice(0, 2).join('');
+        var d = arrCode.slice(0, 4).join('');
+        var w = arrCode.slice(0, arrCode.length).join('');
+
+        var checkExistInitLocal = setInterval(() => {
+            if ($('#ls_province option').length > 0) {
+                clearInterval(checkExistInitLocal);
+                $('#ls_province').val(p);
+                var pTextValue = $(`#${selects.province} option:selected`).text();
+                document.getElementById('ls_province').dispatchEvent(new Event('change'));
+                if ($('#ls_district option').length > 0) {
+                    $('#ls_district').val(d);
+                    var dTextValue = $(`#${selects.district} option:selected`).text();
+                    document.getElementById('ls_district').dispatchEvent(new Event('change'));
+                    if ($('#ls_ward option').length > 0) {
+                        $('#ls_ward').val(w);
+                        var wTextValue = $(`#${selects.ward} option:selected`).text();
+
+                        elements.cityFieldInput.val(pTextValue + ' - ' + dTextValue + ' - ' + wTextValue);
+                    }
+                }
+            }
+        }, 200);
+    };
+
+    function hideTextLabel() {
+        if ($('[data-shipping-method-label-title] .small-text').length > 0) {
+            $('[data-shipping-method-label-title] .small-text').hide();
+        }
+        if ($('.radio__label__accessory .content-box__small-text').length > 0) {
+            $('.radio__label__accessory .content-box__small-text').hide();
+            $('.radio__label__accessory .content-box__small-text + br').hide();
+        }
+    }
+  
+ 
+
+
+    function injectInputs(element, orderAttributes) {
+      orderAttributes.forEach((attribute) => {
+        const $input = document.querySelectorAll(`input[name="checkout[attributes][${attribute}]"]`);
+        if ($input.length < element.length) {
+         const $newInput = document.createElement('input');
+         $newInput.type = 'hidden';
+         $newInput.name = `checkout[attributes][${attribute}]`;
+         element.appendChild($newInput);
+        }
+      });
+    }
+
+    function setStoreAttributes(data, orderAttributes) {
+      orderAttributes.forEach((attribute) => {
+        const $inputs = document.querySelectorAll(`input[name="checkout[attributes][${attribute}]"]`);
+        $inputs.forEach((input) => {
+         input.value = data[`${attribute}`];
+        });
+      });
+    }
+
+
+    function updateAttributes() {
+      const $cartForms = document.querySelectorAll('form[method="post"].edit_checkout');
+      if ($cartForms.length > 0) {
+       $cartForms.forEach((form) => {
+         injectInputs(form, store.order_attributes);
+       });
+      }
+
+      setStoreAttributes(attributes, store.order_attributes);
+    }
+
+    //document.addEventListener('page:change', updateAttributes);
+    //document.addEventListener('page:load', updateAttributes);
+ function checkPriceWithShip(price,weight = 0 ){
+      let shipPrice = '';
+      let isRemoveFree = true;
+      let shippingFee = $('[data-checkout-total-shipping-target]').data('checkout-total-shipping-target');
+      if(shippingFee != 0 ){
+      price = price - shippingFee;
+      }
+      if(price >= 50000000 ){
+          isRemoveFree = false;
+       
+      }
+      console.log('Price: ' +price)
+      
+      let allShip = $('[data-shipping-method-label-title]');
+      console.log("TOTAL SHIPMETHOD: "+ allShip.length)
+      if(allShip.length == 0){
+          location.reload();
+          return 1;
+      }
+      if(allShip.length == 1){
+          return 1;
+      }
+      allShip.each(function(i,val){
+        var labelTitle = $(val).data('shipping-method-label-title');
+            labelTitle = labelTitle.toLowerCase();
+//         if(labelTitle.includes('freeship') && $(val).is(':hidden')){
+//             	$(val).parent().parent().toggle();
+//             }
+//         if(!labelTitle.includes('freeship')  ){
+//              $(val).parent().parent().parent().remove();
+//           }
+        if(isRemoveFree == true){
+          if(labelTitle.includes('free')){
+            $(val).parent().parent().parent().remove();
+          }
+          if(weight != 0 && weight > 8000){
+            $('[for^="checkout_shipping_rate_id_shopify"]').parent().parent().remove()
+		}
+        }else{
+          if(!labelTitle.includes('free') && weight < 8000){
+            $(val).parent().parent().parent().remove();
+          }
+		  if(weight != 0 && weight > 8000){
+            $('[for^="checkout_shipping_rate_id_customship"]').parent().parent().remove()
+		  }
+        }
+        		
+
+      })
+
+      $('.input-radio:first').click();
+      $('[data-shipping-methods]').css('padding','1.1428571429em');
+      console.log('Price: ' +price+' Remove Free: '+ isRemoveFree)
+      return 1;
+    }
+ 
+    $(document).ready(function() {
+//  	  $('a[lang]').each(function(i,valueA){
+//           let langCheckout = $(valueA).data('value');
+//           $(valueA).attr('href',"/checkout?locale="+langCheckout);
+//       });
+	  
+	  let currentStep = $('.step').data('step');
+      let totalPrice = '{{checkout.total_price}}';
+      {% assign totalWeight = 0  %}
+          {% for item in checkout.line_items %}
+          {% assign totalWeight = item.grams | plus: totalWeight %}
+          {% endfor %}
+      let totalWeight = {{ totalWeight }};
+      let productTags = '';
+     {% for line_item in checkout.line_items %}
+          {% if line_item.product.tags contains 'NoDiscountCode'  %}
+            {% assign isNoDiscount = true %}
+          {% endif %}
+	  {% endfor %}
+      {% if isNoDiscount == true %}
+//       setInterval(function(){ $('.order-summary__section--discount').remove() }, 1000);
+      {% endif %}
+      if(document.documentElement.lang == "vi"){
+      $('[href="https://docs.google.com/forms/d/e/1FAIpQLSfk0cKkwK0XsJc_iyYqTYuU1Khi4ryndb1GwMUwMoJDcNlZOQ/viewform"]').parent().html('Bạn có muốn xuất hóa đơn VAT không? Xin vui lòng bấm vào <a href="https://docs.google.com/forms/d/e/1FAIpQLSfk0cKkwK0XsJc_iyYqTYuU1Khi4ryndb1GwMUwMoJDcNlZOQ/viewform" target="_blank" style="text-decoration-line:underline; color:green;" aria-describedby="a11y-new-window-external-message" rel="noopener">ĐÂY</a>');
+      }else{
+            $('header .logo__text').each(function(e){
+      			$(this).text('Crocs™ Vietnam');
+      		})
+      }
+      if(currentStep == "payment_method")
+        {
+ 		
+	
+           if(document.documentElement.lang == "en"){
+             $('[for="checkout_payment_gateway_74951917723"]').text('Online payment (Credit / Debit Card, ATM card)')
+             $('#payment-gateway-subfields-74951917723 .shown-if-js').text(`After clicking “Complete order”, you will be redirected to Online Payment (Credit / Debit Card, ATM card) to complete your purchase securely.`) 
+			 $('[for="checkout_payment_gateway_74951884955"]').text('Online payment (Installment with Credit card)')
+             $('#payment-gateway-subfields-74951884955 .shown-if-js').text(`After clicking “Complete order”, you will be redirected to Online payment (Installment with Credit card) to complete your purchase securely.`) 
+
+         
+           }else{
+          
+           }
+           $('#continue_button').parent().prepend(htmlCheckbox);
+         
+    
+            if(parseInt(totalPrice) < 300000000)
+            {
+              $('[data-select-gateway="74951884955"]').remove();
+              $('[data-subfields-for-gateway=74951884955]').remove();
+              $('[name="checkout[payment_gateway]"]:first').click();
+            }
+           if($('[data-checkout-payment-due-target]').data('checkout-payment-due-target') >= 2000000000)
+             {
+                $('[data-select-gateway=75022205083]').remove();
+                $('[data-subfields-for-gateway=75022205083]').remove();
+                $('[name="checkout[payment_gateway]"]:first').click();
+             }
+
+	   let oldOrderTotal = $('.payment-due__price').data('checkout-payment-due-target');
+       let shippingAmount = $('[data-checkout-total-shipping-target]').data('checkout-total-shipping-target');
+       var intervalCheckPrice = setInterval(function(){
+           	let orderTotal = $('.payment-due__price').data('checkout-payment-due-target');
+            let shippingStep = location.protocol + '//' + location.host + location.pathname + '?step=shipping_method';
+            let newOrderTotal = orderTotal;
+            if(shippingAmount){
+				orderTotal = orderTotal - shippingAmount;
+            }
+           console.log("NEW PRODUCT TOTAL: " + newOrderTotal) 
+           console.log("OLD PRODUCT TOTAL: " + oldOrderTotal)
+            let emailExclude = $('bdo[dir="ltr"]').text();
+//                if(emailExclude != 'emilia@wheel.com.hk' && emailExclude != 'lamquynh2006@gmail.com' && emailExclude != 'leducvietnam23041994@gmail.com'){
+//                 if((orderTotal < 69900000 && shippingAmount == 0) || (orderTotal >= 69900000 && shippingAmount != 0 && totalWeight < 8000) || (newOrderTotal != oldOrderTotal) ) {
+//                        window.location.href = shippingStep;
+//                        $('#continue_button').prop('disabled', true);
+//                        clearInterval(intervalCheckPrice);
+//                   }
+//                }
+          }, 1000);
+//            if($('[data-gateway-name]').length <= 2 && $('#checkout_payment_gateway_56213176469').length == 0){
+//             if(document.documentElement.lang == "en"){
+//                $('[data-payment-method] .section__text').append('<p>Please pay in advance for orders having pre-order items</p>')
+//             }else{
+//              $('[data-payment-method] .section__text').append('<p>Vui lòng thanh toán trước do đơn hàng có chứa sản phẩm Đặt Trước</p>')
+//             }
+//          }
+            if(document.documentElement.lang == "en"){
+				$('[for="checkout_payment_gateway_58925777045"]').text('Online payment (Credit / Debit Card, ATM card)');
+              	$('#payment-gateway-subfields-58925777045 .shown-if-js').text("After clicking “Complete order”, you will be redirected to Online payment (Credit / Debit Card, ATM card) to complete your purchase securely.")
+              	$('[for="checkout_payment_gateway_60010889365"]').text('Online payment (Installment with Credit card)');
+              	$('#payment-gateway-subfields-60010889365 .shown-if-js').text("After clicking “Complete order”, you will be redirected to Online payment (Installment with Credit card) to complete your purchase securely.")
+
+            }
+        }
+     
+      
+        if($('[data-shipping-warning]').is(':visible') || $('#error-for-reduction_code').is(":visible")){
+           if(document.documentElement.lang == "en"){
+              var textE = $('#error-for-reduction_code').text();
+              if(textE.length == 78){
+                  $('#error-for-reduction_code').text('The shopping cart includes promotional items. Sorry, the discount code is not applicable.');
+              }
+        	}
+				 let paramsCheckout = (new URL(document.location)).searchParams;
+                let localeParam = paramsCheckout.get("locale");
+//                 if(localeParam){
+//                  $.post('/cart/update.js', {
+//                                 attributes: {
+//                                     'language': localeParam,
+//                                 }
+//                     }); 
+//                 }else{
+//                   jQuery.getJSON('/cart.js', function(cart) {
+//                    var currentLang = cart.attributes.language;
+//                       window.location.href = "https://supersports.com.vn/checkout?locale="+currentLang;
+//                  });
+//       			}
+           }
+      if(currentStep == "shipping_method")
+        {
+	 
+        
+          console.log('totalWeight : ' + totalWeight);
+          checkPriceWithShip(parseInt(totalPrice),parseInt(totalWeight));
+          
+		  var checkPriceShippingState = setInterval(function(){
+		if(document.documentElement.lang == "en"){
+			$('[data-shipping-method-label-title="Phí Vận Chuyển"]').text('Shipping Fee');
+            if($('[data-shipping-warning]').is(':visible')){
+				$('[data-shipping-warning] .notice__text').text('Your cart and shipping charges have been updated.')
+            }
+        }else{
+            if($('[data-shipping-warning]').is(':visible')){
+				$('[data-shipping-warning] .notice__text').text('Giỏ hàng và phí vận chuyển của bạn đã được cập nhật.')
+            }
+        }
+           	let orderTotal = $('.payment-due__price').data('checkout-payment-due-target');
+            let currentMethod  = $('[data-shipping-methods] .radio-wrapper').length;
+            console.log(currentMethod);
+            if(orderTotal < 50000000 || totalWeight > 8000 || currentMethod > 1) {
+               checkPriceWithShip(parseInt(orderTotal),parseInt(totalWeight));
+            }
+          }, 1000);
+        }
+      if(currentStep == "contact_information"){
+      var checkAddressFields = setInterval(function()
+         {
+          if($('#ls_province').is(':visible') == false){
+            clearInterval(checkAddressFields);
+                        location.reload();
+          }
+         }, 1000);
+      }
+        // Run addViLocalSelector
+        addViLocalSelector();
+
+        // Hide text label in shipping method
+        hideTextLabel();
+
+        // Validate Province, District, Ward
+        $('[data-customer-information-form="true"] [data-step-footer] button').on('click', function(e) {
+            e.preventDefault();
+            var pValue, dValue, wValue, errorLabelProvince, errorLabelDistrict, errorLabelWard;
+            pValue = $('#ls_province').val();
+            dValue = $('#ls_district').val();
+            wValue = $('#ls_ward').val();
+            errorLabelProvince = $('#error_for_province');
+            errorLabelDistrict = $('#error_for_district');
+            errorLabelWard = $('#error_for_ward');
+            var phoneVal = $('#checkout_shipping_address_phone').val();
+            if (pValue && dValue && wValue) {
+				phoneVal = phoneVal.replace(/\s/g, '');
+                if(isNaN(phoneVal) || phoneVal.includes('e') || phoneVal.length != 10){
+                  $('[data-address-field="phone"]').addClass('field--error');
+                  $('#error-for-phone').addClass('field__message--error');
+					return false;
+                }
+                $('[data-step="contact_information"] form').unbind().submit();
+            } else {
+                if (!pValue) {
+                    errorLabelProvince.parent().addClass('ls_requied');
+                    errorLabelProvince.text(checkoutString.provinceText);
+                } else if (!dValue) {
+                    errorLabelDistrict.parent().addClass('ls_requied');
+                    errorLabelDistrict.text(checkoutString.districtText);
+                } else if (!wValue) {
+                    errorLabelWard.parent().addClass('ls_requied');
+                    errorLabelWard.text(checkoutString.wardText);
+                }
+            } 
+
+            var allFieldSelect = document.querySelectorAll('.ls__custom_filed select');
+            allFieldSelect.forEach(function(el) {
+                el.addEventListener('change', function() {
+                    if(el.value) {
+                        el.parentElement.classList.remove('ls_requied');
+                        el.nextElementSibling.textContent = '';
+                    }
+                });
+            });
+        })
+    });
+  window.addEventListener('visibilitychange', () =>{
+
+})
+</script>
+
+  </body>
+</html>

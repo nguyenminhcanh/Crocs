@@ -1,0 +1,1207 @@
+{
+  "sections": {
+    "16479194880f945d7d": {
+      "type": "advanced-content",
+      "blocks": {
+        "image_XAdBFw": {
+          "type": "image",
+          "name": "Banner Double Day",
+          "settings": {
+            "enable_schedule": true,
+            "start_date": "2025-10-17 00:00",
+            "end_date": "2025-10-27 00:00",
+            "image": "shopify:\/\/shop_images\/CROCTOBER_PC_VN.jpg",
+            "image_mobile": "shopify:\/\/shop_images\/CROCTOBER_MB_VN.jpg",
+            "title": "",
+            "text": "",
+            "btn": "",
+            "link": "shopify:\/\/collections\/croctober-2510",
+            "width": "100%",
+            "alignment": "center"
+          }
+        },
+        "16479194882af776db-0": {
+          "type": "image",
+          "name": "Banner Lotso 1",
+          "settings": {
+            "enable_schedule": true,
+            "start_date": "2025-10-16 00:00",
+            "end_date": "2025-10-17 00:00",
+            "image": "shopify:\/\/shop_images\/2510_KUROMI_PC_vn.webp",
+            "image_mobile": "shopify:\/\/shop_images\/2510_KUROMI_MB_VN.webp",
+            "title": "",
+            "text": "",
+            "btn": "",
+            "link": "shopify:\/\/collections\/sanrio",
+            "width": "100%",
+            "alignment": "center"
+          }
+        }
+      },
+      "block_order": [
+        "image_XAdBFw",
+        "16479194882af776db-0"
+      ],
+      "name": "Main banner",
+      "settings": {
+        "full_width": true,
+        "space_around": false,
+        "title": ""
+      }
+    },
+    "37265057-707c-4835-9a7b-0d60c30dc12a": {
+      "type": "advanced-content",
+      "blocks": {
+        "template--15240727003291__37265057-707c-4835-9a7b-0d60c30dc12a-1666000108817534aa-0": {
+          "type": "image",
+          "settings": {
+            "enable_schedule": false,
+            "start_date": "2025-01-01 00:00",
+            "end_date": "2025-10-09 00:00",
+            "image": "shopify:\/\/shop_images\/C_C_novoucher_supermini_pc_vn.png",
+            "image_mobile": "shopify:\/\/shop_images\/C_C_novoucher_supermini_mb_vn.png",
+            "title": "",
+            "text": "",
+            "btn": "",
+            "link": "shopify:\/\/collections\/click-and-collect",
+            "width": "100%",
+            "alignment": "bottom-middle"
+          }
+        },
+        "liquid_hxECFM": {
+          "type": "liquid",
+          "disabled": true,
+          "settings": {
+            "code": "<script>\ndocument.addEventListener('DOMContentLoaded', function() {\n    const banner = document.getElementById('banner-responsive');\n    if (!banner) return;\n    \n    banner.addEventListener('click', function(e) {\n        const rect = this.getBoundingClientRect();\n        const isDesktop = window.innerWidth >= 768;\n        \n        if (isDesktop) {\n            \/\/ Chia ngang cho desktop\n            const x = e.clientX - rect.left;\n            const width = rect.width;\n            const third = width \/ 3;\n            \n            if (x < third) {\n                window.location.href = 'https:\/\/www.crocs.com.vn\/collections\/double-day-2509';\n            } else if (x < third * 2) {\n                window.location.href = 'https:\/\/www.crocs.com.vn\/account\/login';\n            } else {\n                window.location.href = 'https:\/\/www.crocs.com.vn\/pages\/play-to-win-mega-99?utm_source=banner&utm_medium=megasale&utm_campaign=gamification';\n            }\n        } else {\n            \/\/ Chia dọc cho mobile\n            const y = e.clientY - rect.top;\n            const height = rect.height;\n            const third = height \/ 3;\n            \n            if (y < third) {\n                window.location.href = 'https:\/\/www.crocs.com.vn\/collections\/double-day-2509';\n            } else if (y < third * 2) {\n                window.location.href = 'https:\/\/www.crocs.com.vn\/account\/login';\n            } else {\n                window.location.href = 'https:\/\/www.crocs.com.vn\/pages\/play-to-win-mega-99?utm_source=banner&utm_medium=megasale&utm_campaign=gamification';\n            }\n        }\n    });\n    \n    \/\/ Thêm cursor pointer\n    banner.style.cursor = 'pointer';\n});\n<\/script>",
+            "width": "100%",
+            "alignment": "center"
+          }
+        }
+      },
+      "block_order": [
+        "template--15240727003291__37265057-707c-4835-9a7b-0d60c30dc12a-1666000108817534aa-0",
+        "liquid_hxECFM"
+      ],
+      "custom_css": [
+        "> div > div.custom__item.one-whole.align--center {display: none;}"
+      ],
+      "name": "Mini banner",
+      "settings": {
+        "full_width": true,
+        "space_around": false,
+        "title": ""
+      }
+    },
+    "main_about_us_4QzKTb": {
+      "type": "main-about-us",
+      "blocks": {
+        "image_tqqAD6": {
+          "type": "image",
+          "settings": {
+            "top_subheading": "",
+            "title": "",
+            "title_size": 80,
+            "subheading": "",
+            "link": "shopify:\/\/collections\/double-day-2510",
+            "link_text": "",
+            "link_2": "",
+            "link_text_2": "",
+            "color_accent": "rgba(0,0,0,0)",
+            "text_align": "vertical-center horizontal-center",
+            "image": "shopify:\/\/shop_images\/DD_COL_VN_2510.jpg",
+            "image_mobile": "shopify:\/\/shop_images\/DD_MB1_VN_2510.jpg",
+            "overlay_opacity": 0,
+            "focal_point": "center center"
+          }
+        },
+        "image_yLp7gN": {
+          "type": "image",
+          "settings": {
+            "top_subheading": "",
+            "title": "",
+            "title_size": 80,
+            "subheading": "",
+            "link": "shopify:\/\/collections\/mms",
+            "link_text": "",
+            "link_2": "",
+            "link_text_2": "",
+            "color_accent": "rgba(0,0,0,0)",
+            "text_align": "vertical-center horizontal-center",
+            "image": "shopify:\/\/shop_images\/2510_MM_PC_EN.webp",
+            "image_mobile": "shopify:\/\/shop_images\/2510_MM_MB_VN.webp",
+            "overlay_opacity": 0,
+            "focal_point": "center center"
+          }
+        }
+      },
+      "block_order": [
+        "image_tqqAD6",
+        "image_yLp7gN"
+      ],
+      "disabled": true,
+      "name": "Hero (optional slideshow)",
+      "settings": {
+        "content_width": false,
+        "spacing_top": false,
+        "section_height": "natural",
+        "mobile_height": "auto",
+        "style": "minimal",
+        "autoplay": true,
+        "autoplay_speed": 5,
+        "full_phone": false
+      }
+    },
+    "html_section_RRe66A": {
+      "type": "html-section",
+      "disabled": true,
+      "name": "Voucher List Double Day",
+      "settings": {
+        "html": "<meta charset=\"UTF-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n<title>Voucher Section<\/title>\n<link rel=\"stylesheet\" href=\"style.css\">\n<style>\n    .voucher-section {\n            padding: 50px 0;\n            \/* max-width: 1200px; *\/\n            margin: 0 auto;\n        }\n\n        .container {\n             max-width: 1200px;\n             margin: 0 auto;\n        }\n        .section-title {\n            font-size: 36px;\n            font-weight: 800;\n            line-height: 1;\n            text-align: center;\n            margin-bottom: 2rem;\n            \/* margin-top: 2rem; *\/\n            color: #000000;\n            text-transform: uppercase;\n            letter-spacing: -1px;\n            \/* -webkit-text-stroke: 6px #ffffff;\n            paint-order: stroke fill; *\/\n\n        }\n\n        .voucher-grid {\n            display: grid;\n            grid-template-columns: 1fr 1fr 1fr;\n            gap: 50px;\n        }\n\n        .voucher-card {\n            background: white;\n            border-radius: 15px;\n            overflow: hidden;\n            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);\n            transition: transform 0.3s ease, box-shadow 0.3s ease;\n            position: relative;\n            display: flex;\n            align-items: stretch;\n        }\n\n        .voucher-card::before {\n            content: '';\n            position: absolute;\n            top: 0;\n            left: 0;\n            bottom: 0;\n            width: 5px;\n            background: linear-gradient(180deg, #f093fb 0%, #f5576c 100%);\n        }\n\n        .voucher-card:hover {\n            transform: translateY(-5px);\n            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);\n        }\n\n        .voucher-header {\n            background: #FAAB33,90%;\n            \/* padding: 30px; *\/\n            display: flex;\n            flex-direction: column;\n            justify-content: center;\n            align-items: center;\n            position: relative;\n            aspect-ratio: 1\/1;\n            flex-shrink: 0;\n            min-height: 100%;\n        }\n\n        .voucher-image {\n            max-width: 120px;\n        }\n\n        \/* Label số lượng có hạn *\/\n        .limited-label {\n            position: absolute;\n            top: 10px;\n            left: 50%;\n            transform: translateX(-50%);\n            background: rgba(255, 255, 255, 0.9);\n            color: #e91e63;\n            padding: 5px 5px;\n            border-radius: 20px;\n            font-size: 6px;\n            font-weight: bold;\n            text-transform: uppercase;\n            letter-spacing: 0.5px;\n            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);\n            animation: pulse 2s infinite;\n            white-space: nowrap;\n            line-height: 1;\n        }\n\n        @keyframes pulse {\n            0% {\n                transform: translateX(-50%) scale(1);\n            }\n\n            50% {\n                transform: translateX(-50%) scale(1.05);\n            }\n\n            100% {\n                transform: translateX(-50%) scale(1);\n            }\n        }\n\n        .discount-amount {\n            display: block;\n            font-size: 24px;\n            font-weight: bold;\n            color: white;\n            line-height: 1.2;\n            text-align: center;\n        }\n\n        .voucher-body {\n            padding: 10px 10px;\n            flex: 1;\n            display: flex;\n            flex-direction: column;\n            justify-content: center;\n        }\n\n        .voucher-condition {\n            line-height: 1;\n            color: #3d3d3d;\n            font-size: 14px;\n            margin-bottom: 5px;\n            font-weight: 800;\n        }\n\n        .voucher-note {\n            line-height: 1;\n            color: #666;\n            font-size: 10px;\n            margin-bottom: 5px;\n        }\n\n        .voucher-code-wrapper {\n            display: flex;\n            align-items: center;\n            background: #f8f9fa;\n            border-radius: 10px;\n            padding: 5px;\n            border: 2px dashed #dee2e6;\n        }\n\n        .voucher-code {\n            flex: 1;\n            padding: 5px 10px;\n            font-size: 16px;\n            font-weight: bold;\n            color: #333;\n            letter-spacing: 1px;\n            background: transparent;\n        }\n\n        .copy-btn {\n            background: linear-gradient(135deg, #5aaa5f 0%, #e9c97a 100%);\n            color: white;\n            border: none;\n            padding: 5px 20px;\n            border-radius: 8px;\n            cursor: pointer;\n            font-size: 12px;\n            font-weight: 600;\n            transition: all 0.3s ease;\n            white-space: nowrap;\n        }\n\n        .notvalid-button {\n            background:#666;\n            color: white;\n            border: none;\n            padding: 5px 20px;\n            border-radius: 8px;\n            cursor: pointer;\n            font-size: 12px;\n            font-weight: 400;\n            transition: all 0.3s ease;\n            white-space: nowrap;\n        }\n\n        .copy-btn:hover {\n            transform: scale(1.05);\n            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);\n        }\n\n        .copy-btn:active {\n            transform: scale(0.95);\n        }\n\n        .copy-btn.copied {\n            background: linear-gradient(135deg, #5d671f 0%, #e9c97a 100%);\n        }\n\n        \/* Toast notification *\/\n        .toast {\n            position: fixed;\n            bottom: -100px;\n            left: 50%;\n            transform: translateX(-50%);\n            background: #333;\n            color: white;\n            padding: 15px 30px;\n            border-radius: 50px;\n            font-size: 14px;\n            transition: bottom 0.3s ease;\n            z-index: 1000;\n            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);\n        }\n\n        .toast.show {\n            bottom: 30px;\n        }\n        .logo-image\n        {\n            max-width: 200px;\n        }\n\n        \/* Responsive *\/\n        @media (max-width: 768px) {\n            .logo-image\n            {\n                max-width: 150px;\n                margin-bottom: 2rem;\n            }\n            .voucher-section {\n                padding: 30px 20px;\n            }\n\n            .section-title {\n                font-size: 24px;\n                margin-bottom: 30px;\n            }\n\n            .voucher-grid {\n                grid-template-columns: 1fr;\n                gap: 20px;\n            }\n\n            .voucher-card {\n                flex-direction: row;\n                min-width: unset;\n            }\n\n            .voucher-card::before {\n                width: 100%;\n                \/* height: 5px; *\/\n                left: 0;\n                right: 0;\n                bottom: unset;\n            }\n\n            .voucher-header {\n                aspect-ratio: 1\/1;\n                min-height: 100%;\n\n            }\n\n            .limited-label {\n                font-size: 6px;\n                padding: 3px 3px;\n                top: 8px;\n            }\n\n            .discount-amount {\n                font-size: 18px;\n            }\n\n            .voucher-body {\n                padding: 10px;\n            }\n\n            .voucher-condition {\n                font-size: 13px;\n                margin-bottom: 5px;\n            }\n\n            .voucher-code {\n                font-size: 14px;\n                padding: 6px 5px;\n                width: 65px;\n            }\n\n            .copy-btn {\n                max-width: 50%;\n                padding: 5px 15px;\n                font-size: 11px;\n            }\n            \n        }\n\n        @media (max-width: 480px) {\n            .voucher-grid {\n                gap: 15px;\n            }\n\n            .section-title {\n                font-size: 20px;\n            }\n\n            .voucher-code-wrapper {\n                flex-direction: row;\n                gap: 10px;\n            }\n\n            .copy-btn {\n                width: 50%;\n            }\n            .notvalid-button\n            {\n                width: 50%;\n            }\n        }\n<\/style>\n\n\n<section class=\"voucher-section\" id=\"voucher-topup-list\">\n            <div class=\"container\">\n                <h2 class=\"section-title\">SĂN VOUCHER MỖI NGÀY<\/h2>\n                <div class=\"voucher-grid\">\n                    <!-- Voucher 1 -->\n                    <div class=\"voucher-card\">\n                        <div class=\"voucher-header\">\n                            <span class=\"limited-label\">Số lượng có hạn<\/span>\n                            <img src=\"https:\/\/cdn.shopify.com\/s\/files\/1\/0585\/8181\/1355\/files\/Voucher80k.jpg?v=1759913870\" alt=\"Voucher 80K\" class=\"voucher-image\">\n                        <\/div>\n                        <div class=\"voucher-body\">\n                            <div class=\"voucher-condition\">Áp dụng cho đơn hàng 1,300,000đ<\/div>\n                            <div class=\"voucher-note\">Sao chép mã &amp; áp dụng tại trang thanh toán<\/div>\n                            <div class=\"voucher-code-wrapper\">\n                                <code class=\"voucher-code\">DD80<\/code>\n                                <button class=\"copy-btn\" onclick=\"copyVoucher('DD80', this)\">\n                                    <span class=\"copy-text\">Sao chép<\/span>\n                                <\/button>\n                                 <!-- <button class=\"notvalid-button\">\n                                    <span class=\"copy-text\">Hiệu lực vào 9.10<\/span>\n                                <\/button> -->\n                            <\/div>\n                        <\/div>\n                    <\/div>\n\n                    <!-- Voucher 2 -->\n                    <div class=\"voucher-card\">\n                        <div class=\"voucher-header\">\n                            <span class=\"limited-label\">Số lượng có hạn<\/span>\n                            <img src=\"https:\/\/cdn.shopify.com\/s\/files\/1\/0585\/8181\/1355\/files\/Voucher120k.jpg?v=1759913871\" alt=\"Voucher 120K\" class=\"voucher-image\">\n                        <\/div>\n                        <div class=\"voucher-body\">\n                            <div class=\"voucher-condition\">Áp dụng cho đơn hàng 1,800,000đ<\/div>\n                            <div class=\"voucher-note\">Sao chép mã &amp; áp dụng tại trang thanh toán<\/div>\n                            <div class=\"voucher-code-wrapper\">\n                                <code class=\"voucher-code\">DD120<\/code>\n                                <button class=\"copy-btn\" onclick=\"copyVoucher('DD120', this)\">\n                                    <span class=\"copy-text\">Sao chép<\/span>\n                                <\/button>\n                                <!-- <button class=\"notvalid-button\">\n                                    <span class=\"copy-text\">Đã hết<\/span>\n                                <\/button> -->\n                                <!-- <button class=\"notvalid-button\">\n                                    <span class=\"copy-text\">Hiệu lực vào 9.10<\/span>\n                                <\/button> -->\n                            <\/div>\n                        <\/div>\n                    <\/div>\n\n                    <!-- Voucher 3 -->\n                    <div class=\"voucher-card\">\n                        <div class=\"voucher-header\">\n                            <span class=\"limited-label\">Số lượng có hạn<\/span>\n                            <img src=\"https:\/\/cdn.shopify.com\/s\/files\/1\/0585\/8181\/1355\/files\/Voucher200k.jpg?v=1759913871\" alt=\"Voucher 200K\" class=\"voucher-image\">\n                        <\/div>\n                        <div class=\"voucher-body\">\n                            <div class=\"voucher-condition\">Áp dụng cho đơn hàng 2,200,000đ<\/div>\n                            <div class=\"voucher-note\">Sao chép mã &amp; áp dụng tại trang thanh toán<\/div>\n                            <div class=\"voucher-code-wrapper\">\n                                <code class=\"voucher-code\">DD200<\/code>\n                                <!-- <button class=\"copy-btn\" onclick=\"copyVoucher('DD200', this)\">\n                                    <span class=\"copy-text\">Sao chép<\/span>\n                                <\/button> -->\n                                <button class=\"notvalid-button\">\n                                    <span class=\"copy-text\">Đã hết<\/span>\n                                <\/button>\n                            <\/div>\n                        <\/div>\n                    <\/div>\n\n\n                <\/div>\n            <\/div>\n        <\/section>\n\n<!-- Toast notification -->\n<div id=\"toast\" class=\"toast\">Đã sao chép mã voucher!<\/div>\n\n<script src=\"script.js\"><\/script>\n<script>\n    function copyVoucher(code, button) {\n        \/\/ Copy to clipboard\n        navigator.clipboard.writeText(code).then(function () {\n            \/\/ Change button text\n            const copyText = button.querySelector('.copy-text');\n            const originalText = copyText.innerText;\n            copyText.innerText = 'Đã sao chép!';\n            button.classList.add('copied');\n\n            \/\/ Show toast notification\n            showToast();\n\n            \/\/ Reset button after 2 seconds\n            setTimeout(function () {\n                copyText.innerText = originalText;\n                button.classList.remove('copied');\n            }, 2000);\n        }).catch(function (err) {\n            \/\/ Fallback for older browsers\n            const textArea = document.createElement('textarea');\n            textArea.value = code;\n            textArea.style.position = 'fixed';\n            textArea.style.opacity = '0';\n            document.body.appendChild(textArea);\n            textArea.select();\n\n            try {\n                document.execCommand('copy');\n\n                \/\/ Change button text\n                const copyText = button.querySelector('.copy-text');\n                const originalText = copyText.innerText;\n                copyText.innerText = 'Đã sao chép!';\n                button.classList.add('copied');\n\n                \/\/ Show toast notification\n                showToast();\n\n                \/\/ Reset button after 2 seconds\n                setTimeout(function () {\n                    copyText.innerText = originalText;\n                    button.classList.remove('copied');\n                }, 2000);\n            } catch (err) {\n                console.error('Không thể sao chép mã: ', err);\n            }\n\n            document.body.removeChild(textArea);\n        });\n    }\n\n    function showToast() {\n        const toast = document.getElementById('toast');\n        toast.classList.add('show');\n\n        setTimeout(function () {\n            toast.classList.remove('show');\n        }, 3000);\n    }\n\n    \/\/ Optional: Add animation on page load\n    document.addEventListener('DOMContentLoaded', function () {\n        const cards = document.querySelectorAll('.voucher-card');\n        cards.forEach((card, index) => {\n            card.style.opacity = '0';\n            card.style.transform = 'translateY(30px)';\n\n            setTimeout(() => {\n                card.style.transition = 'opacity 0.5s ease, transform 0.5s ease';\n                card.style.opacity = '1';\n                card.style.transform = 'translateY(0)';\n            }, index * 100);\n        });\n    });\n\n    \/\/ Cấu hình thời gian hiển thị section\nconst voucherSchedule = {\n    startDate: new Date('2025-10-09T00:00:00'),  \/\/ 00:00 ngày 08\/10\/2025\n    endDate: new Date('2025-10-12T23:59:00')     \/\/ 00:00 ngày 10\/10\/2025\n};\n\n\/\/ Hàm kiểm tra và hiển thị\/ẩn section\nfunction checkVoucherSchedule() {\n    const voucherSection = document.getElementById('voucher-topup-list');\n    const now = new Date();\n    \n    \/\/ Kiểm tra xem thời gian hiện tại có trong khoảng cho phép không\n    if (now >= voucherSchedule.startDate && now < voucherSchedule.endDate) {\n        \/\/ Trong thời gian cho phép - hiển thị section\n        voucherSection.style.display = 'block';\n    } else {\n        \/\/ Ngoài thời gian cho phép - ẩn section\n        voucherSection.style.display = 'none';\n    }\n}\n\n\/\/ Chạy khi DOM loaded\ndocument.addEventListener('DOMContentLoaded', function() {\n    \/\/ Kiểm tra ngay khi trang load\n    checkVoucherSchedule();\n    \n    \/\/ Kiểm tra lại mỗi phút (phòng trường hợp người dùng giữ trang mở lâu)\n    setInterval(checkVoucherSchedule, 60000); \/\/ 60000ms = 1 phút\n    \n    \/\/ Code animation của bạn (giữ nguyên)\n    const voucherSection = document.getElementById('voucher-topup-list');\n    if (voucherSection.style.display !== 'none') {\n        const cards = document.querySelectorAll('.voucher-card');\n        cards.forEach((card, index) => {\n            card.style.opacity = '0';\n            card.style.transform = 'translateY(30px)';\n\n            setTimeout(() => {\n                card.style.transition = 'opacity 0.5s ease, transform 0.5s ease';\n                card.style.opacity = '1';\n                card.style.transform = 'translateY(0)';\n            }, index * 100);\n        });\n    }\n});\n\n<\/script>"
+      }
+    },
+    "flash_sale_crocs_v2_XzineT": {
+      "type": "flash-sale-crocs-v2",
+      "disabled": true,
+      "name": "Flash Sale Carousel Ver 2",
+      "settings": {
+        "enable_auto_display": true,
+        "display_start": "2025-10-08 19:00:00",
+        "display_end": "2025-10-08 22:00:00",
+        "banner_image": "shopify:\/\/shop_images\/Cate_Viet.jpg",
+        "logo_width": 120,
+        "banner_title": "",
+        "title_size": 70,
+        "title_color": "#ffe135",
+        "section_title": "giờ vàng giá sốc",
+        "section_title_size": 36,
+        "section_title_color": "#1c1d1d",
+        "section_title_stroke": false,
+        "section_title_stroke_color": "#000000",
+        "section_title_stroke_width": 4,
+        "section_background": "#bceac8",
+        "show_timer": true,
+        "show_days": true,
+        "timer_label": "KẾT THÚC SAU",
+        "end_time": "2025-10-08 22:00:00",
+        "timer_bg": "#000000",
+        "timer_text": "#ffffff",
+        "timer_label_color": "#ffffff",
+        "collection": "flash-sale",
+        "products_limit": 16,
+        "card_bg": "#ffffff",
+        "card_radius": 8,
+        "product_title_color": "#333333",
+        "sale_price_color": "#ff0000",
+        "sale_badge_bg": "#ff0000",
+        "sale_badge_text": "#ffffff",
+        "discount_bg": "#ff0000",
+        "discount_text": "#ffffff",
+        "show_stock_badge": true,
+        "stock_text": "Số lượng có hạn",
+        "stock_bg": "#d70000",
+        "stock_text_color": "#ffffff",
+        "show_view_all": true,
+        "view_all_text": "XEM TẤT CẢ",
+        "view_all_url": "shopify:\/\/collections\/flash-sale",
+        "button_bg": "#000000",
+        "button_text": "#ffffff",
+        "button_hover_bg": "#333333",
+        "show_decorations": false,
+        "padding_top": 50,
+        "padding_bottom": 50
+      }
+    },
+    "flash_sale_crocs_v2_kB4N63": {
+      "type": "flash-sale-crocs-v2",
+      "name": "B1G1",
+      "settings": {
+        "enable_auto_display": true,
+        "display_start": "2025-10-09 00:00:00",
+        "display_end": "2025-10-13 00:00:00",
+        "banner_image": "shopify:\/\/shop_images\/DD_CATE_VN_2510.jpg",
+        "logo_width": 120,
+        "banner_title": "",
+        "title_size": 70,
+        "title_color": "#000000",
+        "section_title": "MUA 1 TẶNG 1",
+        "section_title_size": 36,
+        "section_title_color": "#1c1d1d",
+        "section_title_stroke": false,
+        "section_title_stroke_color": "#000000",
+        "section_title_stroke_width": 2,
+        "section_background": "#bceac8",
+        "show_timer": true,
+        "show_days": true,
+        "timer_label": "KẾT THÚC SAU",
+        "end_time": "2025-10-12 23:59:59",
+        "timer_bg": "#000000",
+        "timer_text": "#ffffff",
+        "timer_label_color": "#d70000",
+        "collection": "double-day-2510",
+        "products_limit": 20,
+        "card_bg": "#ffffff",
+        "card_radius": 8,
+        "product_title_color": "#333333",
+        "sale_price_color": "#000000",
+        "sale_badge_bg": "#ff0000",
+        "sale_badge_text": "#ffffff",
+        "discount_bg": "#ff0000",
+        "discount_text": "#ffffff",
+        "show_stock_badge": true,
+        "stock_text": "Số lượng có hạn",
+        "stock_bg": "#3b8d3f",
+        "stock_text_color": "#ffffff",
+        "show_view_all": true,
+        "view_all_text": "XEM TẤT CẢ",
+        "view_all_url": "shopify:\/\/collections\/double-day-2510",
+        "button_bg": "#000000",
+        "button_text": "#ffffff",
+        "button_hover_bg": "#333333",
+        "show_decorations": true,
+        "padding_top": 20,
+        "padding_bottom": 20
+      }
+    },
+    "flash_sale_crocs_td8r3x": {
+      "type": "flash-sale-crocs",
+      "disabled": true,
+      "name": "Flash Sale Carousel",
+      "settings": {
+        "enable_auto_display": true,
+        "display_start": "2025-09-10 19:00:00",
+        "display_end": "2025-09-10 22:00:00",
+        "banner_image": "shopify:\/\/shop_images\/image_1_49096c47-14d7-40fa-9865-ab5f34ae9423.png",
+        "logo_width": 120,
+        "banner_title": "",
+        "title_size": 70,
+        "title_color": "#ffe135",
+        "image_radius": 0,
+        "section_title": "giờ vàng giá sốc",
+        "section_title_size": 36,
+        "section_title_color": "#d70000",
+        "section_title_stroke": true,
+        "section_title_stroke_color": "#ffffff",
+        "section_title_stroke_width": 5,
+        "section_background": "#79bc11",
+        "show_timer": true,
+        "timer_label": "KẾT THÚC SAU",
+        "end_time": "2025-09-10 22:00:00",
+        "timer_bg": "#f4081c",
+        "timer_text": "#ffffff",
+        "timer_label_color": "#ffffff",
+        "collection": "flash-sale",
+        "products_limit": 18,
+        "card_bg": "#ffffff",
+        "card_radius": 8,
+        "product_title_color": "#333333",
+        "sale_price_color": "#ff0000",
+        "sale_badge_bg": "#ff0000",
+        "sale_badge_text": "#ffffff",
+        "discount_bg": "#ff0000",
+        "discount_text": "#ffffff",
+        "show_stock_badge": true,
+        "stock_text": "Số lượng có hạn",
+        "stock_bg": "#d70000",
+        "stock_text_color": "#ffffff",
+        "show_view_all": true,
+        "view_all_text": "XEM TẤT CẢ",
+        "view_all_url": "shopify:\/\/collections\/flash-sale",
+        "button_bg": "#000000",
+        "button_text": "#ffffff",
+        "button_hover_bg": "#ffffff",
+        "show_decorations": false,
+        "padding_top": 0,
+        "padding_bottom": 0
+      }
+    },
+    "1634631351ca08715d": {
+      "type": "button-with-columns",
+      "blocks": {
+        "1634631351ca08715d-0": {
+          "type": "button_block",
+          "settings": {
+            "button_label": "Nữ",
+            "button_link": "shopify:\/\/collections\/nu"
+          }
+        },
+        "1634631351ca08715d-1": {
+          "type": "button_block",
+          "settings": {
+            "button_label": "Nam",
+            "button_link": "shopify:\/\/collections\/nam"
+          }
+        },
+        "1634631351ca08715d-2": {
+          "type": "button_block",
+          "settings": {
+            "button_label": "Trẻ em",
+            "button_link": "shopify:\/\/collections\/tre-em"
+          }
+        },
+        "1634631351ca08715d-3": {
+          "type": "button_block",
+          "settings": {
+            "button_label": "🔥SALE🔥",
+            "button_link": "shopify:\/\/collections\/tat-ca-san-pham-uu-dai"
+          }
+        }
+      },
+      "block_order": [
+        "1634631351ca08715d-0",
+        "1634631351ca08715d-1",
+        "1634631351ca08715d-2",
+        "1634631351ca08715d-3"
+      ],
+      "settings": {
+        "title": "",
+        "align_text": "center",
+        "btn_bg": "#ffffff",
+        "btn_text": "#000000",
+        "btn_border_color": "#000000",
+        "border_radius": true,
+        "divider": false,
+        "top": 39,
+        "bottom": 39,
+        "left": 5,
+        "right": 5
+      }
+    },
+    "ad041d66-7525-42c7-aeb3-48253fc9abe0": {
+      "type": "home-navigation",
+      "blocks": {
+        "e709efdb-74bb-499f-be65-4c1bddfaa3a4": {
+          "type": "item",
+          "disabled": true,
+          "settings": {
+            "image": "shopify:\/\/shop_images\/C_C_New_layout_460x460_icon_e1be5b78-3f67-40c7-b336-9624723de99d.webp",
+            "text": "Click&Collect",
+            "link": "https:\/\/www.crocs.com.vn\/pages\/crocs-click-and-collect?utm_source=banner&utm_medium=website&utm_campaign=click_and_collect&utm_content=mini_banner"
+          }
+        },
+        "8d267944-5bcb-49df-a50e-053c6a661c83": {
+          "type": "item",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/Home_Cate_Icon_New_5cf7158f-89f5-4ce9-bf3f-2290c4bfeed1.png",
+            "text": "Hàng Mới",
+            "link": "shopify:\/\/collections\/hang-moi"
+          }
+        },
+        "0a1b1e3f-27eb-4434-9ea8-5695df1036d9": {
+          "type": "item",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/Home_Cate_Icon_Best_Seller.png",
+            "text": "Bán Chạy",
+            "link": "shopify:\/\/collections\/giay-dep-crocs-chinh-hang-ban-chay-nhat"
+          }
+        },
+        "0838f6f2-c833-4e7c-a720-d9272addf175": {
+          "type": "item",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/Home_Cate_Icon_Height.png",
+            "text": "Giày Đế Cao",
+            "link": "shopify:\/\/collections\/giay-dep-crocs-de-cao"
+          }
+        },
+        "item_UQGBC8": {
+          "type": "item",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/Home_Cate_Icon_Trending.png",
+            "text": "Xu Hướng",
+            "link": "shopify:\/\/collections\/bo-suu-tap-crocs-noi-bat"
+          }
+        },
+        "5ba4bc20-80a9-4ae0-beb8-e4df78d97d5d": {
+          "type": "item",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/Home_Cate_Icon_copy_Collab_2.png",
+            "text": "Collab",
+            "link": "shopify:\/\/collections\/collab"
+          }
+        },
+        "item_pzjCRa": {
+          "type": "item",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/Home_Cate_Icon_Sport.png",
+            "text": "Thể Thao",
+            "link": "shopify:\/\/collections\/sport-style"
+          }
+        },
+        "item_6CGjrt": {
+          "type": "item",
+          "disabled": true,
+          "settings": {
+            "image": "shopify:\/\/shop_images\/Home_Cate_Icon_sandals_2.jpg",
+            "text": "Sandals",
+            "link": "shopify:\/\/collections\/sandals"
+          }
+        },
+        "17bb7d99-7c9a-45cd-8397-fc67f5d6776f": {
+          "type": "item",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/Home_Cate_Icon_Classic_795f973c-b142-4abf-ba3e-d853cbfdbb99.png",
+            "text": "Classics",
+            "link": "shopify:\/\/collections\/classics"
+          }
+        },
+        "item_mpNbhg": {
+          "type": "item",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/Home_Cate_Icon_copy_Online_2.png",
+            "text": "Online Only",
+            "link": "shopify:\/\/collections\/doc-quyen-online"
+          }
+        },
+        "67596a68-1263-4202-abb5-c5cbe8d61c6d": {
+          "type": "item",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/Home_Cate_Icon_copy_Best_Price_2.png",
+            "text": "Giá Tốt",
+            "link": "shopify:\/\/collections\/tat-ca-san-pham-uu-dai"
+          }
+        }
+      },
+      "block_order": [
+        "e709efdb-74bb-499f-be65-4c1bddfaa3a4",
+        "8d267944-5bcb-49df-a50e-053c6a661c83",
+        "0a1b1e3f-27eb-4434-9ea8-5695df1036d9",
+        "0838f6f2-c833-4e7c-a720-d9272addf175",
+        "item_UQGBC8",
+        "5ba4bc20-80a9-4ae0-beb8-e4df78d97d5d",
+        "item_pzjCRa",
+        "item_6CGjrt",
+        "17bb7d99-7c9a-45cd-8397-fc67f5d6776f",
+        "item_mpNbhg",
+        "67596a68-1263-4202-abb5-c5cbe8d61c6d"
+      ],
+      "custom_css": [
+        ".custom-slide-box {margin-top: 15px;}"
+      ],
+      "settings": {
+        "title": "",
+        "full_width": false,
+        "section_1": false,
+        "section_2": true,
+        "space_around": false,
+        "main_menu_link_list": "home-navigation"
+      }
+    },
+    "advanced_content_wdaMQm": {
+      "type": "advanced-content",
+      "blocks": {
+        "image_RPdEB8": {
+          "type": "image",
+          "settings": {
+            "enable_schedule": true,
+            "start_date": "2025-10-17 00:00",
+            "end_date": "2025-10-27 00:00",
+            "image": "shopify:\/\/shop_images\/2510_KUROMI_PC_vn.webp",
+            "image_mobile": "shopify:\/\/shop_images\/2510_KUROMI_MB_VN.webp",
+            "title": "",
+            "text": "",
+            "btn": "",
+            "link": "shopify:\/\/collections\/sanrio",
+            "width": "100%",
+            "alignment": "bottom-middle"
+          }
+        },
+        "liquid_BCiza8": {
+          "type": "liquid",
+          "disabled": true,
+          "settings": {
+            "code": "<script>\ndocument.addEventListener('DOMContentLoaded', function() {\n    const banner = document.getElementById('banner-responsive');\n    if (!banner) return;\n    \n    banner.addEventListener('click', function(e) {\n        const rect = this.getBoundingClientRect();\n        const isDesktop = window.innerWidth >= 768;\n        \n        if (isDesktop) {\n            \/\/ Chia ngang cho desktop\n            const x = e.clientX - rect.left;\n            const width = rect.width;\n            const third = width \/ 3;\n            \n            if (x < third) {\n                window.location.href = 'https:\/\/www.crocs.com.vn\/collections\/double-day-2509';\n            } else if (x < third * 2) {\n                window.location.href = 'https:\/\/www.crocs.com.vn\/account\/login';\n            } else {\n                window.location.href = 'https:\/\/www.crocs.com.vn\/pages\/play-to-win-mega-99?utm_source=banner&utm_medium=megasale&utm_campaign=gamification';\n            }\n        } else {\n            \/\/ Chia dọc cho mobile\n            const y = e.clientY - rect.top;\n            const height = rect.height;\n            const third = height \/ 3;\n            \n            if (y < third) {\n                window.location.href = 'https:\/\/www.crocs.com.vn\/collections\/double-day-2509';\n            } else if (y < third * 2) {\n                window.location.href = 'https:\/\/www.crocs.com.vn\/account\/login';\n            } else {\n                window.location.href = 'https:\/\/www.crocs.com.vn\/pages\/play-to-win-mega-99?utm_source=banner&utm_medium=megasale&utm_campaign=gamification';\n            }\n        }\n    });\n    \n    \/\/ Thêm cursor pointer\n    banner.style.cursor = 'pointer';\n});\n<\/script>",
+            "width": "100%",
+            "alignment": "center"
+          }
+        }
+      },
+      "block_order": [
+        "image_RPdEB8",
+        "liquid_BCiza8"
+      ],
+      "settings": {
+        "full_width": false,
+        "space_around": false,
+        "title": ""
+      }
+    },
+    "1640915663e68e34c0": {
+      "type": "new-arrivals",
+      "settings": {
+        "bg": "#ffffff",
+        "arrow-color": "#000000",
+        "title": "HÀNG MỚI",
+        "title_en": "NEW ARRIVALS",
+        "align_text": "center",
+        "home_featured_products": "hang-moi",
+        "per_row": 20,
+        "show_info": true,
+        "divider": false
+      }
+    },
+    "27162128-eade-492f-97a4-dba7a0cc25b1": {
+      "type": "advanced-content",
+      "blocks": {
+        "template--15240727003291__27162128-eade-492f-97a4-dba7a0cc25b1-1669967029283ad7a8-0": {
+          "type": "image",
+          "settings": {
+            "enable_schedule": false,
+            "start_date": "2025-01-01 00:00",
+            "end_date": "2025-01-01 00:00",
+            "image": "shopify:\/\/shop_images\/2510_MM_PC_VN.webp",
+            "image_mobile": "shopify:\/\/shop_images\/2510_MM_MB_VN.webp",
+            "title": "",
+            "text": "",
+            "btn": "",
+            "link": "shopify:\/\/collections\/mms",
+            "width": "100%",
+            "alignment": "center"
+          }
+        },
+        "template--15240727003291__27162128-eade-492f-97a4-dba7a0cc25b1-1669967029283ad7a8-1": {
+          "type": "liquid",
+          "disabled": true,
+          "settings": {
+            "code": "<h2>Custom content<\/h2><p>Use this advanced section to build your own layouts or to add custom HTML, Liquid, or scripts.<\/p>",
+            "width": "50%",
+            "alignment": "center"
+          }
+        }
+      },
+      "block_order": [
+        "template--15240727003291__27162128-eade-492f-97a4-dba7a0cc25b1-1669967029283ad7a8-0",
+        "template--15240727003291__27162128-eade-492f-97a4-dba7a0cc25b1-1669967029283ad7a8-1"
+      ],
+      "settings": {
+        "full_width": false,
+        "space_around": false,
+        "title": ""
+      }
+    },
+    "advanced_content_YWNWnB": {
+      "type": "advanced-content",
+      "blocks": {
+        "image_HydkfX": {
+          "type": "image",
+          "settings": {
+            "enable_schedule": false,
+            "start_date": "2025-01-01 00:00",
+            "end_date": "2025-01-01 00:00",
+            "image": "shopify:\/\/shop_images\/2507_STACKED_BAILU_PC_VN.webp",
+            "image_mobile": "shopify:\/\/shop_images\/2507_STACKED_BAILU_MB_VN.webp",
+            "title": "",
+            "text": "",
+            "btn": "",
+            "link": "shopify:\/\/collections\/giay-dep-crocs-de-cao",
+            "width": "100%",
+            "alignment": "center"
+          }
+        }
+      },
+      "block_order": [
+        "image_HydkfX"
+      ],
+      "name": "Custom content",
+      "settings": {
+        "full_width": false,
+        "space_around": false,
+        "title": ""
+      }
+    },
+    "c5d81773-169a-4c6c-a6cd-f4db399cbba2": {
+      "type": "home-navigation",
+      "blocks": {
+        "item_dhxYrW": {
+          "type": "item",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/category-carousel-apac-kuromi-v2.png",
+            "text": "Kuromi",
+            "link": "shopify:\/\/collections\/sanrio"
+          }
+        },
+        "item_bjGB69": {
+          "type": "item",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/m_m-icon.png",
+            "text": "M&M'S",
+            "link": "shopify:\/\/collections\/mms"
+          }
+        },
+        "de4ad06e-df1e-4e29-9b59-8c71fe21bd13": {
+          "type": "item",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/icon-category-carousel-lotsonoproduct.png",
+            "text": "Lotso",
+            "link": "shopify:\/\/collections\/lotso"
+          }
+        },
+        "bbc0b864-c4d5-4856-b18e-b974dceb68f2": {
+          "type": "item",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/category-carousel-nightmarebeforechristmas-v2.png",
+            "text": "Nightmare Before Christmas",
+            "link": "shopify:\/\/collections\/nightmare"
+          }
+        },
+        "item_8HmETb": {
+          "type": "item",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/animal_crossing_icon_bddd234a-07a8-4782-907a-7f5f4fb45b55.png",
+            "text": "Animal Crossing",
+            "link": "shopify:\/\/products\/giay-clog-tre-em-crocs-classic-animal-crossing-210113-90h"
+          }
+        },
+        "2eac821f-6fed-4c0f-b802-09029bfd5f44": {
+          "type": "item",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/ghostbusters-icon.png",
+            "text": "Ghostbusters",
+            "link": "shopify:\/\/products\/giay-clog-unisex-crocs-classic-ghostbusters-211414-90h"
+          }
+        },
+        "item_ddHNQ7": {
+          "type": "item",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/demon_icon_b2c4595a-0494-4a42-99a5-66e7c10e9725.jpg",
+            "text": "Demon Slayer",
+            "link": "shopify:\/\/collections\/demon-slayer"
+          }
+        },
+        "37e36bdc-b380-4ac5-834e-975943ee1390": {
+          "type": "item",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/barbie_icon_6dd03e45-95a2-4c42-8765-a62d13cf7465.png",
+            "text": "Barbie™",
+            "link": "shopify:\/\/collections\/bo-suu-tap-crocs-barbie"
+          }
+        },
+        "0b5b88eb-2986-4c07-a1b2-d089bd9f05e2": {
+          "type": "item",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/smurfs-cate.png",
+            "text": "Smurfs",
+            "link": "shopify:\/\/collections\/smurfs"
+          }
+        },
+        "item_TyGGek": {
+          "type": "item",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/pokemon_icon_mini.png",
+            "text": "Pokémon",
+            "link": "shopify:\/\/collections\/pokemon"
+          }
+        },
+        "cb24992b-ee14-49b7-a44f-b52c3a54e139": {
+          "type": "item",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/hello-kitty-icon-2506.png",
+            "text": "Hello Kitty & Friends",
+            "link": "shopify:\/\/collections\/hello-kitty"
+          }
+        },
+        "item_bgiXAQ": {
+          "type": "item",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/Peanuts-cate.png",
+            "text": "Peanuts",
+            "link": "shopify:\/\/collections\/bo-suu-tap-crocs-peanuts"
+          }
+        },
+        "566a0953-662a-4ecf-a263-77667050333c": {
+          "type": "item",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/minecraft_mini.png",
+            "text": "Minecraft",
+            "link": "shopify:\/\/collections\/bst-minecraft"
+          }
+        },
+        "319a7e9b-4e35-4b9f-94e8-9bff5f60b61e": {
+          "type": "item",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/disney.png",
+            "text": "Disney",
+            "link": "shopify:\/\/collections\/bst-crocs-disney"
+          }
+        },
+        "7bf30517-eca9-40f4-bf12-a520ff687528": {
+          "type": "item",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/Marvel.jpg",
+            "text": "Marvel",
+            "link": "shopify:\/\/collections\/bst-crocs-marvel"
+          }
+        },
+        "7efeb501-bbad-491d-80a0-cfab7a129e1e": {
+          "type": "item",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/Crocs_Collab_1.png",
+            "text": "Xem thêm!",
+            "link": "shopify:\/\/collections\/bo-suu-tap-crocs-noi-bat"
+          }
+        }
+      },
+      "block_order": [
+        "item_dhxYrW",
+        "item_bjGB69",
+        "de4ad06e-df1e-4e29-9b59-8c71fe21bd13",
+        "bbc0b864-c4d5-4856-b18e-b974dceb68f2",
+        "item_8HmETb",
+        "2eac821f-6fed-4c0f-b802-09029bfd5f44",
+        "item_ddHNQ7",
+        "37e36bdc-b380-4ac5-834e-975943ee1390",
+        "0b5b88eb-2986-4c07-a1b2-d089bd9f05e2",
+        "item_TyGGek",
+        "cb24992b-ee14-49b7-a44f-b52c3a54e139",
+        "item_bgiXAQ",
+        "566a0953-662a-4ecf-a263-77667050333c",
+        "319a7e9b-4e35-4b9f-94e8-9bff5f60b61e",
+        "7bf30517-eca9-40f4-bf12-a520ff687528",
+        "7efeb501-bbad-491d-80a0-cfab7a129e1e"
+      ],
+      "settings": {
+        "title": "Crocs Collab",
+        "full_width": false,
+        "section_1": false,
+        "section_2": true,
+        "space_around": true,
+        "main_menu_link_list": "main-menu"
+      }
+    },
+    "advanced_content_xkXbzX": {
+      "type": "advanced-content",
+      "blocks": {
+        "image_VTPFEb": {
+          "type": "image",
+          "settings": {
+            "enable_schedule": false,
+            "start_date": "2025-10-03 00:00",
+            "end_date": "2025-10-08 23:59",
+            "image": "shopify:\/\/shop_images\/2509_LOTSO_PC_VN.webp",
+            "image_mobile": "shopify:\/\/shop_images\/2509_LOTSO_MB_VN.webp",
+            "title": "",
+            "text": "",
+            "btn": "",
+            "link": "shopify:\/\/collections\/lotso",
+            "width": "100%",
+            "alignment": "center"
+          }
+        },
+        "liquid_kfXEXw": {
+          "type": "liquid",
+          "disabled": true,
+          "settings": {
+            "code": "<h2>Custom content<\/h2><p>Use this advanced section to build your own layouts or to add custom HTML, Liquid, or scripts.<\/p>",
+            "width": "50%",
+            "alignment": "center"
+          }
+        }
+      },
+      "block_order": [
+        "image_VTPFEb",
+        "liquid_kfXEXw"
+      ],
+      "name": "Custom content",
+      "settings": {
+        "full_width": false,
+        "space_around": false,
+        "title": ""
+      }
+    },
+    "16448972350777fbdc": {
+      "type": "advanced-content",
+      "blocks": {
+        "image_C7Mr7H": {
+          "type": "image",
+          "settings": {
+            "enable_schedule": false,
+            "start_date": "2025-01-01 00:00",
+            "end_date": "2025-01-01 00:00",
+            "image": "shopify:\/\/shop_images\/2508_GHOSTBUSTERS_PC_VN.webp",
+            "image_mobile": "shopify:\/\/shop_images\/2508_GHOSTBUSTERS_MB_VN.webp",
+            "title": "",
+            "text": "",
+            "btn": "",
+            "link": "shopify:\/\/products\/giay-clog-unisex-crocs-classic-ghostbusters-211414-90h",
+            "width": "100%",
+            "alignment": "center"
+          }
+        },
+        "1644897235e3784778-1": {
+          "type": "liquid",
+          "disabled": true,
+          "settings": {
+            "code": "{% if shop.locale == \"vi\" %}\n<div style=\"margin-bottom: 20px;\" class=\"covet-pics-standard-gallery-section\">\n\n    <h2 style=\"color: #000000; font-size: 22px; text-align: left; margin: 0;\" class=\"covet-pics-standard-gallery-section-title\">\n      #ComeAsYouAre\n    <\/h2>\n    \n      <p style=\"color: #000000; font-size: 14px; text-align: left; margin: 0;\" class=\"covet-pics-standard-gallery-section-subtitle\">\n       Tag @crocsvietnam to be featured\n      <\/p>\n    \n  <\/div>\n<a style=\"float:right;margin-top: -25px;font-weight:bold\" href=\"\/pages\/gallery\">GALLERY<\/a>\n\n<covet-pics-widget gallery-embed-id=\"215888\"><\/covet-pics-widget><script src=\"https:\/\/shopify.covet.pics\/covet-pics-widget-inject.js\"><\/script>\n{% else %}\n<div style=\"margin-bottom: 20px;\" class=\"covet-pics-standard-gallery-section\">\n    <h2 style=\"color: #000000; font-size: 22px; text-align: left; margin: 0;\" class=\"covet-pics-standard-gallery-section-title\">\n      #ComeAsYouAre\n    <\/h2>\n    \n      <p style=\"color: #000000; font-size: 14px; text-align: left; margin: 0;\" class=\"covet-pics-standard-gallery-section-subtitle\">\n        Tag @crocsvietnam to be featured\n      <\/p>\n    \n  <\/div>\n<a style=\"float:right;margin-top: -25px;font-weight:bold\" href=\"\/pages\/gallery\">GALLERY<\/a>\n<covet-pics-widget gallery-embed-id=\"215979\"><\/covet-pics-widget><script src=\"https:\/\/shopify.covet.pics\/covet-pics-widget-inject.js\"><\/script>\n{% endif %}",
+            "width": "100%",
+            "alignment": "center"
+          }
+        }
+      },
+      "block_order": [
+        "image_C7Mr7H",
+        "1644897235e3784778-1"
+      ],
+      "settings": {
+        "full_width": false,
+        "space_around": false,
+        "title": ""
+      }
+    },
+    "5821daee-8e2c-4d40-9575-66cc6a0ec4b0": {
+      "type": "advanced-content",
+      "blocks": {
+        "template--15240727003291__5821daee-8e2c-4d40-9575-66cc6a0ec4b0-1682566570e53c8994-0": {
+          "type": "image",
+          "settings": {
+            "enable_schedule": false,
+            "start_date": "2025-01-01 00:00",
+            "end_date": "2025-01-01 00:00",
+            "image": "shopify:\/\/shop_images\/2509_NIGHTMARE_PC_VN_2.webp",
+            "image_mobile": "shopify:\/\/shop_images\/2509_NIGHTMARE_MB_VN_2.webp",
+            "title": "",
+            "text": "",
+            "btn": "",
+            "link": "shopify:\/\/collections\/nightmare",
+            "width": "100%",
+            "alignment": "center"
+          }
+        },
+        "template--15240727003291__5821daee-8e2c-4d40-9575-66cc6a0ec4b0-1682566570e53c8994-1": {
+          "type": "liquid",
+          "disabled": true,
+          "settings": {
+            "code": "<h2>Custom content<\/h2><p>Use this advanced section to build your own layouts or to add custom HTML, Liquid, or scripts.<\/p>",
+            "width": "50%",
+            "alignment": "center"
+          }
+        }
+      },
+      "block_order": [
+        "template--15240727003291__5821daee-8e2c-4d40-9575-66cc6a0ec4b0-1682566570e53c8994-0",
+        "template--15240727003291__5821daee-8e2c-4d40-9575-66cc6a0ec4b0-1682566570e53c8994-1"
+      ],
+      "disabled": true,
+      "settings": {
+        "full_width": false,
+        "space_around": false,
+        "title": ""
+      }
+    },
+    "68b01b33-bf06-47c8-92bf-ae8de0386907": {
+      "type": "home-navigation",
+      "blocks": {
+        "9ad2e903-2e28-4c9f-9f74-27f112edb11d": {
+          "type": "item",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/category-carousel-25updatedjibbitzhalloween.png",
+            "text": "Jibbitz™",
+            "link": "shopify:\/\/collections\/phu-kien-jibbitz"
+          }
+        },
+        "13ffbe8e-5c9d-4b10-97c6-2902fdbd6cdd": {
+          "type": "item",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/2510-classic-mini.png",
+            "text": "Clogs",
+            "link": "shopify:\/\/collections\/giay-clogs"
+          }
+        },
+        "7fadd8d9-2d43-44e2-9ceb-b3754a59925c": {
+          "type": "item",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/2510-soho-mini.png",
+            "text": "Sandals",
+            "link": "shopify:\/\/collections\/sandals"
+          }
+        },
+        "f91ab511-8622-4cf2-a5ab-2a028fb26368": {
+          "type": "item",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/2506-echo-mini.png",
+            "text": "Sneakers",
+            "link": "shopify:\/\/collections\/giay-thoi-trang"
+          }
+        },
+        "fab06035-6b7b-4808-86bb-baf95eb6dec1": {
+          "type": "item",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/2508-mini-miami.png",
+            "text": "Flips",
+            "link": "shopify:\/\/collections\/dep-xo-ngon"
+          }
+        },
+        "53215d86-ae19-43f5-b7c4-27ee1a6de87f": {
+          "type": "item",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/2508-mini-slide.png",
+            "text": "Slides",
+            "link": "shopify:\/\/collections\/dep-quai-ngang"
+          }
+        },
+        "item_XyEW6f": {
+          "type": "item",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/mary_jane_-mini_banner.png",
+            "text": "Mary Jane",
+            "link": "shopify:\/\/collections\/mary-jane"
+          }
+        },
+        "50206396-4380-4799-9d98-645e0b3c7081": {
+          "type": "item",
+          "disabled": true,
+          "settings": {
+            "image": "shopify:\/\/shop_images\/loafer_minicate.png",
+            "text": "Loafer",
+            "link": "https:\/\/www.crocs.com.vn\/collections\/crocs-stomp?q=loafer"
+          }
+        },
+        "item_nRjhQ9": {
+          "type": "item",
+          "disabled": true,
+          "settings": {
+            "text": "Classics",
+            "link": ""
+          }
+        },
+        "item_K7jGeg": {
+          "type": "item",
+          "disabled": true,
+          "settings": {
+            "text": "Classics",
+            "link": ""
+          }
+        },
+        "item_YYCG4N": {
+          "type": "item",
+          "disabled": true,
+          "settings": {
+            "text": "Classics",
+            "link": ""
+          }
+        },
+        "7b2476ee-5038-415e-8c11-e5e7b7cf1643": {
+          "type": "item",
+          "disabled": true,
+          "settings": {
+            "text": "Classics",
+            "link": ""
+          }
+        },
+        "315bc910-6a9a-457e-afc3-86d1fb3a2b32": {
+          "type": "item",
+          "disabled": true,
+          "settings": {
+            "text": "Classics",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "9ad2e903-2e28-4c9f-9f74-27f112edb11d",
+        "13ffbe8e-5c9d-4b10-97c6-2902fdbd6cdd",
+        "7fadd8d9-2d43-44e2-9ceb-b3754a59925c",
+        "f91ab511-8622-4cf2-a5ab-2a028fb26368",
+        "fab06035-6b7b-4808-86bb-baf95eb6dec1",
+        "53215d86-ae19-43f5-b7c4-27ee1a6de87f",
+        "item_XyEW6f",
+        "50206396-4380-4799-9d98-645e0b3c7081",
+        "item_nRjhQ9",
+        "item_K7jGeg",
+        "item_YYCG4N",
+        "7b2476ee-5038-415e-8c11-e5e7b7cf1643",
+        "315bc910-6a9a-457e-afc3-86d1fb3a2b32"
+      ],
+      "settings": {
+        "title": "Phong cách",
+        "full_width": false,
+        "section_1": false,
+        "section_2": true,
+        "space_around": true,
+        "main_menu_link_list": ""
+      }
+    },
+    "163963887178291271": {
+      "type": "advanced-content",
+      "blocks": {
+        "163963887178e4c5ac-0": {
+          "type": "image",
+          "settings": {
+            "enable_schedule": false,
+            "start_date": "2025-01-01 00:00",
+            "end_date": "2025-01-01 00:00",
+            "image": "shopify:\/\/shop_images\/2510_CLASSIC_PC_VN.webp",
+            "image_mobile": "shopify:\/\/shop_images\/2510_CLASSIC_MB_VN.webp",
+            "title": "",
+            "text": "",
+            "btn": "",
+            "link": "shopify:\/\/collections\/classics",
+            "width": "100%",
+            "alignment": "center"
+          }
+        }
+      },
+      "block_order": [
+        "163963887178e4c5ac-0"
+      ],
+      "settings": {
+        "full_width": false,
+        "space_around": false,
+        "title": ""
+      }
+    },
+    "advanced_content_gpUxXd": {
+      "type": "advanced-content",
+      "blocks": {
+        "image_eNEmCL": {
+          "type": "image",
+          "settings": {
+            "enable_schedule": false,
+            "start_date": "2025-01-01 00:00",
+            "end_date": "2025-01-01 00:00",
+            "image": "shopify:\/\/shop_images\/ECHO_PC_VN_59b73fad-6446-42e8-af7f-88c770af667b.webp",
+            "image_mobile": "shopify:\/\/shop_images\/ECHO_MB_VN_8b7d8914-6111-4208-b424-4c8bca6c719a.webp",
+            "title": "",
+            "text": "",
+            "btn": "",
+            "link": "shopify:\/\/collections\/echo",
+            "width": "100%",
+            "alignment": "center"
+          }
+        }
+      },
+      "block_order": [
+        "image_eNEmCL"
+      ],
+      "name": "Custom content",
+      "settings": {
+        "full_width": false,
+        "space_around": false,
+        "title": ""
+      }
+    },
+    "advanced_content_PLeNgW": {
+      "type": "advanced-content",
+      "blocks": {
+        "image_YHhxfV": {
+          "type": "image",
+          "settings": {
+            "enable_schedule": false,
+            "start_date": "2025-01-01 00:00",
+            "end_date": "2025-01-01 00:00",
+            "image": "shopify:\/\/shop_images\/2507_CRAFTED_PC_VN.webp",
+            "image_mobile": "shopify:\/\/shop_images\/2507_CRAFTED_MB_VN.webp",
+            "title": "",
+            "text": "",
+            "btn": "",
+            "link": "shopify:\/\/collections\/classics",
+            "width": "100%",
+            "alignment": "center"
+          }
+        }
+      },
+      "block_order": [
+        "image_YHhxfV"
+      ],
+      "disabled": true,
+      "name": "Custom content",
+      "settings": {
+        "full_width": false,
+        "space_around": false,
+        "title": ""
+      }
+    },
+    "16381761924e3aa173": {
+      "type": "holiday-carousel-product",
+      "settings": {
+        "bg": "#ffffff",
+        "title": "Thỏa sức sáng tạo với Jibbitz 💡",
+        "title_richtext": "<h2>🏃 Bước đi đầy niềm vui<\/h2>",
+        "title_richtext_en": "<h2>✨ Make every step a fun adventure <\/h2>",
+        "text_color": "#000000",
+        "align_text_carousel": "left",
+        "timer_size": "14px,16px",
+        "timer_color": "#000000",
+        "timer_number_color": "#ffffff",
+        "timer_bg_color": "#c60a0a",
+        "date_picker_start": "",
+        "hour_picker_start": "",
+        "date_picker_end": "",
+        "hour_picker_end": "",
+        "home_featured_products": "phu-kien-jibbitz",
+        "per_row": 20,
+        "show_countdown": false,
+        "mobile_scrollable": true,
+        "divider": false
+      }
+    },
+    "16381800946f460129": {
+      "type": "advanced-content",
+      "blocks": {
+        "54008dc4-60cb-4024-b254-a582687e150b": {
+          "type": "image",
+          "settings": {
+            "enable_schedule": false,
+            "start_date": "2025-01-01 00:00",
+            "end_date": "2025-01-01 00:00",
+            "image": "shopify:\/\/shop_images\/2509_WELCOME100_PC_VN.webp",
+            "image_mobile": "shopify:\/\/shop_images\/2509_WELCOME100_PC_VN.webp",
+            "title": "Tham gia Crocs Club",
+            "text": "<p>Bạn yêu thích Crocs? Hãy trở thành thành viên để nhận được đặc quyền, và ưu đãi giảm ngay 100k.<\/p><p><\/p>",
+            "btn": "Tham gia CLB Crocs →",
+            "link": "https:\/\/www.crocs.com.vn\/account\/register?utm_source=bottom_banner&utm_medium=website&utm_campaign=crocs_club_100k",
+            "width": "50%",
+            "alignment": "center"
+          }
+        },
+        "d0cedb24-53e4-4053-99b7-fd7d231fb142": {
+          "type": "image",
+          "settings": {
+            "enable_schedule": false,
+            "start_date": "2025-01-01 00:00",
+            "end_date": "2025-01-01 00:00",
+            "image": "shopify:\/\/shop_images\/CC_novoucher_vn.png",
+            "image_mobile": "shopify:\/\/shop_images\/CC_novoucher_vn.png",
+            "title": "Giải pháp mua sắm hiện đại",
+            "text": "<p>Bạn ngại chờ đợi? Click&Collect sẽ giúp bạn đặt nhanh, giữ đúng size và có thể nhận tại cửa hàng ngay trong ngày. <\/p>",
+            "btn": "Khám phá Click&Collect →",
+            "link": "https:\/\/www.crocs.com.vn\/pages\/crocs-click-and-collect?utm_source=bottom_banner&utm_medium=website&utm_campaign=click_and_collect",
+            "width": "50%",
+            "alignment": "center"
+          }
+        }
+      },
+      "block_order": [
+        "54008dc4-60cb-4024-b254-a582687e150b",
+        "d0cedb24-53e4-4053-99b7-fd7d231fb142"
+      ],
+      "settings": {
+        "full_width": false,
+        "space_around": true,
+        "title": ""
+      }
+    }
+  },
+  "order": [
+    "16479194880f945d7d",
+    "37265057-707c-4835-9a7b-0d60c30dc12a",
+    "main_about_us_4QzKTb",
+    "html_section_RRe66A",
+    "flash_sale_crocs_v2_XzineT",
+    "flash_sale_crocs_v2_kB4N63",
+    "flash_sale_crocs_td8r3x",
+    "1634631351ca08715d",
+    "ad041d66-7525-42c7-aeb3-48253fc9abe0",
+    "advanced_content_wdaMQm",
+    "1640915663e68e34c0",
+    "27162128-eade-492f-97a4-dba7a0cc25b1",
+    "advanced_content_YWNWnB",
+    "c5d81773-169a-4c6c-a6cd-f4db399cbba2",
+    "advanced_content_xkXbzX",
+    "16448972350777fbdc",
+    "5821daee-8e2c-4d40-9575-66cc6a0ec4b0",
+    "68b01b33-bf06-47c8-92bf-ae8de0386907",
+    "163963887178291271",
+    "advanced_content_gpUxXd",
+    "advanced_content_PLeNgW",
+    "16381761924e3aa173",
+    "16381800946f460129"
+  ]
+}

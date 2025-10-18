@@ -1,0 +1,59 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-page-email-us",
+      "settings": {
+        "main_menu_link_list": "customer-service",
+        "title": "Contact us",
+        "text": "<p>For immediate assistance please visit our <a href=\"\/pages\/faqs\" title=\"Faqs\">Frequently Asked Questions<\/a>page, or get personal help from a customer service representative. Send an email using the form below or chat with us if we're online. For best service, please provide as many details about your question as possible.<br\/><\/p>",
+        "show_phone": true,
+        "narrow_column": true
+      }
+    },
+    "rich-text": {
+      "type": "rich-text",
+      "disabled": true,
+      "blocks": {
+        "heading": {
+          "type": "heading",
+          "settings": {
+            "title": "Get in touch",
+            "h1": false,
+            "text_color": "#000000"
+          }
+        },
+        "text": {
+          "type": "text",
+          "settings": {
+            "enlarge_text": true,
+            "text": "<p>Use this text to share information about your brand with your customers. Describe a product, share announcements, or welcome customers to your store.<\/p>"
+          }
+        }
+      },
+      "block_order": [
+        "heading",
+        "text"
+      ],
+      "settings": {
+        "align_text": "center",
+        "narrow_column": true,
+        "divider": false
+      }
+    },
+    "form": {
+      "type": "contact-form",
+      "disabled": true,
+      "settings": {
+        "title": "Email us",
+        "text": "",
+        "show_phone": false,
+        "narrow_column": true
+      }
+    }
+  },
+  "order": [
+    "main",
+    "rich-text",
+    "form"
+  ]
+}

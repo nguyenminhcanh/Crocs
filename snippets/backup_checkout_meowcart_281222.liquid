@@ -1,0 +1,64 @@
+{% if first_time_accessed %}
+<script>
+  dataLayer.push({ ecommerce: null });  // Clear the previous ecommerce object.
+  window.dataLayer.push({
+    'event': 'purchase', 
+      ecommerce: {
+      'transaction_id': '{{ order.name || order.order_number }}',
+      'value': {{ total_price | money_without_currency }}, // Includes tax & shipping
+      'tax': {{ tax_price | money_without_currency }},
+      'shipping': {{ shipping_price | money_without_currency }},
+      'currency': '{{ shop.currency }}',
+      'payment_type': '{{ order.transactions[0].gateway }}', //optional parameter
+      'items': [
+
+      {% for line_item in line_items %}
+        {
+        'item_id': '{{ line_item.sku || line_item.product_id }}', //if no SKU exists, use product Id
+        'item_name': '{{ line_item.product.title }}',
+        'discount': {{ line_item.line_level_total_discount | money_without_currency }},
+        'item_variant': '{{ line_item.variant.title }}',
+        'price': {{ line_item.final_price | money_without_currency }} * 1000,    
+        'quantity': {{ line_item.quantity }}
+        },
+      {% endfor %}
+      ]}
+  });
+</script>
+{% endif %}
+
+{% capture list_items %}
+[{% for item in line_items %}{
+  "item_id": "{{ item.sku || item.product_id }}",
+  "item_name": "{{ item.product.title }}",
+  "discount": {{ item.line_level_total_discount | money_without_currency | replace: '.', '' }},
+  "item_variant": "{{ item.variant.title }}",
+  "price": {{ item.final_price | money_without_currency | replace: '.', ''  }},
+  "quantity": {{ item.quantity }}
+}{% unless forloop.last %},{% endunless %}{% endfor %}]
+{% endcapture %}
+
+<!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-C6ZHGPDZFR"></script>
+  <script>
+    window.dataLayer = window.dataLayer2 || [];
+    function gtag2(){dataLayer.push(arguments);}
+    gtag2('js', new Date());
+  
+    gtag2('config', 'G-C6ZHGPDZFR');
+  </script>
+
+{% if first_time_accessed %}
+<script>
+gtag2('event', 'purchase', {
+    transaction_id: '{{ order.name }}',
+    affiliation: '{{ shop.name }}',
+    value: {{ order.total_price | money_without_currency | replace: '.', '' }},
+    tax: {{ order.tax_price | money_without_currency | replace: '.', '' }},
+    shipping: {{ order.shipping_price | money_without_currency | replace: '.', '' }},
+    currency: 'VND',
+    coupon: '{{ order.discounts }}',
+    items: {{ list_items }},
+});
+</script>
+{% endif %}

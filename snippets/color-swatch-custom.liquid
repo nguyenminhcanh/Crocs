@@ -1,0 +1,44 @@
+{% assign colors_group = product.metafields.my_fields.product_colors_group %}
+{% assign current_product = product.title %}
+{% assign colors_count = 0 %}
+{% assign colors_count_custom = 0 %}
+{%- for my_product in collection.products -%}
+{% assign colors_count_custom = colors_count_custom | plus:1 %}
+{% endfor %}
+<ul class="cx-productcard-swatches {% if colors_count_custom == 0 %} not-swatch {% endif %}">
+  {%- for my_product in collection.products -%}
+  {% if my_product.available %}
+  {% if my_product.title == current_product  %}
+  {% assign colors_count = colors_count | plus:1 %}
+  {% if colors_count < 7 %}
+  <li class="cx-productcard-swatch">
+    <a
+       href="{{my_product.url}}"
+       class="cx-swatch cx-swatchColor"
+       data-imgurl="{{my_product.featured_image | img_url:'800x'}}"
+       >
+      {% assign images = my_product.media | where: "media_type", "image" %}
+      {% for image in images %}
+      {% if image.alt contains 'icon' %}
+      <div class="cx-swatch-color cx-swatch-color-double"  style="background-image: url('{{image | img_url:'100x'}}');    background-size: cover;">
+      </div>
+      {% else %}
+      {% if forloop.last == true %}
+      <div class="cx-swatch-color cx-swatch-color-double"  style="background-image: url('{{image | img_url:'100x'}}');    background-size: cover;">
+      </div>
+      {% endif %}
+      {% endif %}
+      {% endfor %}
+    </a>
+  </li>
+  {% endif %}
+  {% endif %}
+  {% endif %}
+  {%- endfor -%}
+  {% if colors_count >= 7 %}
+  <a href="{{current_product.url}}" class="cx-swatch cx-swatch-more" title="Click to see product details">
+    <span class="cx-swatch-color cx-swatch-count hidden-xs">+{{colors_count}}</span>
+  </a>
+  {% endif %}
+
+</ul>

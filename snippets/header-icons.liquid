@@ -1,0 +1,109 @@
+<div class="site-nav">
+  <div class="site-nav__icons">
+    {%- liquid
+  assign show_selectors = false
+  assign currency_selector = false
+  assign locale_selector = false
+
+  if section.settings.show_currency_selector and shop.enabled_currencies.size > 1
+    assign currency_selector = true
+  endif
+
+  if section.settings.show_locale_selector and shop.enabled_locales.size > 1
+    assign locale_selector = true
+  endif
+
+  if currency_selector or locale_selector
+    assign show_selectors = true
+  endif
+-%}
+    {%- if show_selectors -%}
+    <div class="site-nav__link site-nav__link--lang">
+      <span class="ly-custom-0"></span>
+    </div>
+    {%- endif -%}
+    
+    {%- if settings.search_enable -%}
+    <a href="{{ routes.search_url }}" class="site-nav__link site-nav__link--icon js-search-header{% if section.settings.main_menu_alignment == 'center' or section.settings.main_menu_alignment == 'center-split' %} medium-up--hide{% endif %}">
+      <svg xmlns="http://www.w3.org/2000/svg" width="20.626" height="20.626" viewBox="0 0 20.626 20.626">
+        <g id="loupe" transform="translate(0.25 0.25)">
+          <g id="Group_2" data-name="Group 2" transform="translate(0 0)">
+            <path id="Path_3" data-name="Path 3" d="M19.88,18.7l-5.723-5.723a7.982,7.982,0,1,0-1.186,1.186l5.723,5.723A.838.838,0,1,0,19.88,18.7ZM7.967,14.259a6.289,6.289,0,1,1,6.289-6.289A6.3,6.3,0,0,1,7.967,14.259Z" transform="translate(0 -0.003)" stroke="#000" stroke-width="0.5"/>
+          </g>
+        </g>
+      </svg>
+
+      <span class="icon__fallback-text">{{ 'general.search.title' | t }}</span>
+    </a>
+    {%- endif -%}
+
+    {%- if shop.customer_accounts_enabled -%}
+    <a class="site-nav__link site-nav__link--icon medium-up--hide" href="{{ routes.account_url }}">
+      <svg id="user" class="icon" xmlns="http://www.w3.org/2000/svg" width="21" height="21" viewBox="0 0 21 21">
+        <g id="Group_9" data-name="Group 9">
+          <path id="Path_7" data-name="Path 7" d="M17.925,13.575a10.46,10.46,0,0,0-3.99-2.5,6.07,6.07,0,1,0-6.869,0A10.517,10.517,0,0,0,0,21H1.641a8.859,8.859,0,1,1,17.719,0H21A10.432,10.432,0,0,0,17.925,13.575ZM10.5,10.5a4.43,4.43,0,1,1,4.43-4.43A4.435,4.435,0,0,1,10.5,10.5Z" transform="translate(0)" fill="#fff"/>
+        </g>
+      </svg>
+
+      <span class="icon__fallback-text">
+        {%- if customer -%}
+        {{ 'layout.customer.account' | t }}
+        {%- else -%}
+        {{ 'layout.customer.log_in' | t }}
+        {%- endif -%}
+      </span>
+    </a>
+    {%- endif -%}
+
+    {%- if shop.customer_accounts_enabled -%}
+    <a href="/pages/wish-list" class="site-nav__link swym-wishlist site-nav__link--icon js-search-love {% if section.settings.main_menu_alignment == 'center' or section.settings.main_menu_alignment == 'center-split' %} medium-up--hide{% endif %}" style="display:none">
+      <svg xmlns="http://www.w3.org/2000/svg" width="22.125" height="19.542" viewBox="0 0 22.125 19.542">
+        <path id="Path_17" data-name="Path 17" d="M15.881,31a5.72,5.72,0,0,0-5.068,3.422A5.72,5.72,0,0,0,5.744,31,5.9,5.9,0,0,0,0,37.188c0,4.5,4.29,7.319,10.4,12.661a.634.634,0,0,0,.834,0c6.1-5.337,10.4-8.165,10.4-12.661A5.9,5.9,0,0,0,15.881,31ZM10.813,48.533c-5.623-4.884-9.546-7.6-9.546-11.344a4.611,4.611,0,0,1,4.477-4.921c2.46,0,3.985,2.279,4.458,3.97a.634.634,0,0,0,1.221,0c.466-1.669,1.973-3.97,4.458-3.97a4.611,4.611,0,0,1,4.477,4.921C20.358,40.938,16.429,43.654,10.813,48.533Z" transform="translate(0.25 -30.75)" stroke="#000" stroke-width="0.5"/>
+      </svg>   
+      <span id="wishlist-count">2</span>
+      <span class="icon__fallback-text">{{ 'general.search.title' | t }}</span>
+    </a>
+    {%- endif -%}
+    
+    <a  href="/a/wishlist" class="site-nav__link site-nav__link--icon js-search-love {% if section.settings.main_menu_alignment == 'center' or section.settings.main_menu_alignment == 'center-split' %} medium-up--hide{% endif %}">
+      <svg xmlns="http://www.w3.org/2000/svg" width="22.125" height="19.542" viewBox="0 0 22.125 19.542">
+        <path id="Path_17" data-name="Path 17" d="M15.881,31a5.72,5.72,0,0,0-5.068,3.422A5.72,5.72,0,0,0,5.744,31,5.9,5.9,0,0,0,0,37.188c0,4.5,4.29,7.319,10.4,12.661a.634.634,0,0,0,.834,0c6.1-5.337,10.4-8.165,10.4-12.661A5.9,5.9,0,0,0,15.881,31ZM10.813,48.533c-5.623-4.884-9.546-7.6-9.546-11.344a4.611,4.611,0,0,1,4.477-4.921c2.46,0,3.985,2.279,4.458,3.97a.634.634,0,0,0,1.221,0c.466-1.669,1.973-3.97,4.458-3.97a4.611,4.611,0,0,1,4.477,4.921C20.358,40.938,16.429,43.654,10.813,48.533Z" transform="translate(0.25 -30.75)" stroke="#000" stroke-width="0.5"/>
+      </svg>    
+      <span class="icon__fallback-text">{{ 'general.search.title' | t }}</span>
+    </a>
+    
+
+
+    <a href="{{ routes.cart_url }}" class="site-nav__link site-nav__link--icon js-drawer-open-cart" aria-controls="CartDrawer" data-icon="{{ settings.cart_icon }}">
+      <span class="cart-link">
+        {%- if settings.cart_icon == 'cart' -%}
+        <svg id="shopping-cart_1_" data-name="shopping-cart (1)" xmlns="http://www.w3.org/2000/svg" width="22.117" height="20.241" viewBox="0 0 22.117 20.241">
+          <g id="Group_4" data-name="Group 4" transform="translate(14.517 14.549)">
+            <g id="Group_3" data-name="Group 3" transform="translate(0 0)">
+              <path id="Path_4" data-name="Path 4" d="M344.393,362.612a2.846,2.846,0,1,0,2.846,2.846A2.849,2.849,0,0,0,344.393,362.612Zm0,3.985a1.138,1.138,0,1,1,1.138-1.138A1.14,1.14,0,0,1,344.393,366.6Z" transform="translate(-341.547 -362.612)"/>
+            </g>
+          </g>
+          <g id="Group_6" data-name="Group 6" transform="translate(0 0)">
+            <g id="Group_5" data-name="Group 5">
+              <path id="Path_5" data-name="Path 5" d="M21.941,25.9a.817.817,0,0,0-.651-.328H5.107L4.362,22.36a.833.833,0,0,0-.8-.655H.827a.854.854,0,0,0,0,1.708H2.9L5.593,35.024a.833.833,0,0,0,.8.655H19.276a.833.833,0,0,0,.8-.648l2.013-8.4A.877.877,0,0,0,21.941,25.9Zm-3.312,8.068H7.051L5.5,27.283h14.73Z" transform="translate(0 -21.705)"/>
+            </g>
+          </g>
+          <g id="Group_8" data-name="Group 8" transform="translate(4.693 14.549)">
+            <g id="Group_7" data-name="Group 7" transform="translate(0 0)">
+              <path id="Path_6" data-name="Path 6" d="M112.652,362.612a2.846,2.846,0,1,0,2.846,2.846A2.849,2.849,0,0,0,112.652,362.612Zm0,3.985a1.138,1.138,0,1,1,1.138-1.138A1.14,1.14,0,0,1,112.652,366.6Z" transform="translate(-109.806 -362.612)"/>
+            </g>
+          </g>
+        </svg>
+
+        {%- elsif settings.cart_icon == 'bag-minimal' -%}
+        <svg aria-hidden="true" focusable="false" role="presentation" class="icon icon-bag-minimal" viewBox="0 0 64 64"><path stroke="null" id="svg_4" fill-opacity="null" stroke-opacity="null" fill="null" d="M11.375 17.863h41.25v36.75h-41.25z"/><path stroke="null" id="svg_2" d="M22.25 18c0-7.105 4.35-9 9.75-9s9.75 1.895 9.75 9"/></svg>
+        {%- else -%}
+        <svg aria-hidden="true" focusable="false" role="presentation" class="icon icon-bag" viewBox="0 0 64 64"><g fill="none" stroke="#000" stroke-width="2"><path d="M25 26c0-15.79 3.57-20 8-20s8 4.21 8 20"/><path d="M14.74 18h36.51l3.59 36.73h-43.7z"/></g></svg>
+        {%- endif -%}
+        <span class="icon__fallback-text">{{ 'layout.cart.title' | t }}</span>
+        <span class="cart-link__bubble cart-link__bubble-num{% if cart.item_count > 0 %} cart-link__bubble--visible{% endif %}">{{cart.item_count}}</span>
+      </span>
+    </a>
+  
+  </div>
+</div>

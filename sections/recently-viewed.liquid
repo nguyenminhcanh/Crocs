@@ -1,0 +1,80 @@
+{%- liquid
+  assign grid_item_width = 'small--one-half medium-up--one-fifth'
+  assign row_of = 5
+
+  case section.settings.recent_count
+    when 2
+      assign grid_item_width = 'medium-up--one-half'
+      assign row_of = 2
+    when 3
+      assign grid_item_width = 'small--one-half medium-up--one-third'
+      assign row_of = 3
+    when 4
+      assign grid_item_width = 'small--one-half medium-up--one-quarter'
+      assign row_of = 4
+    when 6
+      assign grid_item_width = 'small--one-half medium-up--one-sixth'
+      assign row_of = 6
+    when 8
+      assign grid_item_width = 'small--one-half medium-up--one-quarter'
+      assign row_of = 4
+  endcase
+-%}
+
+<div
+  data-subsection
+  data-section-id="{{ section.id }}"
+  data-section-type="recently-viewed"
+  data-product-handle="{{ product.handle }}"
+  data-recent-count="{{ section.settings.recent_count }}"
+  data-grid-item-class="{{ grid_item_width }}"
+  data-row-of="{{ row_of }}">
+<!--   <hr class="hr--large"> -->
+  <div class="index-section index-section--small">
+    <div class="page-width page-width--flush-small">
+      <header class="section-header " {%- if section.settings.cl_bg != blank -%}style="background-color: {{section.settings.cl_bg}} !important; padding: 15px; margin-bottom: 0;padding-bottom: 0;"{%- endif -%}>
+        <h3 class="section-header__title" style="color: {{section.settings.title_color}}">{{ 'products.general.recent_products' | t }}</h3>
+      </header>
+    </div>
+
+    <div class="page-width page-width--flush-small">
+      <div class="grid-overflow-wrapper" style="background-color: {{section.settings.cl_bg}} !important; padding: 15px;">
+        <div id="RecentlyViewed-{{ section.id }}" class="grid grid--uniform carousel" data-aos="overflow__animation"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+{% schema %}
+  {
+    "name": "Sản phẩm bạn đã xem",
+            "class":"product-recently-viewed",
+    "settings": [
+      {
+        "type": "paragraph",
+        "content": "Recently viewed products are only visible when browsing outside of the editor"
+      },
+      {
+        "type": "range",
+        "id": "recent_count",
+        "label": "Number of recent products",
+        "default": 5,
+        "min": 2,
+        "max": 10,
+        "step": 1
+      },
+      {
+        "type": "color",
+        "id": "cl_bg",
+        "label": "Background Color",
+        "default": "#fff"
+      },
+      {
+        "type": "color",
+        "id": "title_color",
+        "label": "Heading Color",
+        "default": "#000"
+      }
+    ]
+  }
+{% endschema %}

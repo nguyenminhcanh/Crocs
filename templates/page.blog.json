@@ -1,0 +1,342 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "settings": {
+        "enable_title": true,
+        "enable_breadcrumb": false,
+        "enable_narrow_page": false
+      }
+    },
+    "23a44837-9217-4368-b5ef-8592cdfd6bb7": {
+      "type": "advanced-content",
+      "blocks": {
+        "template--15916906184859__23a44837-9217-4368-b5ef-8592cdfd6bb7-image-1": {
+          "type": "image",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/207887-2ZM_Classic_All_Terrain_Marbled_Clog_S2_2022_All_Terrain_Primary_0550000.jpg",
+            "image_mobile": "shopify:\/\/shop_images\/207887-2ZM_Classic_All_Terrain_Marbled_Clog_S2_2022_All_Terrain_Primary_0550000.jpg",
+            "title": "",
+            "text": "",
+            "btn": "",
+            "link": "",
+            "width": "100%",
+            "alignment": "center"
+          }
+        },
+        "template--15916906184859__23a44837-9217-4368-b5ef-8592cdfd6bb7-liquid-1": {
+          "type": "liquid",
+          "disabled": true,
+          "settings": {
+            "code": "<h2>Custom content<\/h2><p>Use this advanced section to build your own layouts or to add custom HTML, Liquid, or scripts.<\/p>",
+            "width": "50%",
+            "alignment": "center"
+          }
+        }
+      },
+      "block_order": [
+        "template--15916906184859__23a44837-9217-4368-b5ef-8592cdfd6bb7-image-1",
+        "template--15916906184859__23a44837-9217-4368-b5ef-8592cdfd6bb7-liquid-1"
+      ],
+      "disabled": true,
+      "settings": {
+        "full_width": false,
+        "space_around": false,
+        "title": ""
+      }
+    },
+    "23ea3a6f-0bd0-4895-9768-fea90062d056": {
+      "type": "slideshow",
+      "blocks": {
+        "template--15916906152091__23ea3a6f-0bd0-4895-9768-fea90062d056-image-1": {
+          "type": "image",
+          "settings": {
+            "top_subheading": "",
+            "title": "",
+            "title_size": 80,
+            "subheading": "",
+            "link": "shopify:\/\/collections\/hang-moi",
+            "link_text": "",
+            "link_2": "",
+            "link_text_2": "",
+            "color_accent": "rgba(0,0,0,0)",
+            "text_align": "vertical-center horizontal-center",
+            "image": "shopify:\/\/shop_images\/cover-blog-2.jpg",
+            "image_mobile": "shopify:\/\/shop_images\/cover-blog-1.jpg",
+            "overlay_opacity": 0,
+            "focal_point": "center center"
+          }
+        },
+        "template--15916906152091__23ea3a6f-0bd0-4895-9768-fea90062d056-image-2": {
+          "type": "image",
+          "settings": {
+            "top_subheading": "",
+            "title": "",
+            "title_size": 80,
+            "subheading": "",
+            "link": "shopify:\/\/collections\/giay-dep-crocs-bae",
+            "link_text": "",
+            "link_2": "",
+            "link_text_2": "",
+            "color_accent": "rgba(0,0,0,0)",
+            "text_align": "vertical-center horizontal-center",
+            "image": "shopify:\/\/shop_images\/bae-blog-cover.png",
+            "image_mobile": "shopify:\/\/shop_images\/bae-blog-cover.png",
+            "overlay_opacity": 0,
+            "focal_point": "center center"
+          }
+        }
+      },
+      "block_order": [
+        "template--15916906152091__23ea3a6f-0bd0-4895-9768-fea90062d056-image-1",
+        "template--15916906152091__23ea3a6f-0bd0-4895-9768-fea90062d056-image-2"
+      ],
+      "settings": {
+        "content_width": true,
+        "spacing_top": false,
+        "section_height": "450px",
+        "mobile_height": "auto",
+        "parallax": false,
+        "style": "dots",
+        "autoplay": true,
+        "autoplay_speed": 5,
+        "full_phone": true
+      }
+    },
+    "1502ff75-b6d7-4277-b608-ab6f312f7b10": {
+      "type": "dynamic-tabs-section",
+      "blocks": {
+        "6d2f75f1-f8e1-47bb-a0ee-06817554d926": {
+          "type": "tab",
+          "settings": {
+            "name": "Cẩm nang",
+            "blog": "cam-nang",
+            "url": "",
+            "sort": "no-reversed",
+            "post_limit": 8,
+            "blog_show_tags": false,
+            "blog_show_date": true,
+            "blog_show_comments": false,
+            "blog_show_author": false,
+            "blog_show_excerpt": true,
+            "view_all": "shopify:\/\/blogs\/cam-nang",
+            "blog_image_size": "wide"
+          }
+        },
+        "92772db4-09fe-4a47-98f7-00347ea7933e": {
+          "type": "tab",
+          "settings": {
+            "name": "Tin tức & sự kiện",
+            "blog": "news",
+            "url": "",
+            "sort": "no-reversed",
+            "post_limit": 8,
+            "blog_show_tags": false,
+            "blog_show_date": true,
+            "blog_show_comments": false,
+            "blog_show_author": false,
+            "blog_show_excerpt": true,
+            "view_all": "shopify:\/\/blogs\/news",
+            "blog_image_size": "square"
+          }
+        },
+        "e28fff0f-1591-493f-aeaa-08ad582705d1": {
+          "type": "tab",
+          "settings": {
+            "name": "Xu hướng",
+            "blog": "xu-huong",
+            "url": "",
+            "sort": "no-reversed",
+            "post_limit": 8,
+            "blog_show_tags": false,
+            "blog_show_date": true,
+            "blog_show_comments": false,
+            "blog_show_author": false,
+            "blog_show_excerpt": true,
+            "view_all": "shopify:\/\/blogs\/xu-huong",
+            "blog_image_size": "wide"
+          }
+        },
+        "1bcec37b-4c73-4382-bc62-0ff30344b7cc": {
+          "type": "tab",
+          "settings": {
+            "name": "Review sản phẩm",
+            "blog": "review-crocs",
+            "url": "",
+            "sort": "reversed",
+            "post_limit": 4,
+            "blog_show_tags": false,
+            "blog_show_date": true,
+            "blog_show_comments": false,
+            "blog_show_author": false,
+            "blog_show_excerpt": true,
+            "view_all": "shopify:\/\/blogs\/xu-huong",
+            "blog_image_size": "wide"
+          }
+        },
+        "a4c820ce-d657-49ad-aa49-daed65e6864e": {
+          "type": "tab",
+          "settings": {
+            "name": "Khuyến mãi",
+            "blog": "",
+            "url": "shopify:\/\/collections\/tat-ca-san-pham-uu-dai",
+            "sort": "reversed",
+            "post_limit": 4,
+            "blog_show_tags": true,
+            "blog_show_date": true,
+            "blog_show_comments": false,
+            "blog_show_author": true,
+            "blog_show_excerpt": true,
+            "view_all": "shopify:\/\/blogs\/terms-conditions",
+            "blog_image_size": "wide"
+          }
+        }
+      },
+      "block_order": [
+        "6d2f75f1-f8e1-47bb-a0ee-06817554d926",
+        "92772db4-09fe-4a47-98f7-00347ea7933e",
+        "e28fff0f-1591-493f-aeaa-08ad582705d1",
+        "1bcec37b-4c73-4382-bc62-0ff30344b7cc",
+        "a4c820ce-d657-49ad-aa49-daed65e6864e"
+      ],
+      "settings": {
+        "btn_bg": "#000000",
+        "btn_bg_hover": "#f7d9d1",
+        "btn_text": "#ffffff",
+        "btn_text_hover": "#000000",
+        "btn_border_color": "#000000",
+        "heading": "",
+        "heading_size": "h1",
+        "font_weight": "300",
+        "text": "",
+        "text_size": "typeset2",
+        "text_font_weight": "300",
+        "content_alignment": "center",
+        "mg": "30px,,20px,",
+        "pd": "",
+        "mg_mb": "25px,,20px,",
+        "pd_mb": "",
+        "color_scheme": "background-1",
+        "full_width": false,
+        "image_ratio": "square",
+        "columns_desktop": 3,
+        "columns_mobile": "1"
+      }
+    },
+    "28e11886-1f55-4ea4-8233-b5cd6d81fe0c": {
+      "type": "dynamic-buttons",
+      "blocks": {
+        "template--15916906152091__28e11886-1f55-4ea4-8233-b5cd6d81fe0c-button_block-1": {
+          "type": "button_block",
+          "settings": {
+            "button_label": "Tin tức & Sự kiện",
+            "button_link": ""
+          }
+        },
+        "template--15916906152091__28e11886-1f55-4ea4-8233-b5cd6d81fe0c-button_block-2": {
+          "type": "button_block",
+          "settings": {
+            "button_label": "Cẩm nang",
+            "button_link": ""
+          }
+        },
+        "template--15916906152091__28e11886-1f55-4ea4-8233-b5cd6d81fe0c-button_block-3": {
+          "type": "button_block",
+          "settings": {
+            "button_label": "Xu hướng",
+            "button_link": ""
+          }
+        },
+        "template--15916906152091__28e11886-1f55-4ea4-8233-b5cd6d81fe0c-button_block-4": {
+          "type": "button_block",
+          "settings": {
+            "button_label": "Review sản phẩm",
+            "button_link": ""
+          }
+        },
+        "db771a8f-52e3-4944-80b2-4fde309e0a0c": {
+          "type": "button_block",
+          "settings": {
+            "button_label": "Khuyến mãi",
+            "button_link": "shopify:\/\/collections\/tat-ca-san-pham-uu-dai"
+          }
+        }
+      },
+      "block_order": [
+        "template--15916906152091__28e11886-1f55-4ea4-8233-b5cd6d81fe0c-button_block-1",
+        "template--15916906152091__28e11886-1f55-4ea4-8233-b5cd6d81fe0c-button_block-2",
+        "template--15916906152091__28e11886-1f55-4ea4-8233-b5cd6d81fe0c-button_block-3",
+        "template--15916906152091__28e11886-1f55-4ea4-8233-b5cd6d81fe0c-button_block-4",
+        "db771a8f-52e3-4944-80b2-4fde309e0a0c"
+      ],
+      "disabled": true,
+      "settings": {
+        "title": "",
+        "align_text": "center",
+        "btn_bg": "#000000",
+        "btn_text": "#ffffff",
+        "btn_border_color": "#000000",
+        "border_radius": false,
+        "divider": false,
+        "mg": "50px,,50px,",
+        "pd": "",
+        "mg_mb": "30px,,30px,",
+        "pd_mb": ""
+      }
+    },
+    "4a418f5b-ad72-48a3-aa66-422546803c97": {
+      "type": "blog-posts",
+      "disabled": true,
+      "settings": {
+        "title": "",
+        "related_post": false,
+        "blog": "news",
+        "sort": "no-reversed",
+        "post_limit": 12,
+        "blog_show_tags": false,
+        "blog_show_date": true,
+        "blog_show_comments": false,
+        "blog_show_author": false,
+        "blog_show_excerpt": true,
+        "view_all": true,
+        "blog_image_size": "square",
+        "divider": false
+      }
+    },
+    "092447b8-5f27-4c41-9d4c-84d87d527e5e": {
+      "type": "advanced-content",
+      "blocks": {
+        "c18567e7-ab6f-4286-a78d-9aba8cf489b4": {
+          "type": "image",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/SUB_200K_PC_VN_81b77e13-a729-4964-856c-387aad06088b.webp",
+            "image_mobile": "shopify:\/\/shop_images\/SUB_200K_MOBILE_VN_072238bc-df11-4676-a401-e86fa5f41e2b.webp",
+            "title": "",
+            "text": "",
+            "btn": "",
+            "link": "https:\/\/www.crocs.com.vn\/pages\/subscribe",
+            "width": "100%",
+            "alignment": "center"
+          }
+        }
+      },
+      "block_order": [
+        "c18567e7-ab6f-4286-a78d-9aba8cf489b4"
+      ],
+      "settings": {
+        "full_width": false,
+        "space_around": true,
+        "title": ""
+      }
+    }
+  },
+  "order": [
+    "main",
+    "23a44837-9217-4368-b5ef-8592cdfd6bb7",
+    "23ea3a6f-0bd0-4895-9768-fea90062d056",
+    "1502ff75-b6d7-4277-b608-ab6f312f7b10",
+    "28e11886-1f55-4ea4-8233-b5cd6d81fe0c",
+    "4a418f5b-ad72-48a3-aa66-422546803c97",
+    "092447b8-5f27-4c41-9d4c-84d87d527e5e"
+  ]
+}

@@ -1,0 +1,178 @@
+{{ 'meowcart-store-locator.css' | asset_url | stylesheet_tag: preload: true }}
+
+{% style %}
+  .border-active select:active,
+  .border-active select:focus {
+    border: 1px solid #ccc;
+  }
+  .mc-sl__filter {
+    gap: 20px;
+  }
+  .mc-sl__item:has(.store-status.renovation) {
+    background: linear-gradient(to bottom, #CCCCCC, #fff);
+  }
+  .mc-sl__item:hover {
+    border-color: #006DA4;
+  }
+  .mc-sl__item {
+    gap: 0px;
+    padding: 12px 20px;
+    justify-content: space-between;
+  }
+  .mc-sl__city {
+    margin-bottom: 8px
+  }
+  .mc-sl__name {
+    color: #006da4;
+    margin-bottom: 10px;
+    font-size: 16px;
+    line-height: 24px;
+    font-weight: 700;
+    font-family: 'Montserrat', sans-serif;
+  }
+  .mc-sl__opening.custom-mc-sl__opening {
+    text-align: left;
+    position: static;
+  }
+  .mc-sl__map {
+    display: flex;
+    justify-content: flex-start;
+    gap: 8px;
+    max-width: 500px;
+    align-items: flex-end;
+    padding-top: 8px;
+  }
+  .mc-sl__map .mc-sl__map-link {
+    font-weight: 600;
+    color: #006da4;
+    text-decoration: underline;
+    gap: 4px;
+    margin-top: 0px;
+    font-size: 14px;
+    font-family: 'Montserrat', sans-serif;
+  }
+  .mc-sl__icon svg {
+    stroke: unset;
+  }
+  .mc-sl__address, .mc-sl__phone {
+    gap: 10px
+  }
+  .mc-sl__map {
+    gap: 4px;
+    height: 100%;
+    display: flex
+;
+    align-items: start;
+  }
+  .mc-sl__address, .mc-sl__phone, .mc-sl__opening {
+    font-size: 16px;
+    padding: 8px 0;
+    margin-top: 0;
+  }
+  .click-collect-filter label{
+    margin-bottom: 0;
+  }
+  .store-status.hasClickCollect-true {
+    position: static;
+
+  }
+  .click-collect-badge {
+    top: 10px;
+    right: 20px;
+    width: 90px;
+  }
+  .store-status.custom-store-status {
+    background: white;
+    color: #9C9C9C;
+    padding: 4px 8px 5px 8px;
+  }
+  .store-status.coming-soon {
+    position: static;
+  }
+  #mc-sl__clickandcollect {
+    display:flex;
+  }
+  .click-collect-filter {
+    margin-left: 0;
+  }
+  .mc-sl__map-status {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+  }
+  .mc-sl__filter select, .mc-sl__filter-search input {
+    border-radius: 8px;
+  }
+  .click-collect-filter input[type=checkbox] {
+    accent-color: #006DA4;
+  }
+  .mc-sl__filter-search input,
+  .mc-sl__filter-province select
+   {
+    font-size: 17px;
+  }
+  .click-collect-filter label {
+    font-size: 15px !important;
+  }
+{% endstyle %}
+
+<div class="mc-sl" data-section-id="{{ section.id }}">
+  <div class="mc-sl__container">
+    <div class="page-width">
+      <div class="mc-sl__content">
+        <div class="mc-sl__header">
+          {% if section.settings.title != blank %}
+            <h1 class="mc-sl__title" style="color: #006DA4">
+              {{ section.settings.title }}
+            </h1>
+          {% endif %}
+            <div class="mc-sl__desc">
+              <p>Crocs hiện đang có mặt tại <span id="store_num" class="store_num">{{ section.settings.store_count }}</span> cửa hàng trên toàn quốc. Chọn ngay để biết cửa hàng gần bạn nhất!</p>
+            </div>
+          <div class="mc-sl__filter">
+            <div class="mc-sl__filter-search">
+              <input type="text" placeholder="Nhập tìm kiếm" id="store-search-input" />
+            </div>
+            <div class="mc-sl__filter-province border-active">
+              <select name="" id="">
+                <option value="">Chọn địa điểm</option>
+              </select>
+            </div>
+            <div id="mc-sl__clickandcollect"></div>
+            <div class="mc-sl__filter-button rounded">
+              <button type="button">
+                Hiển thị kết quả
+              </button>
+            </div>
+          </div>
+        </div>
+        <div class="mc-sl__body">Tìm ngay cửa hàng gần bạn</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.3/jquery.min.js"></script>
+{{ 'meowcart-store-locator.js' | asset_url | script_tag }}
+<script>
+  window.comingSoonImageUrl = "{{ 'coming-soon.png' | asset_url }}";
+</script>
+{% schema %}
+  {
+    "name": "Store Locator",
+    "settings": [
+      {
+        "type": "text",
+        "id": "title",
+        "label": "Heading",
+        "default": "Hệ thống cửa hàng"
+      },
+      {
+        "type": "text",
+        "id": "store_count",
+        "label": "Tổng số cửa hàng",
+        "default": "54"
+      }
+    ]
+  }
+{% endschema %}

@@ -1,0 +1,324 @@
+{%- if section.settings.divider -%}
+<div class="section--divider">{%- endif -%}
+  <div class="page-width">
+    {%- if section.settings.title != blank -%}
+      <header class="section-header{% if section.settings.view_all %}{% unless settings.type_headers_align_text %} section-header--with-link{% endunless %}{% endif %}">
+        <h2 class="section-header__title">
+          {{ section.settings.title | escape }}
+        </h2>
+      </header>
+    {%- endif -%}
+    {%- unless blog.empty? or blog.articles.size == 0 -%}
+      <div class="custom-slide-box">
+        <div id="section-{{ section.id }}-tile-carousel" class="swiper-{{ section.id }} custom-carousel">
+          <div class="swiper-wrapper">
+            {%- if section.settings.related_post -%}
+              {%- for ar in blog.articles -%}
+                {%- unless ar.handle == article.handle -%}
+                  {%- render 'article-grid-item',
+                    blog: blog,
+                    article: ar,
+                    grid_item_width: 'article__item swiper-slide',
+                    per_row: '4',
+                    image_size: section.settings.blog_image_size
+                  -%}
+                {%- endunless -%}
+              {%- endfor -%}
+            {%- else -%}
+              {%- assign blog = blogs[section.settings.blog] -%}
+              {%- if section.settings.sort == 'reversed' -%}
+                {%- for article in blog.articles reversed limit: section.settings.post_limit -%}
+                  {%- render 'article-grid-item',
+                    blog: blog,
+                    article: article,
+                    grid_item_width: 'swiper-slide',
+                    per_row: '4',
+                    image_size: section.settings.blog_image_size
+                  -%}
+                {%- endfor -%}
+              {%- else -%}
+                {%- for article in blog.articles limit: section.settings.post_limit -%}
+                  {%- render 'article-grid-item',
+                    blog: blog,
+                    article: article,
+                    grid_item_width: 'swiper-slide',
+                    per_row: '4',
+                    image_size: section.settings.blog_image_size
+                  -%}
+                {%- endfor -%}
+              {%- endif -%}
+            {%- endif -%}
+          </div>
+        </div>
+        <div class="swiper-button swiper-button-next {{ section.id }}">{% render 'icon-arrow' %}</div>
+        <div class="swiper-button swiper-button-prev {{ section.id }}">{% render 'icon-arrow' %}</div>
+      </div>
+      {%- if section.settings.view_all -%}
+        <div class="view__all">
+          <a href="{{ blog.url }}" class="btn btn--secondary btn--small section-header__link">{{ 'blogs.article.view_all' | t }}</a>
+        </div>
+      {%- endif -%}
+    {%- else -%}
+      <div class="custom-slide-box">
+        <div id="section-{{ section.id }}-tile-carousel" class="swiper-{{ section.id }} swiper custom-carousel">
+          <div class="swiper-wrapper">
+            {%- for i in (1..section.settings.post_limit) -%}
+              <div class="grid__item swiper-slide" data-aos="row-of-4">
+                <div class="grid">
+                  <div class="grid__item small--one-third">
+                    <a href="#" class="article__grid-image">{{ 'image' | placeholder_svg_tag: 'placeholder-svg' }}</a>
+                  </div>
+                  <div class="grid__item small--two-thirds">
+                    <div class="article__grid-meta">
+                      {%- if section.settings.blog_show_date or article.tags.size > 0 or articles.comments_count > 0 -%}
+                        <div class="article__date">
+                          {%- if section.settings.blog_show_comments and article.comments_count > 0 -%}
+                            <a href="#">3 comments</a> &middot;
+                          {%- endif -%}
+                          {%- if section.settings.blog_show_date -%}
+                            Jul 17, {{ 'now' | date: "%Y" }}
+                          {%- endif -%}
+                        </div>
+                      {%- endif -%}
+                      <a href="#" class="article__title">Example blog post</a>
+                      {%- if section.settings.blog_show_author -%}
+                        <div class="article__author">by Archetype Themes</div>
+                      {%- endif -%}
+                    </div>
+                  </div>
+                </div>
+              </div>
+            {%- endfor -%}
+          </div>
+        </div>
+        <div class="swiper-button swiper-button-next {{ section.id }}">{% render 'icon-arrow' %}</div>
+        <div class="swiper-button swiper-button-prev {{ section.id }}">{% render 'icon-arrow' %}</div>
+      </div>
+    {%- endunless -%}
+  </div>
+{%- if section.settings.divider -%}</div>{%- endif -%}
+{% style %}
+  #shopify-section-{{ section.id }} {
+    overflow: hidden;
+  }
+  .custom-slide-box {
+    position: relative;
+  }
+  .custom-carousel {
+    position: relative;
+    overflow-x: hidden;
+  }
+  .swiper-{{ section.id }}.custom-carousel{
+    overflow-x: unset;
+  }
+  .swiper-{{ section.id }}.custom-carousel:before,
+  .swiper-{{ section.id }}.custom-carousel:after{
+    content: '';
+    display: block;
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    top: 0;
+    z-index: 2;
+    background-color: var(--colorBody);
+  }
+  .swiper-{{ section.id }}.custom-carousel:before{
+    left: calc(-10px - 100%);
+  }
+  .swiper-{{ section.id }}.custom-carousel:after{
+    right: calc(-10px - 100%);
+  }
+  .custom-slide-box .swiper-button {
+    background: #f2f2f2b0;
+  }
+  .custom-slide-box .swiper-button svg {
+    height: 27px;
+  }
+  .custom-slide-box .swiper-button.swiper-button-disabled {
+    display: none !important;
+  }
+  .custom-slide-box .swiper-button-next {
+    transform: rotate(180deg);
+  }
+  .custom-slide-box .swiper-button-next {
+    right: 0px;
+  }
+  .custom-slide-box .swiper-button-prev {
+    left: 0px;
+  }
+  .article__item.swiper-slide .grid{
+    margin-left: 0;
+  }
+  .article__item.swiper-slide .grid .grid__item{
+    padding-left: 0;
+  }
+  .article__item.swiper-slide .article__grid-meta,
+  .article__item.swiper-slide .article__grid-image{
+    box-shadow: unset; 
+  }
+  .article__item.swiper-slide:hover{
+    filter: drop-shadow(0 0 3px rgba(0, 0, 0, .25));
+    transform: scale(1.05);
+    z-index: 2;
+    transition: all ease 0.3s;
+  }
+  .custom-carousel .article__item.grid__item{
+    padding-left: 0;
+  }
+  @media screen and (max-width: 768px) {
+    .custom-carousel .article__item.grid__item .grid{
+      margin-left: 0;
+    }
+    .custom-carousel .article__item.grid__item .grid .grid__item{
+      width: 100%;
+      padding-left: 0;
+    }
+  }
+{% endstyle %}
+<script>
+  var swiper = new Swiper('.swiper-{{ section.id }}', {
+    slidesPerView: 4,
+    spaceBetween: 10,
+    slidesOffsetAfter: 0,
+    navigation: {
+      nextEl: '.swiper-button-next.{{ section.id }}',
+      prevEl: '.swiper-button-prev.{{ section.id }}',
+    },
+    breakpoints: {
+      350: {
+        slidesPerView: 2,
+        spaceBetween: 10,
+      },
+      767: {
+        slidesPerView: 3,
+        spaceBetween: 10,
+      },
+      991: {
+        slidesPerView: 4,
+        spaceBetween: 10,
+      }
+    },
+  });
+</script>
+{% schema %}
+{
+  "name": "Blog posts",
+  "class": "index-section blog-posts",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Heading",
+      "default": "Blog posts"
+    },
+    {
+      "type": "checkbox",
+      "id": "related_post",
+      "label": "Related posts",
+      "default": false
+    },
+    {
+      "id": "blog",
+      "type": "blog",
+      "label": "Blog"
+    },
+    {
+      "type": "select",
+      "id": "sort",
+      "label": "Sort",
+      "default": "reversed",
+      "options": [
+      {
+        "value": "reversed",
+        "label": "New to old"
+      },
+      {
+        "value": "no-reversed",
+        "label": "Old to new"
+      }]
+    },
+    {
+      "type": "range",
+      "id": "post_limit",
+      "label": "Posts",
+      "default": 3,
+      "min": 3,
+      "max": 12,
+      "step": 1
+    },
+    {
+      "type": "checkbox",
+      "id": "blog_show_tags",
+      "label": "Show tags"
+    },
+    {
+      "type": "checkbox",
+      "id": "blog_show_date",
+      "label": "Show date",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "blog_show_comments",
+      "label": "Show comment count"
+    },
+    {
+      "type": "checkbox",
+      "id": "blog_show_author",
+      "label": "Show author"
+    },
+    {
+      "type": "checkbox",
+      "id": "blog_show_excerpt",
+      "label": "Show excerpt"
+    },
+    {
+      "type": "checkbox",
+      "id": "view_all",
+      "label": "Show 'View all' button",
+      "default": true
+    },
+    {
+      "type": "select",
+      "id": "blog_image_size",
+      "label": "Image size",
+      "default": "wide",
+      "options": [
+      {
+        "value": "natural",
+        "label": "Natural"
+      },
+      {
+        "value": "square",
+        "label": "Square (1:1)"
+      },
+      {
+        "value": "landscape",
+        "label": "Landscape (4:3)"
+      },
+      {
+        "value": "portrait",
+        "label": "Portrait (2:3)"
+      },
+      {
+        "value": "wide",
+        "label": "Wide (16:9)"
+      }]
+    },
+    {
+      "type": "checkbox",
+      "id": "divider",
+      "label": "Show section divider",
+      "default": false
+    }
+  ],
+  "presets": [
+  {
+    "name": "Blog posts",
+    "settings": {
+      "blog": "News",
+      "post_limit": 3
+    }
+  }]
+}
+{% endschema %}

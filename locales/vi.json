@@ -1,0 +1,1173 @@
+{
+  "menu": {
+    "track_order": "Tra cứu đơn hàng",
+    "stores": "Hệ thống cửa hàng"
+  },
+  "structured_data": {
+    "breadcrumbs": {
+      "cart": "Cart",
+      "collections": "Collections",
+      "page": "Page {{ page }}",
+      "products": "Products",
+      "search": "Search",
+      "tags_html": "Tagged \"{{ tags }}\""
+    }
+  },
+  "custom": {
+    "product": {
+      "downsize": "Giảm size: Sản phẩm có phom dáng rộng rãi. Nếu bạn có dáng chân thon, mảnh hoặc thích mang ôm gọn, nên chọn giảm 1 size so với bảng hướng dẫn.",
+      "upsize": "Tăng size: Sản phẩm có phom dáng ôm nhẹ. Nếu bạn có dáng chân to, mu bàn chân cao hoặc thích mang thông thoáng, nên chọn tăng 1 size so với bảng hướng dẫn."
+    },
+    "tag": {
+      "hot": "Hot",
+      "new": "Mới"
+    },
+    "readmore": "Xem thêm",
+    "table_of_content": "Mục lục"
+  },
+  "shopify": {
+    "checkout": {
+      "general": {
+        "page_title": "Thanh toán",
+        "continue_button_label": "Tiếp tục",
+        "complete_purchase_button_label": "Hoàn thành đơn hàng",
+        "edit_link_label": "Sửa",
+        "all_rights_reserved": "Tất cả quyền được bảo lưu {{shop_name}}",
+        "print_policies_link_label": "In",
+        "cart": "Giỏ hàng",
+        "close_modal_label": "Đóng",
+        "continue_to_shipping_method": "Tiếp tục mua hàng",
+        "continue_to_payment_method": "Tiếp tục thanh toán",
+        "continue_to_review": "Xem lại đơn hàng",
+        "back_to_cart": "Quay trở lại giỏ hàng",
+        "back_to_contact_information": "Quay trở lại thông tin",
+        "back_to_shipping_method": "Quay trở lại vận chuyển",
+        "back_to_payment_method": "Quay trở lại thanh toán",
+        "contact_us_html": "<p>Liên lạc với chúng tôi để biết thêm thông tin<\/p>",
+        "autocomplete_title": "Gợi ý",
+        "expand_notice_label": "Xem thêm",
+        "choose_shipping_method": "Chọn một phương thức vận chuyển",
+        "choose_payment_method": "Chọn một phương thức thanh toán",
+        "forwarding_indicator": {
+          "new_window": "Mở trong một cửa sổ mới.",
+          "external": "Mở website bên ngoài.",
+          "external_and_new_window": "Mở website bên ngoài trong một cửa sổ mới."
+        },
+        "checkout_context": {
+          "step_one": "{{ shop_name }} - Thanh toán"
+        },
+        "error_page_title": "Lỗi",
+        "skip_to_content": "Bỏ qua",
+        "breadcrumb": "Đường dẫn",
+        "pay_now_button_label": "Thanh toán ngay",
+        "authenticate_purchase_button_label": "Xác thực thanh toán",
+        "close_notice_label": "Đóng",
+        "choose_billing_address": "Chọn một địa chỉ thanh toán",
+        "autocomplete_single_item": "1 mặt hàng có sẵn",
+        "autocomplete_multi_item": "{{number}} mặt hàng có sẵn",
+        "autocomplete_selection": "{{number}} trong {{total}}",
+        "autocomplete_close": "Đóng gợi ý",
+        "tooltip_accessibility_label": "Thông tin thêm"
+      },
+      "contact": {
+        "title": "Thông tin",
+        "address_title": "Sô nhà, tên đường",
+        "shipping_address_title": "Địa chỉ giao hàng",
+        "email_label": "Email",
+        "email_placeholder": "Email",
+        "email_or_phone_label": "Email hoặc điện thoại số",
+        "email_or_phone_placeholder": "Email hoặc điện thoại số",
+        "stored_addresses_label": "Đã lưu địa chỉ",
+        "new_address_label": "Sử dụng địa chỉ mới",
+        "first_name_label": "Tên",
+        "optional_first_name_label": "Tên (tùy chọn)",
+        "last_name_label": "Họ",
+        "company_label": "Công ty",
+        "optional_company_label": "Công ty (không bắt buộc)",
+        "address1_label": "Số nhà, tên đường (không bao gồm quận huyện, phường xã, thành phố)",
+        "address2_label": "Căn hộ, bộ, v.v",
+        "optional_address2_label": "Căn hộ, bộ, v.v (tùy chọn)",
+        "city_label": "Tỉnh \/ TP",
+        "country_label": "Quốc gia\/Khu vực",
+        "province_label": "Tỉnh",
+        "province_placeholder": "Tỉnh",
+        "phone_label": "Điện thoại",
+        "optional_phone_label": "Điện thoại (tùy chọn)",
+        "phone_placeholder": "Điện thoại",
+        "zip_code_placeholder": "Mã bưu chính",
+        "postal_code_placeholder": "Mã bưu chính",
+        "postcode_placeholder": "Mã bưu điện",
+        "pincode_placeholder": "Mã PIN",
+        "delivery_option_title": "Phương thức giao hàng",
+        "contact_method_title": "Thông tin liên lạc",
+        "country_code": "Mã quốc gia\/khu vực",
+        "county_label": "Quận",
+        "county_placeholder": "Quận",
+        "state_label": "Bang",
+        "state_placeholder": "Bang",
+        "region_label": "Khu vực",
+        "region_placeholder": "Khu vực",
+        "region_none": "Không chọn",
+        "prefecture_label": "Huyện",
+        "prefecture_placeholder": "Huyện",
+        "governorate_label": "Tỉnh",
+        "governorate_placeholder": "Tỉnh",
+        "emirate_label": "Tiểu Vương quốc",
+        "emirate_placeholder": "Tiểu Vương quốc",
+        "state_and_territory_label": "Bang\/Lãnh thổ",
+        "state_and_territory_placeholder": "Bang\/Lãnh thổ",
+        "phone_tooltip": "Trong trường hợp chúng tôi cần liên hệ với bạn về đơn hàng",
+        "zip_code_label": "Mã bưu chính",
+        "postal_code_label": "Mã bưu chính",
+        "postcode_label": "Mã bưu điện",
+        "pincode_label": "Mã PIN",
+        "civic_number_warning": "Thêm số nhà nếu bạn có",
+        "optional_postal_code_label": "Mã bưu chính ( không điền )",
+        "shipping_used_as_billing_notice": "Địa chỉ này cũng sẽ được dùng làm địa chỉ thanh toán"
+      },
+      "customer_account": {
+        "not_user_label": "Không phải {{ first_name }}?",
+        "have_an_account_label": "Bạn đã có tài khoản?",
+        "sign_in_link_label": "Đăng nhập",
+        "sign_out_link_label": "Đăng xuất",
+        "save_my_information_label": "Lưu thông tin này cho lần sau"
+      },
+      "stock": {
+        "page_title": "Vấn đề tồn kho",
+        "title": "Hết hàng",
+        "items_unavailable_notice": "Một số mặt hàng không còn khả dụng. Giỏ hàng của bạn đã được cập nhật.",
+        "product_column_header": "Sản phẩm",
+        "quantity_column_header": "Số lượng",
+        "price_column_header": "Giá",
+        "status_column_header": "Trạng thái",
+        "removed_from_cart_notice": "Đã xóa khỏi giỏ hàng",
+        "sold_out_label": "Hết hàng",
+        "reduced_label": "Giảm giá",
+        "reduced_with_quantity_label": "Chỉ còn {{ quantity_available }}",
+        "remove_from_cart_button_label": "Xóa khỏi giỏ hàng",
+        "continue_shopping_button_label": "Tiếp tục",
+        "go_back_to_cart_button_label": "Quay trở lại giỏ hàng",
+        "quantity_update": {
+          "description": "Một số sản phẩm trong giỏ hàng đã vượt quá số lượng tồn kho. Vui lòng quay trở lại giỏ hàng để điều chỉnh và tiếp tục thanh toán."
+        }
+      },
+      "order_summary": {
+        "title": "Tóm tắt đơn hàng",
+        "order_name_label": "Đơn hàng {{ name }}",
+        "shopping_cart_label": "Giỏ hàng",
+        "discount_title": "Giảm giá",
+        "discount_label": "Mã giảm giá",
+        "discount_placeholder": "Mã giảm giá",
+        "gift_card_title": "Thẻ quà tặng",
+        "gift_card_label": "Thẻ quà tặng",
+        "gift_card_placeholder": "Thẻ quà tặng",
+        "gift_card_and_discount_title": "Mã giảm giá",
+        "gift_card_and_discount_label": "Nhập mã giảm giá hoặc mã mua hàng",
+        "gift_card_and_discount_placeholder": "Thẻ quà tặng hoặc mã giảm giá",
+        "remove_gift_card_label": "Xóa thẻ quà tặng",
+        "remove_discount_label": "Hủy giảm giá",
+        "free_shipping_discount_label": "Miễn phí vận chuyển",
+        "apply_discount_button_label": "Áp dụng",
+        "cart_does_not_meet_discount_requirements_notice": "<strong>{{ code }}<\/strong> mã giảm giá không hợp lệ cho các mặt hàng trong giỏ hàng của bạn",
+        "discount_requires_customer_notice": "Nhập thông tin địa chỉ giao hàng của bạn để áp dụng mã giảm giá <strong>{{ code }}<\/strong>.",
+        "customer_does_not_meet_discount_requirements_notice": "Mã giảm giá <strong>{{ code }}<\/strong> không khả dụng cho bạn ngay bây giờ.",
+        "shipping_information_does_not_meet_discount_requirements_notice": "Mã giảm giá <strong>{{ code }}<\/ strong> không khả dụng cho địa chỉ giao hàng của bạn.",
+        "customer_already_used_once_per_customer_discount_notice": "Mã giảm giá {{ code }} đã được sử dụng",
+        "subtotal_label": "Tổng phụ",
+        "shipping_label": "Vận chuyển",
+        "shipping_pending_message": "Chưa có sẵn",
+        "taxes_label": "Thuế",
+        "total_label": "Tổng",
+        "partial_total_label": "Tổng",
+        "free_total_label": "Miễn phí",
+        "paid_label": "Đã thanh toán",
+        "payment_due_label": "Thanh toán do",
+        "discount_and_gift_card_savings_notice": "Sau {{ discount_amount }} trong giảm giá và {{ gift_card_amount }} trong thẻ quà tặng",
+        "discount_savings_notice": "Sau {{ discount_amount }} trong giảm giá",
+        "gift_card_savings_notice": "Sau {{ discount_amount }}  trong thẻ quà tặng",
+        "cost_table_title": "Tóm tắt chi phí",
+        "description_label": "Mô tả",
+        "price_label": "Giá",
+        "quantity_label": "Số lượng",
+        "product_image_label": "Hình ảnh sản phẩm",
+        "scroll_order_summary": "Cuộn xuống để xem nhiều mặt hàng hơn",
+        "expand_order_summary": "Hiển thị tóm tắt đơn hàng",
+        "collapse_order_summary": "Ẩn tóm tắt đơn hàng",
+        "applied_discount_message": "{{ amount }} giảm tổng giá đơn hàng",
+        "discount_has_been_applied": "Giảm giá đã được áp dụng",
+        "discount_has_been_removed": "Giảm giá đã được hủy bỏ",
+        "gift_card_has_been_applied": "Thẻ quà tặng đã được áp dụng",
+        "gift_card_has_been_removed": "Thẻ quà tặng đã được hủy bỏ",
+        "discount_already_applied": "Một chương trình giảm giá đã được áp dụng cho đơn đặt hàng này. Bạn không thể thêm một chương trình giảm giá khác.",
+        "pickup_label": "Nhận tại cửa hàng",
+        "no_pickup_location": "Đơn hàng của bạn không khả dụng cho nhận tại cửa hàng. Nhập địa chỉ giao hàng.",
+        "tip_label": "Tiền boa",
+        "calculating_shipping": "Đang tính...",
+        "shipping_default_value": "Tính ở bước tiếp theo",
+        "shipping_policy_link": "Chi phí vận chuyển",
+        "estimated_taxes_label": "Thuế (ước tính)",
+        "total_outstanding_label": "Số tiền phải trả",
+        "product_change_label": "Thay đổi",
+        "total_updated_label": "Cập nhật tổng giá:",
+        "total_already_paid_label": "Đã thanh toán",
+        "unit_price": {
+          "accessible_separator": "mỗi",
+          "content_html": "<p>{{ price }}{{ accessible_separator }}{{ per_unit }}<\/p>"
+        }
+      },
+      "shipping": {
+        "title": "Vận chuyển",
+        "waiting_on_rate_notice": "Đang tính giá vận chuyển có sẵn...",
+        "no_rates_for_cart_or_destination_notice": "Không có phương thức vận chuyển khả dụng cho giỏ hàng hoặc địa chỉ của bạn.",
+        "no_rates_for_country_notice": "Chúng tôi không cung cấp dịch vụ vận chuyển đến {{country}}",
+        "no_rates_contact_notice": "Liên lạc với chúng tôi để biết thêm thông tin",
+        "free_rate_label": "Miễn phí",
+        "cheapest_rate_label": "Rẻ nhất",
+        "please_enter_your_shipping_information_notice": "Vui lòng nhập thông tin vận chuyển của bạn.",
+        "estimated_delivery_date": {
+          "one": "1 ngày làm việc",
+          "other": "{{ count }} ngày làm việc"
+        },
+        "estimated_delivery_date_range": "{{ minimum }} tới {{ maximum }} ngày làm việc",
+        "shipping_line_phone_label": "Số điện thoại di động (bắt buộc)",
+        "shipping_line_phone": "Chuyển phát nhanh của bạn có thể sử dụng số này để liên lạc với bạn.",
+        "other_method": {
+          "zero": "Không có phương pháp khác khả dụng",
+          "one": "1 phương pháp khác khả dụng tại",
+          "other": "{{ count }} phương thức khác khả dụng bắt đầu từ"
+        },
+        "shipping_method_title": "Vận chuyển",
+        "waiting_on_pickup_location_notice": "Đang lấy địa chỉ nhận hàng có sẵn...",
+        "no_pickup_location_notice": "Có ít nhất một trong những sản phẩm của bạn không có sẵn để nhận tại cửa hàng.",
+        "shipping_line_delivery_phone_label": "Số điện thoại di động",
+        "shipping_line_delivery_phone": "Chúng tôi có thể sử dụng số này để gọi hoặc nhắn tin cho bạn khi giao hàng.",
+        "optional_shipping_line_delivery_instructions_label": "Hướng dẫn giao hàng (tùy chọn)",
+        "shipping_line_delivery_instructions": "Nhập thông tin cần thiết như mã cửa hoặc hướng dẫn thả gói.",
+        "shipping_rate_discounted_amount": "Giá gốc: {{ original_amount }}. Bây giờ: {{ amount }}",
+        "local_delivery": "Giao hàng tận nơi"
+      },
+      "payment": {
+        "amazon_payments_label": "Amazon Pay",
+        "amazon_payments_login_hint": "Bạn sẽ được yêu cầu đăng nhập với Amazon.",
+        "amazon_payments_logout": "Đăng xuất khỏi Amazon Pay",
+        "title": "Thanh toán",
+        "amount_left_to_pay_label": "Thanh toán do:",
+        "gift_card_code_label": "Mã thẻ quà tặng",
+        "apply_gift_card_button_label": "Áp dụng",
+        "gift_card_balance_label": "Số dư:",
+        "supported_card_brands_more_label": "và nhiều hơn nữa...",
+        "card_number_label": "Số thẻ",
+        "card_number_placeholder": "Số thẻ",
+        "card_pay_with": "Thanh toán với:",
+        "card_security_notice": "Tất cả các giao dịch được bảo mật và mã hóa.",
+        "name_on_card_label": "Tên trên thẻ",
+        "name_on_card_placeholder": "Tên trên thẻ",
+        "card_expiry_label": "Ngày hết hạn (MM \/ YY)",
+        "card_expiry_placeholder": "MM \/ YNgày hết hạn (MM \/ YY)Y",
+        "card_verification_value_label": "Mã bảo mật",
+        "card_verification_value_placeholder": "Mã bảo mật",
+        "card_verification_value_explanation": "Mã bảo mật gồm 3 chữ số thường được tìm thấy ở mặt sau thẻ của bạn. Thẻ American Express có mã gồm 4 chữ số nằm ở mặt trước.",
+        "card_verification_value_explanation_amex": "Mã bảo mật gồm 4 chữ số ở mặt trước thẻ của bạn",
+        "card_verification_value_explanation_other": "Mã bảo mật 3 chữ số ở mặt sau thẻ của bạn",
+        "card_start_label": "Ngày phát hành (MM \/ YY)",
+        "card_start_placeholder": "MM \/ YYNgày phát hành (MM \/ YY)",
+        "card_issue_number_label": "Số phát hành",
+        "card_issue_number_placeholder": "Số phát hành",
+        "card_change_label": "Thay đổi",
+        "ends_with_label": "kết thúc bằng {{ last_digits }}",
+        "same_billing_address_label": "Giống như địa chỉ giao hàng",
+        "different_billing_address_label": "Sử dụng một địa chỉ thanh toán khác",
+        "free_order_notice_html": "<p><span style=\"color: rgba(0, 0, 0, 0.87);\">Đơn hàng của bạn là <\/span><strong style=\"color: rgba(0, 0, 0, 0.87);\">miễn phí<\/strong><span style=\"color: rgba(0, 0, 0, 0.87);\">. Không cần thanh toán.<\/span><\/p>",
+        "order_covered_by_gift_cards_notice": {
+          "one": "Đơn hàng của bạn bao gồm thẻ quà tặng của bạn.",
+          "other": "Đơn hàng của bạn bao gồm thẻ quà tặng của bạn."
+        },
+        "billing_address_title": "Địa chỉ thanh toán",
+        "no_js_credit_card_fields_redirect_hint": "Bạn sẽ được chuyển hướng để thêm thông tin thanh toán của bạn.",
+        "card_fields_processing_error": "Có một vấn đề xảy ra khi tiến hành thanh toán. Hãy thử làm mới trang này hoặc kiểm tra kết nối internet của bạn.",
+        "technical_error": "Thanh toán không thể tiến hành ngay bây giờ vì sự cố kỹ thuật. Hãy thử lại sau vài phút.",
+        "no_method_error": "Có một vấn đề xảy ra với các khoản thanh toán của chúng tôi. Liên hệ với chúng tôi để hoàn thành đơn hàng của bạn.",
+        "not_configured_error": "Có một vấn đề xảy ra với các khoản thanh toán của chúng tôi. Liên hệ với chúng tôi để hoàn thành đơn hàng của bạn.",
+        "missing_credit_card_error": "Nhập chi tiết thẻ của bạn để hoàn tất thanh toán.",
+        "amazon_payments_failed_mfa_challenge": "Phương thức thanh toán đã chọn không thể sử dụng được. Chọn một phương pháp khác hoặc liên hệ với ngân hàng hoặc công ty phát hành thẻ của bạn.",
+        "amazon_payments_abandoned_mfa_challenge": "Thanh toán của bạn không thể hoàn thành. Hãy thử một phương thức thanh toán khác hoặc liên hệ với ngân hàng hoặc công ty phát hành thẻ của bạn.",
+        "amazon_payments_could_not_enqueue_authorize": "Có một vấn đề khi tiến hành thanh toán. Hãy thử lại hoặc sử dụng một phương thức thanh toán khác.",
+        "discount_button_action_label": "Áp dụng mã giảm giá",
+        "card_information_notice": "Tất cả các giao dịch được bảo mật và mã hóa. Thông tin thẻ tín dụng không bao giờ được lưu trữ.",
+        "credit_card_start_month": "Tháng bắt đầu",
+        "credit_card_start_year": "Năm bắt đầu",
+        "card_expiry_date_explanation": "Ngày hết hạn thẻ theo định dạng: tháng, tháng, năm, năm",
+        "card_expiration_month_label": "Tháng hết hạn",
+        "card_expiration_year_label": "Năm hết hạn",
+        "saved_by_payment_method": "Đã lưu bởi {{ payment_method }}",
+        "pay_with_payment_method": "Thanh toán với {{ payment_method }}",
+        "express_checkout_free_order": "Bạn sẽ không bị tính phí cho một đơn hàng miễn phí",
+        "offsite_gateway_redirect_hint_multi_currency_html": "<p>{{ gateway_label }} tổng {{ total_shop_price }}<\/p>",
+        "billing_address_description": "Chọn địa chỉ phù hợp với thẻ hoặc phương thức thanh toán của bạn.",
+        "billing_address_description_no_shipping_address": "Nhập địa chỉ phù hợp với thẻ hoặc phương thức thanh toán của bạn.",
+        "billing_address_not_supported_for_payment_method_error": "Phương thức thanh toán này không có sẵn cho địa chỉ thanh toán và tiền tệ của bạn. Vui lòng thử một phương thức thanh toán khác.",
+        "generic_incorrect_card_info": "Chi tiết thanh toán của bạn không thể xác minh được. Kiểm tra chi tiết thẻ của bạn và thử lại.",
+        "no_real_orders_dev_store": "Cửa hàng này không thể chấp nhận đơn đặt hàng thực hoặc thanh toán thực.",
+        "billing_must_match_shipping_notice": "Đa dạng phương thức thanh toán. An toàn và tiện lợi.",
+        "offsite_gateway_redirect_hint": "Sau khi nhấp vào \"{{ button_label }}\", bạn được chuyển hướng đến trang {{ gateway_label }} để hoàn tất thanh toán một cách an toàn."
+      },
+      "payment_summary": {
+        "billing_address_title": "Địa chỉ thanh toán",
+        "free_label": "Miễn phí"
+      },
+      "field_errors": {
+        "email_invalid": "Nhập email hợp lệ",
+        "email_or_phone_blank": "Nhập email hoặc số điện thoại",
+        "email_or_phone_invalid": "Nhập email hợp lệ hoặc số điện thoại di động",
+        "address_first_name_blank": "Nhập tên",
+        "address_last_name_blank": "Nhập họ",
+        "address_address2_blank": "Nhập địa chỉ",
+        "address_city_blank": "Chọn tỉnh \/ thành phố",
+        "address_country_blank": "Chọn một quốc gia \/ khu vực",
+        "address_province_blank": "Chọn tỉnh",
+        "address_company_blank": "Nhập tên công ty",
+        "address_phone_blank": "Nhập số điện thoại hợp lệ",
+        "address_zip_blank": "Nhập mã bưu chính",
+        "address_zip_invalid_for_country": "Nhập mã bưu chính cho {{ country }}",
+        "address_zip_invalid_for_country_and_province": "Nhập mã bưu chính cho {{ province }}, {{ country }}",
+        "credit_card_name_blank": "Nhập tên của bạn chính xác như nó được viết trên thẻ của bạn",
+        "credit_card_number_invalid": "Nhập số thẻ hợp lệ",
+        "credit_card_verification_value_blank": "Nhập CVV hoặc mã bảo mật trên thẻ của bạn",
+        "reduction_code_code_not_found": "Nhập mã giảm giá hoặc thẻ quà tặng hợp lệ",
+        "reduction_code_discount_not_found": "Nhập mã giảm giá hợp lệ",
+        "reduction_code_gift_card_code_invalid": "Nhập thẻ quà tặng hợp lệ",
+        "reduction_code_gift_card_unusable": "Bạn không thể sử dụng thẻ quà tặng để mua thẻ quà tặng khác",
+        "shipping_line_phone_blank": "Nhập số điện thoại để sử dụng phương thức giao hàng này",
+        "shipping_line_phone_invalid": "Nhập số điện thoại hợp lệ để sử dụng phương thức giao hàng này",
+        "gift_card_already_applied": "Thẻ quà tặng này đã được áp dụng cho đơn hàng của bạn",
+        "gift_card_disabled": "Thẻ quà tặng này không còn khả dụng",
+        "gift_card_expired": "Thẻ quà tặng này đã hết hạn",
+        "gift_card_depleted": "Thẻ quà tặng này không còn tiền",
+        "gift_card_currency_mismatch": "Chỉ những thẻ quà tặng trong {{ checkout_currency }} có thể được sử dụng với đơn hàng này",
+        "payment_gateway_needs_paid_plan_error": "Phương thức thanh toán này hiện không có sẵn trên cửa hàng.",
+        "handle_phone_invalid": "Nhập số điện thoại hợp lệ",
+        "handle_email_invalid": "Nhập email hợp lệ",
+        "address_country_not_supported": "Chúng tôi hiện không gửi đến đất nước \/ khu vực này. Nhập địa chỉ giao hàng mới và thử lại.",
+        "credit_card_name_invalid": "Nhập tên của bạn chính xác như nó được viết trên thẻ của bạn.",
+        "tips_invalid_tip_amount": "Nhập tiền boa không quá {{ amount }}",
+        "payment_gateway_not_in_test_mode": "không thiết lập để kiểm tra đơn đặt hàng. Cửa hàng này không thể chấp nhận đơn đặt hàng thực hoặc thanh toán thực.",
+        "payment_gateway_incompatible_with_multi_currency": "Để hoàn thành kiểm tra này bằng nội tệ của bạn, bạn cần thanh toán bằng thẻ tín dụng.",
+        "physical_gift_card_invalid_quantity": "Các mục hàng của thẻ quà tặng vật lý phải có số lượng khớp với số mã thẻ quà tặng.",
+        "physical_gift_card_duplicate_code": "Mục hàng thẻ quà tặng vật lý chứa mã trùng lặp.",
+        "physical_gift_card_invalid_code": "Mã thẻ quà tặng vật lý không hợp lệ."
+      },
+      "payment_errors": {
+        "generic_error": "Có một vấn đề khi tiến hành thanh toán. Hãy thử lại hoặc sử dụng một phương thức thanh toán khác.",
+        "rejected_transaction": "Thanh toán của bạn đã bị từ chối. Hãy thử lại hoặc sử dụng một phương thức thanh toán khác.",
+        "credit_card_processing": "Thanh toán của bạn không thể tiền hành vì lý do kỹ thuật. Hãy thử lại sau vài phút hoặc sử dụng một phương thức thanh toán khác.",
+        "order_total_changed": "Tổng giá trị đơn hàng của bạn đã thay đổi. Làm mới giỏ hàng của bạn và thử lại.",
+        "payment_processing": "Thanh toán của bạn không thể xử lý vì lý do kỹ thuật. Hãy thử lại hoặc sử dụng một phương thức thanh toán khác.",
+        "paypal_zero_amount": "Bạn không thể sử dụng PayPal cho các đơn hàng {{ amount }}. Xác nhận đơn đặt hàng của bạn là chính xác và thanh toán mà không cần PayPal.",
+        "paypal_invalid_token": "PayPal không có sẵn. Hãy thử lại hoặc sử dụng một tùy chọn thanh toán khác.",
+        "pay_later_failed": "Có lỗi xảy ra khi xử lý thanh toán của bạn. Vui lòng chọn một phương thức thanh toán khác và thử lại.",
+        "three_d_secure_failed": "Thanh toán của bạn không thể xác minh. Hãy thử lại hoặc sử dụng một phương thức thanh toán khác.",
+        "subscription_agreement_blank": "Để mua một thuê bao chi tiết thanh toán của bạn cần phải được lưu. Để tiếp tục, xác nhận rằng bạn đồng ý hoặc xóa các mục đăng ký khỏi đơn đặt hàng của bạn.",
+        "insufficient_funds": "Thanh toán của bạn đã bị từ chối do không đủ tiền. Hãy thử lại hoặc sử dụng một phương thức thanh toán khác."
+      },
+      "shipping_errors": {
+        "shipping_method": "Giỏ hàng của bạn đã được cập nhật và tỷ lệ vận chuyển trước là không hợp lệ. Chọn một tỷ lệ mới.",
+        "shipping_method_not_available": "Giỏ hàng của bạn đã được cập nhật và các mặt hàng bạn đã thêm không thể chuyển đến địa chỉ của bạn. Xóa các mặt hàng này để hoàn thành đơn đặt hàng của bạn.",
+        "shipping_method_not_available_generic": {
+          "one": "Đơn hàng này không thể vận chuyển đến địa chỉ của bạn. Liên hệ với cửa hàng để biết thêm thông tin.",
+          "other": "Một số mặt hàng trong giỏ hàng của bạn không vận chuyển tới địa chỉ của bạn. Liên hệ với cửa hàng để biết thêm thông tin."
+        },
+        "shipping_method_not_available_updated": {
+          "one": "Mặt hàng bạn đã thêm không vận chuyển đến địa chỉ của bạn. Xóa nó để thanh toán, hoặc liên hệ với các cửa hàng.",
+          "other": "Một hoặc nhiều mặt hàng bạn đã thêm không vận chuyển đến địa chỉ của bạn. Xóa chúng để thanh toán, hoặc liên hệ với các cửa hàng."
+        }
+      },
+      "alternative_payment_method_banner": {
+        "or": "HOẶC"
+      },
+      "alternative_payment_method": {
+        "button_html": "<p>Thanh toán với: {{ method }}<\/p>",
+        "button_label": "Thanh toán với: {{ method }}"
+      },
+      "paypal": {
+        "button_html": "Kiểm tra với {{ logo }}"
+      },
+      "apple_pay": {
+        "button_html": "<p>Thanh toán với {{ logo }}<\/p>"
+      },
+      "processing": {
+        "continue_to_payment_gateway_notice": "Tiếp tục thanh toán để thêm thông tin thanh toán của bạn.",
+        "continue_to_payment_gateway_button_label": "Tiếp tục thanh toán",
+        "complete_your_purchase_title_error": "Sửa thông tin thanh toán của bạn",
+        "continue_to_payment_gateway_notice_error": "Thông tin thanh toán của bạn không thể xác minh được.",
+        "continue_to_payment_gateway_button_label_error": "Cập nhật thông tin thanh toán",
+        "page_title": "Quy trình đặt hàng",
+        "title": "Quy trình đặt hàng",
+        "wait": {
+          "short": "Đơn hàng của bạn đang được xử lý.",
+          "medium": {
+            "one": "Đơn hàng của bạn đang được xử lý. Thời gian chờ dự kiến ​​là 1 phút.",
+            "other": "Đơn hàng của bạn đang được xử lý. Thời gian chờ ước tính là {{ count }} phút."
+          },
+          "long": "Bạn sẽ nhận được email xác nhận ngay sau khi đơn hàng của bạn được xử lý. Hiện tại có một khối lượng lớn các đơn đặt hàng.",
+          "no_auto_refresh_html": "Nếu bạn không tự động chuyển hướng, {{ link }}.",
+          "refresh_this_page": "làm mới Trang này"
+        },
+        "your_order_has_been_received_title": "Cảm ơn đơn đặt hàng của bạn",
+        "you_will_receive_confirmation": "Chúng tôi nhận được rất nhiều đơn đặt hàng ngay bây giờ. Bạn sẽ sớm nhận được xác nhận qua email hoặc tin nhắn. Nếu bạn không nhận được nó trong giờ tiếp theo, hãy cho chúng tôi biết."
+      },
+      "payment_gateway": {
+        "credit_card_label": "Thẻ tín dụng",
+        "cash_on_delivery_label": "Thanh toán khi nhận hàng",
+        "money_order_label": "Tiền đơn hàng"
+      },
+      "thank_you": {
+        "title": "Cảm ơn bạn đã mua hàng tại Crocs Vietnam!",
+        "confirmation_email_sent_text": "Email xác nhận đơn hàng đã được gửi tới {{ email }}",
+        "return_to_store_link_label": "Tiếp tục mua sắm",
+        "print_link_label": "In biên lai",
+        "payment_information_title": "Thông tin thanh toán",
+        "shipping_information_title": "Thông tin vận chuyển",
+        "page_title": "Cảm ơn bạn {{ display_name }}!",
+        "cancelled_page_title": "Đơn hàng đã hủy",
+        "customer_information_title": "Thông tin khách hàng",
+        "billing_address_title": "Địa chỉ thanh toán",
+        "shipping_address_title": "Địa chỉ giao hàng",
+        "payment_method_title": "Phương thức thanh toán",
+        "shipping_method_title": "Phương pháp vận chuyển",
+        "tracking_number": "Số theo dõi:",
+        "company_tracking_number": "{{ company }} số theo dõi:",
+        "estimated_arrival": "Dự kiến ​​ngày giao hàng:",
+        "re-order": "Đặt lại các mặt hàng tương tự",
+        "confirmed": "Xác nhận",
+        "thank_you_title": "Đơn hàng của bạn đã được xác nhận",
+        "confirmed_title": "Đơn hàng của bạn đã được xác nhận",
+        "confirmed_description": "Chúng tôi đã nhận đơn đặt hàng của bạn và chúng tôi đã sẵn sàng. Quay trở lại trang này để theo dõi về trạng thái lô hàng của bạn.",
+        "order_updates_title": "Cập nhật đơn hàng",
+        "in_transit_title": "Lô hàng của bạn đang trên đường.",
+        "in_transit_description": "Quay trở lại trang này để cập nhật về tình trạng lô hàng của bạn.",
+        "in_transit_description_days": "Bạn sẽ nhận được gói hàng của mình trong {{ number }} ngày tiếp theo.",
+        "no_tracking_number": "Không có số theo dõi cho lô hàng này.",
+        "out_for_delivery": "Giao hàng tận nơi",
+        "out_for_delivery_title": "Lô hàng của bạn đã sẵn sàng để giao.",
+        "out_for_delivery_description_html": "<p>Lô hàng của bạn đang trên xe giao hàng - hy vọng nó sẽ đến trong ngày hôm nay. Nếu bạn vẫn chưa nhận được nó trong 2 ngày tới, vui lòng {{ contact_us }}.<\/p>",
+        "attempted_delivery": "Giao hàng đã nỗ lực",
+        "attempted_delivery_title": "Một nỗ lực đã được thực hiện để giao lô hàng của bạn.",
+        "attempted_delivery_description_html": "<p>Một nỗ lực đã được thực hiện để giao lô hàng của bạn nhưng không thành công. Vui lòng {{ contact_us }} để sắp xếp một lần giao hàng khác.<\/p>",
+        "delivered_title": "Lô hàng của bạn đã được giao",
+        "delivered_description_html": "<p>Lô hàng của bạn đã được giao đến địa chỉ mà bạn cung cấp. Nếu bạn không nhận được nó, hoặc nếu bạn có bất kỳ vấn đề nào khác, vui lòng  {{ contact_us }}.<\/p>",
+        "failed_title": "Lô hàng của bạn không thể giao",
+        "failed_contact_merchant": "Liên hệ {{ company }} để sắp xếp giao hàng.",
+        "failed_contact_merchant_no_company": "Liên hệ với chúng tôi để sắp xếp giao hàng.",
+        "non_shippable_title": "Đơn hàng của bạn đã hoàn tất",
+        "login_title": "Đăng nhập để xem tất cả các chi tiết lô hàng",
+        "login_description": "Bạn có thể tìm thấy số đơn đặt hàng của bạn nhận được bạn nhận được qua email.",
+        "login_not_customer_html": "Không {{ name }}? Bạn có thể {{ link }}",
+        "login_reorder_link_text": {
+          "one": "mua sản phẩm này quá ›",
+          "other": "mua các sản phẩm quá ›"
+        },
+        "cancelled_title": "Đặt hàng của bạn đã bị hủy bỏ",
+        "cancelled_description": "Đặt hàng của bạn đã bị hủy bỏ ngày {{}}. Xin vui lòng liên hệ với chúng tôi nếu bạn có bất kỳ câu hỏi.",
+        "order_number_label": "Số thứ tự",
+        "customer_validation_error": "Số không hợp lệ của thư điện tử hoặc đặt hàng.",
+        "login": "Đăng nhập",
+        "unfulfilled_items_title": "Chuẩn bị cho chuyến hàng",
+        "unfulfilled_items_description": "Chúng tôi hiện nay đang chuẩn bị các khoản mục cho lô hàng.",
+        "marker": {
+          "current": "Vị trí lô hàng hiện tại",
+          "shipping": "Địa chỉ giao hàng"
+        },
+        "fulfillment": {
+          "fulfilled_table_title": "Các mặt hàng trong lô hàng này",
+          "unfulfilled_table_title": "Mục chuẩn bị cho chuyến hàng",
+          "product_image_label": "Hình ảnh sản phẩm",
+          "description_label": "Mô tả",
+          "quantity_label": "Số lượng"
+        },
+        "opt_in_message_html": "Thông tin của bạn đã được lưu thành công với <span class=\"emphasis\">Shopify trả tiền<\/span>.",
+        "order_updates_description_missing": "Bạn không nhận được thông tin Cập Nhật vận chuyển.",
+        "order_updates_subscribe_to_email_notifications": "Nhận vận chuyển các thông tin cập nhật qua email",
+        "order_updates_subscribe_to_email_or_phone_notifications": "Nhận vận chuyển các bản Cập Nhật bằng email hoặc tin nhắn SMS",
+        "order_updates_subscribe_to_phone_notifications": "Nhận được các Cập Nhật vận chuyển bằng tin nhắn SMS",
+        "order_updates_submit_subscription": "Gửi",
+        "contact_information_title": "Thông tin liên lạc",
+        "shipping_address_map_title": "Bản đồ Google hiển thị điểm chốt của địa chỉ giao hàng: {{ address }}",
+        "gift_card_confirmation_by_text": "Thẻ quà tặng được gửi qua email. Nếu bạn không nhận được, hãy thử gửi lại hoặc liên hệ với chúng tôi.",
+        "gift_card_confirmation_by_email": "Thẻ quà tặng được gửi qua email. Nếu bạn không nhận được, hãy thử gửi lại hoặc liên hệ với chúng tôi.",
+        "gift_card_title": "Thẻ quà tặng",
+        "resend_gift_cards": "Gửi lại thẻ quà tặng",
+        "thank_you_confirmed_order_with_email": "Bạn sẽ nhận được một email xác nhận với mã đơn hàng của bạn trong thời gian ngắn.",
+        "thank_you_confirmed_order_with_phone": "Bạn sẽ nhận được một tin nhắn xác nhận với mã đơn hàng của bạn trong thời gian ngắn.",
+        "thank_you_confirmed_order_with_email_and_phone": "Bạn sẽ nhận được một email xác nhận và tin nhắn với mã đơn hàng của bạn trong thời gian ngắn.",
+        "thank_you_confirmed_order_with_phone_pick_up": "Bạn sẽ nhận được một email khi đơn hàng của bạn đã sẵn sàng để nhận.",
+        "thank_you_confirmed_order_with_email_and_phone_pick_up": "Bạn sẽ nhận được một email khi đơn hàng của bạn đã sẵn sàng để nhận.",
+        "thank_you_confirmed_order_with_missing": "Bạn sẽ nhận được một email khi đơn hàng của bạn đã sẵn sàng để nhận.",
+        "order_status_confirmed_order_with_email": "Liên lạc với chúng tôi qua email hoặc điện thoại để nhận được xác nhận đặt hàng.",
+        "order_status_confirmed_order_with_phone": "Bạn sẽ nhận được một email khi đơn hàng của bạn đã sẵn sàng.",
+        "order_status_confirmed_order_with_email_and_phone": "Bạn sẽ nhận được một tin nhắn khi đơn hàng của bạn đã sẵn sàng.",
+        "order_status_confirmed_order_with_email_payment": "Bạn sẽ nhận được email và tin nhắn khi đơn hàng của bạn sẵn sàng.",
+        "order_status_confirmed_order_with_email_pick_up": "Bạn sẽ nhận được một email khi đơn hàng của bạn đã sẵn sàng để nhận.",
+        "order_status_confirmed_order_with_phone_pick_up": "Bạn sẽ nhận được một tin nhắn khi đơn đặt hàng của bạn đã sẵn sàng để nhận.",
+        "order_status_confirmed_order_with_email_and_phone_pick_up": "Bạn sẽ nhận được một email và tin nhắn khi đơn hàng của bạn đã sẵn sàng để nhận.",
+        "order_status_confirmed_order_local": "Chúng tôi nhận được đơn đặt hàng của bạn, sẵn sàng để giao hàng.",
+        "order_status_updates_with_email": "Bạn sẽ nhận được bản cập nhật vận chuyển và giao hàng bằng email.",
+        "order_status_updates_with_phone": "Bạn sẽ nhận được bản cập nhật vận chuyển và giao hàng bằng tin nhắn.",
+        "order_status_updates_with_email_and_phone": "Bạn sẽ nhận được bản cập nhật vận chuyển và giao hàng qua email và tin nhắn.",
+        "order_status_updates_with_missing": "Chọn cách bạn muốn nhận cập nhật vận chuyển.",
+        "ready_for_pickup_title": "Đơn hàng của bạn đã sẵn sàng để nhận",
+        "ready_for_pickup_description": "Đơn hàng của bạn đã sẵn sàng để nhận. Vui lòng mang theo xác nhận đặt hàng khi bạn nhận đơn đặt hàng.",
+        "ready_for_delivery_description": "Chúng tôi đã chuẩn bị đơn đặt hàng của bạn.",
+        "shop_phone_description": "Bạn sẽ nhận được một tin nhắn có liên kết đến ứng dụng Shop để giúp theo dõi đơn hàng của bạn.",
+        "out_for_delivery_local_title": "Lô hàng của bạn đã giao đến nơi.",
+        "out_for_delivery_local_description_html": "Đơn hàng của bạn sẽ đến sớm.",
+        "attempted_delivery_local_title": "Giao hàng bị nhỡ",
+        "attempted_delivery_local_description_html": "<p>Chúng tôi không thể giao hàng cho bạn. Để lên lịch giao hàng khác, {{ contact_us }}.<\/p>",
+        "delivered_local_title": "Đơn hàng của bạn đã được giao",
+        "delivered_local_description_html": "Chưa nhận được đơn hàng của bạn? {{ let_us_know }}.",
+        "picked_up_title": "Đơn hàng của bạn đã được nhận",
+        "picked_up_description_html": "<p>Đơn hàng của bạn đã được nhận tại {{ location_name }} vào {{ date }}.<\/p>"
+      },
+      "review": {
+        "title": "Xem xét đơn đặt hàng",
+        "checkout_as_guest": "Thanh toán như khách"
+      },
+      "shop_policies": {
+        "refund_policy": "Chính sách hoàn trả",
+        "privacy_policy": "Chính sách bảo mật",
+        "terms_of_service": "Điều khoản Dịch vụ"
+      },
+      "remember_me": {
+        "title": "Ghi nhớ tôi",
+        "label": "Lưu thông tin của tôi cho một kiểm tra nhanh hơn",
+        "description_html": "Thời gian tiếp theo bạn kiểm tra ở đây hoặc trên các cửa hàng khác được tài trợ bởi Shopify, bạn sẽ nhận được một mã số bằng tin nhắn SMS để mua hàng một cách an toàn với Shopify trả tiền.",
+        "mobile_phone_icon_alt": "Điện thoại di động",
+        "mobile_phone_number": "Số điện thoại",
+        "terms_and_privacy_html": "Tiếp tục, bạn đồng ý để Shopify phải trả của <a class=\"link--muted\" data-modal=\"\" data-remember-policy-link=\"privacy_policy\" title=\"Shopify Pay Privacy Policy\" href=\"{{ privacy_href }}\">Chính sách bảo mật<\/a> và <a class=\"link--muted\" data-modal=\"\" data-remember-policy-link=\"terms\" title=\"Shopify Pay Terms of Service\" href=\"{{ terms_href }}\">Điều khoản Dịch vụ<\/a>."
+      },
+      "notifications": {
+        "title": "Thông báo"
+      },
+      "post_purchase": {
+        "components": {
+          "expand": "Xem thêm"
+        }
+      },
+      "delivery_options": {
+        "free_total_label": "Miễn phí",
+        "ship": "Vận chuyển",
+        "shipping_address": "Địa chỉ giao hàng",
+        "pick_up": "Nhận tại cửa hàng",
+        "pick_up_locations": "Địa chỉ nhận hàng",
+        "pick_up_in_one_hour": "Thường sẵn sàng trong 1 giờ",
+        "pick_up_in_two_hours": "Thường sẵn sàng trong 2 giờ",
+        "pick_up_in_four_hours": "Thường sẵn sàng trong 4 giờ",
+        "pick_up_in_twenty_four_hours": "Thường sẵn sàng trong 24 giờ",
+        "pick_up_in_two_to_four_days": "Thường sẵn sàng trong 2-4 ngày",
+        "pick_up_in_five_or_more_days": "Thường sẵn sàng trong 5+ ngày",
+        "pick_up_in_two_to_four_hours": "Sẵn sàng để nhận trong 4 giờ",
+        "pick_up_immediately": "Sẵn sàng để nhận ngay bây giờ",
+        "pick_up_next_day": "Sẵn sàng để nhận vào ngày hôm sau"
+      },
+      "localized_fields": {
+        "additional_information": {
+          "title": "Thêm thông tin"
+        }
+      },
+      "failed_payment": {
+        "page_title": "Thanh toán không thể tiến hành được",
+        "title": "Thanh toán không thể tiến hành được",
+        "payment_not_processed_title": "Thanh toán của bạn không thể tiến hành được",
+        "payment_not_processed_text": "Bạn chưa được tính phí. Quay trở lại giỏ hàng của bạn để mua hàng.",
+        "return_to_cart_button_label": "Quay trở lại giỏ hàng"
+      },
+      "wallets": {
+        "errors": {
+          "missing": {
+            "city": "Nhập tỉnh \/ thành phố",
+            "address1": "Nhập số nhà, tên đường"
+          }
+        },
+        "redirection_notice": "Sau khi nhấp vào \"{{buttonLabel}}\", bạn được chuyển hướng đến ứng dụng ví điện tử {{walletName}} để hoàn tất thanh toán một cách an toàn."
+      }
+    },
+    "page_titles": {
+      "account": "Tài khoản"
+    },
+    "notices": {
+      "cart": {
+        "product_sold_out": "Sản phẩm '{{ name }}' hiện tạm hết hàng"
+      },
+      "order": {
+        "financial_status": {
+          "voided": "Chưa thanh toán"
+        }
+      }
+    },
+    "sentence": {
+      "two_words_connector": "và",
+      "last_word_connector": ", và"
+    }
+  },
+  "home_page": {
+    "onboarding": {
+      "product_title": "Sản phẩm mẫu",
+      "product_description": "Khu vực này được sử dụng để mô tả chi tiết sản phẩm của bạn. Cho khách hàng biết về giao diện, cảm nhận và phong cách của sản phẩm của bạn. Thêm chi tiết về màu sắc, vật liệu được sử dụng, kích thước và nơi sản xuất.",
+      "collection_title": "Bộ sưu tập ví dụ",
+      "no_content": "Phần này hiện không bao gồm bất kỳ nội dung nào. Thêm nội dung vào phần này bằng cách sử dụng thanh bên."
+    }
+  },
+  "layout": {
+    "cart": {
+      "title": "Giỏ hàng"
+    },
+    "customer": {
+      "account": "Tài khoản",
+      "log_out": "Đăng xuất",
+      "log_in": "Đăng nhập",
+      "create_account": "Đăng ký",
+      "my_account": "Tài khoản"
+    },
+    "footer": {
+      "social_platform": "{{ name }} trên {{ platform }}",
+      "payment": "Phương thức thanh toán"
+    }
+  },
+  "products": {
+    "general": {
+      "color_swatch_trigger": "Màu sắc",
+      "save_html": "Tiết kiệm {{ saved_amount }}",
+      "collection_return": "Quay lại {{ collection }}",
+      "next_product": "Kế tiếp: {{ title }}",
+      "sale": "Sale",
+      "new": "Mới",
+      "sale_price": "Sale price",
+      "regular_price": "Regular price",
+      "from_text_html": "từ {{ price }}",
+      "recent_products": "Các sản phẩm bạn đã xem",
+      "reviews": "Đánh giá",
+      "store_availability": "Còn tại cửa hàng",
+      "cc_allowed": "Click&Collect",
+      "locationName": "Nhận Tại Cửa Hàng",
+      "change": "Thay đổi"
+    },
+    "product": {
+      "description": "Mô tả",
+      "in_stock_label": "Còn hàng, sẵn sàng để giao",
+      "stock_label": {
+        "one": "Số lượng còn ít - Chỉ còn {{ count }} sản phẩm",
+        "other": "Còn {{ count }} sản phẩm"
+      },
+      "sold_out": "Hết hàng",
+      "unavailable": "Không có sẵn",
+      "quantity": "Số lượng",
+      "add_to_cart": "Thêm vào giỏ",
+      "preorder": "Đặt hàng trước",
+      "include_taxes": "Đã bao gồm thuế.",
+      "shipping_policy_html": "<a href='{{ link }}'>Phí vận chuyển<\/a> được tính khi thanh toán.",
+      "will_not_ship_until": "Ready to ship {{ date }}",
+      "will_be_in_stock_after": "Back in stock {{ date }}",
+      "waiting_for_stock": "Inventory on the way",
+      "view_in_space": "View in your space",
+      "view_in_space_label": "View in your space, loads item in augmented reality window"
+    }
+  },
+  "customer": {
+    "account": {
+      "title": "Tài khoản",
+      "details": "Chi tiết tài khoản",
+      "tracking_order": "Theo dõi đơn hàng",
+      "view_addresses": "Thông tin",
+      "view_details": "Xem chi tiết",
+      "return": "Trả lại",
+      "register_loyalty": "Đăng ký ngay"
+    },
+    "activate_account": {
+      "title": "Kích hoạt tài khoản",
+      "subtext": "Mô tả",
+      "password": "Mật khẩu",
+      "password_confirm": "Xác nhận mật khẩu",
+      "submit": "Gửi",
+      "cancel": "Bỏ qua"
+    },
+    "addresses": {
+      "title": "Địa chỉ",
+      "default": "Mặc định",
+      "add_new": "Thêm mới",
+      "edit_address": "Tuỳ chỉnh",
+      "first_name": "Tên",
+      "last_name": "Họ",
+      "company": "Công ty",
+      "address1": "Địa chỉ 1",
+      "address2": "Địa chỉ 2",
+      "city": "Tỉnh \/ TP",
+      "country": "Quốc gia",
+      "province": "addresses",
+      "zip": "Zip",
+      "phone": "Điện thoại",
+      "set_default": "Cài mặc định",
+      "add": "Thêm",
+      "update": "Cập nhật",
+      "cancel": "Bỏ qua",
+      "edit": "Chỉnh sửa",
+      "delete": "Xoá",
+      "delete_confirm": "Địa chỉ sẽ được xoá"
+    },
+    "login": {
+      "title": "Đăng nhập",
+      "email": "Email",
+      "password": "Mật khẩu",
+      "forgot_password": "Quên mật khẩu?",
+      "sign_in": "Đăng nhập",
+      "cancel": "Bỏ qua",
+      "guest_title": "",
+      "guest_continue": ""
+    },
+    "order": {
+      "title": "{{ name }}",
+      "cancelled_html": "{{date}}",
+      "cancelled_reason": "Lý do: {{ reason }}",
+      "date_html": "{{date}}",
+      "billing_address": "Địa chỉ thanh toán",
+      "payment_status": "Tình trạng thanh toán",
+      "shipping_address": "Địa chỉ giao hàng",
+      "fulfillment_status": "Tình trạng hoàn thành",
+      "discount": "Giảm giá",
+      "shipping": "Phí ship",
+      "tax": "Tax",
+      "product": "Sản phẩm",
+      "sku": "Sku",
+      "price": "Giá",
+      "quantity": "Số lượng",
+      "total": "Tổng",
+      "fulfilled_at_html": "",
+      "subtotal": "Tổng tiền"
+    },
+    "orders": {
+      "title": "Đơn hàng",
+      "order_number": "Mã đơn hàng",
+      "cancelled_html": "{{date}}",
+      "cancelled_reason": "{{ reason }}",
+      "date": "Ngày",
+      "date_html": "{{date}}",
+      "billing_address": "Địa chỉ thanh toán",
+      "payment_status": "Tình trạng thanh toán",
+      "shipping_address": "Địa chỉ giao hàng",
+      "fulfillment_status": "Tình trạng hoàn thành",
+      "discount": "Giảm giá",
+      "shipping": "Phí ship",
+      "tax": "Tax",
+      "product": "Sản phẩm",
+      "sku": "Sku",
+      "price": "Giá",
+      "quantity": "Số lượng",
+      "total": "Tổng",
+      "fulfilled_at_html": "",
+      "subtotal": "Tổng tiền",
+      "none": "Chưa có đơn hàng"
+    },
+    "recover_password": {
+      "title": "",
+      "email": "Nhập Email của bạn",
+      "submit": "GỬI",
+      "cancel": "Huỷ yêu cầu?",
+      "subtext": "",
+      "success": "Đã gửi. Vui lòng kiểm tra email để đặt lại mật khẩu."
+    },
+    "reset_password": {
+      "title": "Khôi phục mật khẩu",
+      "subtext": "Vui lòng nhập mật khẩu mới",
+      "password": "Mật khẩu",
+      "password_confirm": "Nhập lại mật khẩu",
+      "submit": "Xác nhận"
+    },
+    "register": {
+      "title": "Đăng ký",
+      "description": "",
+      "first_name": "Họ",
+      "last_name": "Tên",
+      "email": "Email",
+      "birthday": "Ngày sinh",
+      "password": "Mật khẩu",
+      "submit": "Gửi",
+      "cancel": "Bỏ qua"
+    }
+  },
+  "collections": {
+    "general": {
+      "catalog_title": "Mục lục",
+      "style": "Phong cách",
+      "all_of_collection": "Xem tất cả",
+      "view_all_products_html": "Xem tất cả<br>{{ count }} sản phẩm",
+      "see_more": "Hiển thị thêm",
+      "see_less": "Show less",
+      "loading": "Đang tải",
+      "no_matches": "Xin lỗi, không có sản phẩm nào trong bộ sưu tập này.",
+      "items_with_count": {
+        "one": "{{ count }} sản phẩm",
+        "other": "{{ count }} sản phẩm"
+      },
+      "all_of_collection_bottom": ""
+    },
+    "sorting": {
+      "title": "Sắp xếp",
+      "best_selling": "Bán chạy",
+      "featured": "Nổi bậc",
+      "az": "Sắp xếp theo tên a tới z",
+      "za": "Sắp xếp theo tên z tới a",
+      "price_ascending": "Giá tăng dần",
+      "price_descending": "Giá giảm dần",
+      "date_ascending": "Cũ đến mới",
+      "date_descending": "Mới nhất",
+      "sale_descending": "Giảm dần",
+      "relevance": "Liên quan"
+    },
+    "filters": {
+      "title_tags": "Lọc",
+      "all_tags": "Tất cả sản phẩm",
+      "categories_title": "Danh mục sản phẩm"
+    }
+  },
+  "general": {
+    "checkout_custom": {
+      "province_label": "Chọn Tỉnh \/ Thành",
+      "district_label": "Chọn Quận \/ Huyện",
+      "ward_label": "Chọn Phường \/ Xã"
+    },
+    "search": {
+      "view_more": "Xem thêm",
+      "collections": "Bộ sưu tập:",
+      "pages": "Trang:",
+      "products": "Sản phẩm",
+      "articles": "Bài viết:",
+      "no_results_html": "Tìm kiếm của bạn \"{{ terms }}\" không mang lại bất kỳ kết quả nào.",
+      "results_for_html": "Tìm kiếm của bạn cho \"{{terms}}\" cho những kết quả sau:",
+      "title": "Tìm kiếm",
+      "placeholder": "Tìm kiếm",
+      "submit": "Search",
+      "result_count": {
+        "one": "{{ count }} kết quả",
+        "other": "{{ count }} kết quả"
+      }
+    },
+    "newsletter_form": {
+      "newsletter_email": "Nhập email của bạn",
+      "newsletter_confirmation": "Cảm ơn bạn đã đăng ký",
+      "submit": "Xác nhận"
+    },
+    "404": {
+      "title": "",
+      "subtext_html": ""
+    },
+    "accessibility": {
+      "skip_to_content": "",
+      "close_modal": "",
+      "close": "",
+      "learn_more": ""
+    },
+    "meta": {
+      "tags": "",
+      "page": ""
+    },
+    "pagination": {
+      "previous": "",
+      "next": ""
+    },
+    "password_page": {
+      "login_form_heading": "",
+      "login_form_password_label": "Mật khẩu",
+      "login_form_password_placeholder": "",
+      "login_form_submit": "",
+      "signup_form_email_label": "",
+      "signup_form_success": "",
+      "admin_link_html": "",
+      "password_link": "",
+      "powered_by_shopify_html": "This shop will be powered by {{ shopify }}"
+    },
+    "breadcrumbs": {
+      "home": "",
+      "home_link_title": ""
+    },
+    "social": {
+      "share_on_facebook": "",
+      "share_on_twitter": "",
+      "share_on_pinterest": "",
+      "alt_text": {
+        "share_on_facebook": "",
+        "share_on_twitter": "",
+        "share_on_pinterest": ""
+      }
+    },
+    "drawers": {
+      "navigation": "",
+      "close_menu": "",
+      "expand_submenu": "",
+      "collapse_submenu": ""
+    },
+    "currency": {
+      "dropdown_label": ""
+    },
+    "language": {
+      "dropdown_label": ""
+    },
+    "quick_shop_text": "Xem trước",
+    "promo_text": ""
+  },
+  "cart": {
+    "general": {
+      "title": "Giỏ hàng của bạn",
+      "remove": "Xóa",
+      "note": "Ghi chú đơn hàng",
+      "subtotal": "Tổng tiền",
+      "discounts": "Giảm giá",
+      "shipping_at_checkout": "Vận chuyển và mã giảm giá được tính khi thanh toán.",
+      "update": "Cập nhập giỏ hàng",
+      "checkout": "Thanh toán",
+      "empty": "Giỏ hàng trống.",
+      "continue_browsing_html": "<a href='{{ url }}'>Tiếp tục mua sắm<\/a>",
+      "close_cart": "Đóng giỏ hàng",
+      "reduce_quantity": "Reduce item quantity by one",
+      "increase_quantity": "Increase item quantity by one",
+      "terms": "Tôi đồng ý với Điều khoản và Chính sách quy định bởi Crocs Việt Nam",
+      "terms_html": "Tôi đồng ý với <a href='{{ url }}' target='_blank'>Điều khoản và Chính sách<\/a>  quy định bởi Crocs Việt Nam",
+      "terms_confirm": "Vui lòng chọn Đồng ý với Điều khoản của Crocs Vietnam để tiếp tục thanh toán",
+      "view_cart": "Xem giỏ hàng",
+      "item_total": "Tổng cộng",
+      "sales_tax": "Thuế",
+      "shipping": "Vận chuyển",
+      "discount_box": "Mã giảm giá",
+      "notification_message": "Mã giảm giá được tính tại trang Thanh Toán",
+      "sales_tax_description": "Được tính khi thanh toán",
+      "shipping_description": "Được tính khi thanh toán",
+      "estimated_total": "Tổng",
+      "order_summary": "Tóm tắt đơn hàng"
+    },
+    "label": {
+      "price": "Giá",
+      "quantity": "Số lượng",
+      "total": "Tổng"
+    }
+  },
+  "sections": {
+    "map": {
+      "get_directions": "",
+      "address_error": "",
+      "address_no_results": "",
+      "address_query_limit_html": "",
+      "auth_error_html": ""
+    },
+    "slideshow": {
+      "play_slideshow": "",
+      "pause_slideshow": ""
+    },
+    "ecom-echo-storm-page": {
+      "headingtext_b1zj8yeous_html": "<div><br><\/div>TẠO HÌNH ĐỘT PHÁ - KHẲNG ĐỊNH CHẤT RIÊNG<div><br><\/div>",
+      "titleCard0_9j8iflsxob_html": "PULL TABS",
+      "textCard0_9j8iflsxob_html": "<div><\/div>Dể dàng mang vào chân chỉ bằng 1 tay<div><div><\/div><\/div>",
+      "titleCard1_9j8iflsxob_html": "GÓT CHỤP",
+      "textCard1_9j8iflsxob_html": "<div><\/div>Thiết kế gót kín cùng lớp lót Neoprene mềm mại, sang trọng, mang lại phong cách linh hoạt và thoải mái.<div><div><\/div><\/div>",
+      "titleCard2_9j8iflsxob_html": "ĐỆM LITERIDE",
+      "textCard2_9j8iflsxob_html": "<div><\/div>Hỗ trợ kép với đệm Literide cải tiến giúp mang lại cảm giác thoải mái tối đa. Các đường cắt tăng khả năng thoáng khí.<div><div><\/div><\/div>",
+      "titleCard3_9j8iflsxob_html": "KHẢ NĂNG THOÁNG KHÍ",
+      "textCard3_9j8iflsxob_html": "<div><\/div>Lỗ thông khí ở giữa mang lại khả năng thoáng khí nhưng vẫn bảo vệ khỏi những tác nhân bên ngoài.<div><div><div><\/div><\/div><\/div>",
+      "titleCard4_9j8iflsxob_html": "THIẾT KẾ CẢI TIẾN",
+      "textCard4_9j8iflsxob_html": "<div><\/div>Thiết kế đế giữa lớn là cải tiến táo bạo, vẫn theo phong cách của Echo nhưng ngầu hơn.<div><div><div><div><div><\/div><\/div><\/div><\/div><\/div>",
+      "headingtext_v7ck03lo4l8_html": "<div><br><\/div><div><br><\/div><div>SỐ LƯỢNG GIỚI HẠN<\/div>NHANH TAY <font color=\"#ff0000\">ĐẶT HÀNG&nbsp;<\/font>ĐỂ SỞ HỮU NGAY SIÊU PHẨM&nbsp;NÀY<font color=\"#ff0000\"><\/font>",
+      "counter_title_h0mic383kti_html": "Sản phẩm đã bán",
+      "headingtext_4e3qsime629_html": "MÀU SẮC BẠN YÊU THÍCH<br>",
+      "textcontent_caprnmlv4w9_html": "Gam màu độc đáo dẫn đầu xu hướng với những đường nét mạnh mẽ, hiện đại và đầy sáng tạo.",
+      "product_option_swatch_bz5h1sznbpc_html": "Color",
+      "view_more_text_bz5h1sznbpc_html": "Xem thêm",
+      "added_cart_text_bz5h1sznbpc_html": "Added to cart",
+      "added_cart_message_bz5h1sznbpc_html": "Added to cart",
+      "add_to_cart_bz5h1sznbpc_html": "Add to cart",
+      "sale_badge_bz5h1sznbpc_html": "-{{sale}}%",
+      "countdown_title_bz5h1sznbpc_html": "Hurry up! The sale will end on",
+      "no_product_item_bz5h1sznbpc_html": "There are no product yet!",
+      "text_week_bz5h1sznbpc_html": "[%-W] week%!W",
+      "text_day_bz5h1sznbpc_html": "[%-d] day%!D",
+      "text_hour_bz5h1sznbpc_html": "[%-H] hour%!H",
+      "text_minute_bz5h1sznbpc_html": "[%-M] minute%!M",
+      "text_second_bz5h1sznbpc_html": "[%-S] second%!S",
+      "sale_bz5h1sznbpc_html": "-{{sale}}%"
+    },
+    "ecom-default-template-quickview": {
+      "textcontent_hej9vk0uggt_html": "",
+      "product_single_sale_text_igi21p1nxm_html": "",
+      "product_single_sold_text_igi21p1nxm_html": "",
+      "instock_text_phpd2kxein8_html": "",
+      "outstock_text_phpd2kxein8_html": "",
+      "inventory_text_phpd2kxein8_html": "",
+      "preorder_text_phpd2kxein8_html": "",
+      "product_option_swatch_mopm0qumv6_html": "",
+      "add_to_cart_boa4cnsk0z_html": "",
+      "pre_order_boa4cnsk0z_html": "",
+      "product_unavailable_boa4cnsk0z_html": "",
+      "out_stock_boa4cnsk0z_html": "",
+      "added_cart_text_boa4cnsk0z_html": "",
+      "added_cart_message_boa4cnsk0z_html": "",
+      "headingtext_ke5l5ure39_html": "",
+      "headingtext_qx9733j8ss_html": ""
+    }
+  },
+  "blogs": {
+    "article": {
+      "view_all": "Xem thêm",
+      "tags": "",
+      "read_more": "Xem thêm",
+      "back_to_blog": ""
+    },
+    "comments": {
+      "title": "",
+      "name": "",
+      "email": "",
+      "message": "",
+      "post": "",
+      "moderated": "",
+      "success_moderated": "",
+      "success": "",
+      "with_count": {
+        "one": "",
+        "other": ""
+      }
+    },
+    "product_recomment": {
+      "title": "Sản phẩm liên quan"
+    }
+  },
+  "contact": {
+    "form": {
+      "name": "",
+      "email": "",
+      "phone": "",
+      "message": "",
+      "send": "",
+      "post_success": ""
+    }
+  },
+  "store_availability": {
+    "general": {
+      "view_store_info": "",
+      "check_other_stores": "",
+      "pick_up_available": "",
+      "pick_up_currently_unavailable": "",
+      "pick_up_available_at_html": "",
+      "pick_up_unavailable_at_html": ""
+    }
+  },
+  "gift_cards": {
+    "issued": {
+      "title_html": "",
+      "subtext": "",
+      "disabled": "",
+      "expired": "",
+      "active": "",
+      "redeem": "",
+      "shop_link": "",
+      "print": "",
+      "add_to_apple_wallet": ""
+    }
+  },
+  "date_formats": {
+    "month_day_year": ""
+  },
+  "pagefly": {
+    "products": {
+      "product": {
+        "regular_price": "",
+        "sold_out": "",
+        "unavailable": "",
+        "on_sale": "",
+        "quantity": "",
+        "add_to_cart": "",
+        "back_to_collection": "",
+        "view_details": ""
+      }
+    },
+    "article": {
+      "tags": "",
+      "all_topics": "",
+      "by_author": "",
+      "posted_in": "",
+      "read_more": "",
+      "back_to_blog": ""
+    },
+    "comments": {
+      "title": "",
+      "name": "",
+      "email": "",
+      "message": "",
+      "post": "",
+      "moderated": "",
+      "success_moderated": "",
+      "success": "",
+      "comments_with_count": {
+        "one": "",
+        "other": ""
+      }
+    },
+    "password_page": {
+      "login_form_message": "",
+      "login_form_password_label": "",
+      "login_form_password_placeholder": "",
+      "login_form_submit": "",
+      "signup_form_email_label": "",
+      "signup_form_success": "",
+      "password_link": ""
+    }
+  },
+  "order_tracking": {
+    "not_found_message": "Không tìm thấy đơn hàng với thông tin đã cung cấp. Vui lòng kiểm tra lại.",
+    "not_support_message": "Chưa hỗ trợ tra cứu với đơn hàng Click&Collect nhận tại nhiều cửa hàng. Vui lòng liên hệ hotline để được hỗ trợ.",
+    "form": {
+      "phone_email": "Số điện thoại\/Email",
+      "order_no": "Mã đơn hàng",
+      "submit": "Tra cứu"
+    }
+  },
+  "order_tracking_result": {
+    "back_to_tracking_search_page": "Tra cứu đơn hàng",
+    "order_text": "Đơn hàng",
+    "order_date": "Ngày đặt hàng",
+    "expected_delivery_date": "Giao hàng dự kiến",
+    "order_status": {
+      "successfully_ordered": "Đặt hàng thành công",
+      "packed": "Đã đóng gói",
+      "in_transit": "Đang vận chuyển",
+      "order_tracking": "Lộ trình đơn hàng",
+      "delivered_successfully": "Giao hàng thành công",
+      "canceled": "Đã hủy",
+      "fail_delivery": "Giao hàng thất bại",
+      "returned": "Trả hàng"
+    },
+    "cancel_order_1": "Bạn muốn",
+    "cancel_order_2": "Hủy đơn?",
+    "recipient": {
+      "recipient_info": "Thông tin người nhận",
+      "full_name": "Người nhận",
+      "phone_number": "Điện thoại",
+      "address": "Địa chỉ nhận"
+    },
+    "order": {
+      "order_info": "Thông tin đơn hàng",
+      "order_value": "Giá trị đơn hàng",
+      "payment_method": "Phương thức thanh toán",
+      "shipping_provider": "Đơn vị vận chuyển",
+      "tracking_number": "Mã vận đơn",
+      "store_pickup": "Nhận tại cửa hàng"
+    },
+    "order_products": {
+      "products_info": "Thông tin sản phẩm",
+      "products": "Sản phẩm",
+      "product_quantity": "Số lượng",
+      "discounted_price": "Giá đã giảm",
+      "total": "Tổng tiền",
+      "home_delivery": "Giao hàng tận nơi"
+    },
+    "order_price": {
+      "subtotal": "Tạm tính",
+      "shipping": "Phí vận chuyển",
+      "discount": "Giảm giá",
+      "total": "Tổng cộng"
+    }
+  }
+}

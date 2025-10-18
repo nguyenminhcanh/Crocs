@@ -1,0 +1,38 @@
+<script>
+  let cstTimeout = 0;
+  const cstInterval = setInterval(() => {
+    cstTimeout += 100
+    if(typeof otCKAppData != 'undefined' && typeof $OT != 'undefined' ) {
+      const acceptBtn = $OT("#cookies-submit.ot-cookie")
+      if(acceptBtn.length) {
+        $OT(acceptBtn).before(`<a target="_blank" class="ot-cookie cst-policy" href="https://www.crocs.com.vn/pages/chinh-sach-bao-mat">Tìm hiểu thêm </a>`)
+        clearInterval(cstInterval)
+      }
+      else if(cstTimeout >= 5000 ) {
+      clearInterval(cstInterval)
+    }
+    }
+    else if(cstTimeout >= 5000 ) {
+      clearInterval(cstInterval)
+    }
+  },100)
+</script>
+<style>
+  a.ot-cookie.cst-policy {
+   color: var(--ot-prefrences-textcolor);
+    background: var(--ot-prefrences-bgcolor);
+    border: none;
+    padding: 6px 10px;
+    align-self: center;
+    display: block;
+    border-radius: 6px;
+}
+a.ot-cookie.cst-policy:hover {
+   opacity: 0.85
+}
+  @media (max-width: 767px) {
+    .otCookiesNotification .ot-group-btn-corner.cst-btn-group {
+        flex-direction: row;
+    }
+}
+</style>

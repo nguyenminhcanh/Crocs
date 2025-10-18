@@ -1,0 +1,612 @@
+{{ 'section-tabs.css' | asset_url | stylesheet_tag }}
+<style>
+    .btn_list {
+        display: flex;
+        flex-direction: row;
+        gap: 10px;
+        flex-wrap: nowrap;
+    }
+
+    .btn_list .btn_item,
+    .btn_item .btn {
+        width: 100%;
+        min-width: max-content
+    }
+
+    .btn_item .btn:hover {
+        cursor: pointer;
+    }
+
+    #shopify-section-{{ section.id }} .tab_links .btn {
+        background: {{ section.settings.btn_bg }};
+        color: {{ section.settings.btn_text }};
+        font-size: 14px;
+        border: 1px solid;
+        border-radius: 4px;
+        border-color: {{ section.settings.btn_border_color }};
+    }
+
+    #shopify-section-{{ section.id }} .tab_links  .btn a {
+        color: inherit;
+    }
+
+    #shopify-section-{{ section.id }} .tab_links  .btn:hover {
+        background: {{ section.settings.btn_bg_hover }};
+        color: {{ section.settings.btn_text_hover }};
+        border-color: {{ section.settings.btn_bg_hover }};
+    }
+
+    #shopify-section-{{ section.id }} .tab_links  .active.btn_item .btn {
+        background: {{ section.settings.btn_bg_hover }};
+        color: {{ section.settings.btn_text_hover }};
+        border-color: {{ section.settings.btn_bg_hover }};
+    }
+
+    #shopify-section-{{ section.id }} .view__all a.btn{
+        border-radius: 5px;
+        background: var(--accent-color-color);
+        color: #fff;
+        text-transform: uppercase;
+        padding: 5px 15px;
+        min-width: 150px;
+        border-color: transparent;
+        border-width: 2px;
+    }
+    #shopify-section-{{ section.id }} .view__all {
+        text-align: center;
+    }
+    #shopify-section-{{ section.id }} .view__all a.btn:hover{
+        color: var(--accent-color-color);
+        background: #fff;
+        border-color:  var(--accent-color-color);
+    }
+
+    {% if section.settings.border_radius %}
+    #shopify-section-{{ section.id }} .btn {
+        border-radius: 5px;
+    }
+
+    {% endif %}
+   
+    @media screen and (max-width: 768px) {
+        .btn_list {
+            overflow: auto;
+        }
+
+        #shopify-section-{{ section.id }} .btn {
+            padding: 5px 10px;
+        }
+    }
+
+    @media screen and (min-width: 769px) {
+        #shopify-section-{{ section.id }} .btn {
+            font-size: 16px;
+        }
+
+        .btn_list {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 20px;
+        }
+          #shopify-section-{{ section.id }} .tab_links .btn {
+        font-size: 16px;
+          }
+         #shopify-section-{{ section.id }} .view__all a.btn{
+
+        padding: 10px 20px;
+        min-width: 200px;
+    }
+
+    }
+
+    @media screen and (min-width: 1300px) {
+        .btn_list {
+            grid-template-columns: 1fr 1fr 1fr 1fr 1fr;
+        }
+    }
+</style>
+<div class="nt_se_{{ section.id }} color-{{ section.settings.color_scheme }} gradient">
+  <div class="{% unless section.settings.full_width %} page-width{% endunless %}">
+    <section-tabs>
+      <div class="section-header {{ section.settings.content_alignment }}">
+        {%- if section.settings.heading != blank -%}
+          <h2 class="material-list__heading {{ section.settings.heading_size }} fontWeight--{{ section.settings.font_weight }}">
+            {{ section.settings.heading | escape }}
+          </h2>
+        {%- endif -%}
+        {%- if section.settings.text != blank -%}
+          <div class="rte {{ section.settings.text_size }} fontWeight--{{ section.settings.text_font_weight }}">
+            {{ section.settings.text }}
+          </div>
+        {%- endif -%}
+        <ul class="tab_links list-unstyled btn_list" role="list">
+          {%- for block in section.blocks -%}
+            {%- if block.settings.name != blank -%}
+              <li role="listItem" class="{% if forloop.first %} active{% endif %} btn_item">
+                {% if block.settings.blog != blank %}
+                <button class="btn btn--small tab__list-link link tab__list-opener no-js-hidden" type="button"
+                        data-tab="#Tab-{{ block.id }}"
+                        onclick="this.closest('section-tabs').open(this, 'Tab-{{ block.id }}')">
+                  {{- block.settings.name | escape -}}
+                </button>
+                <noscript>
+                  <a class="link"
+                      {% if block.settings.url == blank %}
+                        role="link" aria-disabled="true"
+                      {% else %}
+                        href="{{ block.settings.url }}"
+                      {% endif %}
+                  >
+                    {{- block.settings.name | escape -}}
+                  </a>
+                </noscript>
+                {% else %}
+                  <div class="btn btn--small"><a href="{{ block.settings.url }}"> {{- block.settings.name | escape -}}</a></div>
+                {% endif %}
+              </li>
+            {%- endif -%}
+          {%- endfor -%}
+        </ul>
+      </div>
+      <div class="section-content">
+        {%- for block in section.blocks -%}
+          <div class="tab__content-item{% if forloop.first %} active{% endif %} scroll-trigger animate--slide-in"
+               id="Tab-{{ section.id }}" data-tab-id="Tab-{{ block.id }}">
+            <div class="grid grid--uniform">
+              {%- assign blog = blogs[block.settings.blog] -%}
+              {% if block.settings.sort == 'reversed' %}
+                {%- for article in blog.articles reversed limit: block.settings.post_limit -%}
+                  {%- render 'article-grid-item',
+                      blog: blog,
+                      article: article,
+                      grid_item_width: 'medium-up--one-quarter',
+                      per_row: '4',
+                      image_size: block.settings.blog_image_size,
+                      blog_show_date: block.settings.blog_show_date,
+                      blog_show_tags: block.settings.blog_show_tags,
+                      blog_show_comments: block.settings.blog_show_comments,
+                      blog_show_author: block.settings.blog_show_author,
+                      blog_show_excerpt: block.settings.blog_show_excerpt
+                  -%}
+
+                {%- endfor -%}
+              {% else %}
+                {%- for article in blog.articles limit: block.settings.post_limit -%}
+                  {%- render 'article-grid-item',
+                      blog: blog,
+                      article: article,
+                      grid_item_width: 'medium-up--one-quarter',
+                      per_row: '4',
+                      image_size: block.settings.blog_image_size,
+                      blog_show_date: block.settings.blog_show_date
+                  -%}
+
+                {%- endfor -%}
+              {% endif %}
+            </div>
+            {%- if block.settings.view_all != blank -%}
+              <div class="view__all">
+                <a href="{{ block.settings.view_all }}"
+                   class="btn btn--secondary btn--small section-header__link">{{ 'blogs.article.view_all' | t }}</a>
+              </div>
+            {%- endif -%}
+          </div>
+        {%- endfor -%}
+      </div>
+    </section-tabs>
+  </div>
+</div>
+{%- render 'section_css' -%}
+<script src="{{ 'tabs.js' | asset_url }}" defer="defer"></script>
+{% schema %}
+{
+  "name": "Blog Tabs",
+  "tag": "section",
+  "class": "section",
+  "disabled_on": {
+    "groups": [
+      "header",
+      "footer"
+    ]
+  },
+  "blocks": [
+    {
+      "type": "tab",
+      "name": "Item tab",
+      "settings": [
+        {
+          "type": "text",
+          "id": "name",
+          "label": "Tab name",
+          "default": "Tab name"
+        },
+        {
+          "id": "blog",
+          "type": "blog",
+          "label": "Blog"
+        },
+        {
+          "id": "url",
+          "type": "url",
+          "label": "Link"
+        },
+        {
+          "type": "select",
+          "id": "sort",
+          "label": "Sort",
+          "default": "reversed",
+          "options": [
+            {
+              "value": "reversed",
+              "label": "New to old"
+            },
+            {
+              "value": "no-reversed",
+              "label": "Old to new"
+            }
+          ]
+        },
+        {
+          "type": "range",
+          "id": "post_limit",
+          "label": "Posts",
+          "default": 3,
+          "min": 3,
+          "max": 12,
+          "step": 1
+        },
+        {
+          "type": "checkbox",
+          "id": "blog_show_tags",
+          "label": "Show tags"
+        },
+        {
+          "type": "checkbox",
+          "id": "blog_show_date",
+          "label": "Show date",
+          "default": true
+        },
+        {
+          "type": "checkbox",
+          "id": "blog_show_comments",
+          "label": "Show comment count"
+        },
+        {
+          "type": "checkbox",
+          "id": "blog_show_author",
+          "label": "Show author"
+        },
+        {
+          "type": "checkbox",
+          "id": "blog_show_excerpt",
+          "label": "Show excerpt"
+        },
+        {
+          "type": "url",
+          "id": "view_all",
+          "label": "Show 'View all' button"
+        },
+        {
+          "type": "select",
+          "id": "blog_image_size",
+          "label": "Image size",
+          "default": "wide",
+          "options": [
+            {
+              "value": "natural",
+              "label": "Natural"
+            },
+            {
+              "value": "square",
+              "label": "Square (1:1)"
+            },
+            {
+              "value": "landscape",
+              "label": "Landscape (4:3)"
+            },
+            {
+              "value": "portrait",
+              "label": "Portrait (2:3)"
+            },
+            {
+              "value": "wide",
+              "label": "Wide (16:9)"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "settings": [
+    {
+      "type":"header",
+      "content":"Button style"
+    },
+    {
+      "type": "color",
+      "id": "btn_bg",
+      "label": "Btn background",
+      "default": "#000"
+    },
+    {
+      "type": "color",
+      "id": "btn_bg_hover",
+      "label": "Btn background hover",
+      "default": "#000"
+    },
+    {
+      "type": "color",
+      "id": "btn_text",
+      "label": "Btn text color",
+      "default": "#fff"
+    },
+    {
+      "type": "color",
+      "id": "btn_text_hover",
+      "label": "Btn text color hover",
+      "default": "#000"
+    },
+    {
+      "type": "color",
+      "id": "btn_border_color",
+      "label": "Btn border color",
+      "default": "#000"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "default": "Heading",
+      "label": "Heading"
+    },
+    {
+      "type": "select",
+      "id": "heading_size",
+      "options": [
+        {
+          "value": "h2",
+          "label": "h2"
+        },
+        {
+          "value": "h1",
+          "label": "h1"
+        },
+        {
+          "value": "h0",
+          "label": "h0"
+        },
+        {
+          "value": "hxl",
+          "label": "hxl"
+        }
+      ],
+      "default": "h1",
+      "label": "h1"
+    },
+    {
+      "type": "select",
+      "id": "font_weight",
+      "options": [
+        {
+          "value": "300",
+          "label": "300"
+        },
+        {
+          "value": "400",
+          "label": "400"
+        },
+        {
+          "value": "500",
+          "label": "500"
+        },
+        {
+          "value": "600",
+          "label": "600"
+        },
+        {
+          "value": "700",
+          "label": "700"
+        }
+      ],
+      "default": "300",
+      "label": "Heading font weight"
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "Richtext"
+    },
+    {
+      "type": "select",
+      "id": "text_size",
+      "options": [
+        {
+          "value": "typeset",
+          "label": "Small"
+        },
+        {
+          "value": "typeset2",
+          "label": "Medium"
+        },
+        {
+          "value": "typeset3",
+          "label": "Large"
+        }
+      ],
+      "default": "typeset2",
+      "label": "Medium"
+    },
+    {
+      "type": "select",
+      "id": "text_font_weight",
+      "options": [
+        {
+          "value": "300",
+          "label": "300"
+        },
+        {
+          "value": "400",
+          "label": "400"
+        },
+        {
+          "value": "500",
+          "label": "500"
+        },
+        {
+          "value": "600",
+          "label": "600"
+        },
+        {
+          "value": "700",
+          "label": "700"
+        }
+      ],
+      "default": "300",
+      "label": "Text font weight"
+    },
+    {
+      "type": "select",
+      "id": "content_alignment",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        }
+      ],
+      "default": "center",
+      "label": "Center"
+    },
+    {
+      "type": "header",
+      "content": "== Design Desktop Options"
+    },
+    {
+      "type": "text",
+      "id": "mg",
+      "label": "Margin",
+      "info": "Margin top, margin right, margin bottom, margin left. If you not use to blank",
+      "default": "50px,,20px,",
+      "placeholder": "50px,,50px,"
+    },
+    {
+      "type": "text",
+      "id": "pd",
+      "label": "Padding",
+      "info": "Padding top, padding right, padding bottom, padding left. If you not use to blank",
+      "placeholder": "50px,,50px,"
+    },
+    {
+      "type": "header",
+      "content": "== Design Mobile Options"
+    },
+    {
+      "type": "text",
+      "id": "mg_mb",
+      "label": "Margin",
+      "placeholder": "50px,,50px,"
+    },
+    {
+      "type": "text",
+      "id": "pd_mb",
+      "label": "Padding",
+      "placeholder": "50px,,50px,"
+    },
+    {
+      "type": "select",
+      "id": "color_scheme",
+      "options": [
+        {
+          "value": "accent-1",
+          "label": "Accent 1"
+        },
+        {
+          "value": "accent-2",
+          "label": "Accent 2"
+        },
+        {
+          "value": "background-1",
+          "label": "Background 1"
+        },
+        {
+          "value": "background-2",
+          "label": "Background 2"
+        },
+        {
+          "value": "inverse",
+          "label": "Inverse"
+        }
+      ],
+      "default": "background-1",
+      "label": "Background 1"
+    },
+    {
+      "type": "checkbox",
+      "id": "full_width",
+      "default": true,
+      "label": "Full width"
+    },
+    {
+      "type": "select",
+      "id": "image_ratio",
+      "options": [
+        {
+          "value": "adapt",
+          "label": "Adap"
+        },
+        {
+          "value": "portrait",
+          "label": "Portrait"
+        },
+        {
+          "value": "square",
+          "label": "Square"
+        }
+      ],
+      "default": "square",
+      "label": "Square",
+      "info": "Add images by editing your collections. [Learn more](https://help.shopify.com/manual/products/collections)"
+    },
+    {
+      "type": "range",
+      "id": "columns_desktop",
+      "min": 1,
+      "max": 5,
+      "step": 1,
+      "default": 3,
+      "label": "Number of columns on desktop"
+    },
+    {
+      "type": "header",
+      "content": "Mobile Layout"
+    },
+    {
+      "type": "select",
+      "id": "columns_mobile",
+      "options": [
+        {
+          "value": "1",
+          "label": "1 column"
+        },
+        {
+          "value": "2",
+          "label": "2 column"
+        }
+      ],
+      "default": "1",
+      "label": "Number of columns on mobile"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Blog Tabs"
+    }
+  ]
+}
+{% endschema %}

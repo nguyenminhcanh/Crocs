@@ -1,0 +1,57 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-page-customer-service",
+      "blocks": {
+        "b17e21bb-74e6-4468-a72f-79abd4897237": {
+          "type": "logo_image",
+          "settings": {
+            "title": "Hỗ trợ và Giải đáp thắc mắc",
+            "text": "<p>Chính sách hoàn trả, Đổi sản phẩm, vận chuyển đơn hàng, Hủy đơn đặt hàng, v.v.<\/p>",
+            "link": "https:\/\/www.crocs.com.vn\/pages\/ho-tro-va-giai-dap-thac-mac-faq",
+            "link_text": "Xem Chi Tiết"
+          }
+        },
+        "3aa0ee12-6979-418d-86e7-93f2b032a183": {
+          "type": "logo_image",
+          "settings": {
+            "title": "Giao Nhận",
+            "text": "<p>Thời gian giao hàng, Phạm vi giao hàng, Quy định đồng kiểm<\/p>",
+            "link": "https:\/\/www.crocs.com.vn\/pages\/chinh-sach-giao-hang",
+            "link_text": "Xem chi tiết"
+          }
+        },
+        "53295add-761a-4b9d-a11e-c164c0a4ab21": {
+          "type": "logo_image",
+          "settings": {
+            "title": "Đổi Trả",
+            "text": "<p>Chính sách hoàn trả, Tín dụng và Hoàn lại tiền<\/p>",
+            "link": "https:\/\/www.crocs.com.vn\/pages\/chinh-sach-doi-tra",
+            "link_text": "Xem chi tiết"
+          }
+        },
+        "167cc576-da4b-4c14-b983-178436967c4e": {
+          "type": "logo_image",
+          "settings": {
+            "title": "Liên hệ với Crocs Việt Nam",
+            "text": "<p>Email, Điện thoại tổng đài, Vị trí cửa hàng.<\/p>",
+            "link": "shopify:\/\/pages\/lien-he",
+            "link_text": "Xem chi tiết"
+          }
+        }
+      },
+      "block_order": [
+        "b17e21bb-74e6-4468-a72f-79abd4897237",
+        "3aa0ee12-6979-418d-86e7-93f2b032a183",
+        "53295add-761a-4b9d-a11e-c164c0a4ab21",
+        "167cc576-da4b-4c14-b983-178436967c4e"
+      ],
+      "settings": {
+        "main_menu_link_list": "ho-tro-khach-hang-1"
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

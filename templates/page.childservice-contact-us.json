@@ -1,0 +1,108 @@
+{
+  "sections": {
+    "3854a777-12c5-4c3d-bc42-1cb5202c03c7": {
+      "type": "background-image-text",
+      "disabled": true,
+      "settings": {
+        "html": "",
+        "subtitle": "Crocs vietnam",
+        "title": "CHĂM SÓC KHÁCH HÀNG",
+        "text": "<p>Thời gian làm việc: Thứ 2 đến Thứ 6<\/p><p>Hotline: 1900 63 64 01 <\/p>",
+        "button_label": "",
+        "button_link": "",
+        "image": "shopify:\/\/shop_images\/0922-Happy-Hour-Refresh-Upsell-20-Off-BG-XS_1_a97efa81-21a6-4cd9-8e35-30d19499dbf3.png",
+        "focal_point": "center",
+        "layout": "left",
+        "height": 450,
+        "framed": false,
+        "parallax": true
+      }
+    },
+    "main": {
+      "type": "main-page-contact-us",
+      "settings": {
+        "main_menu_link_list": "ho-tro-khach-hang-1",
+        "content_html": "<div class=\"customer-service-content-asset customer-service-contact\">\n<h1 class=\"cx-heavy-brand-font cx-heading medium-up--hide\">Contact Us<\/h1>\n<ul class=\"customer-service-content-links\">\n<!-- <li class=\"cx-panel live-agent-panel\">\n            <div class=\"cx-panel-heading live-agent-heading\">\n                <h2 class=\"cx-heading cx-heavy-brand-font text-center-md\"> Chat <\/h2>\n            <\/div>\n            <div class=\"cx-panel-body text-center-md live-agent-panel-body\">\n                <p class=\"cx-copy hidden-xs hidden-sm\"> Please use the Chat icon on the bottom of your\n                    screen. <\/p>\n            <\/div>\n        <\/li> -->\n<li class=\"cx-panel\">\n<div class=\"cx-panel-heading\">\n<h2 class=\"cx-heading cx-heavy-brand-font text-center-md\"><a href=\"tel:1900636401\" class=\"js-phone\"> <span>Liên hệ<\/span><\/a><\/h2>\n<\/div>\n<div class=\"cx-panel-body text-center-md\">\n<div class=\"customer-service-hours-parent cx-copy text-left center-block\">\n<strong>Hotline:<\/strong> 1900 63 64 01<\/div>\n<div class=\"customer-service-hours-parent cx-copy text-left center-block\">\n<strong class=\"hidden-xs hidden-sm\">Thời gian làm việc: <\/strong>\n<div class=\"\">\n<!-- dwMarker=\"content\" dwContentID=\"dd674bd0aa5fb4b0572d5a7e24\" -->\n<div class=\"customer-service-hours\">\n<ul>\n<li class=\"cx_row\">\n<div class=\"cx_col-5\">\n<!-- text displayed on screen (hidden from screen readers): --> <span aria-hidden=\"true\">Thứ 2 - Chủ nhật <\/span>\n<\/div>\n<div class=\"cx_col-7\"><span aria-hidden=\"true\"> <span class=\"text-nowrap\">09:00 - 18:00 <\/span> <\/span><\/div>\n<\/li>\n<\/ul>\n<\/div>\n<\/div>\n<\/div>\n<\/div>\n<\/li>\n<li class=\"cx-panel\">\n<div class=\"cx-panel-heading\">\n<h2 class=\"cx-heading cx-heavy-brand-font text-center-md\"><a href=\"https:\/\/crocs.com.vn\/pages\/store\"> <span>Hệ thống cửa hàng <\/span> <\/a><\/h2>\n<\/div>\n<div class=\"cx-panel-body hidden-xs hidden-sm text-center-md\">\n<p class=\"cx-copy\">Crocs hiện đã có mặt trên toàn quốc. Chọn ngay để biết cửa hàng gần bạn nhất!<\/p>\n<a href=\"https:\/\/crocs.com.vn\/pages\/store-locator\" class=\"btn cx-button cx-button-reverse center-block\"> Tìm cửa hàng <\/a>\n<\/div>\n<\/li>\n<!-- <li class=\"cx-panel\">\n            <div class=\"cx-panel-heading\">\n                <h2 class=\"cx-heading cx-heavy-brand-font text-center-md\">\n                    <a href=\"https:\/\/crocs.com.vn\/pages\/contact\">\n                        <span>Gửi\n                        <\/span>\n                    <\/a>\n                <\/h2>\n            <\/div>\n            <div class=\"cx-panel-body hidden-xs hidden-sm text-center-md\">\n                <p class=\"cx-copy\">\n                    For\n                    quicker\n                    service,\n                    please\n                    use\n                    our\n                    Chat\n                    or\n                    see\n                    our\n                    <a href=\"https:\/\/crocs.com.vn\/pages\/faqs\">Frequently\n                        Asked\n                        Questions\n                    <\/a>.\n                    <br>\n                    Responses\n                    to\n                    messages\n                    sent\n                    via\n                    email\n                    may\n                    be\n                    delayed\n                    at\n                    this\n                    time.\n                <\/p>\n                <a href=\"https:\/\/crocs.com.vn\/pages\/contact\" class=\"btn cx-button cx-button-reverse center-block\">\n                    Send\n                    Email\n                <\/a>\n            <\/div>\n        <\/li> -->\n<li class=\"cx-panel\">\n<div class=\"cx-panel-heading\">\n<div>\n<h2 class=\"cx-heading cx-heavy-brand-font text-center-md\">\n<span>Email <\/span>\n<\/h2>\n<\/div>\n<\/div>\n<div class=\"cx-panel-body text-center-md\">\n<p class=\"cx-copy hidden-xs hidden-sm\">CrocsVietnam@crocs.com.vn<\/p>\n<div class=\"center-block\" aria-label=\"Mailing address:\">\n<p class=\"cx-copy\">CÔNG TY TNHH MTV THƯƠNG MẠI THỜI TRANG TỔNG HỢP (GTF) Văn phòng: Số 163, Phan Đăng Lưu, Phường 01, Phú Nhuận, Hồ Chí Minh, Việt Nam<\/p>\n<\/div>\n<\/div>\n<\/li>\n<\/ul>\n<\/div>"
+      }
+    },
+    "78fff191-3194-4ef4-addd-de4bd4267d28": {
+      "type": "promotion-section",
+      "blocks": {
+        "template--15241974874267__78fff191-3194-4ef4-addd-de4bd4267d28-item-3": {
+          "type": "item",
+          "settings": {
+            "icon": "bi-customer-support",
+            "title": "THÔNG TIN LIÊN HỆ",
+            "content": "<p>Địa chỉ: 163 Phan Đăng Lưu P1 Q.Phú Nhuận<\/p><p>Email: Crocsvietnam@crocs.com.vn<\/p>",
+            "button_label": "",
+            "button_link": "",
+            "color": "#ffffff"
+          }
+        },
+        "template--15241974874267__78fff191-3194-4ef4-addd-de4bd4267d28-item-1": {
+          "type": "item",
+          "settings": {
+            "icon": "bi-fast-delivery",
+            "title": "THỜI GIAN HOẠT ĐỘNG",
+            "content": "<p>CSKH: 9am - 6pm hàng ngày<\/p><p>Văn phòng: 9am - 6pm ( thứ 2 - thứ 6 )<\/p>",
+            "button_label": "",
+            "button_link": "",
+            "color": "#ffffff"
+          }
+        },
+        "template--15241974874267__78fff191-3194-4ef4-addd-de4bd4267d28-item-2": {
+          "type": "item",
+          "settings": {
+            "icon": "bi-returns",
+            "title": "HỆ THỐNG CỬA HÀNG",
+            "content": "<p>Crocs hiện đã có mặt tại 56 cửa hàng trên toàn quốc. <\/p><p>Khám phá ngay cửa hàng Crocs gần bạn nhất<\/p>",
+            "button_label": "XEM CỬA HÀNG",
+            "button_link": "shopify:\/\/pages\/he-thong-cua-hang-crocs-vietnam",
+            "color": "#ffffff"
+          }
+        },
+        "template--15241974874267__78fff191-3194-4ef4-addd-de4bd4267d28-item-4": {
+          "type": "item",
+          "settings": {
+            "icon": "bi-email",
+            "title": "HỖ TRỢ KHÁCH HÀNG",
+            "content": "<p>Tìm hiểu về các chính sách khi mua hàng tại Crocs.com.vn để bảo vệ quyền lợi của bạn.<\/p>",
+            "button_label": "XEM CHÍNH SÁCH",
+            "button_link": "shopify:\/\/pages\/cac-dieu-khoan-va-dieu-kien",
+            "color": "#ffffff"
+          }
+        }
+      },
+      "block_order": [
+        "template--15241974874267__78fff191-3194-4ef4-addd-de4bd4267d28-item-3",
+        "template--15241974874267__78fff191-3194-4ef4-addd-de4bd4267d28-item-1",
+        "template--15241974874267__78fff191-3194-4ef4-addd-de4bd4267d28-item-2",
+        "template--15241974874267__78fff191-3194-4ef4-addd-de4bd4267d28-item-4"
+      ],
+      "disabled": true,
+      "settings": {
+        "divider": false,
+        "nospacing": true,
+        "border-radius": true
+      }
+    },
+    "f8ccbc5c-376c-45cd-8155-92593a1f45da": {
+      "type": "map",
+      "disabled": true,
+      "settings": {
+        "map_title": "Central Retail",
+        "address": "<p>163 Phan Đăng Lưu P.1, Q.Phú Nhuận<\/p><p>Thứ 2 - Thứ 6, 9am - 6pm<\/p>",
+        "map_address": "163 Phan Đăng Lưu P.1, Q.Phú Nhuận",
+        "api_key": "",
+        "show_button": false,
+        "background_image_position": "center center"
+      }
+    }
+  },
+  "order": [
+    "3854a777-12c5-4c3d-bc42-1cb5202c03c7",
+    "main",
+    "78fff191-3194-4ef4-addd-de4bd4267d28",
+    "f8ccbc5c-376c-45cd-8155-92593a1f45da"
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-mkt-mail",
+      "settings": {
+        "show_footer_title": true,
+        "title": "Nhận Thông Tin Khuyến Mãi",
+        "text": "<p>Đăng ký để nhận thông tin về chương trình khuyến mãi, sản phẩm mới và nhận ngay voucher 100k. <\/p><p>Sau khi đăng kí, vui lòng kiểm tra hộp thư đến để nhận mã giảm giá.<\/p>"
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

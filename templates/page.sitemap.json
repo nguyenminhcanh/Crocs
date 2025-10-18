@@ -1,0 +1,194 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-page-sitemap",
+      "blocks": {
+        "0f69bef2-0cd8-41fb-9aab-994719420557": {
+          "type": "linklist",
+          "settings": {
+            "show_footer_title": true,
+            "heading": "#006da4",
+            "menu": "shop-crocs",
+            "content": "#006da4",
+            "container_width": 25
+          }
+        },
+        "14f1b94b-2722-4767-a1f0-aad91ba99f0a": {
+          "type": "linklist",
+          "settings": {
+            "show_footer_title": true,
+            "heading": "#006da4",
+            "menu": "bst-collab",
+            "content": "#006da4",
+            "container_width": 25
+          }
+        },
+        "6b5e980e-c5b5-42dd-9d8e-3ed20d4096f5": {
+          "type": "linklist",
+          "settings": {
+            "show_footer_title": true,
+            "heading": "#006da4",
+            "menu": "xu-h-ng",
+            "content": "#006da4",
+            "container_width": 25
+          }
+        },
+        "e8572b98-801d-4ee2-9039-6dabc0c1bbbe": {
+          "type": "linklist",
+          "settings": {
+            "show_footer_title": true,
+            "heading": "#006da4",
+            "menu": "xu-huong",
+            "content": "#006da4",
+            "container_width": 25
+          }
+        },
+        "9a2d4441-9992-459c-b0df-cd1a4e0450b8": {
+          "type": "linklist",
+          "settings": {
+            "show_footer_title": true,
+            "heading": "#006da4",
+            "menu": "n",
+            "content": "#006da4",
+            "container_width": 25
+          }
+        },
+        "8571776e-72fe-45b5-9551-00d9082050af": {
+          "type": "linklist",
+          "settings": {
+            "show_footer_title": true,
+            "heading": "#006da4",
+            "menu": "nam",
+            "content": "#006da4",
+            "container_width": 25
+          }
+        },
+        "feacfe5c-2fd8-438f-9009-2f5d5fe662ad": {
+          "type": "linklist",
+          "settings": {
+            "show_footer_title": true,
+            "heading": "#006da4",
+            "menu": "tr-em",
+            "content": "#006da4",
+            "container_width": 25
+          }
+        },
+        "bbdc6b1c-2c65-4efe-918b-8b30b2c128fc": {
+          "type": "linklist",
+          "settings": {
+            "show_footer_title": true,
+            "heading": "#006da4",
+            "menu": "tr-em-5-tu-i",
+            "content": "#006da4",
+            "container_width": 25
+          }
+        },
+        "086bf109-1d2d-4e81-899c-b94309656eb7": {
+          "type": "linklist",
+          "settings": {
+            "show_footer_title": true,
+            "heading": "#006da4",
+            "menu": "sandals",
+            "content": "#006da4",
+            "container_width": 25
+          }
+        },
+        "b2c83596-d420-4fef-9165-f4ba673b012e": {
+          "type": "linklist",
+          "settings": {
+            "show_footer_title": true,
+            "heading": "#006da4",
+            "menu": "u-i",
+            "content": "#006da4",
+            "container_width": 25
+          }
+        },
+        "fddf2c5d-ccd5-44e8-97dc-0510423e8e39": {
+          "type": "linklist",
+          "settings": {
+            "show_footer_title": true,
+            "heading": "#006da4",
+            "menu": "ph-ki-n-jibbitz",
+            "content": "#006da4",
+            "container_width": 25
+          }
+        },
+        "65bf245d-dc38-4704-96c3-8e3c64733b5b": {
+          "type": "linklist",
+          "settings": {
+            "show_footer_title": true,
+            "heading": "#006da4",
+            "menu": "ph-ki-n-jibbitz-theo-lo-i",
+            "content": "#006da4",
+            "container_width": 25
+          }
+        },
+        "4d987f7d-4394-447c-9751-fd1fc3e09f29": {
+          "type": "linklist",
+          "settings": {
+            "show_footer_title": true,
+            "heading": "#006da4",
+            "menu": "ve-crocs",
+            "content": "#006da4",
+            "container_width": 25
+          }
+        },
+        "e66122ba-a8dc-435e-8c52-a5ba568e150f": {
+          "type": "linklist",
+          "settings": {
+            "show_footer_title": true,
+            "heading": "#006da4",
+            "menu": "ho-tro-khach-hang-crocs",
+            "content": "#006da4",
+            "container_width": 25
+          }
+        },
+        "54dfa0e1-da8a-4fcc-8d07-e934607edc7e": {
+          "type": "linklist",
+          "settings": {
+            "show_footer_title": true,
+            "heading": "#006da4",
+            "menu": "huong-dan",
+            "content": "#006da4",
+            "container_width": 25
+          }
+        },
+        "0264c238-ad7e-457c-8ef5-dea62b3dd84c": {
+          "type": "linklist",
+          "settings": {
+            "show_footer_title": true,
+            "heading": "#68a40b",
+            "menu": "loyalty",
+            "content": "#68a40b",
+            "container_width": 25
+          }
+        }
+      },
+      "block_order": [
+        "0f69bef2-0cd8-41fb-9aab-994719420557",
+        "14f1b94b-2722-4767-a1f0-aad91ba99f0a",
+        "6b5e980e-c5b5-42dd-9d8e-3ed20d4096f5",
+        "e8572b98-801d-4ee2-9039-6dabc0c1bbbe",
+        "9a2d4441-9992-459c-b0df-cd1a4e0450b8",
+        "8571776e-72fe-45b5-9551-00d9082050af",
+        "feacfe5c-2fd8-438f-9009-2f5d5fe662ad",
+        "bbdc6b1c-2c65-4efe-918b-8b30b2c128fc",
+        "086bf109-1d2d-4e81-899c-b94309656eb7",
+        "b2c83596-d420-4fef-9165-f4ba673b012e",
+        "fddf2c5d-ccd5-44e8-97dc-0510423e8e39",
+        "65bf245d-dc38-4704-96c3-8e3c64733b5b",
+        "4d987f7d-4394-447c-9751-fd1fc3e09f29",
+        "e66122ba-a8dc-435e-8c52-a5ba568e150f",
+        "54dfa0e1-da8a-4fcc-8d07-e934607edc7e",
+        "0264c238-ad7e-457c-8ef5-dea62b3dd84c"
+      ],
+      "settings": {
+        "title": "Sơ đồ Web",
+        "divider": false
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

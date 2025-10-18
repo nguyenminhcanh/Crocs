@@ -1,0 +1,370 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-page-none",
+      "settings": {}
+    },
+    "16352693848b2bbcf2": {
+      "type": "advanced-content",
+      "blocks": {
+        "16352693848b2bbcf2-1": {
+          "type": "liquid",
+          "settings": {
+            "code": "<div class=\"d-flex flex-column align-items-center justify-content-center\">\n<div class=\"px-15\"><img class=\"img-responsive px-15\" alt=\"Crocs.\" src=\"\/\/images.crocs.com\/is\/image\/Crocs\/081221-JibbitzBackers-LP-Logo?$mkt-jpg-95$\"><\/div>\n<h1 class=\"cx-heavy-brand-font text-uppercase text-center\">Jibbitz™ Charms<span class=\"sr-only\">.<\/span><\/h1>\n<div class=\"jibbitz-dict d-flex flex-column flex-md-row align-items-center\">\n<p class=\"p-20 cx-brand-font text-medium\"><span class=\"cx-heavy-brand-font text-uppercase\">Jibbitz™<\/span> <i>[noun]<\/i> <br aria-hidden=\"true\"> ji·bits | \\ ji- bits \\ | dʒɪbɪts <span class=\"sr-only\">.<\/span><\/p>\n<hr class=\"hr-dict\">\n<p class=\"cx-brand-font\"><i> Những chiếc phụ kiện Jibbitz ™ ngộ nghĩnh và thú vị,<br aria-hidden=\"true\"> đại diện cho những biểu tượng tràn đầy cảm hứng <br aria-hidden=\"true\">giúp bạn thể hiện cái \"tôi\" độc đáo trên đôi giày Crocs yêu thích nhất.<\/i><\/p>\n<\/div>\n<\/div>",
+            "width": "100%",
+            "alignment": "center"
+          }
+        }
+      },
+      "block_order": [
+        "16352693848b2bbcf2-1"
+      ],
+      "settings": {
+        "full_width": false,
+        "space_around": true,
+        "title": ""
+      }
+    },
+    "1635274037c45ad9b3": {
+      "type": "promotion-section",
+      "blocks": {
+        "1635274037c45ad9b3-0": {
+          "type": "item",
+          "settings": {
+            "icon": "delivery",
+            "custom_icon": "shopify:\/\/shop_images\/1.png",
+            "title": "PHỤ KIỆN JIBBITZ NGUYÊN BẢN",
+            "content": "<p>Sự kết hợp là vô tận. Hãy tự do sáng tạo và chọn cho mình những chiếc huy hiệu trang trí thật cá tính và gắn vào đôi giày yêu thích nhất.<\/p>",
+            "button_label": "MUA NGAY PHỤ KIỆN JIBBITZ NGUYÊN BẢN",
+            "button_link": "shopify:\/\/collections\/all",
+            "color": "#ffffff"
+          }
+        },
+        "1635274037c45ad9b3-1": {
+          "type": "item",
+          "settings": {
+            "icon": "bi-returns",
+            "custom_icon": "shopify:\/\/shop_images\/2.png",
+            "title": "PHỤ KIỆN JIBBITZ GHIM",
+            "content": "<p>Đôi giày của bạn không có lỗ để gắn Jibbitz™. Không thành vấn đề! Với bất kỳ đôi giày có dây buộc, bạn có thể gắn huy hiệu Jibbitz ™ ngay trên dây giày.<\/p>",
+            "button_label": "MUA NGAY PHỤ KIỆN JIBBITZ GHIM",
+            "button_link": "shopify:\/\/collections\/all",
+            "color": "#ffffff"
+          }
+        },
+        "1635274037c45ad9b3-2": {
+          "type": "item",
+          "settings": {
+            "icon": "bi-customer-support",
+            "custom_icon": "shopify:\/\/shop_images\/3.png",
+            "title": "PHỤ KIỆN JIBBITZ BUỘC",
+            "content": "<p>Đính lên dây quai, trang trí Jibbitz ™ quanh dây buộc, sau đó thắt tất cả lại tạo nên bộ sưu tập riêng độc đáo để thể hiện bản thân.<\/p>",
+            "button_label": "MUA NGAY PHỤ KIỆN JIBBITZ BUỘC",
+            "button_link": "shopify:\/\/collections\/all",
+            "color": "#ffffff"
+          }
+        },
+        "1635274037c45ad9b3-3": {
+          "type": "item",
+          "settings": {
+            "icon": "bi-secure-payment",
+            "custom_icon": "shopify:\/\/shop_images\/4.png",
+            "title": "PHỤ KIỆN JIBBITZ CÀI",
+            "content": "<p>Kể từ những năm 1500s, khi chưa có máy in thì Lorem Ipsum đã trở thành tiêu chuẩn của văn bản giả, trình bày và dàn trang phục vụ cho in ấn.<\/p>",
+            "button_label": "MUA NGAY PHỤ KIỆN JIBBITZ CÀI",
+            "button_link": "shopify:\/\/collections\/all",
+            "color": "#ffffff"
+          }
+        }
+      },
+      "block_order": [
+        "1635274037c45ad9b3-0",
+        "1635274037c45ad9b3-1",
+        "1635274037c45ad9b3-2",
+        "1635274037c45ad9b3-3"
+      ],
+      "settings": {
+        "divider": false,
+        "nospacing": false,
+        "border-radius": false
+      }
+    },
+    "1635309178d589ca6a": {
+      "type": "rich-text",
+      "blocks": {
+        "1635309178d589ca6a-0": {
+          "type": "heading",
+          "settings": {
+            "title": "BẠN MUỐN GẮN PHỤ KIỆN JIBBITZ?",
+            "h1": false,
+            "text_color": "#000000"
+          }
+        }
+      },
+      "block_order": [
+        "1635309178d589ca6a-0"
+      ],
+      "settings": {
+        "align_text": "center",
+        "narrow_column": true,
+        "divider": true
+      }
+    },
+    "16353055833a536a1e": {
+      "type": "slideshow",
+      "blocks": {
+        "6f214e22-5504-49ef-9394-2ce083a59fd8": {
+          "type": "video",
+          "settings": {
+            "link_video": "https:\/\/media.crocs.com\/video\/upload\/q_auto,h_396,c_limit,vc_vp9\/videos\/Tie_Backer_12_Shoe_16x9_Rev_001.webm",
+            "bg_section": "#f3f4f6",
+            "text_color": "#000000",
+            "title": "",
+            "content": "<p class=\"cx-brand-font my-15\"><span class=\"cx-heavy-brand-font text-uppercase\">Bước 1: <\/span> Chọn phụ kiện Jibbitz mà bạn yêu thích nhất.<\/p>\n<p class=\"cx-brand-font mb-15\"><span class=\"cx-heavy-brand-font text-uppercase\">Bước 2: <\/span> Vòng dây buộc xung quanh dây đai thật chắc chắn nhé!.<\/p>\n<p class=\"cx-brand-font pb-15 mb-15\"><span class=\"cx-heavy-brand-font text-uppercase\">Bước 3: <\/span> Lấp đầy các lỗ gắn bằng phụ kiện Jibbitz mỗi bên nào!<\/p>",
+            "button_label": "MUA NGAY PHỤ KIỆN JIBBITZ BUỘC",
+            "button_link": "shopify:\/\/collections\/all",
+            "dot_icon": "shopify:\/\/shop_images\/1.jpg"
+          }
+        },
+        "b1f679ab-7558-4ded-a395-079179a6343b": {
+          "type": "video",
+          "settings": {
+            "link_video": "https:\/\/media.crocs.com\/video\/upload\/q_auto,h_396,c_limit,vc_vp9\/videos\/OG_Backer_12_16x9_Rev_002.webm",
+            "bg_section": "#f3f4f6",
+            "text_color": "#000000",
+            "title": "",
+            "content": "<p class=\"cx-brand-font my-15\"><span class=\"cx-heavy-brand-font text-uppercase\">Bước 1: <\/span> Chọn phụ kiện Jibbitz mà bạn yêu thích nhất.<\/p>\n<p class=\"cx-brand-font mb-15\"><span class=\"cx-heavy-brand-font text-uppercase\">Bước 2: <\/span> Vòng dây buộc xung quanh dây đai thật chắc chắn nhé!.<\/p>\n<p class=\"cx-brand-font pb-15 mb-15\"><span class=\"cx-heavy-brand-font text-uppercase\">Bước 3: <\/span> Lấp đầy các lỗ gắn bằng phụ kiện Jibbitz mỗi bên nào!<\/p>",
+            "button_label": "MUA NGAY PHỤ KIỆN JIBBITZ NGUYÊN BẢN",
+            "button_link": "shopify:\/\/collections\/all",
+            "dot_icon": "shopify:\/\/shop_images\/2.jpg"
+          }
+        },
+        "a2bbdd37-907e-4a7d-a623-591f0d617040": {
+          "type": "video",
+          "settings": {
+            "link_video": "https:\/\/media.crocs.com\/video\/upload\/q_auto,h_396,c_limit,vc_vp9\/videos\/Clip_Backer_14_16x9.webm",
+            "bg_section": "#f3f4f6",
+            "text_color": "#000000",
+            "title": "",
+            "content": "<p class=\"cx-brand-font my-15\"><span class=\"cx-heavy-brand-font text-uppercase\">Bước 1: <\/span> Chọn phụ kiện Jibbitz mà bạn yêu thích nhất.<\/p>\n<p class=\"cx-brand-font mb-15\"><span class=\"cx-heavy-brand-font text-uppercase\">Bước 2: <\/span> Vòng dây buộc xung quanh dây đai thật chắc chắn nhé!.<\/p>\n<p class=\"cx-brand-font pb-15 mb-15\"><span class=\"cx-heavy-brand-font text-uppercase\">Bước 3: <\/span> Lấp đầy các lỗ gắn bằng phụ kiện Jibbitz mỗi bên nào!<\/p>",
+            "button_label": "MUA NGAY PHỤ KIỆN JIBBITZ GHIM",
+            "button_link": "shopify:\/\/collections\/all",
+            "dot_icon": "shopify:\/\/shop_images\/3.jpg"
+          }
+        }
+      },
+      "block_order": [
+        "6f214e22-5504-49ef-9394-2ce083a59fd8",
+        "b1f679ab-7558-4ded-a395-079179a6343b",
+        "a2bbdd37-907e-4a7d-a623-591f0d617040"
+      ],
+      "settings": {
+        "content_width": true,
+        "section_height": "450px",
+        "mobile_height": "500px",
+        "parallax": false,
+        "style": "icons",
+        "autoplay": true,
+        "autoplay_speed": 5,
+        "full_phone": false
+      }
+    },
+    "163532073407094953": {
+      "type": "promo-grid",
+      "blocks": {
+        "6706cf92-1c0a-4f26-941b-0c683094ff97": {
+          "type": "image",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/1545x500_b23977ef-3b69-45a4-8093-a6f7854082eb.png",
+            "link": "",
+            "width": "100"
+          }
+        },
+        "e213fa51-84da-4baa-b4ab-db84f2ad709c": {
+          "type": "image",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/rialienfurstenberg-08-04-2021-lifestyle-crocs-fashion-photo-main-1-scaled-1_7c457878-a60d-4a23-af29-27311eb0165f.jpg",
+            "link": "",
+            "width": "50"
+          }
+        },
+        "9d7f551d-c860-408f-8a72-062cefa17298": {
+          "type": "image",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/crocs-2869-group-kaicf1by-2021-09-15_8b990de3-c062-4df5-b305-9af16c2c88ef.jpg",
+            "link": "",
+            "width": "50"
+          }
+        },
+        "c43be9e7-3561-487c-84e5-8ed001888fa6": {
+          "type": "image",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/are-crocs-vegan-header_63996a85-a284-4f4f-b86a-aaa65a6fd944.jpg",
+            "link": "",
+            "width": "50"
+          }
+        },
+        "1b17866e-ea2b-46a9-9dc8-2c2d6e9e3156": {
+          "type": "image",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/stiletto-crocs-feature-image_b8daab69-6af6-41a7-adfc-7f2f84c4c481.jpg",
+            "link": "",
+            "width": "50"
+          }
+        }
+      },
+      "block_order": [
+        "6706cf92-1c0a-4f26-941b-0c683094ff97",
+        "e213fa51-84da-4baa-b4ab-db84f2ad709c",
+        "9d7f551d-c860-408f-8a72-062cefa17298",
+        "c43be9e7-3561-487c-84e5-8ed001888fa6",
+        "1b17866e-ea2b-46a9-9dc8-2c2d6e9e3156"
+      ],
+      "settings": {
+        "full_width": false,
+        "gutter_size": 0,
+        "space_above": true,
+        "space_below": true,
+        "heading": "",
+        "textarea": ""
+      }
+    },
+    "163532073996b369d2": {
+      "type": "faq",
+      "blocks": {
+        "163532073996b369d2-0": {
+          "type": "question",
+          "settings": {
+            "title": "Phụ kiện Jibbitz ™ là gì?",
+            "text": "<p>Phụ kiện Jibbitz ™ là những chữ cái, ký tự, câu nói và các hình ảnh đồ họa thú vị thể hiện văn hóa đại chúng một cách vui nhộn dùng để trang trí bằng cách gắn lên các lỗ trên những đôi giày Crocs Classics. Với 13 lỗ trên mỗi chiếc giày, giờ đây bạn có thể thỏa sức sáng tạo để gắn 26 phụ kiện lên đôi giày Crocs Classic cùng một lúc. Được xem là cặp đôi không thể tách rời, chiếc phụ kiện Jibbitz ™ nhiều màu sắc sẽ là phụ kiện trang trí không thể thiếu cho đôi giày Crocs Classic của bạn. Thể hiện bản thân mà không cần nói câu nào? Chuyện không khó có Jibbitz ™ lo.<\/p>",
+            "show": false
+          }
+        },
+        "163532073996b369d2-1": {
+          "type": "question",
+          "settings": {
+            "title": "Các lỗ trên đôi Crocs dùng để làm gì?",
+            "text": "<p>Có chích xác 13 lỗ trên mỗi đôi Clogs Classic và dép. Không chỉ có chức năng thông gió và thoát hơi ẩm, hãy kết hợp với phụ kiện Jibbitz ™ để thể hiện cá tính riêng độc đáo cho phong cách của bạn.<\/p>",
+            "show": false
+          }
+        },
+        "cfd5463d-9314-419e-a777-618e737a1071": {
+          "type": "question",
+          "settings": {
+            "title": "Làm cách nào để gắn phụ kiện Jibbitz ™ trên giày Crocs?",
+            "text": "<p>Nó có thể hơi chặt, nhưng cách dễ nhất để gắn phụ kiện Jibbitz ™ vào lỗ là ép phần đầu tạo thành một nếp gấp, đưa một phần của đầu gắn vào và ép nó vào phần còn lại của lỗ cho đến khi nghe thấy tiếng bốp nhỏ. Yay, phụ kiện của bạn đã được gắn chặt vào lỗ trên Crocs rồi đó.<\/p>",
+            "show": false
+          }
+        },
+        "1fdc82c2-0dd2-4ffb-974a-e5e12bab1b4e": {
+          "type": "question",
+          "settings": {
+            "title": "Làm cách nào để tháo phụ kiện Jibbitz ™ khỏi giày Crocs?",
+            "text": "<p>Để tháo phụ kiện Jibbitz ™, các dễ nhất là ép phần đầu xung quanh lỗ thành một nếp gấp nhỏ, sau đó hãy từ từ tháo ra nhẹ nhàng bạn nhé.<\/p>",
+            "show": false
+          }
+        },
+        "54cced94-2c74-4289-8a6d-1fffb59d2dc5": {
+          "type": "question",
+          "settings": {
+            "title": "Sự khác biệt giữa phụ kiện Jibbitz ™ thế hệ đầu và phụ kiện Jibbitz ™ thế hệ mới là gì?",
+            "text": "<p>Các loại phụ kiện Jibbitz ™ đời đầu được thiết kế với mục đích để trang trí trên các đôi xăng-đan, dép hay clogs. Giờ đây, với phiên bản mới nhất, những chiếc phụ kiện Jibbitz ™ không chỉ được gắn trên lỗ, mà còn có ghim hoặc buộc lên giày, quần áo, mũ, ba lô hoặc bất kỳ phụ kiện nào bạn yêu thích.<\/p>",
+            "show": false
+          }
+        },
+        "3884f525-e157-481a-8b25-252b38355a97": {
+          "type": "question",
+          "settings": {
+            "title": "Tôi có thể thể hiện phong cách riêng của mình như thế nào với phụ kiện Jibbitz ™ thế hệ mới?",
+            "text": "<p>Hãy làm bất cứ điều gì bạn muốn theo cách của bạn. Phiên bản phụ kiện Jibbitz ™ thế hệ mới nay đã được nâng cấp với nhiều thiết kế vô cùng tiện lợi để giúp bạn thỏa sức sáng tạo trên mọi loại phụ kiện. Với phụ kiện Jibbitz ™ cài  , bạn có thể gắn chúng lên dây giày như cách chúng tôi gắn lên đôi LiteRide™ pacer. Hay thiết kế dây buộc độc đáo rất thích hợp để xỏ dây quanh giày xăng-đan như dép Tulum. Và thiết kế Jibbitz™ buộc sẽ là trợ thủ đắc lực để bạn gắn lên bất kỳ phụ kiện nào như áo khoác, mũ hay túi xách.<\/p>",
+            "show": false
+          }
+        },
+        "348349b3-bbfa-40b3-844a-6c1cc97e5131": {
+          "type": "question",
+          "settings": {
+            "title": "Tôi có thể thay thế phụ kiện hỗ trợ gắn ở phiên bản mới lên phụ kiện Jibbitz ™ cũ của mình được không?",
+            "text": "<p>Rẩt tiếc, bạn không thể thay thế hoặc loại bỏ phụ kiện hỗ trợ gắn phía sau dù cũ hay mới. Vì vậy, nếu muốn sáng tạo với Jibbitz ™, hãy sưu tập thêm các phụ kiện mới trong bộ sưu tập của chúng tôi nhé!<\/p>",
+            "show": false
+          }
+        }
+      },
+      "block_order": [
+        "163532073996b369d2-0",
+        "163532073996b369d2-1",
+        "cfd5463d-9314-419e-a777-618e737a1071",
+        "1fdc82c2-0dd2-4ffb-974a-e5e12bab1b4e",
+        "54cced94-2c74-4289-8a6d-1fffb59d2dc5",
+        "3884f525-e157-481a-8b25-252b38355a97",
+        "348349b3-bbfa-40b3-844a-6c1cc97e5131"
+      ],
+      "settings": {
+        "title": "FAQs"
+      }
+    },
+    "163532169119835453": {
+      "type": "rich-text",
+      "blocks": {
+        "163532169119835453-0": {
+          "type": "heading",
+          "settings": {
+            "title": "JOIN THE #FULLYLOADED COMMUNITY",
+            "h1": false,
+            "text_color": "#000000"
+          }
+        },
+        "67902092-b1f5-4914-b118-a14494aae1fa": {
+          "type": "button",
+          "settings": {
+            "link": "https:\/\/www.crocs.com.vn\/collections\/phu-kien-jibbitz",
+            "link_text": "Khám phá ngay"
+          }
+        }
+      },
+      "block_order": [
+        "163532169119835453-0",
+        "67902092-b1f5-4914-b118-a14494aae1fa"
+      ],
+      "settings": {
+        "align_text": "center",
+        "narrow_column": true,
+        "divider": true
+      }
+    },
+    "1635321757833ea9c0": {
+      "type": "promo-grid",
+      "blocks": {
+        "762b486d-3eb6-484c-8740-0e1e12e3f80e": {
+          "type": "image",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/crocs-purpose.jpg",
+            "link": "",
+            "width": "100"
+          }
+        }
+      },
+      "block_order": [
+        "762b486d-3eb6-484c-8740-0e1e12e3f80e"
+      ],
+      "settings": {
+        "full_width": false,
+        "gutter_size": 20,
+        "space_above": true,
+        "space_below": true,
+        "heading": "",
+        "textarea": ""
+      }
+    }
+  },
+  "order": [
+    "main",
+    "16352693848b2bbcf2",
+    "1635274037c45ad9b3",
+    "1635309178d589ca6a",
+    "16353055833a536a1e",
+    "163532073407094953",
+    "163532073996b369d2",
+    "163532169119835453",
+    "1635321757833ea9c0"
+  ]
+}

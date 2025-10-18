@@ -1,0 +1,40 @@
+<script type="lazyload">
+    window.delayed=function(e,t,n){return!!n&&(!!t&&(!!e&&void setTimeout(function(){var n;"link"==t&&((n=document.createElement("link")).type="text/css",n.rel="stylesheet",n.href=e,document.head.appendChild(n));"script"==t&&((n=document.createElement("script")).type="text/javascript",n.async=!0,n.src=e,document.head.appendChild(n))},n)))};
+    window.emitEvent=function(e,n,t){if(e){n=n||window,t=t||{};var a=new CustomEvent(e,{bubbles:!0,cancelable:!0,detail:t});n.dispatchEvent(a)}};
+
+    function loadScripts()
+    {
+      setTimeout(()=>{
+         emitEvent("allReady",window,{})
+        console.log('All Ready Main')
+      }, 10);
+    }
+
+    loadScripts()
+</script>
+<script>
+  let isUnblocked = false;
+  window.addEventListener("allReady", () => {
+                          loadApps();
+  });
+  function loadApps()
+  {
+    isUnblocked = true;
+    array.forEach((element)=>{
+      var script = document.createElement('script');
+      script.src = element;
+      document.getElementsByTagName('head')[0].appendChild(script);
+    });
+    setTimeout(()=>{
+               let scripts = document.querySelectorAll("script");
+    Array.from(scripts).forEach(function(element){
+      if(element.dataset.src){
+        element.src = element.dataset.src;
+        document.getElementsByTagName("head")[0].appendChild(element);
+      }
+    });
+    emitEvent("allLoad", window, {});
+    emitEvent("allLoad", document, {});
+  }, 40);
+  }
+</script>

@@ -1,0 +1,245 @@
+{%- if section.settings.divider -%}<div class="section--divider">{%- endif -%}
+
+<div class="page-width button-with-columns">
+  {%- if section.settings.title != blank -%}
+    <div class="section-header text-{{ section.settings.align_text }}">
+      <h2>{{ section.settings.title }}</h2>
+    </div>
+  {%- endif -%}
+
+  <div class="grid{% unless section.blocks.size == 5 %} grid--uniform{% endunless %} grid--flush-bottom">
+    {%- liquid
+      assign grid_item_width = 'medium-up--one-third'
+      case section.blocks.size
+        when 1
+          assign grid_item_width = 'medium-up--one-half'
+        when 2
+          assign grid_item_width = 'medium-up--one-half'
+        when 4
+          assign grid_item_width = 'medium-up--one-quarter'
+      endcase
+    -%}
+    {%- for block in section.blocks -%}
+      {%- if section.blocks.size == 5 and forloop.index < 3 -%}
+        {%- assign column_width = 'medium-up--one-half' -%}
+      {%- else -%}
+        {%- assign column_width = grid_item_width -%}
+      {%- endif -%}
+      <div class="grid__item {{ column_width }} text-{{ section.settings.align_text }}" {{ block.shopify_attributes }} data-aos="row-of-3">
+        {%- if block.settings.button_label != blank -%}
+          <a href="{{ block.settings.button_link }}" class="btn btn--small">
+            {{ block.settings.button_label }}
+          </a>
+        {%- endif -%}
+      </div>
+    {%- endfor -%}
+  </div>
+</div>
+
+{%- if section.settings.divider -%}</div>{%- endif -%}
+<style>
+  #shopify-section-{{ section.id }} .btn{
+    background: {{ section.settings.btn_bg }};
+    color: {{ section.settings.btn_text }};
+    border:2px solid;
+      border-color:{{ section.settings.btn_border_color }};
+  }
+  #shopify-section-{{ section.id }} .btn:hover{
+    background: {{ section.settings.btn_text }};
+    color: {{ section.settings.btn_bg }};
+  }
+  {% if section.settings.border_radius %}
+  #shopify-section-{{ section.id }} .btn{
+    border-radius:5px;
+  }
+  {% endif %}
+  @media screen and (max-width: 768px) {
+    #shopify-section-{{section.id}} .button-with-columns  {
+      padding-top: 5px;
+      padding-bottom: 5px;
+    }
+  }
+  @media screen and (min-width: 769px) {
+    #shopify-section-{{section.id}} .button-with-columns{
+      padding-top: {{ section.settings.top }}px;
+      padding-bottom: {{ section.settings.bottom }}px;
+      padding-left: {{ section.settings.left }}px;
+      padding-right: {{ section.settings.right }}px;
+    }
+  }
+  @media (max-width: 989px) {
+      .template-index .button-with-columns .grid {
+          display: flex !important;
+          flex-wrap: wrap;
+      }
+      .template-index .button-with-columns .grid > div {
+          width: 50%;
+      }
+      .template-index .button-with-columns .grid div:nth-child(even) {
+          text-align: left !important;
+          justify-content: flex-start !important;
+        display: flex;
+      }
+      .template-index .button-with-columns .grid div:nth-child(odd) {
+          text-align: right !important;
+          justify-content: flex-end !important;
+        display: flex;
+      }
+      .template-index .button-with-columns .grid .btn--small {
+          width: 200px;
+          max-width: calc(50vw - 30px) !important;
+          padding: 10px 5px;
+          min-width: 0;
+          min-height: 0 !important;
+      }
+  }
+
+</style>
+{% schema %}
+  {
+    "name": "Button with columns",
+    "class": "index-section",
+    "settings": [
+      {
+        "type": "text",
+        "id": "title",
+        "label": "Heading"
+      },
+      {
+        "type": "select",
+        "id": "align_text",
+        "label": "Alignment",
+        "default": "center",
+        "options": [
+          {
+            "value": "left",
+            "label": "Left"
+          },
+          {
+            "value": "center",
+            "label": "Centered"
+          },
+          {
+            "value": "right",
+            "label": "Right"
+          }
+        ]
+      },
+ {
+        "type":"header",
+        "content":"Button style"
+      },
+      {
+        "type": "color",
+        "id": "btn_bg",
+        "label": "Btn background",
+        "default": "#000"
+      },
+ 		{
+        "type": "color",
+        "id": "btn_text",
+        "label": "Btn text color",
+        "default": "#fff"
+      },
+{
+        "type": "color",
+        "id": "btn_border_color",
+        "label": "Btn border color",
+        "default": "#000"
+      },
+		{
+        "type": "checkbox",
+        "id": "border_radius",
+        "label": "Border raidus",
+        "default": false
+      },
+      {
+        "type": "checkbox",
+        "id": "divider",
+        "label": "Show section divider",
+        "default": false
+      },{
+      "type":"header",
+      "content":"Padding"
+    },
+	{
+      "type": "range",
+      "id": "top",
+      "label": "Top",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 0
+    },
+	{
+      "type": "range",
+      "id": "bottom",
+      "label": "Bottom",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 0
+    },
+	{
+      "type": "range",
+      "id": "left",
+      "label": "Left",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 0
+    },
+	{
+      "type": "range",
+      "id": "right",
+      "label": "Right",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 0
+    }
+    ],
+    "blocks": [
+      {
+        "type": "button_block",
+        "name": "Column",
+        "settings": [
+          {
+            "type": "text",
+            "id": "button_label",
+            "label": "Button label",
+            "default": "Optional button"
+          },
+          {
+            "type": "url",
+            "id": "button_link",
+            "label": "Link"
+          }
+        ]
+      }
+    ],
+    "presets": [
+      {
+        "name": "Button with columns",
+        "blocks": [
+          {
+            "type": "button_block"
+          },
+          {
+            "type": "button_block"
+          },
+          {
+            "type": "button_block"
+          },
+		  {
+            "type": "button_block"
+          }
+        ]
+      }
+    ]
+  }
+{% endschema %}

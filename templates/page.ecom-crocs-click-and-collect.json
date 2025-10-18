@@ -1,0 +1,12 @@
+{
+  "layout": "theme",
+  "sections": {
+    "ecom-crocs-click-and-collect-page": {
+      "type": "ecom-crocs-click-and-collect-page",
+      "settings": {}
+    }
+  },
+  "order": [
+    "ecom-crocs-click-and-collect-page"
+  ]
+}

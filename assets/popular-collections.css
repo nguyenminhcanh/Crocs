@@ -1,0 +1,55 @@
+.tile-wrap {
+    max-width: 480px;
+    display: grid;
+    gap: 10px;
+    grid-template-columns: 1fr 1fr 1fr;
+    margin: 0;
+}
+.mm-list .tile {
+    max-width: 182px;
+    border-radius: 8px;
+    overflow: hidden;
+}
+.featured-giftguide-megamenu img {
+    width: 300px;
+    max-width: 100%;
+}
+.mm-list .text-box {
+    position: absolute;
+    bottom: 0;
+    background-color: rgba(255,255,255,.8);
+    padding:0px 8px;
+    width: 100%;
+  text-align: center
+}
+.mm-list .text-box p {
+    color: #000;
+    font-size: 12px;
+  line-height: 16px;
+  font-weight: 400;
+  letter-spacing: 0.1px;
+    white-space: nowrap;
+    overflow: hidden;
+    mask-image: linear-gradient(to right,rgba(0,0,0,1) 90%,rgba(0,0,0,0));
+    -webkit-mask-image: linear-gradient(to right,rgba(0,0,0,1) 90%,rgba(0,0,0,0));
+  margin-bottom: 0;
+}
+.mega-menu-slot-links .mm-list a:hover{
+    text-decoration: underline;
+}
+.mm-list .tile:hover, .mm-list .tile:focus-within {
+    box-shadow: 0 3px 10px rgb(52 54 73/20%);
+}
+
+
+@media only screen and (max-width: 749px) {
+    .mobile-nav__item .popular_collections{
+        padding: 5px 20px 5px;
+    }
+}
+
+@media only screen and (min-width: 750px) {
+      .mm-list .text-box p {
+        margin-bottom: 5px;
+    }
+}

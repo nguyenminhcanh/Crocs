@@ -1,0 +1,780 @@
+{{ 'loyalty-page.css ' | asset_url | stylesheet_tag }}
+<div class="page-width page-content loyalty-content">
+  {% if customer %}
+    <header
+        class="section-header{% unless settings.type_headers_align_text %} section-header--with-link{% endunless %} content-center">
+      <div class="sayhello text-center">
+        <picture>
+          <source media="(min-width:768px)" srcset="{{ section.settings.banner | img_url: 'master' }}">
+          <img class="lazyload"
+               data-src="{{ section.settings.banner_mobile | img_url: 'master' }}"
+               data-widths="[180, 360, 540, 750, 900, 1080]"
+               data-aspectratio="{{ block.settings.image.aspect_ratio }}"
+               data-sizes="auto"
+               alt="crocsvietnam">
+        </picture>
+      </div>
+    </header>
+
+    <nav class="account__nav">
+      {%- assign page_r = 'my-account' -%}
+
+      <ul>
+        <li><a href="/account" class="text-link">{{ 'customer.account.title' | t }}</a></li>
+        <li><a href="{{ routes.account_addresses_url }}" class="text-link">{{ 'customer.account.view_addresses' | t }}
+            ({{ customer.addresses_count }})</a></li>
+        <li data="{{ pages[page_r] }}- {{ pase[page_a] }}" class=""><a
+              href="{{ pages[page_r].url }}">{{ 'customer.orders.title' | t }}</a></li>
+        <li class="active"><a href="/pages/loyalty-page">Loyalty</a></li>
+        <li><a href="{{ routes.account_logout_url }}"
+               class="section-header__link">{{ 'layout.customer.log_out' | t }}</a></li>
+      </ul>
+    </nav>
+
+    <div class="customer-pointer">
+      <h2 class="title">Bạn đang có</h2>
+      <ul class="content-box">
+        <li class="item">
+          <div class="top-block">
+            <p>Tổng điểm tích luỹ</p>
+          </div>
+          <div class="bottom-block">
+            <span class="aaa-ly-cus-lifetime-p"> </span>
+          </div>
+        </li>
+        <li class="item">
+          <div class="top-block">
+            <p>Tổng điểm hiện tại</p>
+          </div>
+          <div class="bottom-block">
+            <span class="aaa-ly-cus-available-p"> </span>
+          </div>
+        </li>
+        <li class="item">
+          <div class="top-block">
+            <p>Thứ hạng hiện tại</p>
+          </div>
+          <div class="bottom-block">
+            <span id="your_rank" class="ranking"> </span>
+            <a href="#member_benefits">Xem quyền lợi</a>
+          </div>
+        </li>
+      </ul>
+    </div>
+  {% endif %}
+  <div class="lp__process-box lp-item--box">
+    <div class="lp__title">{{ section.settings.title_process }}</div>
+    <div class="content-box">
+      <ul class="list-items">
+        {%- for block in section.blocks -%}
+          {%- case block.type -%}
+            {%- when 'processing_item' -%}
+              <style>
+                  .item.item-{{ block.id }}:after {
+                      background-image: {{ block.settings.processing_bg_color }};
+                  }
+
+                  .item.item-{{ block.id }}:hover:after {
+                      background-image: {{ block.settings.processing_bg_color_hover }};
+                  }
+              </style>
+              <li class="item item-{{ block.id }}">
+                <div class="image-top">
+            {% if block.settings.processing_link != blank %}
+              <a href="{{ block.settings.processing_link }}">
+                {% endif %}
+                  <div class="img-box">
+                    {{ block.settings.processing_svg_image }}
+                  </div>
+            {% if block.settings.processing_link != blank %}
+              </a>
+                {% endif %}
+                </div>
+                <div class="lp__number">{{ block.settings.processing_big_title }}</div>
+                <div class="lp__sup">{{ block.settings.processing_title }}</div>
+                <div class="lp__content">{{ block.settings.processing_big_detail }}</div>
+              </li>
+          {% endcase %}
+        {% endfor %}
+      </ul>
+    </div>
+  </div>
+  <div class="lp__point-activities lp-item--box">
+    <div class="lp__title">{{ section.settings.activation_title }}</div>
+    <div class="content-box">
+      <ul class="list-items">
+        {%- for block in section.blocks -%}
+          {%- case block.type -%}
+            {%- when 'activation_item' -%}
+              <style>
+                  .lp__point-activities .item.item-{{ block.id }} .img-box {
+                      background-image: {{ block.settings.activation_bg_color }};
+                  }
+
+                  .lp__point-activities .item.item-{{ block.id }} .img-box:hover {
+                      background-image: {{ block.settings.activation_bg_color_hover }};
+                  }
+              </style>
+              <li class="item {% if block.settings.last_block %}item-last{% endif %} item-{{ block.id }}">
+                <div class="top-block">
+                  <div class="img-left">
+                                {% if block.settings.activities_link != blank %}
+              <a href="{{ block.settings.activities_link }}">
+                {% endif %}
+                    <div class="img-box">
+                      {{ block.settings.activation_svg_image }}
+                    </div>
+                            {% if block.settings.activities_link != blank %}
+              </a>
+                {% endif %}
+                  </div>
+                  {% if block.settings.activation_big_title != blank %}
+                    <div class="number">{{ block.settings.activation_big_title }}</div>
+                  {% endif %}
+                </div>
+                {% if block.settings.activation_big_sub_title != blank %}
+                  <p class="subtitle big">{{ block.settings.activation_big_sub_title }}</p>
+                {% endif %}
+                {% if block.settings.activation_big_detail != blank %}
+                  <div class="subtitle">{{ block.settings.activation_big_detail }}</div>
+                {% endif %}
+              </li>
+          {% endcase %}
+        {% endfor %}
+      </ul>
+    </div>
+  </div>
+  <div id="member_benefits" class="lp__tab lp-item--box">
+    <div class="lp__title">{{ section.settings.member_benefits_title }}</div>
+    <div class="tabs-container">
+      <div class="tab-btns">
+        {%- for block in section.blocks -%}
+          {%- case block.type -%}
+            {%- when 'member_benefits_item' -%}
+              <style>
+                  .tabs-container .tab-btns .tab-btn.tab-btn-{{ block.id }} {
+                      background: {{ block.settings.member_benefits_color }};
+                  }
+              </style>
+              <div
+                  class="tab-btn tab-btn-{{ block.id }} {% if block.settings.member_benefits_active_first == true %} active {% endif %}"
+                  data-tab="{{ block.id }}">
+                <div class="custom-box">
+                  <div class="left-box">
+                    {% if block.settings.member_benefits_image != blank %}
+                    <img src="{{ block.settings.member_benefits_image | img_url: '50x'}}" style="" class="img-responsive"/>
+                      {% endif %}
+                    {% if block.settings.member_benefits_image_svg != blank %}
+                      {{ block.settings.member_benefits_image_svg }}
+                      {% endif %}
+                      
+                  </div>
+<div class="right-box">
+  <div class="main-title">{{ block.settings.tab_title }}</div>{{ block.settings.tab_sub_title }}
+</div>
+                </div>
+
+              </div>
+          {% endcase %}
+        {% endfor %}
+      </div>
+
+      <div class="tabs">
+        {%- for block in section.blocks -%}
+          {%- case block.type -%}
+            {%- when 'member_benefits_item' -%}
+              <style>
+                  .tabs-container .tabs .tab.tab-{{ block.id }} {
+                      background: {{ block.settings.member_benefits_color }};
+                  }
+
+                  .lp__tab .tab.tab-{{ block.id }} .item .left-box {
+                      background: {{ block.settings.member_benefits_color }};
+                  }
+
+                  .lp__tab .tab.tab-{{ block.id }} .item .right-box {
+                      background: {{ block.settings.member_benefits_color_second }};
+                  }
+
+                  .lp__tab .tab.tab.tab-{{ block.id }} .item .title, .lp__tab .tab.tab.tab-{{ block.id }} .item .sub-title, .lp__tab .tab.tab.tab-{{ block.id }} .item .number {
+                      color: {{ block.settings.member_benefits_color_text }};
+                  }
+
+              </style>
+              <div
+                  class="tab tab-{{ block.id }} {% if block.settings.member_benefits_active_first == true %} active {% endif %}"
+                  data-tab="{{ block.id }}">
+                <div class="content-box">
+                  <div class="title-mobile">
+                    <div class="main-title"><span class="rank">{{ block.settings.tab_title }}</span> <br> <span>{{ block.settings.tab_sub_title }}</span></div>
+                  </div>
+                  <ul class="list-items">
+                    {% for i in (1..10) %}
+                      {% liquid
+                        assign _text_left = 'member_benefits_left_' | append: i
+                        assign _sub_text_left = 'member_benefits_left_sub_' | append: i
+                        assign _text_right = 'member_benefits_right_' | append: i
+                        assign _use_image = 'member_benefits_image_' | append: i
+                      %}
+                      {% if block.settings[_text_left] != blank %}
+                        <li class="item">
+                          <div class="left-box">
+                            <div class="title">{{ block.settings[_text_left] }}</div>
+                            <div class="sub-title">{{ block.settings[_sub_text_left] }}</div>
+
+                          </div>
+                          <div class="right-box">
+                            {% if block.settings[_use_image] == true %}
+
+                              <svg width="30" height="30" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg"
+                                   fill="none"
+                                   stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5">
+                                <path
+                                    d="M14.25 8.75c-.5 2.5-2.385 4.854-5.03 5.38A6.25 6.25 0 0 1 3.373 3.798C5.187 1.8 8.25 1.25 10.75 2.25"/>
+                                <path d="m5.75 7.75 2.5 2.5 6-6.5"/>
+                              </svg>
+
+                            {% else %}
+                              <p class="number">{{ block.settings[_text_right] }}</p>
+                            {% endif %}
+                          </div>
+                        </li>
+                      {% endif %}
+                    {% endfor %}
+                  </ul>
+                </div>
+              </div>
+          {% endcase %}
+        {% endfor %}
+      </div>
+    </div>
+                             
+    {% unless customer %}
+      <a class="register-now" href="/account/register">{{ 'customer.account.register_loyalty' | t }}</a>
+    {% endunless %}
+  
+  </div>
+</div>
+
+<script>
+    const tabBtns = document.querySelectorAll('.tab-btn');
+    const tabs = document.querySelectorAll('.tab');
+
+    tabBtns.forEach(btn => {
+        // toggle buttons active class
+        btn.addEventListener('pointerdown', function () {
+            tabBtns.forEach(item => item.classList.remove('active'));
+            this.classList.add('active');
+
+            // data type selected
+            const tabType = this.dataset.tab;
+
+            tabs.forEach(tab => {
+                if (tab.dataset.tab == tabType) {
+                    // tab.style.opacity = 1;
+                    tab.classList.add('active');
+                } else {
+                    // tab.style.opacity = 0;
+                    tab.classList.remove('active');
+                }
+            });
+        });
+
+
+    });
+      setTimeout(function () {
+        var spanElements = document.getElementsByClassName('aaa-ly-cus-lifetime-p');
+        if (spanElements.length > 0) {
+            var spanContent = spanElements[0].textContent || spanElements[0].innerText;
+            var integerValue = parseFloat(spanContent.replace(/,/g, ''));
+              var yourRankElement = document.getElementById('your_rank');
+              switch (true) {
+        case (integerValue < 70000):
+            yourRankElement.textContent = "Fan";
+            break;
+        case (integerValue >= 70000 && integerValue < 150000):
+            yourRankElement.textContent = "STAR";
+            break;
+                          case (integerValue >= 150000 && integerValue < 200000):
+            yourRankElement.textContent = "SUPERSTAR";
+            break;
+                          case (integerValue >= 200000 && integerValue < 300000):
+            yourRankElement.textContent = "GALAXY";
+            break;
+                  case (integerValue >= 300000):
+            yourRankElement.textContent = "UNIVERSE";
+            break;
+        default:
+                        if(document.documentElement.lang == "vi"){
+      yourRankElement.textContent = "Đang cập nhật";
+      }else{
+            yourRankElement.textContent = "Updating";
+      }
+            
+    }
+        }
+    }, 5000); 
+</script>
+
+{% schema %}
+{
+  "name": "Loyalty Page",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "banner",
+      "label": "Banner"
+    },
+    {
+      "type": "image_picker",
+      "id": "banner_mobile",
+      "label": "Banner mobile"
+    },
+    {
+      "type": "text",
+      "id": "title_process",
+      "label": "Processing title",
+      "default": "Cách thức hoạt động"
+    },
+    {
+      "type": "text",
+      "id": "activation_title",
+      "label": "Activation title",
+      "default": "Hoạt động tích điểm"
+    },
+    {
+      "type": "text",
+      "id": "member_benefits_title",
+      "label": "Member benefits title",
+      "default": "Quyền lợi thành viên"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "processing_item",
+      "name": "Processing item",
+      "settings": [
+        {
+          "type": "html",
+          "id": "processing_svg_image",
+          "label": "SVG image"
+        },
+        {
+          "type": "image_picker",
+          "id": "processing_image",
+          "label": "Image"
+        },
+        {
+          "type": "text",
+          "id": "processing_big_title",
+          "label": "Title",
+          "default": "01"
+        },
+        {
+          "type": "text",
+          "id": "processing_title",
+          "label": "Đăng ký"
+        },
+        {
+          "type": "richtext",
+          "id": "processing_big_detail",
+          "label": "Sub title",
+          "default": "<p>Đăng ký tài khoản Loyalty</p>"
+        },
+        {
+          "type": "color_background",
+          "id": "processing_bg_color",
+          "label": "Processing background",
+          "default": "linear-gradient(#ffffff, #000000)"
+        },
+        {
+          "type": "color_background",
+          "id": "processing_bg_color_hover",
+          "label": "Processing background hover",
+          "default": "linear-gradient(#ffffff, #000000)"
+        }
+      ]
+    },
+    {
+      "type": "activation_item",
+      "name": "Activation item",
+      "settings": [
+        {
+          "type": "checkbox",
+          "id": "last_block",
+          "label": "Last block"
+        },
+        {
+          "type": "html",
+          "id": "activation_svg_image",
+          "label": "SVG image"
+        },
+        {
+          "type": "url",
+          "id": "activities_link",
+          "label": "Link"
+        },
+        {
+          "type": "text",
+          "id": "activation_big_title",
+          "label": "Title",
+          "default": "+5,000"
+        },
+        {
+          "type": "text",
+          "id": "activation_big_sub_title",
+          "label": "Big sub title",
+          "default": "5,000 điểm + mã giảm giá đặc biệt"
+        },
+        {
+          "type": "richtext",
+          "id": "activation_big_detail",
+          "label": "Sub title",
+          "default": "<p>Chào mừng thành viên mới</p>"
+        },
+        {
+          "type": "color_background",
+          "id": "activation_bg_color",
+          "label": "Activation background",
+          "default": "linear-gradient(#ffffff, #000000)"
+        },
+        {
+          "type": "color_background",
+          "id": "activation_bg_color_hover",
+          "label": "Activation background hover",
+          "default": "linear-gradient(#ffffff, #000000)"
+        }
+      ]
+    },
+    {
+      "type": "member_benefits_item",
+      "name": "Member Benefits item",
+      "settings": [
+        {
+          "type": "checkbox",
+          "id": "member_benefits_active_first",
+          "label": "Just check for first block"
+        },
+        {
+          "type": "image_picker",
+          "id": "member_benefits_image",
+          "label": "Image"
+        },
+                {
+          "type": "html",
+          "id": "member_benefits_image_svg",
+          "label": "SVG image"
+        },
+        {
+          "type": "text",
+          "id": "tab_title",
+          "label": "Tab title",
+          "default": "Crocs FAN"
+        },
+        {
+          "type": "text",
+          "id": "tab_sub_title",
+          "label": "Tab title",
+          "default": "0+ điểm"
+        },
+        {
+          "type": "color",
+          "id": "member_benefits_color",
+          "label": "Member Benefits Color",
+          "default": "#b7b7b7"
+        },
+        {
+          "type": "color",
+          "id": "member_benefits_color_second",
+          "label": "Member Benefits Second Color ",
+          "default": "#b7b7b7"
+        },
+        {
+          "type": "header",
+          "content": "Member Benefits content 1"
+        },
+
+        {
+          "type": "color",
+          "id": "member_benefits_color_text",
+          "label": "Member Benefits Second Color ",
+          "default": "#b7b7b7"
+        },
+        {
+          "type": "text",
+          "id": "member_benefits_left_1",
+          "label": "Member Benefits content left",
+          "default": "5,000 điểm + mã giảm giá đặc biệt"
+        },
+        {
+          "type": "text",
+          "id": "member_benefits_left_sub_1",
+          "label": "Member Benefits content left",
+          "default": "5,000 điểm + mã giảm giá đặc biệt"
+        },
+        {
+          "type": "text",
+          "id": "member_benefits_right_1",
+          "label": "Member Benefits content right",
+          "default": "2%"
+        },
+        {
+          "type": "checkbox",
+          "id": "member_benefits_image_1",
+          "label": "Use icon without text"
+        },
+        {
+          "type": "header",
+          "content": "Member Benefits content 2"
+        },
+        {
+          "type": "text",
+          "id": "member_benefits_left_2",
+          "label": "Member Benefits content left",
+          "default": "5,000 điểm + mã giảm giá đặc biệt"
+        },
+        {
+          "type": "text",
+          "id": "member_benefits_left_sub_2",
+          "label": "Member Benefits content left",
+          "default": "5,000 điểm + mã giảm giá đặc biệt"
+        },
+        {
+          "type": "text",
+          "id": "member_benefits_right_2",
+          "label": "Member Benefits content right",
+          "default": "2%"
+        },
+        {
+          "type": "checkbox",
+          "id": "member_benefits_image_2",
+          "label": "Use icon without text"
+        },
+        {
+          "type": "header",
+          "content": "Member Benefits content 3"
+        },
+        {
+          "type": "text",
+          "id": "member_benefits_left_3",
+          "label": "Member Benefits content left",
+          "default": "5,000 điểm + mã giảm giá đặc biệt"
+        },
+        {
+          "type": "text",
+          "id": "member_benefits_left_sub_3",
+          "label": "Member Benefits content left",
+          "default": "5,000 điểm + mã giảm giá đặc biệt"
+        },
+        {
+          "type": "text",
+          "id": "member_benefits_right_3",
+          "label": "Member Benefits content right",
+          "default": "2%"
+        },
+        {
+          "type": "checkbox",
+          "id": "member_benefits_image_3",
+          "label": "Use icon without text"
+        },
+        {
+          "type": "header",
+          "content": "Member Benefits content 4"
+        },
+        {
+          "type": "text",
+          "id": "member_benefits_left_4",
+          "label": "Member Benefits content left",
+          "default": "5,000 điểm + mã giảm giá đặc biệt"
+        },
+        {
+          "type": "text",
+          "id": "member_benefits_left_sub_4",
+          "label": "Member Benefits content left",
+          "default": "5,000 điểm + mã giảm giá đặc biệt"
+        },
+        {
+          "type": "text",
+          "id": "member_benefits_right_4",
+          "label": "Member Benefits content right",
+          "default": "2%"
+        },
+        {
+          "type": "checkbox",
+          "id": "member_benefits_image_4",
+          "label": "Use icon without text"
+        },
+        {
+          "type": "header",
+          "content": "Member Benefits content 5"
+        },
+        {
+          "type": "text",
+          "id": "member_benefits_left_5",
+          "label": "Member Benefits content left",
+          "default": "5,000 điểm + mã giảm giá đặc biệt"
+        },
+        {
+          "type": "text",
+          "id": "member_benefits_left_sub_5",
+          "label": "Member Benefits content left",
+          "default": "5,000 điểm + mã giảm giá đặc biệt"
+        },
+        {
+          "type": "text",
+          "id": "member_benefits_right_5",
+          "label": "Member Benefits content right",
+          "default": "2%"
+        },
+        {
+          "type": "checkbox",
+          "id": "member_benefits_image_5",
+          "label": "Use icon without text"
+        },
+        {
+          "type": "header",
+          "content": "Member Benefits content 6"
+        },
+        {
+          "type": "text",
+          "id": "member_benefits_left_6",
+          "label": "Member Benefits content left",
+          "default": "5,000 điểm + mã giảm giá đặc biệt"
+        },
+        {
+          "type": "text",
+          "id": "member_benefits_left_sub_6",
+          "label": "Member Benefits content left",
+          "default": "5,000 điểm + mã giảm giá đặc biệt"
+        },
+        {
+          "type": "text",
+          "id": "member_benefits_right_6",
+          "label": "Member Benefits content right",
+          "default": "2%"
+        },
+        {
+          "type": "checkbox",
+          "id": "member_benefits_image_6",
+          "label": "Use icon without text"
+        },
+        {
+          "type": "header",
+          "content": "Member Benefits content 7"
+        },
+        {
+          "type": "text",
+          "id": "member_benefits_left_7",
+          "label": "Member Benefits content left",
+          "default": "5,000 điểm + mã giảm giá đặc biệt"
+        },
+        {
+          "type": "text",
+          "id": "member_benefits_left_sub_7",
+          "label": "Member Benefits content left",
+          "default": "5,000 điểm + mã giảm giá đặc biệt"
+        },
+        {
+          "type": "text",
+          "id": "member_benefits_right_7",
+          "label": "Member Benefits content right",
+          "default": "2%"
+        },
+        {
+          "type": "checkbox",
+          "id": "member_benefits_image_7",
+          "label": "Use icon without text"
+        },
+        {
+          "type": "header",
+          "content": "Member Benefits content 8"
+        },
+        {
+          "type": "text",
+          "id": "member_benefits_left_8",
+          "label": "Member Benefits content left",
+          "default": "5,000 điểm + mã giảm giá đặc biệt"
+        },
+        {
+          "type": "text",
+          "id": "member_benefits_left_sub_8",
+          "label": "Member Benefits content left",
+          "default": "5,000 điểm + mã giảm giá đặc biệt"
+        },
+        {
+          "type": "text",
+          "id": "member_benefits_right_8",
+          "label": "Member Benefits content right",
+          "default": "2%"
+        },
+        {
+          "type": "checkbox",
+          "id": "member_benefits_image_8",
+          "label": "Use icon without text"
+        },
+        {
+          "type": "header",
+          "content": "Member Benefits content 9"
+        },
+        {
+          "type": "text",
+          "id": "member_benefits_left_9",
+          "label": "Member Benefits content left",
+          "default": "5,000 điểm + mã giảm giá đặc biệt"
+        },
+        {
+          "type": "text",
+          "id": "member_benefits_left_sub_9",
+          "label": "Member Benefits content left",
+          "default": "5,000 điểm + mã giảm giá đặc biệt"
+        },
+        {
+          "type": "text",
+          "id": "member_benefits_right_9",
+          "label": "Member Benefits content right",
+          "default": "2%"
+        },
+        {
+          "type": "checkbox",
+          "id": "member_benefits_image_9",
+          "label": "Use icon without text"
+        },
+        {
+          "type": "header",
+          "content": "Member Benefits content 10"
+        },
+        {
+          "type": "text",
+          "id": "member_benefits_left_10",
+          "label": "Member Benefits content left",
+          "default": "5,000 điểm + mã giảm giá đặc biệt"
+        },
+        {
+          "type": "text",
+          "id": "member_benefits_left_sub_10",
+          "label": "Member Benefits content left",
+          "default": "5,000 điểm + mã giảm giá đặc biệt"
+        },
+        {
+          "type": "text",
+          "id": "member_benefits_right_10",
+          "label": "Member Benefits content right",
+          "default": "2%"
+        },
+        {
+          "type": "checkbox",
+          "id": "member_benefits_image_10",
+          "label": "Use icon without text"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Loyalty Page",
+      "settings": {
+      }
+    }
+  ]
+}
+{% endschema %}

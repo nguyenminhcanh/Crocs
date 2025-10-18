@@ -1,0 +1,146 @@
+<div class="page-width page-content">
+  <header class="section-header{% unless settings.type_headers_align_text %} section-header--with-link{% endunless %} content-center">
+    <div class="sayhello text-center">
+      <h2>
+        {% if shop.locale == 'vi'%}
+        Xin chào
+        {% else %}
+        Hello
+        {% endif %}
+        {{ customer.first_name  }}
+        {{ customer.last_name   }}
+      </h2>
+       <span class="aaa-ly-cus-available-p"> </span>
+      {% if section.settings.banner_mobile_link != blank %} <a href="{{ section.settings.banner_mobile_link }}"> {% else %}
+      <a href="/collections/tat-ca-san-pham"> {% endif %}
+      <picture>
+            <source media="(min-width:768px)" srcset="{{ section.settings.banner | img_url: 'master' }}">
+            <img class="lazyload" 
+            data-src="{{ section.settings.banner_mobile | img_url: 'master' }}"  
+            data-widths="[180, 360, 540, 750, 900, 1080]"
+            data-aspectratio="{{ block.settings.image.aspect_ratio }}"
+            data-sizes="auto" 
+            alt="crocsvietnam">
+          </picture></a>
+    </div>
+  </header>
+
+  
+  <nav class="account__nav">
+     {%- assign page_r = 'my-account'-%}
+     
+    <ul>
+      
+     <li class="active"><a href="/account" class="text-link">{{ 'customer.account.title' | t }}</a></li>
+      <li><a href="{{ routes.account_addresses_url }}" class="text-link">{{ 'customer.account.view_addresses' | t }} ({{ customer.addresses_count }})</a></li>
+       <li class="" ><a href="{{ pages[page_r].url }}">{{ 'customer.orders.title' | t }}</a></li>
+        <li class=""><a href="/pages/loyalty-page">Loyalty</a></li>
+      <li><a href="{{ routes.account_logout_url }}" class="section-header__link">{{ 'layout.customer.log_out'| t }}</a></li>
+    </ul>
+  </nav>
+
+  <div class="banner__account">
+     <h2 style="color: #000000; font-size: 22px; line-height:1.2; text-align: left; margin: 0;" class="covet-pics-standard-gallery-section-title">
+     Cùng bạn biến hóa chất riêng
+    </h2>
+    
+      <p style="color: #000000; font-size: 14px; text-align: left; margin: 0;" class="covet-pics-standard-gallery-section-subtitle">
+     Gắn thẻ ảnh bạn với @Crocsvietnam #ComeAsYouAre
+      </p>
+  <div class="banners">
+  <a class="banner" href="https://www.crocs.com.vn/collections/click-and-collect">
+    {% if section.settings.first_banner_order != blank %}
+      <picture>
+        <source media="(min-width:768px)" srcset="{{ section.settings.first_banner_order | img_url: 'master' }}">
+        <img class="lazyload"
+             data-src="{{ section.settings.first_banner_order_mobile | img_url: 'master' }}"
+             data-widths="[180, 360, 540, 750, 900, 1080]"
+             data-aspectratio="{{ block.settings.image.aspect_ratio }}"
+             data-sizes="auto"
+             alt="crocsvietnam">
+      </picture>
+    {% else %}
+      <picture>
+        <source media="(min-width:768px)" srcset="https://cdn.shopify.com/s/files/1/0585/8181/1355/files/960x380_VN.png?v=1661504808">
+        <img class="lazyload"
+             data-src="https://cdn.shopify.com/s/files/1/0585/8181/1355/files/320x270_VN.png?v=1661504822"
+             data-widths="[180, 360, 540, 750, 900, 1080]"
+             data-aspectratio="{{ block.settings.image.aspect_ratio }}"
+             data-sizes="auto"
+             alt="crocsvietnam">
+      </picture>
+    {% endif %}
+  </a>
+   <a class="banner" href="https://www.crocs.com.vn/collections/classics">
+{% if section.settings.second_banner_order != blank %}
+       <picture>
+         <source media="(min-width:768px)" srcset="{{ section.settings.second_banner_order | img_url: 'master' }}">
+         <img class="lazyload"
+              data-src="{{ section.settings.second_banner_order_mobile | img_url: 'master' }}"
+              data-widths="[180, 360, 540, 750, 900, 1080]"
+              data-aspectratio="{{ block.settings.image.aspect_ratio }}"
+              data-sizes="auto"
+              alt="crocsvietnam">
+       </picture>
+     {% else %}
+       <picture>
+         <source media="(min-width:768px)" srcset="https://cdn.shopify.com/s/files/1/0585/8181/1355/files/CLASSIC_960X380_VN.png?v=1661504933">
+         <img class="lazyload"
+              data-src="https://cdn.shopify.com/s/files/1/0585/8181/1355/files/CLASSIC_320X270_VN.png?v=1661504946"
+              data-widths="[180, 360, 540, 750, 900, 1080]"
+              data-aspectratio="{{ block.settings.image.aspect_ratio }}"
+              data-sizes="auto"
+              alt="crocsvietnam">
+       </picture>
+     {% endif %}
+   </a>
+  </div>
+  </div>
+  
+</div>
+{% schema %}
+    {
+      "name": "Page",
+      "settings": [
+        {
+            "type": "image_picker",
+            "id": "banner",
+            "label": "Banner"
+        },
+        {
+            "type": "image_picker",
+            "id": "banner_mobile",
+            "label": "Banner mobile"
+        },
+        {
+            "type": "url",
+            "id": "banner_mobile_link",
+            "label": "Link"
+        },
+        {
+          "type":"header",
+          "content":"Image for order page"
+        },
+        {
+          "type": "image_picker",
+          "id": "first_banner_order",
+          "label": "Banner"
+        },
+        {
+          "type": "image_picker",
+          "id": "first_banner_order_mobile",
+          "label": "First Banner mobile"
+        },
+        {
+          "type": "image_picker",
+          "id": "second_banner_order",
+          "label": "Second Banner"
+        },
+        {
+          "type": "image_picker",
+          "id": "second_banner_order_mobile",
+          "label": "Second banner mobile"
+        }
+      ]
+    }
+  {% endschema %}

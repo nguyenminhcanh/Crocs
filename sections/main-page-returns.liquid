@@ -1,0 +1,77 @@
+<div class="page-width page-content cs_container-crocs">
+  {%- render 'breadcrumbs', show_breadcrumbs:true -%}
+  <div class="grid">
+    <div class="grid__item page_sidebar medium-up--one-quarter">
+      <div class="customer-service-nav-links small--hide">         
+        <div class="js-cx-subnav">
+
+          {% assign main_menu = linklists[section.settings.main_menu_link_list] %}
+          <ul class="cx-subnav cx-copy">
+
+            <li class="active">
+              {%- for link in main_menu.links limit:1  -%}
+              <a href="{{ link.url }}" class="cx-heading cx-brand-font text-bold {% if link.active %}selected{% endif %} ">{{ link.title }}</a>
+              {%- endfor -%}
+              <ul class="cx-subnav">
+                {%- for link in main_menu.links  -%}
+                {% unless forloop.first == true %}
+                <li {% if link.active %}class="active"{% endif %}><a {% if link.active %}class="selected"{% endif %} href="{{ link.url }}">{{ link.title }}</a></li>   
+               {% endunless %}
+                {%- endfor -%}               
+              </ul>
+            </li>
+            {%- if shop.customer_accounts_enabled -%}
+            <li>
+              <a class="site-nav__link site-nav__link--icon small--hide" href="{{ routes.account_url }}">
+                <span>
+                  My account
+                </span>              
+                <span class="icon__fallback-text">
+                  {%- if customer -%}
+                  {{ 'layout.customer.account' | t }}
+                  {%- else -%}
+                  {{ 'layout.customer.log_in' | t }}
+                  {%- endif -%}
+                </span>
+              </a>
+            </li>
+            {%- endif -%}
+
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="grid__item page_content medium-up--three-quarters">
+      {{ section.settings.content_html }}     
+    </div>
+  </div>
+</div>
+
+{% schema %}
+  {
+    "name": "Section name",
+    "settings": [
+{
+        "type": "header",
+        "content": "Sidebar"
+      },
+ 	{
+        "type": "link_list",
+        "id": "main_menu_link_list",
+        "label": "Navigation",
+        "default": "main-menu"
+      },
+{
+        "type": "header",
+        "content": "Content"
+      },
+{
+        "type": "html",
+        "id": "content_html",
+        "label": "Content(HTML)"
+      }
+
+]
+  }
+{% endschema %}
+

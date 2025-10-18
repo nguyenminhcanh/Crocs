@@ -1,0 +1,13 @@
+{%- comment -%} Boost 205442 {%- endcomment -%}
+{%- comment -%} This collection template is used to integrate boost product filter with 3rd party apps {%- endcomment -%}
+
+{% layout none %}
+
+{%- capture swatches -%}
+  {%- render 'color-swatch-custom-boost', product: product -%}
+{%- endcapture -%}
+
+{
+  "id": {{ product.id | json }},          
+  "swatches": {{ swatches | json }}
+}

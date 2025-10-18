@@ -1,0 +1,138 @@
+{% if settings.show_breadcrumbs or show_breadcrumbs %}
+
+{% unless template.name == 'index' or template.name == 'cart' %}
+  <nav class="breadcrumb" role="navigation" aria-label="breadcrumbs">
+  {% unless template.name == 'blog' %}
+  <a class="home" href="{{ routes.root_url }}" title="{{ 'general.breadcrumbs.home_link_title' | t }}">
+    {% render 'icon-home' %} 
+    <span>
+      {{ 'general.breadcrumbs.home' | t }}
+    </span>
+  </a>
+{% endunless %}
+  {% if template.name == 'product' %}
+  <span class="breadcrumb__divider" aria-hidden="true">
+    <svg xmlns="http://www.w3.org/2000/svg" width="12" height="20" viewBox="0 0 12 20"> <text id="_" data-name="»" transform="matrix(-1, 0, 0, 1, 12, 15)" fill="#000" font-size="20" font-family="Helvetica"><tspan x="0" y="0">»</tspan></text> </svg>
+  </span>
+    {% assign has_special_tag = false %}
+    {%- for tag in product.tags -%}
+      {% if tag contains 'collections:' %}
+        {% assign has_special_tag = true %}
+        {% assign text_coll = tag %}
+        {% else %}
+        
+        {% endif %}
+      {% endfor %}
+        {% if has_special_tag == true %}
+          {% liquid
+          assign text_total = text_coll | split: ":"  | last
+            assign text_show = text_total | split: "/" |first
+            assign link_show = text_total | split: "/" |last | remove: " " 
+          %}
+          <a class="home" href="/collections/{{ link_show }}"> {{ text_show }} </a>
+            <span class="breadcrumb__divider" aria-hidden="true">
+    <svg xmlns="http://www.w3.org/2000/svg" width="12" height="20" viewBox="0 0 12 20"> <text id="_" data-name="»" transform="matrix(-1, 0, 0, 1, 12, 15)" fill="#000" font-size="20" font-family="Helvetica"><tspan x="0" y="0">»</tspan></text> </svg>
+  </span>
+    <span>{{ product.title }}</span>
+      {% else %}
+        {%- assign collection = product.collections.first -%}
+  {% if collection.published_at != blank %}
+     {%- assign collection = product.collections.first -%}
+  {% else %}
+     {%- assign collection = product.collections[1] -%}
+  {% endif %}
+  {% if collection %}
+  {% if collection.handle %}
+  
+     {% assign collection_customs = product.collections | sort: 'published_at'%}
+    {% capture url %}{{ routes.collections_url }}/{{ collection_customs.first.handle }}{% endcapture %}
+  {{ collection_customs.first.title | link_to: url }} 
+    <span class="hidden hide"> 
+    {% assign collection_customs = product.collections | sort: 'published_at'%}
+    aha: {{  collection_customs.first.title }}  
+        {% for collection_custom in collection_customs %}
+      {{ collection_custom.published_at }} : {{ collection_custom.title }} +
+      {% endfor %}
+    </span>
+  {% endif %}
+  {% endif %}
+      <span class="breadcrumb__divider" aria-hidden="true">
+    <svg xmlns="http://www.w3.org/2000/svg" width="12" height="20" viewBox="0 0 12 20"> <text id="_" data-name="»" transform="matrix(-1, 0, 0, 1, 12, 15)" fill="#000" font-size="20" font-family="Helvetica"><tspan x="0" y="0">»</tspan></text> </svg>
+  </span>
+    {{ product.title }}
+      {% endif %}
+
+    
+  {% elsif template.name == 'collection' and collection.handle %}
+  {% if settings.show_breadcrumbs_collection_link %}
+
+  <span class="breadcrumb__divider" aria-hidden="true">
+    <svg xmlns="http://www.w3.org/2000/svg" width="12" height="20" viewBox="0 0 12 20"> <text id="_" data-name="»" transform="matrix(-1, 0, 0, 1, 12, 15)" fill="#000" font-size="20" font-family="Helvetica"><tspan x="0" y="0">»</tspan></text> </svg>
+  </span>
+  <span>{{ collection.title  | link_to: collection.url  }}</span>
+  {% endif %}
+
+
+
+  {% if current_tags %}
+ 
+  <span class="breadcrumb__divider" aria-hidden="true">
+    <svg xmlns="http://www.w3.org/2000/svg" width="12" height="20" viewBox="0 0 12 20"> <text id="_" data-name="»" transform="matrix(-1, 0, 0, 1, 12, 15)" fill="#000" font-size="20" font-family="Helvetica"><tspan x="0" y="0">»</tspan></text> </svg>
+  </span>
+
+  {% for tag in current_tags %}
+  {% if tag contains "_" %}{%- assign tag_starts_with = tag | slice: 0 -%}{% if tag_starts_with == "_" %}{% if tag_count %}{%- assign tag_count = tag_count | minus: 1 | at_least: 0 -%}{% endif %}{% continue %}{% endif %}{% endif %}
+
+  {% assign tag_name = tag | strip %}
+  {% assign tag_text = tag_name | capitalize %}
+  <span>{{ tag_text }}</span>
+
+  {% unless forloop.last %}
+  <span>+</span>
+  {% endunless %}
+
+  {% endfor %}
+  {% endif %}
+
+  {% elsif template.name == 'blog' %}
+
+ 
+
+  {% elsif template.name == 'article' %}
+
+  <span class="breadcrumb__divider" aria-hidden="true">
+    <svg xmlns="http://www.w3.org/2000/svg" width="12" height="20" viewBox="0 0 12 20"> <text id="_" data-name="»" transform="matrix(-1, 0, 0, 1, 12, 15)" fill="#000" font-size="20" font-family="Helvetica"><tspan x="0" y="0">»</tspan></text> </svg>
+  </span>
+  {{ blog.title | link_to: blog.url }}
+
+  {% elsif template.name == 'page' %}
+  {% if template.suffix contains 'childservice' %}
+  <span class="breadcrumb__divider" aria-hidden="true">
+    <svg xmlns="http://www.w3.org/2000/svg" width="12" height="20" viewBox="0 0 12 20"> <text id="_" data-name="»" transform="matrix(-1, 0, 0, 1, 12, 15)" fill="#000" font-size="20" font-family="Helvetica"><tspan x="0" y="0">»</tspan></text> </svg>
+  </span>
+  <a class="home" href="https://www.crocs.com.vn/pages/customer-service"> {% if shop.locale == 'vi'%}Chăm sóc khách hàng{% else %}Customer Service{% endif %}</a>
+  {% endif %}
+  <span class="breadcrumb__divider" aria-hidden="true">
+    <svg xmlns="http://www.w3.org/2000/svg" width="12" height="20" viewBox="0 0 12 20"> <text id="_" data-name="»" transform="matrix(-1, 0, 0, 1, 12, 15)" fill="#000" font-size="20" font-family="Helvetica"><tspan x="0" y="0">»</tspan></text> </svg>
+  </span>
+  <span>{{ page.title }}</span>
+
+  {% elsif template.name == 'search' %}
+
+  <span class="breadcrumb__divider" aria-hidden="true">
+    <svg xmlns="http://www.w3.org/2000/svg" width="12" height="20" viewBox="0 0 12 20"> <text id="_" data-name="»" transform="matrix(-1, 0, 0, 1, 12, 15)" fill="#000" font-size="20" font-family="Helvetica"><tspan x="0" y="0">»</tspan></text> </svg>
+  </span>
+  <span>{{ page_title | replace: '*', '' }}</span>
+
+  {% else %}
+
+  <span class="breadcrumb__divider" aria-hidden="true">
+    <svg xmlns="http://www.w3.org/2000/svg" width="12" height="20" viewBox="0 0 12 20"> <text id="_" data-name="»" transform="matrix(-1, 0, 0, 1, 12, 15)" fill="#000" font-size="20" font-family="Helvetica"><tspan x="0" y="0">»</tspan></text> </svg>
+  </span>
+  <span>{{ page_title }}</span>
+
+  {% endif %}
+</nav>
+{% endunless %}
+
+{% endif %}

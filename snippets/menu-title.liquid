@@ -1,0 +1,11 @@
+{%- comment -%}
+Hiển thị tiêu đề menu, tự động tách theo ký tự đặc biệt
+Input: title, label
+{%- endcomment -%}
+{%- if title contains ']' -%}
+  {{ title | split: "]" | first | remove: '[' }}
+{%- elsif title contains '|' -%}
+  {{ label }}
+{%- else -%}
+  {{ title }}
+{%- endif -%}

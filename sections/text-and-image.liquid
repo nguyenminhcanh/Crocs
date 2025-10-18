@@ -1,0 +1,372 @@
+{%- if section.settings.divider -%}<div class="section--divider">{%- endif -%}
+
+{%- liquid
+  assign overlap_images = true
+  if section.settings.image != blank and section.settings.image2 == blank
+    assign overlap_images = false
+  endif
+-%}
+{%- unless section.settings.nospacing %}
+<div class="index-section">
+{%- endunless -%}
+  <div class="{% unless section.settings.full_desk %}page-width{% endunless %} feature-row-wrapper{% if section.settings.full_phone %} full_width_phone{% endif %}">
+    {%- capture image_layout -%}
+    <div class="feature-row__item{% if overlap_images %} feature-row__item--overlap-images{% endif %}" data-aos>
+      {%- if section.settings.link_video != blank -%}
+      <video preload="none" autoplay muted loop controls playsinline id="myVideo" poster="{{ section.settings.image | img_url:'800x' }}" class="desktopVideo">
+        <source src="{{- section.settings.link_video -}}" type="video/mp4">
+      </video>
+      {%- else -%}
+      {%- if section.settings.image != blank -%}
+      <div>
+        {%- if section.settings.button_label != blank and section.settings.button_link != blank -%}<a href="{{ section.settings.button_link }}">{%- endif -%}
+        <div class="image-wrap">
+          {%- assign img_url_desk = section.settings.image | img_url: '1200x'  -%}
+          {%- assign img_url_mobile = section.settings.image_mobile | img_url: '1x1' | replace: '_1x1.', '_{width}x.' -%}
+          
+          <picture>
+            <source media="(min-width:768px)" srcset="{{ img_url_desk }}">
+            <img class="feature-row__image lazyload" 
+                 data-src="{{ img_url_mobile }}"  
+                 data-widths="[180, 360, 540, 750, 900, 1080]"
+                 data-aspectratio="{{ section.settings.image_mobile.aspect_ratio }}"
+                 data-sizes="auto" 
+                 alt="{{ section.settings.image.alt }}">
+          </picture>
+          
+          
+        </div>
+        {%- if section.settings.button_label != blank and section.settings.button_link != blank -%}</a>{%- endif -%}
+      </div>
+      {%- endif -%}
+      {%- if section.settings.image2 != blank -%}
+      <div>
+        {%- if section.settings.button_label != blank and section.settings.button_link != blank -%}<a href="{{ section.settings.button_link }}">{%- endif -%}
+        <div class="image-wrap">
+          {%- assign img_url_desk = section.settings.image2 | img_url: '1200x'  -%}
+          {%- assign img_url_mobile = section.settings.image2_mobile | img_url: '1x1' | replace: '_1x1.', '_{width}x.' -%}
+          <picture>
+            <source media="(min-width:768px)" srcset="{{ img_url_desk }}">
+            <img class="feature-row__image lazyload" 
+                 data-src="{{ img_url_mobile }}"  
+                 data-widths="[180, 360, 540, 750, 900, 1080]"
+                 data-aspectratio="{{ section.settings.image2.aspect_ratio }}"
+                 data-sizes="auto" 
+                 alt="{{ section.settings.image2.alt }}">
+          </picture>
+        </div>
+        {%- if section.settings.button_label != blank and section.settings.button_link != blank -%}</a>{%- endif -%}
+      </div>
+      {%- endif -%}
+      {%- if section.settings.image == blank and section.settings.image2 == blank -%}
+      <div>
+        <div class="image-wrap">
+          {{ 'image' | placeholder_svg_tag: 'placeholder-svg' }}
+        </div>
+      </div>
+      <div>
+        <div class="image-wrap">
+          {{ 'image' | placeholder_svg_tag: 'placeholder-svg' }}
+        </div>
+      </div>
+      {%- endif -%}
+      {%- endif -%}
+    </div>
+    {%- endcapture -%}
+
+    <div class="feature-row">
+      {%- if section.settings.layout == 'left' -%}
+        {{ image_layout }}
+      {%- endif -%}
+
+      <div class="feature-row__item feature-row__text feature-row__text--{{ section.settings.layout }} text-{{ section.settings.align_text }} {% if section.settings.h1 %}h0-text{% endif %}" data-aos>
+        {%- if section.settings.subtitle != blank -%}
+          <div class="subheading appear-delay{% cycle '','-1','-2','-3','-4' %}">{{ section.settings.subtitle }}</div>
+        {%- endif -%}
+        {%- if section.settings.title != blank -%}
+          <div class="h1 appear-delay{% cycle '','-1','-2','-3','-4' %}">{{ section.settings.title  }}</div>
+        {%- endif -%}
+        {%- if section.settings.text != blank -%}
+          <div class="rte appear-delay{% cycle '','-1','-2','-3','-4' %}">{{ section.settings.text }}</div>
+        {%- endif -%}
+        {%- if section.settings.button_label != blank -%}
+          <div class="appear-delay{% cycle '','-1','-2','-3','-4' %}">
+            <a href="{{ section.settings.button_link }}" class="btn{% if section.settings.button_style == 'secondary' %} btn--tertiary{% endif %}{% if section.settings.button_style == 'noborder' %} btn--custom{% endif %}">
+              {{ section.settings.button_label }}
+            </a>
+          </div>
+        {%- endif -%}
+         {%- if section.settings.note != blank -%}
+          <div class="note-text appear-delay{% cycle '','-1','-2','-3','-4' %}">{{ section.settings.note }}</div>
+        {%- endif -%}
+      </div>
+
+      {%- if section.settings.layout == 'right' -%}
+        {{ image_layout }}
+      {%- endif -%}
+    </div>
+  </div>
+
+  {%- unless section.settings.nospacing %}
+</div>
+{%- endunless -%}
+{%- if section.settings.divider -%}</div>{%- endif -%}
+<style>
+   #shopify-section-{{ section.id }} .feature-row{
+     background:{{ section.settings.bg_section }};
+     border: 1px solid #ccc;
+   }
+  #shopify-section-{{ section.id }} .feature-row>*{
+     color:{{ section.settings.text_color }};
+   }
+   #shopify-section-{{ section.id }} .btn{
+     background: {{ section.settings.btn_bg }};
+     color: {{ section.settings.btn_text }};   
+     border:1px solid;
+     border-color:{{ section.settings.btn_border_color }};
+   }
+  
+  {% unless section.settings.button_style == 'noborder' %}
+  
+  #shopify-section-{{ section.id }} .btn:hover{
+     background: {{ section.settings.btn_text }};
+     color: {{ section.settings.btn_bg }};   
+   }
+  {% endunless %}
+  {% if section.settings.border_radius %}
+  #shopify-section-{{ section.id }} .btn{
+    border-radius:5px;  
+  }
+  {% endif %}
+  @media only screen and (min-width: 769px){
+    #shopify-section-{{ section.id }} .feature-row__item{
+      flex: 0 1 {{ section.settings.image_content_width }}%;
+      margin: 0 auto;
+    }
+    #shopify-section-{{ section.id }} .feature-row__text{
+      min-width: {{ section.settings.text_content_width }}%;
+      flex: 0 1 {{ section.settings.text_content_width }}%;
+      padding: 35px;
+    }  
+  }
+</style>
+{% schema %}
+  {
+    "name": "Image with text",
+    "settings": [
+      {
+        "type":"header",
+        "content":"Layout"
+      },
+		{
+        "type": "range",
+        "id": "image_content_width",
+        "label": "Image content width",
+        "default": 50,
+        "min": 10,
+        "max": 80,
+        "step": 2,
+        "unit": "%"
+      },
+	{
+        "type": "range",
+        "id": "text_content_width",
+        "label": "Text content width",
+        "default": 50,
+        "min": 10,
+        "max": 80,
+        "step": 2,
+        "unit": "%"
+      },
+      {
+        "type": "color",
+        "id": "bg_section",
+        "label": "Section background",
+        "default": "#ffffff"
+      },
+      {
+        "type": "color",
+        "id": "text_color",
+        "label": "Text color",
+        "default": "#000"
+      },
+      {
+        "type":"header",
+        "content":"Button style"
+      },
+      {
+        "type": "color",
+        "id": "btn_bg",
+        "label": "Btn background",
+        "default": "#000"
+      },
+ 		{
+        "type": "color",
+        "id": "btn_text",
+        "label": "Btn text color",
+        "default": "#fff"
+      },
+{
+        "type": "color",
+        "id": "btn_border_color",
+        "label": "Btn border color",
+        "default": "#000"
+      },
+		{
+        "type": "checkbox",
+        "id": "border_radius",
+        "label": "Border raidus",
+        "default": false
+      },
+      {
+        "type": "image_picker",
+        "id": "image",
+        "label": "Image on desk"
+      },
+ 	{
+        "type": "image_picker",
+        "id": "image_mobile",
+        "label": "Image on mobile"
+      },
+      {
+        "type": "image_picker",
+        "id": "image2",
+        "label": "Image 2 on desk"
+      },
+		{
+        "type": "image_picker",
+        "id": "image2_mobile",
+        "label": "Image 2 on mobile"
+      },
+	  {
+         "type":"text",
+         "id":"link_video",
+         "label":"Link video"
+      },
+      {
+        "type": "text",
+        "id": "subtitle",
+        "label": "Subheading"
+      },
+      {
+        "type": "html",
+        "id": "title",
+        "label": "Heading",
+        "default": "<p>Image with text<p>"
+      },
+      {
+        "type": "richtext",
+        "id": "text",
+        "label": "Text",
+        "default": "<p>Pair large text with an image to tell a story, explain a detail about your product, or describe a new promotion.</p>"
+      },
+	{
+        "type": "richtext",
+        "id": "note",
+        "label": "Note",
+        "default": "<p>* Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry’s standard dummy text ever since the 1500s..</p>"
+      },
+{
+            "type": "checkbox",
+            "id": "h1",
+            "label": "Large text",
+            "default": false
+          },
+      {
+        "type": "text",
+        "id": "button_label",
+        "label": "Button label"
+      },
+      {
+        "type": "url",
+        "id": "button_link",
+        "label": "Button link"
+      },
+      {
+        "type": "select",
+        "id": "button_style",
+        "label": "Button style",
+        "default": "primary",
+        "options": [
+          {
+            "value": "primary",
+            "label": "Primary"
+          },
+          {
+            "value": "secondary",
+            "label": "Secondary"
+          },
+          {
+            "value": "noborder",
+            "label": "No border"
+          }
+        ]
+      },
+      {
+        "type": "select",
+        "id": "align_text",
+        "label": "Text alignment",
+        "default": "left",
+        "options": [
+          {
+            "value": "left",
+            "label": "Left"
+          },
+          {
+            "value": "center",
+            "label": "Centered"
+          },
+          {
+            "value": "right",
+            "label": "Right"
+          }
+        ]
+      },
+      {
+        "type": "select",
+        "id": "layout",
+        "label": "Layout",
+        "default": "right",
+        "options": [
+          {
+            "value": "left",
+            "label": "Image on left"
+          },
+          {
+            "value": "right",
+            "label": "Image on right"
+          }
+        ]
+      },
+      {
+        "type": "checkbox",
+        "id": "divider",
+        "label": "Show section divider",
+        "default": false
+      },
+	{
+        "type": "checkbox",
+        "id": "nospacing",
+        "label": "Remove all spacing",
+        "default": false
+      },
+	{
+        "type": "checkbox",
+        "id": "full_phone",
+        "label": "Full width in mobile",
+        "default": false
+      },
+{
+        "type": "checkbox",
+        "id": "full_desk",
+        "label": "Full width in desk",
+        "default": false
+      }
+    ],
+    "presets": [
+      {
+        "name": "Image with text"
+      }
+    ]
+  }
+{% endschema %}

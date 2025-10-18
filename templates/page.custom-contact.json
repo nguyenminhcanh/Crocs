@@ -1,0 +1,93 @@
+{
+  "sections": {
+    "main": {
+      "type": "template-policy",
+      "blocks": {
+        "5aa2aea2-8a24-4af2-9048-7071a9990f5f": {
+          "type": "url",
+          "settings": {
+            "nav_side_bar": "d-ch-v-kh-ch-h-ng"
+          }
+        },
+        "3a63b378-8809-4dc3-a7f3-c8f99220caee": {
+          "type": "content_box",
+          "settings": {
+            "title_box": "Liên Hệ",
+            "title_color": "#006da4",
+            "content_main_box": "<p><strong>Hotline: <\/strong>1900 63 64 01 (09:00 – 18:00 hàng ngày)<\/p><p><strong>Email:<\/strong> CrocsVietNam@crocs.com.vn <\/p><p><strong>VP: <\/strong>163, Phan Đăng Lưu, P.1, Q.Phú Nhuận, HCM<\/p>",
+            "button_label": "Gửi yêu cầu →",
+            "button_url": "shopify:\/\/pages\/web-form"
+          }
+        },
+        "32aa04ea-1393-4578-a409-327dfe9289e1": {
+          "type": "content_box",
+          "settings": {
+            "title_box": "Hệ Thống Cửa Hàng",
+            "title_color": "#006da4",
+            "content_main_box": "<p>Crocs hiện đã có mặt trên toàn quốc. Chọn ngay để biết cửa hàng gần bạn nhất!<\/p>",
+            "button_label": "Xem cửa hàng →",
+            "button_url": "shopify:\/\/pages\/he-thong-cua-hang-crocs-vietnam"
+          }
+        },
+        "15a897ed-16e8-4ffa-9cee-72f8e314d601": {
+          "type": "content_box",
+          "settings": {
+            "title_box": "Đổi Trả",
+            "title_color": "#006da4",
+            "content_main_box": "<p>Đổi trả <strong>30 ngày <\/strong>cho hàng nguyên giá & <strong>15 ngày <\/strong>cho hàng giảm giá.<\/p>",
+            "button_label": "Xem chính sách →",
+            "button_url": "shopify:\/\/pages\/chinh-sach-doi-tra"
+          }
+        },
+        "39a11b2f-59bb-4923-bfa1-85dd1de63723": {
+          "type": "content_box",
+          "settings": {
+            "title_box": "Vận Chuyển",
+            "title_color": "#006da4",
+            "content_main_box": "<p>Miễn phí vận chuyển toàn quốc cho đơn hàng từ <strong>500.000đ<\/strong>.<\/p>",
+            "button_label": "Xem chính sách →",
+            "button_url": "shopify:\/\/pages\/chinh-sach-giao-hang"
+          }
+        },
+        "1ab5ba3d-f397-49fc-b9e9-a7f508693316": {
+          "type": "content_box",
+          "settings": {
+            "title_box": "Hỗ Trợ & Giải Đáp Thắc Mắc",
+            "title_color": "#006da4",
+            "content_main_box": "<p>Bạn có thể tìm thấy câu trả lời cho thắc mắc của mình tại đây.<\/p>",
+            "button_label": "Giải đáp thắc mắc →",
+            "button_url": "shopify:\/\/pages\/ho-tro-va-giai-dap-thac-mac-faq"
+          }
+        },
+        "aa320cbe-813d-4dc9-b445-6cd8f0e11fad": {
+          "type": "content_box",
+          "settings": {
+            "title_box": "Tra Cứu Đơn Hàng",
+            "title_color": "#006da4",
+            "content_main_box": "<p>Bạn đã đặt hàng tại Crocs.com.vn và cần kiểm tra lộ trình đơn hàng?<\/p>",
+            "button_label": "Tra cứu đơn hàng →",
+            "button_url": "shopify:\/\/pages\/tra-cuu-don-hang"
+          }
+        }
+      },
+      "block_order": [
+        "5aa2aea2-8a24-4af2-9048-7071a9990f5f",
+        "3a63b378-8809-4dc3-a7f3-c8f99220caee",
+        "32aa04ea-1393-4578-a409-327dfe9289e1",
+        "15a897ed-16e8-4ffa-9cee-72f8e314d601",
+        "39a11b2f-59bb-4923-bfa1-85dd1de63723",
+        "1ab5ba3d-f397-49fc-b9e9-a7f508693316",
+        "aa320cbe-813d-4dc9-b445-6cd8f0e11fad"
+      ],
+      "settings": {
+        "enable_content_box": true,
+        "enable_title": false,
+        "enable_breadcrumb": false,
+        "enable_narrow_page": false
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

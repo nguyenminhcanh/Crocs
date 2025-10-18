@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{{ page.title }}</title>
+
+    <!-- Nếu cần load CSS/JS từ theme -->
+    {{ content_for_header }}
+    
+    <style>
+      body {
+        margin: 0;
+        padding: 0;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Hiển thị nội dung landing page -->
+    {{ page.content }}
+
+    <!-- Nếu không cần tracking, có thể bỏ -->
+    {{ content_for_footer }}
+  </body>
+  <style>
+  {% comment %} header, footer {
+    display: none !important;
+  } {% endcomment %}
+</style>
+
+</html>

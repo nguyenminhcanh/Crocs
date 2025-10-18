@@ -1,0 +1,50 @@
+{
+  "sections": {
+    "main": {
+      "type": "page-sizechart",
+      "blocks": {
+        "11dcade3-705d-46e7-85e5-226790338d73": {
+          "type": "url",
+          "settings": {
+            "hd": "",
+            "text_1": "Tài khoản",
+            "link_1": "\/account",
+            "text_2": "Hỗ trợ và Giải đáp thắc mắc",
+            "link_2": "shopify:\/\/pages\/ho-tro-va-giai-dap-thac-mac-faq",
+            "text_3": "",
+            "link_3": "",
+            "text_4": "",
+            "link_4": "",
+            "cl": "medium-up--one-quarter"
+          }
+        },
+        "848d9762-78fa-48df-93e8-7c67cdd5251f": {
+          "type": "popup",
+          "settings": {
+            "heading": "Lựa chọn các sản phẩm Crocs™ phù hợp nhất với bạn",
+            "text": "Bạn có thể chọn size giày Crocs theo chiều dài chân, hoặc theo kích thước giày Việt Nam thường sử dụng. Giày Crocs khi mang đúng size sẽ dư chân tầm 2cm để tạo độ thoải mái khi di chuyển về lâu dài, đồng thời bạn có thể mang quai hậu phía sau ( đối với dòng Clog Classic ) để giày khít chân hơn và di chuyển không bị rớt gót. Việc chọn size quá khít chiều dài chân sẽ khiến bàn chân bị ma sát mạnh trong quá trình di chuyển hoặc đụng mũi gây ảnh hưởng đến sức khỏe. Nhấp vào liên kết bên dưới theo từng loại sản phẩm mà bạn đang quan tâm nhé:",
+            "title_1": "Kích thước giày Nữ",
+            "sc_page_1": "womens",
+            "title_2": "Kích thước giày Nam",
+            "sc_page_2": "mens-size-guide",
+            "title_3": "Kích thước giày Unisex",
+            "sc_page_3": "unisex-size-guide",
+            "title_4": "Kích thước giày Trẻ Em",
+            "sc_page_4": "kids-size-guide",
+            "title_5": "",
+            "sc_page_5": "",
+            "cl": "medium-up--three-quarters"
+          }
+        }
+      },
+      "block_order": [
+        "11dcade3-705d-46e7-85e5-226790338d73",
+        "848d9762-78fa-48df-93e8-7c67cdd5251f"
+      ],
+      "settings": {}
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

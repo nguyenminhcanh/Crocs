@@ -1,0 +1,233 @@
+<div class="page-width page-content cs_container-crocs">
+  {%- render 'breadcrumbs', show_breadcrumbs:true -%}
+  <div class="grid">
+    <div class="grid__item page_sidebar medium-up--one-quarter">
+      <div class="customer-service-nav-links small--hide">         
+        <div class="js-cx-subnav">
+
+          {% assign main_menu = linklists[section.settings.main_menu_link_list] %}
+          <ul class="cx-subnav cx-copy">
+
+            <li class="active">
+              {%- for link in main_menu.links limit:1  -%}
+              <a href="{{ link.url }}" class="cx-heading cx-brand-font text-bold {% if link.active %}selected{% endif %} ">{{ link.title }}</a>
+              {%- endfor -%}
+               <ul class="cx-subnav">
+                {%- for link in main_menu.links  -%}
+                 {%- liquid
+                 if link.links != blank
+        			assign has_dropdown = true
+           		 endif
+    			 -%}
+                {% unless forloop.first == true %}
+                 <li {% if link.active %}class="active"{% endif %}><a {% if link.active %}class="selected"{% endif %} href="{{ link.url }}">{{ link.title }}</a>
+                   {% if has_dropdown %}
+                   <ul class="cx-subnav">
+                     {%- for childlink in link.links -%}                
+                     <li><a href="{{ childlink.url }}">{{ childlink.title }}</a></li>                    
+                     {%- endfor -%}
+                   </ul>
+                   {% endif %}
+                 </li>   
+               {% endunless %}
+                {%- endfor -%}               
+              </ul>
+            </li>
+            {%- if shop.customer_accounts_enabled -%}
+            <li>
+              <a class="site-nav__link site-nav__link--icon small--hide" href="{{ routes.account_url }}">
+                <span>
+                  {%- if customer -%}
+                  {{ 'layout.customer.account' | t }}
+                  {%- else -%}
+                  {{ 'layout.customer.log_in' | t }}
+                  {%- endif -%}
+                </span>              
+                <span class="icon__fallback-text">
+                  {%- if customer -%}
+                  {{ 'layout.customer.account' | t }}
+                  {%- else -%}
+                  {{ 'layout.customer.log_in' | t }}
+                  {%- endif -%}
+                </span>
+              </a>
+            </li>
+            {%- endif -%}
+
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="grid__item page_content medium-up--three-quarters">
+      {{ section.settings.content_html}}
+      {% comment %}
+     <div class="customer-service-content-asset customer-service-contact">
+    <h1 class="cx-heavy-brand-font cx-heading medium-up--hide">Contact Us</h1>
+    <ul class="customer-service-content-links">
+        <!-- <li class="cx-panel live-agent-panel">
+            <div class="cx-panel-heading live-agent-heading">
+                <h2 class="cx-heading cx-heavy-brand-font text-center-md"> Chat </h2>
+            </div>
+            <div class="cx-panel-body text-center-md live-agent-panel-body">
+                <p class="cx-copy hidden-xs hidden-sm"> Please use the Chat icon on the bottom of your
+                    screen. </p>
+            </div>
+        </li> -->
+        <li class="cx-panel">
+            <div class="cx-panel-heading">
+                <h2 class="cx-heading cx-heavy-brand-font text-center-md">
+                    <a href="tel:+18663063179" class="js-phone">
+                        <span>Liên hệ<span class="text-nowrap">1900 63 64 01
+                            </span> </span> <span
+                            class="chat-status cx-reset-font cx-copy smaller text-uppercase visible-xs-inline-block visible-sm-inline-block pull-right">
+                            <span class="chat-online hidden">Online</span> <span
+                                class="chat-offline hidden text-red">Offline</span>
+                        </span> </a> </h2>
+            </div>
+            <div class="cx-panel-body text-center-md">
+                <div class="customer-service-hours-parent cx-copy text-left center-block">
+                    <strong class="hidden-xs hidden-sm"> Giờ
+                        làm việc: </strong>
+                    <div class="">
+                        <!-- dwMarker="content" dwContentID="dd674bd0aa5fb4b0572d5a7e24" -->
+                        <div class="customer-service-hours">
+                            <ul>
+                                <li class="cx_row">
+                                    <div class="cx_col-5">
+                                        <!-- text displayed on screen (hidden from screen readers): -->
+                                        <span aria-hidden="true">Thứ 2 - Chủ nhật 
+                                        </span>
+
+                                    </div>
+                                    <div class="cx_col-7">
+                                        <span aria-hidden="true">
+                                            <span class="text-nowrap"> 09:00 - 18:00
+                                            </span>
+                                        </span>
+                                    </div>
+                                </li>
+
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </li>
+        <li class="cx-panel">
+            <div class="cx-panel-heading">
+                <h2 class="cx-heading cx-heavy-brand-font text-center-md">
+                    <a href="https://crocs.com.vn/pages/store">
+                        <span>Hệ thống cửa hàng
+                        </span>
+                    </a>
+                </h2>
+            </div>
+            <div class="cx-panel-body hidden-xs hidden-sm text-center-md">
+                <p class="cx-copy">
+                 Tìm kiếm cửa hàng gần bạn
+                </p>
+                <a href="https://crocs.com.vn/pages/store-locator" class="btn cx-button cx-button-reverse center-block">
+                    Tìm cửa hàng
+                </a>
+            </div>
+        </li>
+        <!-- <li class="cx-panel">
+            <div class="cx-panel-heading">
+                <h2 class="cx-heading cx-heavy-brand-font text-center-md">
+                    <a href="https://crocs.com.vn/pages/contact">
+                        <span>Gửi
+                        </span>
+                    </a>
+                </h2>
+            </div>
+            <div class="cx-panel-body hidden-xs hidden-sm text-center-md">
+                <p class="cx-copy">
+                    For
+                    quicker
+                    service,
+                    please
+                    use
+                    our
+                    Chat
+                    or
+                    see
+                    our
+                    <a href="https://crocs.com.vn/pages/faqs">Frequently
+                        Asked
+                        Questions
+                    </a>.
+                    <br>
+                    Responses
+                    to
+                    messages
+                    sent
+                    via
+                    email
+                    may
+                    be
+                    delayed
+                    at
+                    this
+                    time.
+                </p>
+                <a href="https://crocs.com.vn/pages/contact" class="btn cx-button cx-button-reverse center-block">
+                    Send
+                    Email
+                </a>
+            </div>
+        </li> -->
+        <li class="cx-panel">
+            <div class="cx-panel-heading">
+                <h2 class="cx-heading cx-heavy-brand-font text-center-md">
+                    <div>
+                        <span>Email
+                        </span>
+                    </div>
+                </h2>
+            </div>
+            <div class="cx-panel-body text-center-md">
+                <p class="cx-copy hidden-xs hidden-sm">
+                    CrocsVietnam@crocs.com.vn
+                </p>
+                <div class="center-block" aria-label="Mailing address:">
+                    <p class="cx-copy">
+                        CÔNG TY TNHH MTV THƯƠNG MẠI THỜI TRANG TỔNG HỢP (GTF)
+                        Văn phòng: Số 163, Phan Đăng Lưu, Phường 01, Phú Nhuận, Hồ Chí Minh, Việt Nam
+                    </p>
+                </div>
+            </div>
+        </li>
+    </ul>
+</div>
+       {% endcomment %}
+    </div>
+  </div>
+</div>
+
+{% schema %}
+  {
+    "name": "Section name",
+    "settings": [
+{
+        "type": "header",
+        "content": "Sidebar"
+      },
+ 	{
+        "type": "link_list",
+        "id": "main_menu_link_list",
+        "label": "Navigation",
+        "default": "main-menu"
+      },
+{
+        "type": "header",
+        "content": "Content"
+      },
+{
+        "type": "html",
+        "id": "content_html",
+        "label": "Content(HTML)"
+      }
+
+]
+  }
+{% endschema %}

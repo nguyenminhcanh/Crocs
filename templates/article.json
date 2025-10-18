@@ -1,0 +1,305 @@
+{
+  "sections": {
+    "53569cd7-383b-400b-9dd4-8306a5016937": {
+      "type": "main-about-us",
+      "blocks": {
+        "template--15916879904923__53569cd7-383b-400b-9dd4-8306a5016937-image-1": {
+          "type": "image",
+          "settings": {
+            "top_subheading": "",
+            "title": "",
+            "title_size": 80,
+            "subheading": "",
+            "link": "shopify:\/\/collections\/bst-giay-crocs-spiderman",
+            "link_text": "",
+            "link_2": "",
+            "link_text_2": "",
+            "color_accent": "rgba(0,0,0,0)",
+            "text_align": "vertical-center horizontal-center",
+            "image": "shopify:\/\/shop_images\/SPIDERMAN_NEW_PC_VN.webp",
+            "image_mobile": "shopify:\/\/shop_images\/SPIDERMAN_NEW_MOBILE_VN.webp",
+            "overlay_opacity": 0,
+            "focal_point": "center center"
+          }
+        },
+        "template--15916879904923__53569cd7-383b-400b-9dd4-8306a5016937-image-2": {
+          "type": "image",
+          "settings": {
+            "top_subheading": "",
+            "title": "",
+            "title_size": 80,
+            "subheading": "",
+            "link": "shopify:\/\/collections\/bo-suu-tap-crocs-off-court",
+            "link_text": "",
+            "link_2": "",
+            "link_text_2": "",
+            "color_accent": "rgba(0,0,0,0)",
+            "text_align": "vertical-center horizontal-center",
+            "image": "shopify:\/\/shop_images\/OFF_COURT_PC_VN.webp",
+            "image_mobile": "shopify:\/\/shop_images\/Crocs_Off_Court_MOBILE_VN.webp",
+            "overlay_opacity": 0,
+            "focal_point": "center center"
+          }
+        }
+      },
+      "block_order": [
+        "template--15916879904923__53569cd7-383b-400b-9dd4-8306a5016937-image-1",
+        "template--15916879904923__53569cd7-383b-400b-9dd4-8306a5016937-image-2"
+      ],
+      "disabled": true,
+      "settings": {
+        "content_width": true,
+        "spacing_top": false,
+        "section_height": "450px",
+        "mobile_height": "auto",
+        "style": "dots",
+        "autoplay": true,
+        "autoplay_speed": 5,
+        "full_phone": true
+      }
+    },
+    "main": {
+      "type": "article-template",
+      "blocks": {
+        "72f0acf0-c53e-4a69-b114-9f77656466f4": {
+          "type": "links",
+          "disabled": true,
+          "settings": {
+            "title": "MUA SẮM CROCS™ CHÍNH HÃNG",
+            "subtext": "",
+            "background": "#1c1d1d",
+            "text": "#ffffff",
+            "menu": "home-navigation"
+          }
+        },
+        "b8923d6a-1335-4cfd-95c3-9cebeec08801": {
+          "type": "image",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/CROCTOBER_MB_VN.jpg",
+            "image_mobile": "shopify:\/\/shop_images\/CROCTOBER_MB_VN.jpg",
+            "link": "shopify:\/\/collections\/croctober-2510"
+          }
+        },
+        "1c67442c-224e-4e20-88fd-7e597a33229b": {
+          "type": "featured_posts",
+          "disabled": true,
+          "settings": {
+            "sort": "reversed",
+            "title": "Có thể bạn quan tâm",
+            "show_category": true,
+            "show_date": true
+          }
+        }
+      },
+      "block_order": [
+        "72f0acf0-c53e-4a69-b114-9f77656466f4",
+        "b8923d6a-1335-4cfd-95c3-9cebeec08801",
+        "1c67442c-224e-4e20-88fd-7e597a33229b"
+      ],
+      "settings": {
+        "image_hero": false,
+        "blog_show_tags": true,
+        "blog_show_date": true,
+        "blog_show_comments": true,
+        "blog_show_author": false,
+        "social_sharing_blog": false
+      }
+    },
+    "featured_collection_QQMK9T": {
+      "type": "featured-collection",
+      "disabled": true,
+      "name": "Featured collection",
+      "settings": {
+        "title": "Featured collection",
+        "title_en": "NEW ARRIVALS",
+        "align_text": "left",
+        "home_featured_products": "",
+        "per_row": 4,
+        "rows": 1,
+        "desk_scrollable": true,
+        "mobile_scrollable": true,
+        "view_all": true,
+        "divider": false
+      }
+    },
+    "6d71b79d-70b0-46f2-b92f-71ae827e7696": {
+      "type": "blog-posts",
+      "settings": {
+        "title": "Bài viết cùng danh mục",
+        "related_post": true,
+        "blog": "news",
+        "sort": "reversed",
+        "post_limit": 5,
+        "blog_show_tags": true,
+        "blog_show_date": true,
+        "blog_show_comments": false,
+        "blog_show_author": false,
+        "blog_show_excerpt": false,
+        "view_all": false,
+        "blog_image_size": "landscape",
+        "divider": false
+      }
+    },
+    "0f216a50-4a70-4f8d-b792-7cc1d80a4bc6": {
+      "type": "button-with-columns-bottom",
+      "blocks": {
+        "template--15240726806683__0f216a50-4a70-4f8d-b792-7cc1d80a4bc6-button_block-1": {
+          "type": "button_block",
+          "settings": {
+            "button_label": "Optional button",
+            "button_link": ""
+          }
+        },
+        "template--15240726806683__0f216a50-4a70-4f8d-b792-7cc1d80a4bc6-button_block-2": {
+          "type": "button_block",
+          "settings": {
+            "button_label": "Optional button",
+            "button_link": ""
+          }
+        },
+        "template--15240726806683__0f216a50-4a70-4f8d-b792-7cc1d80a4bc6-button_block-3": {
+          "type": "button_block",
+          "settings": {
+            "button_label": "Optional button",
+            "button_link": ""
+          }
+        },
+        "template--15240726806683__0f216a50-4a70-4f8d-b792-7cc1d80a4bc6-button_block-4": {
+          "type": "button_block",
+          "settings": {
+            "button_label": "Optional button",
+            "button_link": ""
+          }
+        }
+      },
+      "block_order": [
+        "template--15240726806683__0f216a50-4a70-4f8d-b792-7cc1d80a4bc6-button_block-1",
+        "template--15240726806683__0f216a50-4a70-4f8d-b792-7cc1d80a4bc6-button_block-2",
+        "template--15240726806683__0f216a50-4a70-4f8d-b792-7cc1d80a4bc6-button_block-3",
+        "template--15240726806683__0f216a50-4a70-4f8d-b792-7cc1d80a4bc6-button_block-4"
+      ],
+      "disabled": true,
+      "settings": {
+        "title": "",
+        "align_text": "center",
+        "btn_bg": "#000000",
+        "btn_text": "#ffffff",
+        "btn_border_color": "#000000",
+        "border_radius": false,
+        "divider": false,
+        "top": 1,
+        "bottom": 0,
+        "left": 0,
+        "right": 12
+      }
+    },
+    "4ef5e587-75a2-4dfa-ad2d-9a31c344cd28": {
+      "type": "blog-topic",
+      "blocks": {
+        "3f069317-2e86-476a-b1af-5ccffeb3e462": {
+          "type": "topic",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/Sale_Blog_50_VN.png",
+            "button_label": "Khuyến mãi",
+            "button_link": "shopify:\/\/collections\/tat-ca-san-pham-uu-dai"
+          }
+        },
+        "template--15918520107163__4ef5e587-75a2-4dfa-ad2d-9a31c344cd28-topic-2": {
+          "type": "topic",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/Cam_nang.webp",
+            "button_label": "Cẩm nang",
+            "button_link": "shopify:\/\/blogs\/cam-nang"
+          }
+        },
+        "template--15918520107163__4ef5e587-75a2-4dfa-ad2d-9a31c344cd28-topic-1": {
+          "type": "topic",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/event_1.webp",
+            "button_label": "Tin tức & Sự kiện",
+            "button_link": "shopify:\/\/blogs\/news"
+          }
+        },
+        "template--15918520107163__4ef5e587-75a2-4dfa-ad2d-9a31c344cd28-topic-3": {
+          "type": "topic",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/S3_2023_Height_Group_8072.webp",
+            "button_label": "Xu hướng",
+            "button_link": "shopify:\/\/blogs\/xu-huong"
+          }
+        },
+        "template--15918520107163__4ef5e587-75a2-4dfa-ad2d-9a31c344cd28-topic-4": {
+          "type": "topic",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/photo_2023-09-14_17-04-09.webp",
+            "button_label": "Review sản phẩm",
+            "button_link": "shopify:\/\/pages\/review-page"
+          }
+        }
+      },
+      "block_order": [
+        "3f069317-2e86-476a-b1af-5ccffeb3e462",
+        "template--15918520107163__4ef5e587-75a2-4dfa-ad2d-9a31c344cd28-topic-2",
+        "template--15918520107163__4ef5e587-75a2-4dfa-ad2d-9a31c344cd28-topic-1",
+        "template--15918520107163__4ef5e587-75a2-4dfa-ad2d-9a31c344cd28-topic-3",
+        "template--15918520107163__4ef5e587-75a2-4dfa-ad2d-9a31c344cd28-topic-4"
+      ],
+      "settings": {
+        "title": "Chủ đề bạn yêu thích",
+        "color": "#1773b0",
+        "align_text": "left",
+        "per_row": 5,
+        "divider": false,
+        "mg": "50px,,50px,",
+        "pd": "",
+        "mg_mb": "20px,,20px,",
+        "pd_mb": ""
+      }
+    },
+    "2d3ace57-cf42-49e3-8c06-d99235183dd5": {
+      "type": "advanced-content",
+      "blocks": {
+        "5ccee016-8eca-4cd5-813e-4284086d3528": {
+          "type": "image",
+          "settings": {
+            "enable_schedule": false,
+            "start_date": "2025-01-01 00:00",
+            "end_date": "2025-01-01 00:00",
+            "image": "shopify:\/\/shop_images\/SUB_200K_PC_VN_81b77e13-a729-4964-856c-387aad06088b.webp",
+            "image_mobile": "shopify:\/\/shop_images\/SUB_200K_MOBILE_VN_072238bc-df11-4676-a401-e86fa5f41e2b.webp",
+            "title": "",
+            "text": "",
+            "btn": "",
+            "link": "https:\/\/www.crocs.com.vn\/pages\/subscribe",
+            "width": "100%",
+            "alignment": "center"
+          }
+        }
+      },
+      "block_order": [
+        "5ccee016-8eca-4cd5-813e-4284086d3528"
+      ],
+      "settings": {
+        "full_width": false,
+        "space_around": true,
+        "title": ""
+      }
+    },
+    "html_section_dz4D6z": {
+      "type": "html-section",
+      "settings": {
+        "html": "<div id=\"aionewarrival\" class=\"aionewarrival\"><\/div>"
+      }
+    }
+  },
+  "order": [
+    "53569cd7-383b-400b-9dd4-8306a5016937",
+    "main",
+    "featured_collection_QQMK9T",
+    "6d71b79d-70b0-46f2-b92f-71ae827e7696",
+    "0f216a50-4a70-4f8d-b792-7cc1d80a4bc6",
+    "4ef5e587-75a2-4dfa-ad2d-9a31c344cd28",
+    "2d3ace57-cf42-49e3-8c06-d99235183dd5",
+    "html_section_dz4D6z"
+  ]
+}

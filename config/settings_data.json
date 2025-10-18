@@ -1,0 +1,1455 @@
+{
+  "current": {
+    "title_1": "Rộng rãi",
+    "content_1": "<p>Kiểu dáng rộng rãi, cực kỳ thoải mái<\/p>",
+    "image_1": "shopify:\/\/shop_images\/1_250x_e26a3551-dd5c-4683-9fbb-32797d309488.png",
+    "title_2": "Mang tính biểu tượng",
+    "content_2": "<p>Đệm Croslite™ huyền thoại của Crocs sẽ mang đến cho bạn sự thoải mái và êm ái suốt cả ngày dài. <\/p>",
+    "image_2": "shopify:\/\/shop_images\/2_250x_94e7b2c1-7e1c-45d2-92ae-32fac009bacb.png",
+    "title_3": "Dễ dàng làm sạch",
+    "content_3": "<p>Vệ sinh giày với xà phòng và nước.<\/p>",
+    "image_3": "shopify:\/\/shop_images\/3_250x_fffa0473-3c19-4093-a9c2-90fb4e456511.png",
+    "title_4": "Sản phẩm thân thiện môi trường",
+    "content_4": "<p>2,56 kg CO2* eq. mỗi đôi giày * Số liệu này được tính toán bằng Mô-đun Sản phẩm Higg 1.0 tại Higg.org. Quy trình được thực hiện nội bộ, đã được bên thứ 3 xác minh.<\/p><p><\/p>",
+    "image_4": "shopify:\/\/shop_images\/photo_2021-12-24_15-52-21_250x_14b7ae3b-3ab5-4967-977e-9409cd445bb6.png",
+    "color_tag_new_color": "#e642a1",
+    "color_custom_tag": "#d2b12a",
+    "color_online_only": "#81ce0a",
+    "accent_color": "#006da4",
+    "heading_color": "#006da4",
+    "color_main_menu": "#d70000",
+    "color_main_menu_hover": "#81ce0a",
+    "color_savings_text": "#d70000",
+    "color_button": "#1c1d1d",
+    "color_sale_tag": "rgba(0,0,0,0)",
+    "color_sale_tag_text": "#d70000",
+    "color_cart_dot": "#81ce0a",
+    "color_announcement": "#000000",
+    "color_footer": "#000000",
+    "color_drawer_background": "#ffffff",
+    "color_drawer_text": "#000000",
+    "type_header_font_family": "helvetica_n7",
+    "type_header_spacing": "0",
+    "type_header_base_size": 30,
+    "type_base_font_family": "helvetica_n4",
+    "type_body_align_text": false,
+    "type_navigation_size": 15,
+    "type_product_style": "heading",
+    "type_product_capitalize": true,
+    "product_save_type": "percent",
+    "quick_shop_enable": false,
+    "quick_shop_text": "Xem trước",
+    "product_grid_image_size": "natural",
+    "product_grid_image_fill": true,
+    "product_hover_image": true,
+    "enable_swatches": false,
+    "enable_product_reviews": false,
+    "promo-bg-1": "#d23b6f",
+    "promo-color-1": "#ffffff",
+    "promo-bg-2": "#faada1",
+    "promo-color-2": "#1d1c1d",
+    "promo-bg-3": "#e3c879",
+    "promo-color-3": "#000000",
+    "promo-bg-4": "#f2ffae",
+    "promo-color-4": "#000000",
+    "promo-bg-5": "rgba(0,0,0,0)",
+    "promo-color-5": "#0a0909",
+    "promo-bg-6": "#f9b1b1",
+    "promo-color-6": "#000000",
+    "promo-bg-7": "#e3f160",
+    "promo-color-7": "#000000",
+    "promo-bg-8": "#bceac8",
+    "promo-color-8": "#000000",
+    "promo-bg-9": "#bceac8",
+    "promo-color-9": "#000000",
+    "promo-bg-10": "#bceac8",
+    "promo-color-10": "#1c1d1d",
+    "collection_grid_style": "overlaid",
+    "collection_grid_text_align": "bottom-left",
+    "collection_grid_opacity": 4,
+    "cart_type": "drawer",
+    "cart_icon": "cart",
+    "cart_additional_buttons": false,
+    "cart_notes_enable": false,
+    "cart_terms_conditions_enable": true,
+    "cart_terms_conditions_link": "shopify:\/\/pages\/cac-dieu-khoan-va-dieu-kien",
+    "promo_text": "Miễn Phí Vận Chuyển cho đơn từ 500.000đ",
+    "promo_price": "500000",
+    "enable_crocs_club": true,
+    "crocs_club_link": "shopify:\/\/collections\/click-and-collect",
+    "crocs_club_image": "shopify:\/\/shop_images\/C_C_New_layout_nocta_head_vn.webp",
+    "layout_drawer": "2",
+    "social_facebook_link": "https:\/\/www.facebook.com\/CrocsVN",
+    "social_twitter_link": "https:\/\/twitter.com\/crocs",
+    "social_pinterest_link": "https:\/\/www.pinterest.com\/crocs\/_shop\/",
+    "social_instagram_link": "https:\/\/www.instagram.com\/crocsvnofficial",
+    "social_tiktok_link": "https:\/\/www.tiktok.com\/@crocs\/?",
+    "social_youtube_link": "https:\/\/www.youtube.com\/channel\/UCkoBV9sRTiHMOMULYGhKiOA",
+    "favicon": "shopify:\/\/shop_images\/crocs-favicon-1.png",
+    "checkout": true,
+    "show_breadcrumbs": true,
+    "show_breadcrumbs_collection_link": true,
+    "disable_animations": true,
+    "product_type_1": "Boots",
+    "product_type_icon_1": "shopify:\/\/shop_images\/icon-boots.png",
+    "product_type_2": "Clogs",
+    "product_type_icon_2": "shopify:\/\/shop_images\/icon-clogs.png",
+    "product_type_3": "Flats",
+    "product_type_icon_3": "shopify:\/\/shop_images\/icon-flats.png",
+    "product_type_4": "Jibbitz™ Charms",
+    "product_type_icon_4": "shopify:\/\/shop_images\/icon-slippers.png",
+    "product_type_5": "Flip-Flops",
+    "product_type_icon_5": "shopify:\/\/shop_images\/icon-flip-flops.png",
+    "product_type_6": "Sandals",
+    "product_type_icon_6": "shopify:\/\/shop_images\/icon-sandals.png",
+    "product_type_7": "Shoes",
+    "product_type_icon_7": "shopify:\/\/shop_images\/icon-shoes.png",
+    "product_type_8": "Slides",
+    "product_type_icon_8": "shopify:\/\/shop_images\/icon-slides.png",
+    "product_type_9": "Sneakers",
+    "product_type_icon_9": "shopify:\/\/shop_images\/icon-sneakers.png",
+    "product_type_10": "Socks",
+    "product_type_icon_10": "shopify:\/\/shop_images\/icon-socks.png",
+    "product_type_11": "Wedges",
+    "product_type_icon_11": "shopify:\/\/shop_images\/icon-wedges.png",
+    "checkout_logo_image": "shopify:\/\/shop_images\/unnamed.png",
+    "checkout_logo_size": "small",
+    "sections": {
+      "header": {
+        "type": "header",
+        "blocks": {
+          "1965fb95-716d-44c3-9f45-ba22fd528512": {
+            "type": "announcement",
+            "settings": {
+              "text": "Đăng ký và nhận 100.000 VNĐ",
+              "link_text_1": "<p><strong>🚚 Miễn phí giao hàng<\/strong> cho đơn từ 500.000đ<\/p>",
+              "link_1": "",
+              "color_1": "#ffffff",
+              "link_text_2": "",
+              "link_2": "",
+              "color_2": "#ffffff",
+              "link_text_3": "<p>Đón đầu xu hướng với giày dép <span style=\"text-decoration:underline\"><strong>MỚI NHẤT 2025<\/strong><\/span><\/p>",
+              "link_3": "shopify:\/\/collections\/hang-moi",
+              "color_3": "#ffffff",
+              "link_text_4": "<p>Khám phá đặc quyền thành viên với <span style=\"text-decoration:underline\"><strong>Crocs Loyalty<\/strong><\/span> ♥️<\/p>",
+              "link_4": "shopify:\/\/pages\/loyalty-page",
+              "color_4": "#fffffd",
+              "link_text_5": "",
+              "link_5": "shopify:\/\/pages\/huong-dan-doi-diem-loyalty",
+              "color_5": ""
+            }
+          },
+          "79c5ddaa-1948-4914-930f-e4be0d8111cc": {
+            "type": "logo",
+            "settings": {
+              "link_logo": "",
+              "logo": "shopify:\/\/shop_images\/logo-no-tag_153x_2x_15c9bc0f-ec2d-49d6-97d7-15c508028335.png",
+              "logo-inverted": "shopify:\/\/shop_images\/logo-no-tag_153x_2x_15c9bc0f-ec2d-49d6-97d7-15c508028335.png",
+              "desktop_logo_width": 153,
+              "mobile_logo_width": 140
+            }
+          },
+          "bbe7cdeb-07ec-4360-b417-b1eb2c2defac": {
+            "type": "megamenuimage",
+            "settings": {
+              "collection_banner": "shopify:\/\/shop_images\/2510_CROCTOBER_VN.jpg",
+              "collection_link": "shopify:\/\/collections\/croctober-2510",
+              "collection_btn_text": "",
+              "extralink_text1": "🌿 HÀNG MỚI VỀ",
+              "extralink_1": "https:\/\/www.crocs.com.vn\/collections\/hang-moi\/N%E1%BB%AF",
+              "color_1": "#81ce0a",
+              "extralink_text2": "🔥️ ƯU ĐÃI NỮ ĐẾN 50%",
+              "extralink_2": "https:\/\/www.crocs.com.vn\/collections\/uu-dai-nu",
+              "color_2": "#d70000",
+              "heading": "NỔI BẬT",
+              "show_collections": true,
+              "title_0": "Classics",
+              "image_0": "shopify:\/\/shop_images\/2510-classic-mini.png",
+              "link_0": "shopify:\/\/collections\/classics",
+              "title_1": "Caged",
+              "image_1": "shopify:\/\/shop_images\/caged-mini-1.png",
+              "link_1": "shopify:\/\/products\/giay-clog-nu-crocs-caged-211141-1ft-atmosphere",
+              "title_2": "Pop Mart",
+              "link_2": "shopify:\/\/collections\/popmart",
+              "title_3": "Bae Clog",
+              "image_3": "shopify:\/\/shop_images\/2508-mini-bae.png",
+              "link_3": "shopify:\/\/collections\/giay-dep-crocs-bae",
+              "title_4": "Stacked",
+              "image_4": "shopify:\/\/shop_images\/IMG_1032.jpg",
+              "link_4": "shopify:\/\/collections\/giay-dep-crocs-de-cao",
+              "title_5": "Mary Jane",
+              "link_5": "shopify:\/\/collections\/mary-jane",
+              "title_6": "Brooklyn 4U",
+              "image_6": "shopify:\/\/shop_images\/2506-sandals-mini.png",
+              "link_6": "shopify:\/\/collections\/brooklyn",
+              "title_7": "Crafted",
+              "image_7": "shopify:\/\/shop_images\/IMG_1034.jpg",
+              "link_7": "shopify:\/\/products\/giay-clog-unisex-crocs-classic-crafted-211354-7af-pink-caramel",
+              "title_8": "Bae sandal",
+              "image_8": "shopify:\/\/shop_images\/2507_mini_bae_2.png",
+              "link_8": "shopify:\/\/collections\/giay-dep-crocs-bae",
+              "title_9": "",
+              "link_9": "",
+              "title_10": "",
+              "link_10": "",
+              "title_11": "",
+              "link_11": "",
+              "title_12": "",
+              "link_12": "",
+              "item": "Nữ",
+              "link_text1": "Mua Bae",
+              "link1": "https:\/\/www.crocs.com.vn\/collections\/giay-dep-crocs-bae",
+              "link_text2": "Mua Giày Đế Cao→",
+              "link2": "shopify:\/\/collections\/giay-dep-crocs-de-cao"
+            }
+          },
+          "25f3536a-1da1-43e7-8220-d811ab01149b": {
+            "type": "megamenuimage",
+            "disabled": true,
+            "settings": {
+              "collection_link": "",
+              "collection_btn_text": "",
+              "extralink_text1": "TẤT CẢ SẢN PHẨM",
+              "extralink_1": "",
+              "color_1": "#000000",
+              "extralink_text2": "ƯU ĐÃI",
+              "extralink_2": "",
+              "color_2": "#000000",
+              "heading": "Nữ",
+              "show_collections": false,
+              "title_0": "",
+              "link_0": "",
+              "title_1": "",
+              "link_1": "",
+              "title_2": "",
+              "link_2": "",
+              "title_3": "",
+              "link_3": "",
+              "title_4": "",
+              "link_4": "",
+              "title_5": "",
+              "link_5": "",
+              "title_6": "",
+              "link_6": "",
+              "title_7": "",
+              "link_7": "",
+              "title_8": "",
+              "link_8": "",
+              "title_9": "",
+              "link_9": "",
+              "title_10": "",
+              "link_10": "",
+              "title_11": "",
+              "link_11": "",
+              "title_12": "",
+              "link_12": "",
+              "item": "Nữ",
+              "image1": "shopify:\/\/shop_images\/bae_mini_top.png",
+              "link_text1": "Mua Giày Đế Cao →",
+              "link1": "shopify:\/\/collections\/giay-dep-crocs-de-cao",
+              "image2": "shopify:\/\/shop_images\/sandals_mini.png",
+              "link_text2": "Mua Sandal Nữ →",
+              "link2": "shopify:\/\/collections\/sandals-nu"
+            }
+          },
+          "58a370c6-1ee9-416e-a785-2a490b618a50": {
+            "type": "megamenuimage",
+            "settings": {
+              "collection_banner": "shopify:\/\/shop_images\/2510_CROCTOBER_VN.jpg",
+              "collection_link": "shopify:\/\/collections\/croctober-2510",
+              "collection_btn_text": "",
+              "extralink_text1": "🌿 HÀNG MỚI VỀ",
+              "extralink_1": "https:\/\/www.crocs.com.vn\/collections\/hang-moi\/nam",
+              "color_1": "#81ce0a",
+              "extralink_text2": "🔥️ ƯU ĐÃI NAM ĐẾN 50%",
+              "extralink_2": "https:\/\/www.crocs.com.vn\/collections\/uu-dai-nam",
+              "color_2": "#d70000",
+              "heading": "NỔI BẬT",
+              "show_collections": true,
+              "title_0": "Echo",
+              "image_0": "shopify:\/\/shop_images\/Corcs_Echo_Gum.webp",
+              "link_0": "shopify:\/\/collections\/echo",
+              "title_1": "InMotion",
+              "link_1": "shopify:\/\/collections\/inmotion",
+              "title_2": "Turbo",
+              "image_2": "shopify:\/\/shop_images\/2505-mini-turbo.png",
+              "link_2": "shopify:\/\/products\/giay-clog-unisex-crocs-classic-turbo-211287-001-black",
+              "title_3": "Mellow",
+              "image_3": "shopify:\/\/shop_images\/icon-mini-mellow-2.png",
+              "link_3": "shopify:\/\/collections\/bst-dep-crocs-mellow",
+              "title_4": "Retro Sport",
+              "link_4": "shopify:\/\/products\/giay-clog-unisex-crocs-classic-retro-sport-211281-1nm-mirage",
+              "title_5": "InMotion Pacer",
+              "image_5": "shopify:\/\/shop_images\/2505_mini_pacer.png",
+              "link_5": "shopify:\/\/products\/giay-the-thao-nam-crocs-inmotion-210831-1mk-atmosphere-white",
+              "title_6": "",
+              "link_6": "",
+              "title_7": "",
+              "link_7": "",
+              "title_8": "",
+              "link_8": "",
+              "title_9": "",
+              "link_9": "",
+              "title_10": "",
+              "link_10": "",
+              "title_11": "",
+              "link_11": "",
+              "title_12": "",
+              "link_12": "",
+              "item": "Nam",
+              "link_text1": "InMotion - Cải tiến mới →",
+              "link1": "shopify:\/\/collections\/sport-style",
+              "link_text2": "",
+              "link2": ""
+            }
+          },
+          "59f9495f-0f95-4b19-9cd5-083d54408c30": {
+            "type": "megamenuimage",
+            "disabled": true,
+            "settings": {
+              "collection_link": "",
+              "collection_btn_text": "",
+              "extralink_text1": "TẤT CẢ SẢN PHẨM",
+              "extralink_1": "",
+              "color_1": "#000000",
+              "extralink_text2": "ƯU ĐÃI",
+              "extralink_2": "",
+              "color_2": "#000000",
+              "heading": "Nam",
+              "show_collections": false,
+              "title_0": "",
+              "link_0": "",
+              "title_1": "",
+              "link_1": "",
+              "title_2": "",
+              "link_2": "",
+              "title_3": "",
+              "link_3": "",
+              "title_4": "",
+              "link_4": "",
+              "title_5": "",
+              "link_5": "",
+              "title_6": "",
+              "link_6": "",
+              "title_7": "",
+              "link_7": "",
+              "title_8": "",
+              "link_8": "",
+              "title_9": "",
+              "link_9": "",
+              "title_10": "",
+              "link_10": "",
+              "title_11": "",
+              "link_11": "",
+              "title_12": "",
+              "link_12": "",
+              "item": "Nam",
+              "image1": "shopify:\/\/shop_images\/echo_minibanner_menu.png",
+              "link_text1": "Mua Echo →",
+              "link1": "shopify:\/\/collections\/echo",
+              "link_text2": "",
+              "link2": ""
+            }
+          },
+          "a843067e-b484-4df1-86ec-f428aa55b063": {
+            "type": "megamenuimage",
+            "settings": {
+              "collection_banner": "shopify:\/\/shop_images\/2510_CROCTOBER_VN.jpg",
+              "collection_link": "shopify:\/\/collections\/croctober-2510",
+              "collection_btn_text": "",
+              "extralink_text1": "🌿 HÀNG MỚI VỀ",
+              "extralink_1": "https:\/\/www.crocs.com.vn\/collections\/hang-moi\/Tr%E1%BA%BB-em",
+              "color_1": "#81ce0a",
+              "extralink_text2": "🔥️ ƯU ĐÃI TRẺ EM ĐẾN 50%",
+              "extralink_2": "https:\/\/www.crocs.com.vn\/collections\/uu-dai-tre-em",
+              "color_2": "#d70000",
+              "heading": "Trẻ em",
+              "show_collections": false,
+              "title_0": "",
+              "link_0": "",
+              "title_1": "",
+              "link_1": "",
+              "title_2": "",
+              "link_2": "",
+              "title_3": "",
+              "link_3": "",
+              "title_4": "",
+              "link_4": "",
+              "title_5": "",
+              "link_5": "",
+              "title_6": "",
+              "link_6": "",
+              "title_7": "",
+              "link_7": "",
+              "title_8": "",
+              "link_8": "",
+              "title_9": "",
+              "link_9": "",
+              "title_10": "",
+              "link_10": "",
+              "title_11": "",
+              "link_11": "",
+              "title_12": "",
+              "link_12": "",
+              "item": "Trẻ Em",
+              "image1": "shopify:\/\/shop_images\/2509_nightmare_push.png",
+              "link_text1": "Nightmare Before Christmas →",
+              "link1": "shopify:\/\/collections\/nightmare",
+              "image2": "shopify:\/\/shop_images\/2506-JB-mini.png",
+              "link_text2": "Mua Phụ Kiện Jibbitz™ →",
+              "link2": "shopify:\/\/collections\/phu-kien-jibbitz"
+            }
+          },
+          "82b4f6bf-afa4-4b45-a5dc-23ac5e69a178": {
+            "type": "megamenuimage",
+            "settings": {
+              "collection_banner": "shopify:\/\/shop_images\/IMG_1035.png",
+              "collection_link": "shopify:\/\/collections\/phu-kien-jibbitz",
+              "collection_btn_text": "XEM TẤT CẢ JIBBITZ ⭢",
+              "extralink_text1": "",
+              "extralink_1": "",
+              "color_1": "#000000",
+              "extralink_text2": "",
+              "extralink_2": "",
+              "color_2": "#000000",
+              "heading": "Nổi bật",
+              "show_collections": true,
+              "title_0": "3D",
+              "image_0": "shopify:\/\/shop_images\/Jb-animal.png",
+              "link_0": "shopify:\/\/collections\/jibbitz-charm-3d",
+              "title_1": "Chữ - Số",
+              "image_1": "shopify:\/\/shop_images\/IMG_1441.png",
+              "link_1": "shopify:\/\/collections\/jibbitz-letters-and-numbers",
+              "title_2": "Phát sáng",
+              "image_2": "shopify:\/\/shop_images\/IMG_1442.png",
+              "link_2": "shopify:\/\/collections\/phu-kien-jibbitz-phat-sang",
+              "title_3": "Nhân vật",
+              "image_3": "shopify:\/\/shop_images\/IMG_1636_34265f14-0c78-40f5-a0c9-07eb741b1b94.png",
+              "link_3": "shopify:\/\/collections\/jibbitz-characters",
+              "title_4": "Ẩm thực",
+              "image_4": "shopify:\/\/shop_images\/IMG_1440.png",
+              "link_4": "shopify:\/\/collections\/jibbitz-food",
+              "title_5": "Thiên nhiên",
+              "image_5": "shopify:\/\/shop_images\/IMG_1443.png",
+              "link_5": "shopify:\/\/collections\/jibbitz-nature-and-animals",
+              "title_6": "Jibbitz Đơn",
+              "image_6": "shopify:\/\/shop_images\/2505_JB_B13G30_icon-vn.png",
+              "link_6": "shopify:\/\/collections\/jibbitz-b13g30",
+              "title_7": "Jibbitz Set",
+              "image_7": "shopify:\/\/shop_images\/2505_JB_B2G1_icon_vn.png",
+              "link_7": "shopify:\/\/collections\/jibbitzset-b2g1",
+              "title_8": "",
+              "link_8": "shopify:\/\/collections\/jibbitz-b1g1",
+              "title_9": "",
+              "link_9": "",
+              "title_10": "",
+              "link_10": "",
+              "title_11": "",
+              "link_11": "",
+              "title_12": "",
+              "link_12": "",
+              "item": "Phụ Kiện Jibbitz™",
+              "link_text1": "Jibbitz Deal →",
+              "link1": "shopify:\/\/collections\/jibbitz-b1g1",
+              "link_text2": "Áp dụng cho Jibbitz đơn →",
+              "link2": "shopify:\/\/collections\/jibbitz-b13g30"
+            }
+          },
+          "bce18179-6d2a-41b5-9d60-2dbbcce9f408": {
+            "type": "megamenuimage",
+            "settings": {
+              "collection_link": "",
+              "collection_btn_text": "",
+              "extralink_text1": "",
+              "extralink_1": "",
+              "color_1": "#000000",
+              "extralink_text2": "",
+              "extralink_2": "",
+              "color_2": "#000000",
+              "heading": "Sandals",
+              "show_collections": false,
+              "title_0": "",
+              "link_0": "shopify:\/\/collections\/sandals",
+              "title_1": "",
+              "link_1": "shopify:\/\/collections\/dep-quai-ngang",
+              "title_2": "",
+              "link_2": "shopify:\/\/collections\/dep-xo-ngon",
+              "title_3": "",
+              "link_3": "shopify:\/\/collections\/giay-de-xuong-nu",
+              "title_4": "",
+              "link_4": "",
+              "title_5": "",
+              "link_5": "",
+              "title_6": "",
+              "link_6": "",
+              "title_7": "",
+              "link_7": "",
+              "title_8": "",
+              "link_8": "",
+              "title_9": "",
+              "link_9": "",
+              "title_10": "",
+              "link_10": "",
+              "title_11": "",
+              "link_11": "",
+              "title_12": "",
+              "link_12": "",
+              "item": "Sandals",
+              "image1": "shopify:\/\/shop_images\/2510-soho-mini.png",
+              "link_text1": "Mua Soho →",
+              "link1": "shopify:\/\/products\/giay-xang-dan-nu-crocs-soho-y-strap-211755-5bx-hydrangea",
+              "image2": "shopify:\/\/shop_images\/miami-mini_2.png",
+              "link_text2": "Mua Miami →",
+              "link2": "shopify:\/\/collections\/miami"
+            }
+          },
+          "megamenuimage_LiMArn": {
+            "type": "megamenuimage",
+            "disabled": true,
+            "settings": {
+              "collection_link": "",
+              "collection_btn_text": "",
+              "extralink_text1": "",
+              "extralink_1": "",
+              "color_1": "#000000",
+              "extralink_text2": "",
+              "extralink_2": "",
+              "color_2": "#000000",
+              "heading": "Sandals",
+              "show_collections": false,
+              "title_0": "",
+              "link_0": "",
+              "title_1": "",
+              "link_1": "",
+              "title_2": "",
+              "link_2": "",
+              "title_3": "",
+              "link_3": "",
+              "title_4": "",
+              "link_4": "",
+              "title_5": "",
+              "link_5": "",
+              "title_6": "",
+              "link_6": "",
+              "title_7": "",
+              "link_7": "",
+              "title_8": "",
+              "link_8": "",
+              "title_9": "",
+              "link_9": "",
+              "title_10": "",
+              "link_10": "",
+              "title_11": "",
+              "link_11": "",
+              "title_12": "",
+              "link_12": "",
+              "item": "Sandals",
+              "image1": "shopify:\/\/shop_images\/icon-mini-mellow-2.png",
+              "link_text1": "Mua Mellow →",
+              "link1": "shopify:\/\/collections\/bst-dep-crocs-mellow",
+              "link_text2": "",
+              "link2": ""
+            }
+          },
+          "afceb6d3-0101-4c95-adc1-cdf17ecab09e": {
+            "type": "megamenuimage",
+            "settings": {
+              "collection_link": "",
+              "collection_btn_text": "",
+              "extralink_text1": "",
+              "extralink_1": "",
+              "color_1": "#000000",
+              "extralink_text2": "",
+              "extralink_2": "",
+              "color_2": "#000000",
+              "heading": "HÀNG MỚI VỀ",
+              "show_collections": true,
+              "title_0": "Stacked",
+              "image_0": "shopify:\/\/shop_images\/2508-mini-stacked-white.png",
+              "link_0": "shopify:\/\/collections\/giay-dep-crocs-de-cao",
+              "title_1": "Platforms",
+              "image_1": "shopify:\/\/shop_images\/2510-platforms-mini.png",
+              "link_1": "shopify:\/\/products\/giay-clog-nu-crocs-classic-platform-206750-453-blue-haze",
+              "title_2": "Bae",
+              "image_2": "shopify:\/\/shop_images\/2508-mini-bae.png",
+              "link_2": "shopify:\/\/collections\/giay-dep-crocs-bae",
+              "title_3": "Classics",
+              "image_3": "shopify:\/\/shop_images\/2510-classic-mini.png",
+              "link_3": "shopify:\/\/collections\/classics",
+              "title_4": "Caged",
+              "image_4": "shopify:\/\/shop_images\/2510-caged-mini.png",
+              "link_4": "shopify:\/\/products\/giay-clog-nu-crocs-caged-211141-1ft-atmosphere",
+              "title_5": "Echo R.O",
+              "image_5": "shopify:\/\/shop_images\/2510-echo-mini.png",
+              "link_5": "shopify:\/\/products\/giay-clog-unisex-crocs-echo-gum-ro-211675-309-army-green",
+              "title_6": "Soho",
+              "image_6": "shopify:\/\/shop_images\/2510-soho-mini.png",
+              "link_6": "shopify:\/\/products\/giay-xang-dan-nu-crocs-soho-y-strap-211755-0wv-chalk",
+              "title_7": "Kuromi",
+              "image_7": "shopify:\/\/shop_images\/Kuromi_icon_0c80d063-216a-4923-a3e0-313ec73c1854.png",
+              "link_7": "shopify:\/\/collections\/sanrio",
+              "title_8": "Halloween",
+              "image_8": "shopify:\/\/shop_images\/halloween-mini-2508.png",
+              "link_8": "shopify:\/\/collections\/nightmare",
+              "title_9": "",
+              "link_9": "",
+              "title_10": "",
+              "link_10": "",
+              "title_11": "",
+              "link_11": "",
+              "title_12": "",
+              "link_12": "",
+              "item": "Xu Hướng",
+              "image1": "shopify:\/\/shop_images\/crocsclub_vn.png",
+              "link_text1": "Nhận ngay voucher 100K →",
+              "link1": "https:\/\/www.crocs.com.vn\/account\/register",
+              "image2": "shopify:\/\/shop_images\/2506_CC_newlayout_mini_vn.webp",
+              "link_text2": "Khám phá Click&Collect →",
+              "link2": "shopify:\/\/pages\/crocs-click-and-collect"
+            }
+          },
+          "2ec6ecb1-756b-4991-8946-5f3e1f096191": {
+            "type": "megamenuimage",
+            "settings": {
+              "collection_link": "",
+              "collection_btn_text": "",
+              "extralink_text1": "",
+              "extralink_1": "",
+              "color_1": "#000000",
+              "extralink_text2": "",
+              "extralink_2": "",
+              "color_2": "#000000",
+              "heading": "Ưu đãi",
+              "show_collections": false,
+              "title_0": "",
+              "link_0": "",
+              "title_1": "",
+              "link_1": "",
+              "title_2": "",
+              "link_2": "",
+              "title_3": "",
+              "link_3": "",
+              "title_4": "",
+              "link_4": "",
+              "title_5": "",
+              "link_5": "",
+              "title_6": "",
+              "link_6": "",
+              "title_7": "",
+              "link_7": "",
+              "title_8": "",
+              "link_8": "",
+              "title_9": "",
+              "link_9": "",
+              "title_10": "",
+              "link_10": "",
+              "title_11": "",
+              "link_11": "",
+              "title_12": "",
+              "link_12": "https:\/\/www.crocs.com.vn\/collections\/click-and-collect",
+              "item": "Ưu đãi",
+              "image1": "shopify:\/\/shop_images\/2506_CC_newlayout_mini_vn.webp",
+              "link_text1": "Khám phá Click&Collect →",
+              "link1": "https:\/\/www.crocs.com.vn\/collections\/click-and-collect",
+              "image2": "shopify:\/\/shop_images\/crocsclub_vn.png",
+              "link_text2": "Nhận ngay voucher 100K →",
+              "link2": "https:\/\/www.crocs.com.vn\/account\/register"
+            }
+          },
+          "c222a5b6-74e0-40b6-94fd-7576a9ad474e": {
+            "type": "megamenuimage",
+            "disabled": true,
+            "settings": {
+              "collection_link": "",
+              "collection_btn_text": "",
+              "extralink_text1": "",
+              "extralink_1": "",
+              "color_1": "#000000",
+              "extralink_text2": "",
+              "extralink_2": "",
+              "color_2": "#000000",
+              "heading": "Ưu đãi",
+              "show_collections": false,
+              "title_0": "",
+              "link_0": "",
+              "title_1": "",
+              "link_1": "",
+              "title_2": "",
+              "link_2": "",
+              "title_3": "",
+              "link_3": "",
+              "title_4": "",
+              "link_4": "",
+              "title_5": "",
+              "link_5": "",
+              "title_6": "",
+              "link_6": "",
+              "title_7": "",
+              "link_7": "",
+              "title_8": "",
+              "link_8": "",
+              "title_9": "",
+              "link_9": "",
+              "title_10": "",
+              "link_10": "",
+              "title_11": "",
+              "link_11": "",
+              "title_12": "",
+              "link_12": "",
+              "item": "Ưu đãi",
+              "link_text1": "",
+              "link1": "",
+              "image2": "shopify:\/\/shop_images\/DD_MB1_VN_2510.jpg",
+              "link_text2": "Mua 1 tặng 1",
+              "link2": "shopify:\/\/collections\/double-day-2510"
+            }
+          },
+          "db59fc50-1c2e-4b57-83db-2ceaf820fe38": {
+            "type": "megamenuimage",
+            "disabled": true,
+            "settings": {
+              "collection_link": "",
+              "collection_btn_text": "",
+              "extralink_text1": "TẤT CẢ SẢN PHẨM",
+              "extralink_1": "",
+              "color_1": "#000000",
+              "extralink_text2": "ƯU ĐÃI",
+              "extralink_2": "",
+              "color_2": "#000000",
+              "heading": "Jibbitz",
+              "show_collections": false,
+              "title_0": "",
+              "link_0": "",
+              "title_1": "",
+              "link_1": "",
+              "title_2": "",
+              "link_2": "",
+              "title_3": "",
+              "link_3": "",
+              "title_4": "",
+              "link_4": "",
+              "title_5": "",
+              "link_5": "",
+              "title_6": "",
+              "link_6": "",
+              "title_7": "",
+              "link_7": "",
+              "title_8": "",
+              "link_8": "",
+              "title_9": "",
+              "link_9": "",
+              "title_10": "",
+              "link_10": "",
+              "title_11": "",
+              "link_11": "",
+              "title_12": "",
+              "link_12": "",
+              "item": "Phụ Kiện Jibbitz™",
+              "image1": "shopify:\/\/shop_images\/2501_JB_B2G1_VN.webp",
+              "link_text1": "Áp dụng cho Jibbitz set →",
+              "link1": "shopify:\/\/collections\/jibbitzset-b2g1",
+              "image2": "shopify:\/\/shop_images\/JB_minibanner.png",
+              "link_text2": "Phụ Kiện Jibbitz™ →",
+              "link2": "shopify:\/\/collections\/phu-kien-jibbitz"
+            }
+          },
+          "b69d6757-b3ea-475f-8f01-fdf34bcd10f0": {
+            "type": "linkextra",
+            "settings": {
+              "item": "Nữ",
+              "item1": "Bộ Sưu Tập",
+              "extralink1_text1": "TẤT CẢ SẢN PHẨM NỮ",
+              "extralink1_1": "shopify:\/\/collections\/nu",
+              "color1_1": "#000000",
+              "extralink1_text2": "ƯU ĐÃI",
+              "extralink1_2": "shopify:\/\/collections\/uu-dai-nu",
+              "color1_2": "#e22120",
+              "item2": "Hassle-free returns",
+              "extralink2_text1": "TẤT CẢ SẢN PHẨM",
+              "extralink2_1": "",
+              "color2_1": "#000000",
+              "extralink2_text2": "ƯU ĐÃI",
+              "extralink2_2": "",
+              "color2_2": "#000000",
+              "item3": "Hassle-free returns",
+              "extralink3_text1": "TẤT CẢ SẢN PHẨM",
+              "color3_1": "#000000",
+              "extralink3_1": "",
+              "extralink3_text2": "ƯU ĐÃI",
+              "extralink3_2": "",
+              "color3_2": "#000000"
+            }
+          },
+          "f4c69ae5-2b81-45d6-b2a9-888f53424b6d": {
+            "type": "linkextra",
+            "settings": {
+              "item": "Nam",
+              "item1": "Bộ sưu tập",
+              "extralink1_text1": "TẤT CẢ SẢN PHẨM NAM",
+              "extralink1_1": "shopify:\/\/collections\/nam",
+              "color1_1": "#000000",
+              "extralink1_text2": "ƯU ĐÃI",
+              "extralink1_2": "shopify:\/\/collections\/uu-dai-nam",
+              "color1_2": "#e22120",
+              "item2": "Bộ sưu tập",
+              "extralink2_text1": "ƯU ĐÃI NAM",
+              "extralink2_1": "shopify:\/\/collections\/uu-dai-nam",
+              "color2_1": "#d70000",
+              "extralink2_text2": "ƯU ĐÃI",
+              "extralink2_2": "",
+              "color2_2": "#000000",
+              "item3": "Hassle-free returns",
+              "extralink3_text1": "TẤT CẢ SẢN PHẨM",
+              "color3_1": "#000000",
+              "extralink3_1": "",
+              "extralink3_text2": "ƯU ĐÃI",
+              "extralink3_2": "",
+              "color3_2": "#000000"
+            }
+          },
+          "7146b019-7d46-4494-a9cb-5af875f55525": {
+            "type": "linkextra",
+            "settings": {
+              "item": "Trẻ Em",
+              "item1": "Bé Gái",
+              "extralink1_text1": "TẤT CẢ SẢN PHẨM BÉ GÁI",
+              "extralink1_1": "shopify:\/\/collections\/be-gai",
+              "color1_1": "#000000",
+              "extralink1_text2": "",
+              "extralink1_2": "",
+              "color1_2": "#000000",
+              "item2": "Bé Trai",
+              "extralink2_text1": "TẤT CẢ SẢN PHẨM BÉ TRAI",
+              "extralink2_1": "shopify:\/\/collections\/be-trai",
+              "color2_1": "#000000",
+              "extralink2_text2": "",
+              "extralink2_2": "",
+              "color2_2": "#000000",
+              "item3": "Bộ sưu tập",
+              "extralink3_text1": "TẤT CẢ SẢN PHẨM",
+              "color3_1": "#000000",
+              "extralink3_1": "",
+              "extralink3_text2": "",
+              "extralink3_2": "",
+              "color3_2": "#000000"
+            }
+          }
+        },
+        "block_order": [
+          "1965fb95-716d-44c3-9f45-ba22fd528512",
+          "79c5ddaa-1948-4914-930f-e4be0d8111cc",
+          "bbe7cdeb-07ec-4360-b417-b1eb2c2defac",
+          "25f3536a-1da1-43e7-8220-d811ab01149b",
+          "58a370c6-1ee9-416e-a785-2a490b618a50",
+          "59f9495f-0f95-4b19-9cd5-083d54408c30",
+          "a843067e-b484-4df1-86ec-f428aa55b063",
+          "82b4f6bf-afa4-4b45-a5dc-23ac5e69a178",
+          "bce18179-6d2a-41b5-9d60-2dbbcce9f408",
+          "megamenuimage_LiMArn",
+          "afceb6d3-0101-4c95-adc1-cdf17ecab09e",
+          "2ec6ecb1-756b-4991-8946-5f3e1f096191",
+          "c222a5b6-74e0-40b6-94fd-7576a9ad474e",
+          "db59fc50-1c2e-4b57-83db-2ceaf820fe38",
+          "b69d6757-b3ea-475f-8f01-fdf34bcd10f0",
+          "f4c69ae5-2b81-45d6-b2a9-888f53424b6d",
+          "7146b019-7d46-4494-a9cb-5af875f55525"
+        ],
+        "custom_css": [
+          ".megamenu .site-nav__dropdown-link:not(.site-nav__dropdown-link--top-level) {line-height: 2.1;}",
+          ".header-item--navigation .megamenu .site-nav__inner .popular_collections,.header-item--navigation .megamenu .site-nav__inner .mega-menu-image {max-width: 20%;}",
+          ".header-item--navigation .megamenu .site-nav__inner .mega-menu-image {max-width: 35%;}",
+          "#NavDrawer .mobile-nav__item .nav-link,#NavDrawer .mobile-nav .mobile-nav__link-parent {font-size: 16px;}"
+        ],
+        "settings": {
+          "search_type": "box",
+          "main_menu_link_list": "main-menu",
+          "mega_menu_images": true,
+          "main_menu_alignment": "left",
+          "header_style": "sticky",
+          "sticky_index": false,
+          "sticky_collection": false,
+          "announcement_compact": false,
+          "announcement_above_header": true,
+          "toolbar_menu": "",
+          "mobile-menu": "trang-ho-tro-khach-hang",
+          "toolbar_social": false,
+          "show_locale_selector": true,
+          "show_currency_selector": true,
+          "show_currency_flags": true,
+          "text_1": "Tham gia Câu Lạc Bộ Crocs và nhận ngay voucher 100.000 VNĐ cho lần mua hàng đầu tiên"
+        }
+      },
+      "text-with-icons": {
+        "type": "text-with-icons",
+        "blocks": {
+          "389c26bd-6c09-45bd-a001-4b45b5846f9d": {
+            "type": "item",
+            "settings": {
+              "icon": "delivery",
+              "title": "Miễn phí giao hàng",
+              "content": "<p>Cho tất cả các đơn hàng từ 500.000 VNĐ trở lên<\/p>"
+            }
+          },
+          "8c4987e3-3c23-4158-a8dd-ded4ed9c5ace": {
+            "type": "item",
+            "settings": {
+              "icon": "free-return",
+              "title": "Dễ dàng đổi trả",
+              "content": "<p>Bạn muốn đổi sản phẩm? Không vấn đề gì. Hãy liên hệ chúng tôi để đổi trả sản phẩm dễ dàng hơn<\/p>"
+            }
+          },
+          "b7a87545-bf35-44ea-bbc4-d035f1c5edbd": {
+            "type": "item",
+            "settings": {
+              "icon": "warranty",
+              "title": "Bảo hành 30 ngày",
+              "content": "<p>Các sản phẩm của Crocs™ được bảo hành 30 ngày.<\/p>"
+            }
+          },
+          "2478585f-108f-4579-8b29-e9c973edd8c4": {
+            "type": "item",
+            "settings": {
+              "icon": "bi-customer-support",
+              "custom_icon": "shopify:\/\/shop_images\/download_60x_2258f4bd-c740-481c-9550-6e8b2e26458f.png",
+              "title": "Bảo mật thanh toán",
+              "content": "<p>100% giao dịch được bảo mật bằng mã hóa SSL.<\/p>"
+            }
+          }
+        },
+        "block_order": [
+          "389c26bd-6c09-45bd-a001-4b45b5846f9d",
+          "8c4987e3-3c23-4158-a8dd-ded4ed9c5ace",
+          "b7a87545-bf35-44ea-bbc4-d035f1c5edbd",
+          "2478585f-108f-4579-8b29-e9c973edd8c4"
+        ],
+        "settings": {
+          "stack_mobile": false,
+          "divider": false,
+          "nospacing": false
+        }
+      },
+      "footer-promotions": {
+        "type": "footer-promotions",
+        "blocks": {
+          "footer-promotions-0": {
+            "type": "promotion",
+            "disabled": true,
+            "settings": {
+              "enable_image": true,
+              "title": "Site-wide promotion",
+              "text": "<p>Use this section to promote content throughout every page of your site. Add images for further impact.<\/p>",
+              "button_label": "Optional button",
+              "button_link": ""
+            }
+          },
+          "footer-promotions-1": {
+            "type": "promotion",
+            "disabled": true,
+            "settings": {
+              "enable_image": true,
+              "title": "Site-wide promotion",
+              "text": "<p>Use this section to promote content throughout every page of your site. Add images for further impact.<\/p>",
+              "button_label": "Optional button",
+              "button_link": ""
+            }
+          },
+          "footer-promotions-2": {
+            "type": "promotion",
+            "disabled": true,
+            "settings": {
+              "enable_image": true,
+              "title": "Site-wide promotion",
+              "text": "<p>Use this section to promote content throughout every page of your site. Add images for further impact.<\/p>",
+              "button_label": "Optional button",
+              "button_link": ""
+            }
+          }
+        },
+        "block_order": [
+          "footer-promotions-0",
+          "footer-promotions-1",
+          "footer-promotions-2"
+        ],
+        "settings": {
+          "hide_homepage": false,
+          "image_size": "wide"
+        }
+      },
+      "footer": {
+        "type": "footer",
+        "blocks": {
+          "e8151a92-175c-409f-a282-10b785d8ebd9": {
+            "type": "menu",
+            "settings": {
+              "show_footer_title": true,
+              "menu": "ve-crocs",
+              "menu_2": "",
+              "container_width": 20
+            }
+          },
+          "footer-0": {
+            "type": "menu",
+            "settings": {
+              "show_footer_title": true,
+              "menu": "ch-nh-s-ch",
+              "menu_2": "",
+              "container_width": 20
+            }
+          },
+          "d660d282-ce42-4011-8427-870fde87ab68": {
+            "type": "menu",
+            "settings": {
+              "show_footer_title": true,
+              "menu": "huong-dan",
+              "menu_2": "",
+              "container_width": 30
+            }
+          },
+          "7deace01-24b6-41e4-8a08-7995f8e7b492": {
+            "type": "newsletter",
+            "settings": {
+              "show_footer_title": true,
+              "title": "Nhận Thông Tin Khuyến Mãi",
+              "text": "<p>Đăng ký để cập nhật tin tức về ưu đãi đặc biệt, chương trình khuyến mãi và nhận ngay voucher 200.000 VNĐ.<\/p>",
+              "container_width": 30,
+              "custom_icon": "shopify:\/\/shop_images\/logoSaleNoti.webp"
+            }
+          },
+          "ffc67945-bfbd-408d-b845-84dd630b2a90": {
+            "type": "menu",
+            "disabled": true,
+            "settings": {
+              "show_footer_title": true,
+              "menu": "ve-crocs",
+              "menu_2": "",
+              "container_width": 25
+            }
+          }
+        },
+        "block_order": [
+          "e8151a92-175c-409f-a282-10b785d8ebd9",
+          "footer-0",
+          "d660d282-ce42-4011-8427-870fde87ab68",
+          "7deace01-24b6-41e4-8a08-7995f8e7b492",
+          "ffc67945-bfbd-408d-b845-84dd630b2a90"
+        ],
+        "settings": {
+          "show_login": true,
+          "title": "Sign up and save",
+          "link": "",
+          "link_text": "Button",
+          "account_footer": "Tài Khoản",
+          "promotion_crocs_club": "Tham gia câu lạc bộ Crocs & Nhận ngay voucher 100.000 VNĐ",
+          "promotion_crocs_club_button": "Đăng ký miễn phí",
+          "button_border_radius": 30,
+          "show_account": true,
+          "show_location": true,
+          "location_link": "shopify:\/\/pages\/he-thong-cua-hang-crocs-vietnam",
+          "location_text": "Hệ thống cửa hàng",
+          "toolbar_social": true,
+          "show_locale_selector": true,
+          "show_currency_selector": true,
+          "show_currency_flags": true,
+          "show_payment_icons": false,
+          "show_copyright": true,
+          "copyright_text": "<p style=\"text-align: center;\">Xin lưu ý rằng website này không thuộc sự điều hành hoặc sở hữu bởi Crocs, Inc. hay bất kỳ chi nhánh, công ty con nào khác. Website này được sở hữu và điều hành độc lập bởi <strong>CÔNG TY TNHH MTV THƯƠNG MẠI THỜI TRANG TỔNG HỢP (GTF) <\/strong>- Nhà phân phối chính thức được ủy quyền bởi Crocs, Inc.<\/p> <hr> <p style=\"text-align: center;\"><strong> CÔNG TY TNHH MTV TM THỜI TRANG TỔNG HỢP (GTF)<\/strong><br>Số 163, Phan Đăng Lưu, Phường Cầu Kiệu, TP Hồ Chí Minh, Việt Nam<br>Tổng đài: 1900 63 64 01 <br>Mã số Doanh Nghiệp: 0314635071, đăng ký thay đổi ngày 20 tháng 04 năm 2020<\/p>"
+        }
+      },
+      "newsletter-popup": {
+        "type": "newsletter-popup",
+        "settings": {
+          "mode": "disabled",
+          "popup_seconds": 5,
+          "popup_days": 30,
+          "popup_title": "Sign up and save",
+          "popup_text": "<p>Entice customers to sign up for your mailing list with discounts or exclusive offers. Include an image for extra impact.<\/p>",
+          "close_text": "No thanks",
+          "enable_newsletter": true,
+          "button_label": "Optional button",
+          "button_link": "",
+          "enable_button": false
+        }
+      },
+      "page-terms-conditions": {
+        "type": "page-terms-conditions",
+        "settings": {
+          "titlefaq": "Delivery",
+          "subtitlefaq_page": ""
+        }
+      },
+      "featured-collection": {
+        "type": "featured-collection",
+        "settings": {
+          "title": "Có thể bạn cũng thích",
+          "title_en": "You may like this",
+          "align_text": "left",
+          "home_featured_products": "hang-moi",
+          "per_row": 4,
+          "rows": 2,
+          "desk_scrollable": false,
+          "mobile_scrollable": true,
+          "view_all": true,
+          "divider": false
+        }
+      },
+      "main-order": {
+        "type": "main-order",
+        "settings": {
+          "banner": "shopify:\/\/shop_images\/2509_WELCOME100_ACCOUNT_VN_code.webp",
+          "banner_mobile": "shopify:\/\/shop_images\/2509_WELCOME100_ACCOUNT_MB_VN_code.webp",
+          "banner_mobile_link": "shopify:\/\/collections"
+        }
+      },
+      "main-addresses": {
+        "type": "main-addresses",
+        "settings": {
+          "banner": "shopify:\/\/shop_images\/LOYALTY_PC_VN_CTA.png",
+          "banner_mobile": "shopify:\/\/shop_images\/LOYALTY_HEAD_MB2_VN_CTA.png",
+          "link": "shopify:\/\/pages\/loyalty-page"
+        }
+      },
+      "main-account": {
+        "type": "main-account",
+        "settings": {
+          "banner": "shopify:\/\/shop_images\/LOYALTY_PC_VN_CTA.png",
+          "banner_mobile": "shopify:\/\/shop_images\/LOYALTY_HEAD_MB2_VN_CTA.png",
+          "link": "shopify:\/\/pages\/loyalty-page"
+        }
+      },
+      "advanced-content": {
+        "type": "advanced-content",
+        "blocks": {
+          "b9a3aa92-a11b-4df9-9e24-3c205ce5f3ee": {
+            "type": "image",
+            "settings": {
+              "image": "shopify:\/\/shop_images\/LOYALTY_PC_VN_CTA.png",
+              "image_mobile": "shopify:\/\/shop_images\/LOYALTY_HEAD_MB2_VN_CTA.png",
+              "title": "",
+              "text": "",
+              "btn": "",
+              "link": "shopify:\/\/pages\/loyalty-page",
+              "width": "100%",
+              "alignment": "center"
+            }
+          }
+        },
+        "block_order": [
+          "b9a3aa92-a11b-4df9-9e24-3c205ce5f3ee"
+        ],
+        "settings": {
+          "full_width": true,
+          "space_around": false,
+          "title": ""
+        }
+      },
+      "feedback-banner": {
+        "type": "feedback-banner",
+        "settings": {
+          "text": "Crocs luôn lắng nghe bạn!",
+          "button_text": "Đóng góp ý kiến",
+          "button_link": "https:\/\/survey.zigpoll.com\/2xWwRbLV8HbMCSGPe\/2xWwxXz3tsT5kMT26",
+          "background_color": "#000000",
+          "text_color": "#ffffff",
+          "button_background_color": "rgba(0,0,0,0)",
+          "button_text_color": "#ffffff",
+          "button_border_color": "#ffffff",
+          "button_hover_background_color": "#ffffff",
+          "button_hover_text_color": "#000000",
+          "button_border_color_hover": "#ffffff",
+          "button_border_bottom": "#ffffff",
+          "padding_top": 16,
+          "padding_bottom": 16
+        }
+      },
+      "sidebar": {
+        "type": "sidebar",
+        "blocks": {
+          "image_banner_GnxhwQ": {
+            "type": "image_banner",
+            "settings": {
+              "image": "shopify:\/\/shop_images\/GAMI_MB_VN_2510_f8163d6f-5e89-4279-9c5e-19b7a60d34ad.jpg",
+              "title": "",
+              "link": "#sp-game",
+              "new_tab": false
+            }
+          },
+          "image_banner_kz3L7r": {
+            "type": "image_banner",
+            "settings": {
+              "image": "shopify:\/\/shop_images\/2509_WELCOME100_MB_VN.webp",
+              "title": "",
+              "link": "https:\/\/www.crocs.com.vn\/account\/register",
+              "new_tab": false
+            }
+          },
+          "image_banner_qBVibj": {
+            "type": "image_banner",
+            "settings": {
+              "image": "shopify:\/\/shop_images\/2509_SUBSCRIBE200_MB_VN.webp",
+              "title": "",
+              "link": "shopify:\/\/pages\/subscribe",
+              "new_tab": false
+            }
+          },
+          "image_banner_FzEgKK": {
+            "type": "image_banner",
+            "disabled": true,
+            "settings": {
+              "image": "shopify:\/\/shop_images\/2506_CC_newlayout_MBfooter_VN.webp",
+              "title": "",
+              "link": "https:\/\/www.crocs.com.vn\/collections\/click-and-collect",
+              "new_tab": false
+            }
+          },
+          "image_banner_dVHWPM": {
+            "type": "image_banner",
+            "disabled": true,
+            "settings": {
+              "title": "",
+              "link": "https:\/\/www.crocs.com.vn\/pages\/play-to-win-mega-99",
+              "new_tab": false
+            }
+          },
+          "image_banner_xxtDdi": {
+            "type": "image_banner",
+            "disabled": true,
+            "settings": {
+              "image": "shopify:\/\/shop_images\/Flash_sale_2509_Vie.jpg",
+              "title": "",
+              "link": "https:\/\/www.crocs.com.vn\/collections\/flash-sale-2509?utm_source=sidebar&utm_medium=megasale&utm_campaign=flashsale",
+              "new_tab": false
+            }
+          },
+          "button_AdrpWX": {
+            "type": "button",
+            "settings": {
+              "button_text": "SĂN CROCS GIẢM ĐẾN 50%",
+              "button_link": "shopify:\/\/collections\/tat-ca-san-pham-uu-dai",
+              "new_tab": false
+            }
+          }
+        },
+        "block_order": [
+          "image_banner_GnxhwQ",
+          "image_banner_kz3L7r",
+          "image_banner_qBVibj",
+          "image_banner_FzEgKK",
+          "image_banner_dVHWPM",
+          "image_banner_xxtDdi",
+          "button_AdrpWX"
+        ],
+        "settings": {
+          "enabled": true,
+          "sidebar_position": "right",
+          "toggle_text": "SĂN VOUCHER",
+          "toggle_position": 40,
+          "toggle_font_size": 14,
+          "panel_title": "ƯU ĐÃI ĐẶC BIỆT",
+          "sidebar_width": 320,
+          "panel_top": 60,
+          "title_size": 16,
+          "border_radius": 14,
+          "overlay_opacity": 35,
+          "brand_color": "#ad0c0c",
+          "brand_color_dark": "#ec1717",
+          "toggle_text_color": "#ffffff",
+          "panel_bg_color": "#ffffff",
+          "title_color": "#d70013",
+          "text_block_bg": "#d70013",
+          "text_heading_color": "#333333",
+          "button_bg_color": "#000000",
+          "button_text_color": "#ffffff",
+          "auto_open": false,
+          "auto_open_delay": 10
+        }
+      },
+      "special-event": {
+        "type": "special-event",
+        "settings": {
+          "html": "",
+          "url": "https:\/\/www.crocs.com.vn\/pages\/play-to-win-10-10"
+        }
+      },
+      "store-messages": {
+        "type": "store-messages",
+        "blocks": {
+          "message_tmtRN7": {
+            "type": "message",
+            "settings": {
+              "heading": "Nhận ngay voucher 100K khi tham gia Crocs Club",
+              "subheading": "",
+              "link_url": ""
+            }
+          },
+          "message_67xVPe": {
+            "type": "message",
+            "settings": {
+              "heading": "Click&Collect - Mua online nhận tại cửa hàng",
+              "subheading": "",
+              "link_url": ""
+            }
+          },
+          "message_HnBtkg": {
+            "type": "message",
+            "settings": {
+              "heading": "Đăng nhập để được ưu đãi đến 7% cho mỗi đơn hàng",
+              "subheading": "",
+              "link_url": ""
+            }
+          }
+        },
+        "block_order": [
+          "message_tmtRN7",
+          "message_67xVPe",
+          "message_HnBtkg"
+        ],
+        "settings": {
+          "enabled": false,
+          "show_only_homepage": false,
+          "auto_rotate": true,
+          "auto_rotate_speed": 5,
+          "show_navigation": false,
+          "background_color": "#ae8cf6",
+          "text_color_primary": "#171717",
+          "text_color_secondary": "#4c4c4b",
+          "heading_size": 12,
+          "heading_size_mobile": 12,
+          "subheading_size": 10,
+          "subheading_size_mobile": 10,
+          "padding_vertical": 5,
+          "mobile_show": false,
+          "mobile_text": "Free shipping on orders over $50",
+          "mobile_url": ""
+        }
+      }
+    },
+    "content_for_index": [],
+    "blocks": {
+      "1759773598402494664": {
+        "type": "shopify:\/\/apps\/rt-whatsapp-chat-live-chat\/blocks\/app-embed\/9baee9b7-6929-47af-9935-05bcdc376396",
+        "disabled": false,
+        "settings": {}
+      },
+      "16216491870256628967": {
+        "type": "shopify:\/\/apps\/bss-product-labels-badges\/blocks\/bss-pl-config-data\/91bfe765-b604-49a1-805e-3599fa600b24",
+        "disabled": false,
+        "settings": {}
+      },
+      "1721301647844767814": {
+        "type": "shopify:\/\/apps\/ait-loyalty-review-affiliate\/blocks\/app-aioEmbeddedBlock\/0ac2ae90-3cb2-4597-b945-a3b33462ea90",
+        "disabled": false,
+        "settings": {}
+      },
+      "7241659924025436803": {
+        "type": "shopify:\/\/apps\/avada-size-chart\/blocks\/app-embed\/305100b1-3599-492a-a54d-54f196ff1f94",
+        "disabled": false,
+        "settings": {}
+      },
+      "16936614187718193802": {
+        "type": "shopify:\/\/apps\/multifeeds\/blocks\/app_embed\/f3e7ca1d-2d5a-45a7-97dd-2fd45843acef",
+        "disabled": false,
+        "settings": {}
+      },
+      "4318962865815008709": {
+        "type": "shopify:\/\/apps\/boost-ai-search-discovery\/blocks\/boost-sd\/7fc998ae-a150-4367-bab8-505d8a4503f7",
+        "disabled": true,
+        "settings": {}
+      },
+      "12429728106950981667": {
+        "type": "shopify:\/\/apps\/blocky-fraud-blocker\/blocks\/app-embed\/aa25b3bf-c2c5-4359-aa61-7836c225c5a9",
+        "disabled": false,
+        "settings": {}
+      },
+      "9776720720251544092": {
+        "type": "shopify:\/\/apps\/helium-customer-fields\/blocks\/app-embed\/bab58598-3e6a-4377-aaaa-97189b15f131",
+        "disabled": false,
+        "settings": {
+          "registration_form_id": "",
+          "edit_account_form_id": "",
+          "edit_account_link_text": "Edit account",
+          "edit_account_heading": "Edit account",
+          "edit_account_back_link_text": "Back to account",
+          "enable_js_api": false
+        }
+      },
+      "4526402582171286672": {
+        "type": "shopify:\/\/apps\/selly-promotion-pricing\/blocks\/app-embed-block\/351afe80-738d-4417-9b66-e345ff249052",
+        "disabled": false,
+        "settings": {}
+      },
+      "2102808784413787648": {
+        "type": "shopify:\/\/apps\/kbite\/blocks\/main-app-embed\/147a6f7f-6771-4f9b-8dc6-c14e6b24f32c",
+        "disabled": false,
+        "settings": {}
+      },
+      "16259702509979192308": {
+        "type": "shopify:\/\/apps\/ms-coupon-discount-on-cart\/blocks\/voila_new_theme\/41ea0aaa-9bb3-4283-8fe9-9a18db60eec3",
+        "disabled": false,
+        "settings": {
+          "cpn_filed_css": "background-color: black; \ncolor: white;\nfont-size: 14px;",
+          "cpn_filed_button_bg_hover_color": "background-color: black;\ncolor: white;",
+          "applied_coupon_css": "background-color: rgba(113, 113, 113, .11);\npadding: 4px;\nborder-radius: 4px;\nline-height: 20px;\nmargin-left:0px !important;",
+          "applied_succes_msg_css": "color:#769e46;",
+          "coupon_after_checked_css": "color:#71a326;\nborder-color:#71a326;"
+        }
+      },
+      "14818028230436078177": {
+        "type": "shopify:\/\/apps\/langify\/blocks\/langify\/b50c2edb-8c63-4e36-9e7c-a7fdd62ddb8f",
+        "disabled": true,
+        "settings": {
+          "theme_id": "",
+          "block_flags_css": false,
+          "block_lib_css": false,
+          "rtl_css": "body {\n  direction: rtl;\n}"
+        }
+      },
+      "8696096164919234687": {
+        "type": "shopify:\/\/apps\/crcvn-c-c-uat\/blocks\/click-and-collect-modal-2025\/85b3fb19-f81a-41ca-acdd-d226fa0041ab",
+        "disabled": false,
+        "settings": {}
+      },
+      "13212103118789877628": {
+        "type": "shopify:\/\/apps\/crcvn-c-c-uat\/blocks\/click-and-collect-modal\/85b3fb19-f81a-41ca-acdd-d226fa0041ab",
+        "disabled": true,
+        "settings": {}
+      },
+      "6588702529468458379": {
+        "type": "shopify:\/\/apps\/ecomposer-builder\/blocks\/app-embed\/a0fc26e1-7741-4773-8b27-39389b4fb4a0",
+        "disabled": false,
+        "settings": {}
+      },
+      "12198985164985445843": {
+        "type": "shopify:\/\/apps\/nova-gdpr-cookie-consent\/blocks\/app-embed\/6667ecbd-70cf-4527-84a9-e6037e6ca706",
+        "disabled": false,
+        "settings": {}
+      },
+      "18197795979873361081": {
+        "type": "shopify:\/\/apps\/ta-banner-pop-up\/blocks\/bss-banner-popup\/2db47c8b-7637-4260-aa84-586b08e92aea",
+        "disabled": false,
+        "settings": {}
+      },
+      "16422382648059844097": {
+        "type": "shopify:\/\/apps\/boost-ai-search-filter\/blocks\/instant-search-app-embedded\/7fc998ae-a150-4367-bab8-505d8a4503f7",
+        "disabled": true,
+        "settings": {}
+      },
+      "12450984056772916534": {
+        "type": "shopify:\/\/apps\/nexo-order-limits\/blocks\/limit-x-app-embed\/3edaf63f-82b9-4315-9ff7-4b4a72388ad3",
+        "disabled": false,
+        "settings": {}
+      }
+    }
+  },
+  "platform_customizations": {
+    "custom_css": [
+      "@media (max-width: 1366px) and (max-height: 641px) {.search_type-box .site-header__search-container .site-header__search .site-header__search-form {max-width: 100px; }}",
+      " \/*cart *\/.cart__checkout-wrapper .btn.cart__checkout {border-radius: 50px;}",
+      ".minicart-crocs-club {margin-top: 10px;}",
+      " \/*collection *\/@media only screen and (max-width: 768px) {.template-collection .collection-filter {top: 50px !important ; } li.mobile-nav__item.link__all {display: none; } div#AnnouncementSliders .announcement-link-text p {font-size: 12px; } #aaa-loyalty_site_btn {top: 75% !important; }}",
+      " \/*consent cookies *\/.cc-banner.cc-bottom {font-family: \"Nunito\";}",
+      ".cc-window.cc-floating {font-family: \"Nunito\"; padding: 1em; max-width: 100%; bottom: 0; font-size: 14px;}",
+      ".cc-compliance > .cc-btn {border-radius: 50px;}",
+      " \/*lockfull page *\/.template-collection .collection-filter {margin: 0;}"
+    ]
+  }
+}

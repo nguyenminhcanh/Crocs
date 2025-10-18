@@ -1,0 +1,72 @@
+<div class="page-width">
+{% if shop.locale == "vi" %}
+<div style="margin-bottom: 20px;" class="covet-pics-standard-gallery-section">
+
+    <h2 style="color: #000000; font-size: 22px; text-align: left; margin: 0;" class="covet-pics-standard-gallery-section-title">
+      {{ section.settings.title }}
+    </h2>
+    
+      <p style="color: #000000; font-size: 14px; text-align: left; margin: 0;" class="covet-pics-standard-gallery-section-subtitle">
+        {{ section.settings.subtitle }}
+      </p>
+    
+  </div>
+<a style="float:right;margin-top: -25px;font-weight:bold" href="/pages/gallery">GALLERY</a>
+<covet-pics-widget gallery-embed-id="215888"></covet-pics-widget>
+{% else %}
+<div style="margin-bottom: 20px;" class="covet-pics-standard-gallery-section">
+    <h2 style="color: #000000; font-size: 22px; text-align: left; margin: 0;" class="covet-pics-standard-gallery-section-title">
+     {{ section.settings.title_en }}
+    </h2>
+    
+      <p style="color: #000000; font-size: 14px; text-align: left; margin: 0;" class="covet-pics-standard-gallery-section-subtitle">
+        {{ section.settings.subtitle_en }}
+      </p>
+    
+  </div>
+<a style="float:right;margin-top: -25px;font-weight:bold" href="/pages/gallery">GALLERY</a>
+<covet-pics-widget gallery-embed-id="215979"></covet-pics-widget>
+{% endif %}
+</div>
+{% schema %}
+  {
+    "name": "Covet pics",
+    "settings": [
+      {
+        "type":"text",
+        "id":"title",
+        "label":"Title",
+        "default":"#ComeAsYouAre"
+      },
+       {
+        "type":"text",
+        "id":"subtitle",
+        "label":"Sub Title",
+        "default":"Tag @crocsvietnam to be featured"
+      },
+      {
+        "type":"text",
+        "id":"title_en",
+        "label":"Title",
+        "default":"#ComeAsYouAre"
+      },
+       {
+        "type":"text",
+        "id":"subtitle_en",
+        "label":"Sub Title",
+        "default":"Tag @crocsvietnam to be featured"
+      }
+    ],
+     "presets": [
+    {
+      "name": "Covet pics"
+    }
+  ]
+  }
+{% endschema %}
+
+{% stylesheet %}
+{% endstylesheet %}
+
+{% javascript %}
+{% endjavascript %}

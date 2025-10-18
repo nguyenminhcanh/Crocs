@@ -1,0 +1,133 @@
+{%- liquid
+  unless grid_item_width
+    assign grid_item_width = 'medium-up--one-quarter small--one-half'
+  endunless
+  unless per_row
+    assign per_row = '4'
+  endunless
+-%}
+{%- if divider -%}<div class="section--divider">{%- endif -%}
+<div class="personalize" id="personalize-{{ section.id }}">
+  {%- if title != blank -%}
+    {% if container %}<div class="page-width">{% endif %}
+      <div class="section-header{% if view_all %}{% unless settings.type_headers_align_text %} section-header--with-link{% endunless %}{% endif %} text-{{ align_text }}">
+        <h2 class="section-header__title">
+          {{ title }}
+        </h2>
+        {%- if view_all and rows == 1 -%}
+          <a href="{{ collection.url }}" class="btn small--hide btn--small section-header__link">{{ 'collections.general.all_of_collection' | t }}</a>
+        {%- endif -%}
+      </div>
+    {% if container %}</div>{% endif %}
+  {%- endif -%}
+  <div class="{% if container %}page-width{% endif %}{% if mobile_scrollable %} page-width--flush-small{% endif %}">
+    <div{% if mobile_scrollable %} class="grid-overflow-wrapper"{% endif %}>
+      <div class="grid grid--uniform {% if desk_scrollable %}carousel{% endif %}"{% if mobile_scrollable %} data-aos="overflow__animation"{% endif %}>
+        {%- liquid
+          assign grid_item_width = 'small--one-half medium-up--one-third'
+          case per_row
+            when 1
+              assign grid_item_width = ''
+            when 2
+              assign grid_item_width = 'medium-up--one-half'
+            when 3
+              assign grid_item_width = 'small--one-half medium-up--one-third'
+            when 4
+              assign grid_item_width = 'small--one-half medium-up--one-quarter'
+            when 5
+              assign grid_item_width = 'small--one-half medium-up--one-fifth'
+          endcase
+        -%}
+        {%- if home_featured_products == blank or collection.empty? or collection.products_count == 0 -%}
+          {%- unless emptyState -%}
+            {%- assign emptyState = true -%}
+          {%- endunless -%}
+          <div class="grid__item">
+            <div class="grid grid--uniform">
+              {%- for i in (1..product_limit) -%}
+                <div class="grid__item grid-product carousel-cell {{ grid_item_width }}" data-aos="row-of-{{ per_row }}">
+                  <div class="grid-product__content">
+                    <a href="{{ product.url | within: collection }}" class="grid-product__link">
+                      <div class="grid-product__image-mask">
+                        {%- capture current -%}{% cycle 1, 2, 3, 4, 5, 6 %}{%- endcapture -%}
+                        <div class="image-wrap">{{ 'product-' | append: current | placeholder_svg_tag: 'placeholder-svg' }}</div>
+                      </div>
+                      <div class="grid-product__meta">
+                        <div class="grid-product__title">{{ 'home_page.onboarding.product_title' | t }}</div>
+                        <div class="grid-product__price">$29</div>
+                      </div>
+                    </a>
+                  </div>
+                </div>
+              {%- endfor -%}
+            </div>
+          </div>
+        {%- else -%}
+          {%- for product in collection.products limit: product_limit -%}
+          	{%- liquid
+              assign fixed_aspect_ratio = false
+              unless settings.product_grid_image_size == 'natural'
+                assign fixed_aspect_ratio = true
+              endunless
+              assign preview_image = product.featured_media.preview_image
+              assign img_url = preview_image | img_url: '1x1' | replace: '_1x1.', '_{width}x.'
+            -%}
+            {%- if current_pid == product.id or product.available == false %}{% continue %}{% endif -%}
+            <div class="grid__item grid-product {{ grid_item_width }}{% if settings.quick_shop_enable %} grid-product__has-quick-shop{% endif %}" data-aos="row-of-{{ per_row }}" data-product-handle="{{ product.handle }}" data-product-id="{{ product.id }}">
+              <div class="grid-product__content">
+                <div class="grid-product__image-mask">
+                  {%- if fixed_aspect_ratio -%}
+                  <div class="grid__image-ratio grid__image-ratio--{{ settings.product_grid_image_size }}">
+                    <img class="lazyload{% unless settings.product_grid_image_fill %} grid__image-contain{% endunless %}"
+                      data-src="{{ img_url }}"
+                      data-widths="[360, 540, 720, 900, 1080]"
+                      data-aspectratio="{{ preview_image.aspect_ratio }}"
+                      data-sizes="auto"
+                      alt="{{ preview_image.alt | escape }}">
+                  </div>
+                  {%- else -%}
+                  <div class="image-wrap" style="height: 0; padding-bottom: {{ 100 | divided_by: preview_image.aspect_ratio }}%;" >
+                    <img class="grid-product__image lazyload"
+                      data-src="{{ img_url }}"
+                      data-widths="[360, 540, 720, 900, 1080]"
+                      data-aspectratio="{{ preview_image.aspect_ratio }}"
+                      data-sizes="auto"
+                      alt="{{ preview_image.alt | escape }}">
+                    <noscript>
+                      <img class="grid-product__image lazyloaded" src="{{ preview_image | img_url: '400x' }}" alt="{{ preview_image.alt | escape }}">
+                    </noscript>
+                  </div>
+                  {%- endif -%}
+                </div>
+                <div class="grid-product__info">
+                  <div class="grid-product__price">{{ product.price  | money }}</div>
+                  <button class="grid-product__quick-add" data-pid="{{product.variants[0].id}}">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 21.5 18.62" width="22" height="19.05" aria-hidden="true" focusable="false">
+                      <path d="M17.8 13.94H7.11a.74.74 0 01-.72-.55L3.13 1.5H.75A.76.76 0 010 .75.76.76 0 01.75 0h3a.75.75 0 01.72.55l3.21 11.89h9.57L20 3.84a.75.75 0 111.42.46l-2.95 9.12a.74.74 0 01-.67.52z"></path>
+                      <path d="M17.06 5.43a.76.76 0 01-.75.75h-3v3a.75.75 0 01-1.5 0v-3h-3a.75.75 0 010-1.5h3v-3a.75.75 0 011.5 0v3h3a.76.76 0 01.75.75zM9 18.62a2.13 2.13 0 112.13-2.13A2.14 2.14 0 019 18.62zm0-2.76a.63.63 0 00-.63.63.63.63 0 101.26 0 .63.63 0 00-.63-.63zM16.57 18.62a2.13 2.13 0 112.13-2.13 2.14 2.14 0 01-2.13 2.13zm0-2.76a.63.63 0 00-.63.63.63.63 0 001.26 0 .63.63 0 00-.63-.63z"></path>
+                    </svg>
+                  </button>
+                </div>
+              </div>
+            </div>
+          {%- endfor -%}
+          {%- if view_all -%}
+            {%- if rows > 1 -%}
+              <div class="grid__item text-center{% if mobile_scrollable %} small--hide{% endif %}">
+                <a href="{{ collection.url }}" class="btn">{{ 'collections.general.all_of_collection' | t }}</a>
+              </div>
+            {%- endif -%}
+            {%- if mobile_scrollable -%}
+              <div class="grid__item grid__item--view-all text-center {{ grid_item_width }} medium-up--hide">
+                <a href="{{ collection.url }}" class="grid-product__see-all">
+                  {{ 'collections.general.view_all_products_html' | t: count: collection.products_count }}
+                </a>
+              </div>
+            {%- endif -%}
+          {%- endif -%}
+        {%- endif -%}
+      </div>
+    </div>
+  </div>
+</div>
+{%- if divider -%}</div>{%- endif -%}

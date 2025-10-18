@@ -1,0 +1,345 @@
+{% comment %} Check if product has flash sale tag {% endcomment %}
+{% assign show_countdown = false %}
+{% assign flash_sale_tag = block.settings.trigger_tag | downcase | strip %}
+
+{% for tag in product.tags %}
+  {% assign current_tag = tag | downcase | strip %}
+  {% if current_tag == flash_sale_tag %}
+    {% assign show_countdown = true %}
+    {% break %}
+  {% endif %}
+{% endfor %}
+
+{% comment %} Check schedule time if enabled {% endcomment %}
+{% assign is_scheduled = false %}
+{% assign is_before_start = false %}
+{% assign is_expired = false %}
+
+{% if show_countdown and block.settings.enable_schedule %}
+  {% assign current_time = 'now' | date: '%s' | plus: 0 %}
+  {% assign start_time = block.settings.start_date | date: '%s' | plus: 0 %}
+  {% assign end_time = block.settings.end_date | date: '%s' | plus: 0 %}
+  
+  {% if current_time >= start_time and current_time < end_time %}
+    {% assign is_scheduled = true %}
+  {% elsif current_time < start_time %}
+    {% assign is_before_start = true %}
+    {% if block.settings.show_coming_soon %}
+      {% assign is_scheduled = true %}
+    {% else %}
+      {% assign show_countdown = false %}
+    {% endif %}
+  {% elsif current_time >= end_time %}
+    {% assign is_expired = true %}
+    {% unless block.settings.auto_hide_expired %}
+      {% assign is_scheduled = true %}
+    {% else %}
+      {% assign show_countdown = false %}
+    {% endunless %}
+  {% endif %}
+{% elsif show_countdown %}
+  {% assign is_scheduled = true %}
+{% endif %}
+
+{% if show_countdown and is_scheduled %}
+  <div class="product-block flash-sale-timer-block" {{ block.shopify_attributes }}>
+    <style>
+      .flash-sale-bar-{{ block.id }} {
+        background: linear-gradient(135deg, {{ block.settings.bg_start }} 0%, {{ block.settings.bg_end }} 100%);
+        padding: 5px 10px;
+        border-radius: 8px;
+        margin: 15px 0;
+        box-shadow: 0 4px 15px rgba(255, 107, 107, 0.2);
+        animation: pulse-bg-{{ block.id }} 2s infinite;
+      }
+      
+      .flash-sale-bar-{{ block.id }}.coming-soon {
+        background: linear-gradient(135deg, #666 0%, #999 100%);
+        animation: none;
+      }
+      
+      .flash-sale-bar-{{ block.id }}.expired {
+        background: linear-gradient(135deg, #999 0%, #ccc 100%);
+        animation: none;
+        opacity: 0.7;
+      }
+      
+      @keyframes pulse-bg-{{ block.id }} {
+        0%, 100% { opacity: 1; }
+        50% { opacity: 0.95; }
+      }
+      
+      .flash-sale-content-{{ block.id }} {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: nowrap;
+        gap: 15px;
+      }
+      
+      .flash-sale-label-{{ block.id }} {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        color: {{ block.settings.title_color }};
+        font-weight: 700;
+        font-size: {{ block.settings.title_size }}px;
+      }
+      
+      .coming-soon-message {
+        color: #fff;
+        font-size: 14px;
+        font-weight: 600;
+        text-align: center;
+        width: 100%;
+      }
+      
+      .expired-message {
+        color: #fff;
+        font-size: 14px;
+        text-align: center;
+        width: 100%;
+      }
+      
+      .flash-icon-{{ block.id }} {
+        animation: blink-{{ block.id }} 1s infinite;
+      }
+      
+      @keyframes blink-{{ block.id }} {
+        0%, 100% { opacity: 1; }
+        50% { opacity: 0.6; }
+      }
+      
+      .flash-message-{{ block.id }} {
+        color: {{ block.settings.message_color }};
+        font-size: {{ block.settings.message_size }}px;
+        opacity: 0.95;
+        display: none;
+      }
+      
+      .countdown-timer-{{ block.id }} {
+        display: flex;
+        gap: 8px;
+        align-items: center;
+      }
+      
+      .time-box-{{ block.id }} {
+        background: {{ block.settings.timer_box_bg }};
+        backdrop-filter: blur(10px);
+        padding: 6px 10px;
+        border-radius: 6px;
+        min-width: 45px;
+        text-align: center;
+        border: 1px solid {{ block.settings.timer_box_border }};
+      }
+      
+      .time-value-{{ block.id }} {
+        color: {{ block.settings.timer_value_color }};
+        font-size: 16px;
+        font-weight: 700;
+        display: block;
+        line-height: 1.5;
+      }
+      
+      .time-label-{{ block.id }} {
+        color: {{ block.settings.timer_label_color }};
+        font-size: 8px;
+        text-transform: uppercase;
+        margin-top: 2px;
+        display: block;
+        line-height: 1.5;
+      }
+      
+      @media (max-width: 768px) {
+        .flash-sale-bar-{{ block.id }} {
+          padding: 10px 15px;
+        }
+        
+        .flash-sale-content-{{ block.id }} {
+          justify-content: center;
+          text-align: center;
+        }
+        
+        .flash-sale-label-{{ block.id }} {
+          width: 100%;
+          justify-content: left;
+          font-size: {{ block.settings.title_size | minus: 2 }}px;
+        }
+        
+        .time-box-{{ block.id }} {
+          min-width: 40px;
+          padding: 5px 8px;
+        }
+        
+        .time-value-{{ block.id }} {
+          font-size: 14px;
+        }
+        
+        .flash-message-{{ block.id }} {
+          font-size: {{ block.settings.message_size | minus: 2 }}px;
+          width: 100%;
+        }
+      }
+    </style>
+    
+    {% if is_before_start %}
+      <!-- Coming Soon State -->
+      <div class="flash-sale-bar-{{ block.id }} coming-soon" data-start-time="{{ block.settings.start_date }}">
+        <div class="flash-sale-content-{{ block.id }}">
+          <div class="coming-soon-message">
+            {{ block.settings.coming_soon_text }}
+            <span class="start-countdown" data-start="{{ block.settings.start_date }}"></span>
+          </div>
+        </div>
+      </div>
+    {% elsif is_expired %}
+      <!-- Expired State -->
+      <div class="flash-sale-bar-{{ block.id }} expired">
+        <div class="flash-sale-content-{{ block.id }}">
+          <div class="expired-message">
+            ⏰ Flash Sale đã kết thúc
+          </div>
+        </div>
+      </div>
+    {% else %}
+      <!-- Active Countdown -->
+      <div class="flash-sale-bar-{{ block.id }}" 
+           data-end-time="{{ block.settings.end_date }}"
+           data-start-time="{{ block.settings.start_date }}"
+           data-enable-schedule="{{ block.settings.enable_schedule }}"
+           data-auto-hide="{{ block.settings.auto_hide_expired }}">
+        <div class="flash-sale-content-{{ block.id }}">
+          <div class="flash-sale-label-{{ block.id }}">
+            <span>{{ block.settings.title }}</span>
+          </div>
+          <div class="flash-message-{{ block.id }}">
+            {{ block.settings.message }}
+          </div>
+
+          <div class="countdown-timer-{{ block.id }}">
+            {% if block.settings.show_days %}
+              <div class="time-box-{{ block.id }}">
+                <span class="time-value-{{ block.id }}" data-days-{{ block.id }}>00</span>
+                <span class="time-label-{{ block.id }}">Ngày</span>
+              </div>
+            {% endif %}
+            <div class="time-box-{{ block.id }}">
+              <span class="time-value-{{ block.id }}" data-hours-{{ block.id }}>00</span>
+              <span class="time-label-{{ block.id }}">Giờ</span>
+            </div>
+            <div class="time-box-{{ block.id }}">
+              <span class="time-value-{{ block.id }}" data-minutes-{{ block.id }}>00</span>
+              <span class="time-label-{{ block.id }}">Phút</span>
+            </div>
+            <div class="time-box-{{ block.id }}">
+              <span class="time-value-{{ block.id }}" data-seconds-{{ block.id }}>00</span>
+              <span class="time-label-{{ block.id }}">Giây</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    {% endif %}
+    
+    <script>
+      (function() {
+        const flashBar = document.querySelector('.flash-sale-bar-{{ block.id }}');
+        if (!flashBar) return;
+        
+        // Check if it's coming soon state
+        if (flashBar.classList.contains('coming-soon')) {
+          const startTime = new Date(flashBar.dataset.startTime).getTime();
+          
+          function checkStart() {
+            const now = new Date().getTime();
+            if (now >= startTime) {
+              // Reload page when flash sale starts
+              location.reload();
+            }
+          }
+          
+          // Check every minute
+          setInterval(checkStart, 60000);
+          return;
+        }
+        
+        // Check if expired
+        if (flashBar.classList.contains('expired')) {
+          return;
+        }
+        
+        // Normal countdown logic
+        const endTime = new Date(flashBar.dataset.endTime).getTime();
+        const enableSchedule = flashBar.dataset.enableSchedule === 'true';
+        const autoHide = flashBar.dataset.autoHide === 'true';
+        
+        // If schedule is enabled, check start time
+        if (enableSchedule && flashBar.dataset.startTime) {
+          const startTime = new Date(flashBar.dataset.startTime).getTime();
+          const now = new Date().getTime();
+          
+          if (now < startTime) {
+            // Not started yet
+            flashBar.style.display = 'none';
+            
+            // Set timeout to show when starts
+            setTimeout(() => {
+              flashBar.style.display = 'block';
+              startCountdown();
+            }, startTime - now);
+            return;
+          }
+        }
+        
+        function updateTimer() {
+          const now = new Date().getTime();
+          const distance = endTime - now;
+          
+          if (distance < 0) {
+            // Timer expired
+            if (autoHide) {
+              flashBar.style.display = 'none';
+            } else {
+              // Show expired message
+              flashBar.classList.add('expired');
+              flashBar.innerHTML = '<div class="flash-sale-content-{{ block.id }}"><div class="expired-message">⏰ Flash Sale đã kết thúc</div></div>';
+            }
+            clearInterval(timerInterval);
+            
+            // Optional: Reload page after expiry
+            {% if block.settings.reload_on_expire %}
+              setTimeout(() => {
+                location.reload();
+              }, 2000);
+            {% endif %}
+            return;
+          }
+          
+          const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+          const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+          const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+          const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+          
+          {% if block.settings.show_days %}
+            const daysEl = document.querySelector('[data-days-{{ block.id }}]');
+            if (daysEl) daysEl.textContent = String(days).padStart(2, '0');
+          {% endif %}
+          
+          const hoursEl = document.querySelector('[data-hours-{{ block.id }}]');
+          const minutesEl = document.querySelector('[data-minutes-{{ block.id }}]');
+          const secondsEl = document.querySelector('[data-seconds-{{ block.id }}]');
+          
+          if (hoursEl) hoursEl.textContent = String(hours).padStart(2, '0');
+          if (minutesEl) minutesEl.textContent = String(minutes).padStart(2, '0');
+          if (secondsEl) secondsEl.textContent = String(seconds).padStart(2, '0');
+        }
+        
+        function startCountdown() {
+          updateTimer();
+          return setInterval(updateTimer, 1000);
+        }
+        
+        const timerInterval = startCountdown();
+      })();
+    </script>
+  </div>
+{% endif %}

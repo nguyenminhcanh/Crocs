@@ -1,0 +1,161 @@
+{%- if section.settings.divider -%}<div class="section--divider">{%- endif -%}
+
+<div class="page-width siteMap" data-aos="link__animation">
+  {%- if section.settings.title != blank -%}
+    <div class="section-header">
+      <h2 class="section-header__title">{{ section.settings.title | escape }}</h2>
+    </div>
+  {%- endif -%}
+
+  {%- if section.blocks.size > 0 -%}
+    <div class="link-block grid link-block--{{ section.id }}">
+       
+      {%- for block in section.blocks -%}
+      {%- style -%}
+            @media only screen and (min-width: 769px) and (max-width: 959px) {
+              .link-block__item--{{ block.id }} {
+                width: 50%;
+                padding-top: 40px;
+              }
+              .link-block__item--{{ block.id }}:nth-child(2n + 1) {
+                clear: left;
+              }
+            }
+            @media only screen and (min-width: 960px) {
+              .link-block__item--{{ block.id }} {
+                width: {{ block.settings.container_width }}%;
+              }
+
+            }
+            .link-block__item--{{ block.id }} .linklist__title{
+      			color:{{ block.settings.heading }}
+            }
+            .link-block__item--{{ block.id }} ul li a{
+            	color:{{ block.settings.content }}
+            }
+       {%- endstyle -%}
+          {%- if linklists[block.settings.menu].links.size > 0 -%}
+            <div class="link-block__item grid__item link-block__item--{{ block.id }}" {{ block.shopify_attributes }}>
+              {%- if block.settings.show_footer_title -%}
+              <p data-title="{{ linklists[block.settings.menu].title  }}" class="h4 linklist__title">
+                
+                {% assign linktitle  = linklists[block.settings.menu].title  %}
+                <span>{{linktitle}}</span>
+              </p>
+              {%- endif -%}
+              <ul>
+                {%- for link in linklists[block.settings.menu].links -%}
+
+                <li>
+                  <a target="_blank" href="{{- link.url -}}">{{- link.title -}}</a>
+                </li>
+
+                {%- endfor -%}
+              </ul>
+            </div>
+       	{%- endif -%}
+      {%- endfor -%}
+    </div>
+  {%- endif -%}
+</div>
+{%- style -%}
+  .link-block{
+    display: flex;
+    flex-wrap: wrap;
+  }
+  .linklist__title{
+    margin: 1.5em 0 0.5em;
+    padding-bottom: 0.4em;
+    border-bottom: 1px solid #ccc;
+  }
+{%- endstyle -%}
+{%- if section.settings.divider -%}</div>{%- endif -%}
+
+{% schema %}
+  {
+    "name": "Site Map",
+    "class": "index-section",
+    "max_blocks": 30,
+    "settings": [
+      {
+        "type": "text",
+        "id": "title",
+        "label": "Heading"
+      }, 
+      {
+        "type": "checkbox",
+        "id": "divider",
+        "label": "Show section divider",
+        "default": false
+      }
+    ],
+    "blocks": [
+      {
+        "type": "linklist",
+        "name": "Linklist",
+        "settings": [
+          {
+            "type": "checkbox",
+            "id": "show_footer_title",
+            "label": "Show heading"
+          },
+          {
+            "type":"header",
+            "content":"Style"
+          },
+          {
+            "type": "color",
+            "id": "heading",
+            "label": "Title color",
+            "default": "#000"
+          },
+          {
+            "type": "link_list",
+            "id": "menu",
+            "label": "Choose a menu",
+            "default": "footer",
+            "info": "This menu won't show dropdown items"
+          },
+		  {
+            "type":"header",
+            "content":"Style"
+          },
+          {
+            "type": "color",
+            "id": "content",
+            "label": "Content color",
+            "default": "#000"
+          },
+          {
+            "type": "range",
+            "id": "container_width",
+            "label": "Column width",
+            "default": 25,
+            "min": 20,
+            "max": 100,
+            "unit": "%"
+          }
+        ]
+      }
+    ],
+    "presets": [
+      {
+        "name": "Logo list",
+        "blocks": [
+          {
+            "type": "linklist"
+          },
+          {
+            "type": "linklist"
+          },
+          {
+            "type": "linklist"
+          },
+          {
+            "type": "linklist"
+          }
+        ]
+      }
+    ]
+  }
+{% endschema %}

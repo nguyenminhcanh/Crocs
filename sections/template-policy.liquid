@@ -1,0 +1,697 @@
+<script src="https://use.fontawesome.com/f522e7829b.js"></script>
+<div class="size-chart">
+  <div class="page-width {% if section.settings.enable_narrow_page %} page-width--narrow {% endif %}">
+    {% if section.settings.enable_breadcrumb %}
+      {%- render 'breadcrumbs', show_breadcrumbs: true -%}
+    {% endif %}
+
+    {% if section.settings.enable_title %}
+      <h1 class="main-page-title page-title h0">
+        {{ page.title | escape }}
+      </h1>
+    {% endif %}
+  </div>
+  <div class="page-width">
+    <div class="grid   {% if section.settings.enable_content_box == true %} has-content-box {% endif %}">
+      {%- for block in section.blocks -%}
+        {%- case block.type -%}
+          {%- when 'url' -%}
+
+    	    <ul class="grid__item medium-up--one-quarter block-url">
+              {% if block.settings.nav_side_bar != blank %}
+
+                {% for link in block.settings.nav_side_bar.links %}
+                <li class="block-url__item item_lvl1">
+
+                  {% if link.links != blank %}
+                    <div class="link-item_lvl1 aq block-url__link  active">
+                    <a href="{{link.url}}" >{{ link.title | escape}} </a>
+                    <i class="fa fa-angle-right"></i>
+                    </div>
+                    <ul class="sub-menu menu-lvl2">
+                      {% for childlink in link.links %}
+
+                        {% if childlink.links != blank %}
+                          <div  class="link-item_lvl2 aq block-url__link item_lvl2{% if page.url == childlink %} active{% endif %}">
+                          <a href="{{childlink.url}}">{{ childlink.title | escape}} </a><i class="fa fa-angle-right"></i></div>
+                          <ul class="grandchild-link menu-lvl3">
+                            {% for grandchildlink in childlink.links %}
+                              <div  class="block-url__link item_lvl3{% if page.url == grandchildlink %} active{% endif %}">
+                              <a href="{{ grandchildlink.url }}">{{grandchildlink.title | escape }}</a></div>
+                              {% endfor %}
+                          </ul>
+                          {% else %}
+                          <div  class="block-url__link item_lvl2{% if page.url == childlink %} active{% endif %}"><a href="{{ childlink.url }}">{{childlink.title | escape }}</a></div>
+                          {% endif %}
+                        {% endfor %}
+                    </ul>
+                    {% else %}
+                    <a href="{{link.url}}" class="qa block-url__link{% if page.url == link %} active{% endif %}"><span>{{link.title | escape }}</span></a>
+                    {% endif %}
+
+                </li>
+                {% endfor %}
+                {% endif %}
+      		</ul>
+
+{% endcase %}
+        {% endfor %}
+      {% if section.settings.enable_content_box == true %}
+        {% assign count_box = 0 %}
+      <div class="content_box_custom grid__item medium-up--three-quarter">
+        {%- for block in section.blocks -%}
+          {%- case block.type -%}
+            {% when 'content_box' %}
+              {% assign count_box = count_box | plus: 1 %}
+              <div class="content-box">
+                <h2 class="title-box" style="color: {{ block.settings.title_color }}">{{ block.settings.title_box }}</h2>
+                <div class="content-main">
+                  <div class="content">{{ block.settings.content_main_box }}</div>
+                  <a class="button-custom" href="{{ block.settings.button_url }}">{{ block.settings.button_label }}</a>
+                </div>
+              </div>
+          {% endcase %}
+        {% endfor %}
+      </div>
+
+      {% else %}
+
+        {%- for block in section.blocks -%}
+          {%- case block.type -%}
+
+
+
+            {%- when 'page' -%}
+              {% assign w = block.settings.cl %}
+              {% assign heading = block.settings.heading %}
+              {% assign text = block.settings.text %}
+
+              {% style %}
+                .block-pop h2{
+                font-size: 1.25em;
+                }
+
+                .block-pop__warp{
+                margin: 10px 0 10px 40px;
+                list-style-type: disc;
+                }
+
+                .block-pop__warp button{color: #006da4}
+                .block-pop__warp li:not(:last-child) {padding-bottom: 5px;}
+              {% endstyle %}
+              <div class="block-pop grid__item colServicer-inner {{w}}">
+                {% if heading != blank %} <h2>{{heading}}</h2> {% endif %}
+                {% if text != blank %} <p>{{text}}</p> {% endif %}
+
+                {{ page.content }}
+              </div>
+            {%- when 'popup' -%}
+              {% assign w = block.settings.cl %}
+              {% assign heading = block.settings.heading %}
+              {% assign text = block.settings.text %}
+
+              {% style %}
+                .block-pop h2{
+                font-size: 1.25em;
+                }
+
+                .block-pop__warp{
+                margin: 10px 0 10px 40px;
+                list-style-type: disc;
+                }
+
+                .block-pop__warp button{color: #006da4}
+                .block-pop__warp li:not(:last-child) {padding-bottom: 5px;}
+              {% endstyle %}
+              <div class="block-pop grid__item {{w}}">
+                {% if heading != blank %} <h2>{{heading}}</h2> {% endif %}
+                {% if text != blank %} <p>{{text}}</p> {% endif %}
+
+                <ul class="block-pop__warp">
+                  {% for i in (1..5) %}
+                    {%- liquid
+                      assign t = 'title_' | append:i
+                      assign p = 'sc_page_' | append:i
+                      assign title = block.settings[t]
+                      assign handle = block.settings[p]
+
+                      assign page = pages[handle]
+                    -%}
+
+                    {% if title != blank %}
+                      <li>
+                        <button class="size-guide" data-trigger="modal" data-target=".modal_{{title | handleize}}" aria-open="false">{{title}}</button>
+                        {% if page.content != blank %}
+                          <div class="modal-custom modal_{{title | handleize}}">
+                            <div class="modal__backdrop"></div>
+                            <div class="modal__content">
+                              <div class="modal__header">
+                                <h1>{{page.title}}</h1>
+                              </div>
+                              <div class="modal__main">
+                                {{page.content}}
+                              </div>
+                              <div class="modal__footer">
+                                <div class="modal__cancel">Cancel</div>
+                              </div>
+                            </div>
+                          </div>
+                        {% endif %}
+                      </li>
+                    {% endif %}
+                  {% endfor %}
+                </ul>
+              </div>
+          {%- endcase -%}
+        {%- endfor -%}
+      {% endif %}
+
+
+    </div>
+  </div>
+</div>
+
+<style>
+  .template-page {
+    overflow: initial;
+  }
+@media(min-width:769px) {
+    .template-policy .block-url {
+    position: sticky;
+    top: 74px;
+  }
+
+  .template-policy .grid.has-content-box .block-url {
+    height: max-content;
+  }
+}
+    .template-policy .grid.has-content-box {
+        display: flex;
+    }
+    .template-policy .grid.has-content-box .content_box_custom {
+        display: block;
+        list-style: none;
+        padding: 0;
+        margin: 1em;
+        gap: 5px;
+        width: 75%;
+    }
+.template-policy .grid.has-content-box .content_box_custom .content-box:not(:last-child) {
+  margin-bottom: 20px;
+}
+
+    h1.main-page-title.page-title.h0 {
+    margin-top: 30px;
+  }
+  a.block-url__link i{
+    font-size: 18px;
+    position: absolute;
+    right: 15px;
+    top: 50%;
+    line-height: 0;
+
+    transition: right .3s;
+  }
+   a.block-url__link {
+     position:relative;
+     padding: 8px 0;
+     display: block;
+     min-height: 43px;
+     border: none;
+
+     font-size:14px;
+     line-height:25px;
+     
+    }
+  a.block-url__link.active i{
+   visibility:visible;
+  }
+
+    a.block-url__link.active,a.block-url__link:hover {font-weight:bold}
+  .template-policy .block-url {
+    padding: 10px;
+}
+.template-policy .block-url > .block-url__item {
+    max-width: calc(100% - 30px);
+}
+.template-policy .block-url a {
+    
+}
+.template-policy .block-url .menu-lvl2 {
+    margin-left: 0;
+}
+.template-policy .block-url .menu-lvl2 > div {
+    padding: 11px 0;
+  font-size: 16px;
+    border-bottom: 1px solid #e8e9eb;
+}
+.template-policy .block-url .menu-lvl3 > div {
+    padding: 8px 0;
+    border-bottom: 1px solid #e8e9eb;
+}
+.template-policy .block-url .block-url__link {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+.template-policy .block-url .item_lvl1 > .block-url__link {
+    font-weight: bold;
+    font-size: 18px;
+    
+    padding: 8px 0;
+}
+.template-policy .block-url .block-url__item ul {
+    display: none;
+}
+.template-policy .block-url .block-url__link.active i {
+    transform: rotate(90deg);
+}
+.template-policy .block-url .block-url__link.active + ul {
+    display: block;
+}
+
+  @media only screen and (min-width: 769px){
+    .main-content {
+      min-height: auto;
+    }
+    a.block-url__link {
+      max-width: calc( 100% - 30px);
+    }
+    .block-pop{margin-top:10px;}
+
+  }
+    .template-policy .grid.has-content-box .content_box_custom .content-box {
+        display: flex;
+        flex-direction: column;
+    }
+    .template-policy .grid.has-content-box .content_box_custom .title-box {
+        text-align: center;
+        margin-bottom: 0;
+        padding-bottom: 10px;
+        background: #fff;
+        padding: 0 5px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 10px;
+    }
+    .template-policy .grid.has-content-box .content_box_custom .content-main {
+        padding: 20px 15px;
+        height: 100%;
+        text-align: center;
+        background: #f2f2f2;
+    }
+    .template-policy .grid.has-content-box .content_box_custom .content-main p {
+        margin-bottom: 5px;
+    }
+    .template-policy .grid.has-content-box .content_box_custom .content-main a.button-custom {
+        background: #222;
+        width: max-content;
+        max-width: 80%;
+        margin: 15px auto 0;
+        display: block;
+        color: #fff;
+        font-weight: bold;
+        padding: 10px 20px;
+        box-sizing: content-box;
+    }
+    @media (max-width: 768px) {
+        .template-policy .grid {
+            display: flex;
+            flex-direction: column;
+            margin: 0;
+        }
+        .template-policy .grid.has-content-box .content_box_custom {
+            width: 100%;
+            max-width: 100%;
+            margin: 0;
+        }
+    }
+    @media (max-width: 475px) {
+        .template-policy .grid.has-content-box .content_box_custom {
+            display: flex;
+            flex-direction: column;
+        }
+    }
+
+</style>
+
+                            <script>
+
+                                var linkItem1 =  document.querySelectorAll('.link-item_lvl1');
+                                var linkItem2 = document.querySelectorAll('.link-item_lvl2');
+
+
+for ( let i = 0; i < linkItem1.length; i++) {
+	linkItem1[i].addEventListener('click', btnEvent, false);
+};
+                              for ( let i = 0; i < linkItem2.length; i++) {
+	linkItem2[i].addEventListener('click', btnEvent, false);
+};
+
+function btnEvent() {
+	this.classList.toggle('active')
+};
+</script>
+
+
+<!--email web form page View sample photos popup  -->
+<!-- <span id="openPopup1" class="cartpopu_con cartcondition_popup maincart_condition"> Xem ảnh mẫu</span>
+ <div id="popupOverlay1" class="cartp_popup cartp_popup_one overlay hidden">
+        <div class="popup">
+            <span class="close" data-popup="popupOverlay1">&times;</span>
+          <img src="https://cdn.shopify.com/s/files/1/0585/8181/1355/files/photo_2024-10-31_15-14-37.jpg?v=1730785058" alt="" />
+        </div>
+ </div> -->
+
+<style>
+#openPopup1 {
+    color: #006da4;
+    text-decoration: underline;
+    cursor: pointer;
+}
+.cartp_popup .hidden {
+    display: none;
+}
+
+.cartp_popup.overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 999;
+}
+.cartp_popup .popup {
+    text-align: center;
+    position: relative;
+    max-height: 670px;
+    overflow: auto;
+    max-width: 600px;
+    width: 88%;
+    margin: 0 auto;
+    top: 10px;
+}
+
+div#popupOverlay1 strong {
+    font-size: 24px;
+}
+.cartp_popup button {
+    padding: 10px 20px;
+    background-color: #4CAF50;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    margin: 5px;
+}
+.cartp_popup .close {
+    position: absolute;
+    top: 7px;
+    right: 4px;
+    font-size: 40px;
+    cursor: pointer;
+    background-color: #595959;
+    color: #fff;
+    padding: 4px;
+    border-radius: 50px;
+}
+.cartp_popup button:hover {
+    background-color: #45a049;
+}
+</style>
+
+<!--email web form page View sample photos popup  -->
+
+{% schema %}
+  {
+    "name": "Page",
+    "class": "template-policy",
+    "settings": [
+      {
+        "type": "checkbox",
+        "id": "enable_content_box",
+        "default": false,
+        "label": "Enable Content Box"
+      },
+      {
+        "type": "checkbox",
+        "id": "enable_title",
+        "default": false,
+        "label": "Enable title"
+      },
+      {
+        "type": "checkbox",
+        "id": "enable_breadcrumb",
+        "default": false,
+        "label": "Enable breadcrumb"
+      },
+          {
+      "type": "checkbox",
+      "id": "enable_narrow_page",
+      "default": false,
+      "label": "Enable narrow page"
+    }
+    ],
+	"blocks": [
+    {
+      "type": "url",
+      "name": "Nav",
+      "settings" : [
+              {
+        "type": "link_list",
+        "id": "nav_side_bar",
+        "label": "Navigation"
+      }
+      ]
+    },
+      {
+        "type": "content_box",
+        "name": "Content Box",
+        "settings" : [
+          {
+            "type": "text",
+            "id": "title_box",
+            "label": "Title Box"
+          },
+          {
+            "type": "color",
+            "id": "title_color",
+            "label": "Title color"
+          },
+          {
+            "type":"richtext",
+            "id": "content_main_box",
+            "label":"Content Main"
+          },
+          {
+            "type":"text",
+            "id":"button_label",
+            "label":"Button Label"
+          },
+          {
+            "type":"url",
+            "id":"button_url",
+            "label":"Button URL"
+          }
+        ]
+      },
+      {
+      "type": "page",
+      "name": "Page content",
+        "settings": [
+{
+            "type": "select",
+            "id": "cl",
+            "label": "Container width",
+            "default": "",
+            "options": [
+              {
+                "value": "",
+                "label": "100%"
+              },
+              {
+                "value": "medium-up--three-quarters",
+                "label": "75%"
+              },
+              {
+                "value": "medium-up--two-thirds",
+                "label": "66%"
+              },
+              {
+                "value": "medium-up--three-fifths",
+                "label": "60%"
+              },
+              {
+                "value": "medium-up--one-half",
+                "label": "50%"
+              },
+              {
+                "value": "medium-up--two-fifths",
+                "label": "40%"
+              },
+              {
+                "value": "medium-up--one-third",
+                "label": "33%"
+              },
+              {
+                "value": "medium-up--one-quarter",
+                "label": "25%"
+              },
+              {
+                "value": "medium-up--one-fifth",
+                "label": "20%"
+              },
+              {
+                "value": "medium-up--one-sixth",
+                "label": "16%"
+              }
+		    ]
+	      }
+        ]
+      },
+	  {
+		"type": "popup",
+        "name": "popup",
+        "settings": [
+		  {
+            "type": "text",
+            "id": "heading",
+            "label": "Heading"
+          },
+		  {
+            "type": "text",
+            "id": "text",
+            "label": "Text"
+          },
+		  {
+          	"type": "header",
+           	"content": "settings popup"
+	      },
+		  {
+            "type": "text",
+            "id": "title_1",
+            "label": "Title 1"
+          },
+          {
+            "type": "page",
+            "id": "sc_page_1",
+            "label": "Select a Page 1"
+          },
+		  {
+            "type": "text",
+            "id": "title_2",
+            "label": "Title 2"
+          },
+          {
+            "type": "page",
+            "id": "sc_page_2",
+            "label": "Select a Page 2"
+          },
+		  {
+            "type": "text",
+            "id": "title_3",
+            "label": "Title 3"
+          },
+          {
+            "type": "page",
+            "id": "sc_page_3",
+            "label": "Select a Page 3"
+          },
+		  {
+            "type": "text",
+            "id": "title_4",
+            "label": "Title 4"
+          },
+          {
+            "type": "page",
+            "id": "sc_page_4",
+            "label": "Select a Page 4"
+          },
+		  {
+            "type": "text",
+            "id": "title_5",
+            "label": "Title 5"
+          },
+          {
+            "type": "page",
+            "id": "sc_page_5",
+            "label": "Select a Page 5"
+          },
+		  {
+          	"type": "header",
+           	"content": "== Width settings"
+	      },
+		  {
+            "type": "select",
+            "id": "cl",
+            "label": "Container width",
+            "default": "",
+            "options": [
+              {
+                "value": "",
+                "label": "100%"
+              },
+              {
+                "value": "medium-up--three-quarters",
+                "label": "75%"
+              },
+              {
+                "value": "medium-up--two-thirds",
+                "label": "66%"
+              },
+              {
+                "value": "medium-up--three-fifths",
+                "label": "60%"
+              },
+              {
+                "value": "medium-up--one-half",
+                "label": "50%"
+              },
+              {
+                "value": "medium-up--two-fifths",
+                "label": "40%"
+              },
+              {
+                "value": "medium-up--one-third",
+                "label": "33%"
+              },
+              {
+                "value": "medium-up--one-quarter",
+                "label": "25%"
+              },
+              {
+                "value": "medium-up--one-fifth",
+                "label": "20%"
+              },
+              {
+                "value": "medium-up--one-sixth",
+                "label": "16%"
+              }
+		    ]
+	      }
+		]
+	  }
+	],
+    "presets": [
+	  {
+        "name": "Template Policy",
+        "blocks": [
+          {
+            "type": "page"
+          }
+        ]
+      }
+	]
+  }
+{% endschema %}
+
+{% stylesheet %}
+{% endstylesheet %}
+
+{% javascript %}
+{% endjavascript %}

@@ -1,0 +1,365 @@
+<section class="section section--tight" data-section-id="{{ section.id }}" data-section-type="text-with-icons">
+  {%- if section.settings.divider -%}<div class="section--divider">{%- endif -%}
+  {%- unless section.settings.nospacing %}
+<div class="index-section">
+  {%- endunless -%}
+  <div class="promotion-section-container">
+    <div class="page-width">
+      <div class="promotion-section grid grid--flush-bottom">
+        {%- liquid
+      assign grid_item_width = 'medium-up--one-third'
+      case section.blocks.size
+        when 1
+          assign grid_item_width = 'medium-up--one-half'
+        when 2
+          assign grid_item_width = 'medium-up--one-half'
+        when 4
+          assign grid_item_width = 'medium-up--one-quarter'
+      endcase
+    -%}
+        {%- for block in section.blocks -%}
+        {%- if section.blocks.size == 5 and forloop.index < 3 -%}
+        {%- assign column_width = 'medium-up--one-half' -%}
+        {%- else -%}
+        {%- assign column_width = grid_item_width -%}
+        {%- endif -%}
+        <div class="promotion-section_items block--{{ block.id }} grid__item {{ column_width }} {% if section.settings.border-radius %}border__radius{% endif %}" data-block-index="{{ forloop.index0 }}" {{ block.shopify_attributes }} data-aos="row-of-4">
+          <div class="item" style="border-color:{{ block.settings.color}}">
+             {%- if block.settings.custom_icon != blank -%}
+            <div class="promotion-section__icon">
+              {%- if block.settings.custom_icon != blank -%}
+              <img src="{{ block.settings.custom_icon | img_url: '300x' }}" alt="{{ block.settings.custom_icon.alt | escape }}">
+              {%- else -%}
+              {%- render 'icon', icon: block.settings.icon, stroke_width: 1.5 -%}
+              {%- endif -%}
+            </div>
+ {%- endif -%}
+            {%- if block.settings.title != blank or block.settings.content != blank -%}
+            <div class="promotion-section__content-wrapper">
+              {%- if block.settings.title != blank -%}
+              <p class="promotion-section__title text--strong">{{ block.settings.title | escape }}</p>
+              {%- endif -%}
+
+              {%- if block.settings.content != blank -%}
+              <div class="promotion-section__content rte">
+                {{ block.settings.content  }}
+              </div>
+              {%- endif -%}
+              {%- if block.settings.button_label != blank -%}
+              <a href="{{ block.settings.button_link }}" class="btn promotion-btn btn--small">
+                {{ block.settings.button_label }}
+              </a>
+              {%- endif -%}
+            </div>
+            {%- endif -%}
+          </div>
+        </div>
+        {%- endfor -%}
+      </div>
+    </div>
+  </div>
+  {%- unless section.settings.nospacing %}
+</div>
+  {%- endunless -%}
+  {%- if section.settings.divider -%}</div>{%- endif -%}
+</section>
+<style>
+  #shopify-section-{{ section.id }} .border__radius .item{
+    border-radius:15px;
+    width: 100%;
+    box-shadow: 0 0 3px rgb(0 0 0 / 12%), 0 1px 3px rgb(0 0 0 / 24%);
+    padding: 30px 10px;
+    max-width: 470px;
+    margin: 15px 0;
+    background:#fff;
+    border-top:20px solid; 
+  }
+  @media only screen and (min-width: 769px){
+    #shopify-section-{{ section.id }} .border__radius .item .promotion-section__title {
+      font-size:31px;
+      line-height:35px;
+      font-weight:600;
+      padding:0;
+    }
+    #shopify-section-{{ section.id }} .border__radius .item .promotion-section__content  {
+      font-size:18px;
+      line-height:22px;
+    }
+  }
+  @media only screen and (max-width: 768px){
+
+    #shopify-section-{{ section.id }} .border__radius .item .promotion-section__title {
+      font-size:25px;
+      line-height:30px;
+      padding:0;
+    }
+    #shopify-section-{{ section.id }} .border__radius .item .promotion-section__content  {
+      font-size:18px;
+      line-height:22px;
+    }
+  }
+</style>
+{% schema %}
+{
+  "name": "Promotion section",
+  "max_blocks": 4,
+  "settings": [   
+ 	{
+        "type": "checkbox",
+        "id": "divider",
+        "label": "Show section divider",
+        "default": false
+      },
+	{
+        "type": "checkbox",
+        "id": "nospacing",
+        "label": "Remove all spacing",
+        "default": false
+     },
+	 {
+        "type": "checkbox",
+        "id": "border-radius",
+        "label": "Border raidus",
+        "default": false
+     }
+ 
+  ],
+  "blocks": [
+    {
+      "type": "item",
+      "name": "Item",
+      "settings": [
+        {
+          "type": "select",
+          "id": "icon",
+          "label": "Icon",
+          "options": [
+			{
+              "value": "delivery",
+              "label": "Delivery",
+              "group": "Shop"
+            },
+			{
+              "value": "free-return",
+              "label": "Free return",
+              "group": "Shop"
+            },
+			{
+              "value": "warranty",
+              "label": "Warranty",
+              "group": "Shop"
+            },
+            {
+              "value": "bi-add-to-cart",
+              "label": "Add to cart",
+              "group": "Shop"
+            },
+            {
+              "value": "bi-gift-wrap",
+              "label": "Gift wrap",
+              "group": "Shop"
+            },
+            {
+              "value": "bi-gift-box",
+              "label": "Gift box",
+              "group": "Shop"
+            },
+            {
+              "value": "bi-heart",
+              "label": "Heart",
+              "group": "Shop"
+            },
+            {
+              "value": "bi-ecology",
+              "label": "Ecology",
+              "group": "Shop"
+            },
+            {
+              "value": "bi-plant",
+              "label": "Plant",
+              "group": "Shop"
+            },
+            {
+              "value": "bi-shop",
+              "label": "Shop",
+              "group": "Shop"
+            },
+            {
+              "value": "bi-shop-pin",
+              "label": "Shop with pin",
+              "group": "Shop"
+            },
+            {
+              "value": "bi-alert",
+              "label": "Alert",
+              "group": "Communication"
+            },
+            {
+              "value": "bi-chat",
+              "label": "Chat",
+              "group": "Communication"
+            },
+            {
+              "value": "bi-comment",
+              "label": "Comment",
+              "group": "Communication"
+            },
+            {
+              "value": "bi-customer-support",
+              "label": "Customer support",
+              "group": "Communication"
+            },
+            {
+              "value": "bi-email",
+              "label": "Email",
+              "group": "Communication"
+            },
+            {
+              "value": "bi-network",
+              "label": "Network",
+              "group": "Communication"
+            },
+            {
+              "value": "bi-newsletter",
+              "label": "Newsletter",
+              "group": "Communication"
+            },
+            {
+              "value": "bi-love",
+              "label": "Love",
+              "group": "Communication"
+            },
+            {
+              "value": "bi-phone",
+              "label": "Phone",
+              "group": "Communication"
+            },
+            {
+              "value": "bi-share",
+              "label": "Share",
+              "group": "Communication"
+            },
+            {
+              "value": "bi-delivery",
+              "label": "Delivery",
+              "group": "Delivery"
+            },
+            {
+              "value": "bi-fast-delivery",
+              "label": "Fast delivery",
+              "group": "Delivery"
+            },
+            {
+              "value": "bi-returns",
+              "label": "Returns",
+              "group": "Delivery"
+            },
+            {
+              "value": "bi-time",
+              "label": "Time",
+              "group": "Delivery"
+            },
+            {
+              "value": "bi-secure-payment",
+              "label": "Secure payment",
+              "group": "Security"
+            },
+            {
+              "value": "bi-mobile-payment",
+              "label": "Mobile payment",
+              "group": "Security"
+            },
+            {
+              "value": "bi-computer-payment",
+              "label": "Computer payment",
+              "group": "Security"
+            },
+            {
+              "value": "bi-credit-card",
+              "label": "Credit card",
+              "group": "Security"
+            },
+            {
+              "value": "bi-shield",
+              "label": "Shield",
+              "group": "Security"
+            }
+          ],
+          "default": "bi-customer-support"
+        },
+        {
+          "type": "image_picker",
+          "id": "custom_icon",
+          "label": "Custom icon",
+          "info": "60 x 60px .png with transparency recommended"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Heading",
+          "default": "Your title"
+        },
+        {
+          "type": "richtext",
+          "id": "content",
+          "label": "Content",
+          "default": "<p>Short content about your store</p>"
+        },
+		{
+            "type": "text",
+            "id": "button_label",
+            "label": "Button label",
+            "default": "Optional button"
+          },
+          {
+            "type": "url",
+            "id": "button_link",
+            "label": "Link"
+          },
+{
+        "type": "color",
+        "id": "color",
+        "label": "Border color",
+        "default": "#ffffff"
+      }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "category": "Text",
+      "name": "Promotion Section",
+      "blocks": [
+        {
+          "type": "item",
+          "settings": {
+            "icon": "bi-delivery",
+            "title": "Free delivery worldwide"
+          }
+        },
+        {
+          "type": "item",
+          "settings": {
+            "icon": "bi-returns",
+            "title": "Satisfied or refunded"
+          }
+        },
+        {
+          "type": "item",
+          "settings": {
+            "icon": "bi-customer-support",
+            "title": "Top-notch support"
+          }
+        },
+        {
+          "type": "item",
+          "settings": {
+            "icon": "bi-secure-payment",
+            "title": "Secure payments"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

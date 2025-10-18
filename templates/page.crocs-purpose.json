@@ -1,0 +1,281 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-page-none",
+      "settings": {}
+    },
+    "1635394466a0189733": {
+      "type": "promo-grid",
+      "blocks": {
+        "879437c3-6c16-45be-aa9f-119816a9f844": {
+          "type": "advanced",
+          "settings": {
+            "subheading": "",
+            "heading_html": "<img src=\"https:\/\/cdn.shopify.com\/s\/files\/1\/0585\/8181\/1355\/files\/Song_Xanh_Tu_Moi_Sac_Mau.png?v=1638844963\" alt=\"Green comes in evey color.\" class=\"img-heading-desktop center d-none d-sm-block logo\">\n<img src=\"https:\/\/cdn.shopify.com\/s\/files\/1\/0585\/8181\/1355\/files\/Song_Xanh_Tu_Moi_Sac_Mau_-_mobile.png?v=1638845410%22\" alt=\"Green comes in evey color.\" class=\"img-heading-mobile img-responsive center d-sm-none logo\" style=\"width: 75vw; margin-bottom: -5vw; margin-top: 20vw;\">",
+            "heading": "SỐNG XANH TỪ MỌI SẮC MÀU",
+            "textarea": "",
+            "btn_html": "<img src=\"https:\/\/cdn.shopify.com\/s\/files\/1\/0585\/8181\/1355\/files\/Floating_header_-_vie.png?v=1638848341\" class=\"img-heading-desktop\">\n<img src=\"https:\/\/cdn.shopify.com\/s\/files\/1\/0585\/8181\/1355\/files\/Floating_header_-_vie_-_mobile_1200x.png?v=1638854531\" class=\"img-heading-mobile\" style=\"margin-top:20px\">",
+            "cta_text1": "",
+            "cta_link1": "",
+            "cta_text2": "",
+            "cta_link2": "",
+            "image": "shopify:\/\/shop_images\/crocs-purpose_1300x_ef786e33-301f-4f30-94e8-721a702b8605.jpg",
+            "image_mobile": "shopify:\/\/shop_images\/crocs-purpose-mobile.jpg",
+            "video_url": "",
+            "width": "100",
+            "height": 600,
+            "text_size": 130,
+            "text_align": "vertical-center horizontal-center",
+            "focal_point": "center",
+            "color_accent": "#b2326f",
+            "boxed": false,
+            "framed": false
+          }
+        }
+      },
+      "block_order": [
+        "879437c3-6c16-45be-aa9f-119816a9f844"
+      ],
+      "settings": {
+        "full_width": true,
+        "gutter_size": 0,
+        "space_above": false,
+        "space_below": false,
+        "heading": "",
+        "textarea": ""
+      }
+    },
+    "163539472769beb097": {
+      "type": "button-with-columns",
+      "blocks": {
+        "163539472769beb097-1": {
+          "type": "button_block",
+          "settings": {
+            "button_label": "THOẢI MÁI CHO CỘNG ĐỒNG",
+            "button_link": "shopify:\/\/collections\/all"
+          }
+        },
+        "163539472769beb097-0": {
+          "type": "button_block",
+          "settings": {
+            "button_label": "THOẢI MÁI VÀ VẪN BẢO VỆ MÔI TRƯỜNG",
+            "button_link": "shopify:\/\/collections\/all"
+          }
+        },
+        "163539472769beb097-2": {
+          "type": "button_block",
+          "settings": {
+            "button_label": "THOẢI MÁI CHO MỌI NGƯỜI",
+            "button_link": "shopify:\/\/collections\/all"
+          }
+        }
+      },
+      "block_order": [
+        "163539472769beb097-1",
+        "163539472769beb097-0",
+        "163539472769beb097-2"
+      ],
+      "settings": {
+        "title": "",
+        "align_text": "center",
+        "btn_bg": "#000000",
+        "btn_text": "#ffffff",
+        "btn_border_color": "#000000",
+        "border_radius": false,
+        "divider": true,
+        "top": 30,
+        "bottom": 30,
+        "left": 0,
+        "right": 0
+      }
+    },
+    "1635394791d5875062": {
+      "type": "rich-text",
+      "blocks": {
+        "1635394791d5875062-0": {
+          "type": "heading",
+          "settings": {
+            "title": "Crocs tin rằng tất cả mọi người xứng đáng được là chính bản thân trong chính đôi giày của mình.",
+            "h1": true,
+            "text_color": "#83bd02"
+          }
+        },
+        "1635394791d5875062-1": {
+          "type": "text",
+          "settings": {
+            "enlarge_text": true,
+            "text": "<p>Vì vậy, chúng tôi cam kết giảm thiểu tối đa các hoạt động gây ảnh hưởng môi trường, có trách nhiệm với cộng đồng và tạo ra một môi trường chào đón tất cả mọi người. Crocs sẽ làm thế thông qua sự minh bạch, rõ ràng và có trách nhiệm từ chính bên trong nội bộ của Crocs.<\/p>"
+          }
+        }
+      },
+      "block_order": [
+        "1635394791d5875062-0",
+        "1635394791d5875062-1"
+      ],
+      "settings": {
+        "align_text": "center",
+        "narrow_column": false,
+        "divider": true
+      }
+    },
+    "16353998076b67476b": {
+      "type": "video-page",
+      "settings": {
+        "link_video": "https:\/\/res.cloudinary.com\/crocs\/video\/upload\/q_auto,vc_vp9,w_820,c_limit\/v1626794270\/videos\/CROCS_LONGFORM_ENG_16x9.webm",
+        "image": "shopify:\/\/shop_images\/poster-crocs-growth.jpg",
+        "divider": true,
+        "nospacing": false,
+        "full_phone": true
+      }
+    },
+    "1635402507269993e8": {
+      "type": "promotion-section",
+      "blocks": {
+        "1635402507269993e8-0": {
+          "type": "item",
+          "settings": {
+            "icon": "bi-delivery",
+            "title": "THOẢI MÁI VÀ VẪN BẢO VỆ MÔI TRƯỜNG",
+            "content": "<p>Crocs sẽ trở thành một thương hiệu Net Zero (tuyệt đối không sản sinh Carbon Dioxide) thông qua việc lựa chọn từ nguồn nguyên vật liệu, tài nguyên, bao bì và các chương trình hậu kì thân thiện với môi trường.<\/p>",
+            "button_label": "",
+            "button_link": "",
+            "color": "#fd5c9d"
+          }
+        },
+        "1635402507269993e8-1": {
+          "type": "item",
+          "settings": {
+            "icon": "bi-returns",
+            "title": "THOẢI MÁI CHO CỘNG ĐỒNG",
+            "content": "<p>Bằng phương pháp trao tặng giày, các quỹ và các hoạt động từ thiện cho tất thảy các cộng đồng trên toàn thế giới thông qua chương trình Crocs Cares.<\/p>",
+            "button_label": "",
+            "button_link": "",
+            "color": "#006da3"
+          }
+        },
+        "1635402507269993e8-2": {
+          "type": "item",
+          "settings": {
+            "icon": "bi-customer-support",
+            "title": "THOẢI MÁI CHO TẤT CẢ MỌI NGƯỜI",
+            "content": "<p>Crocs luôn chào đón những thành viên đặc biệt và đảm bảo một môi trường làm việc thoải mái cùng các chương trình phát triển con người.<\/p>",
+            "button_label": "",
+            "button_link": "",
+            "color": "#83bd02"
+          }
+        }
+      },
+      "block_order": [
+        "1635402507269993e8-0",
+        "1635402507269993e8-1",
+        "1635402507269993e8-2"
+      ],
+      "settings": {
+        "divider": true,
+        "nospacing": false,
+        "border-radius": true
+      }
+    },
+    "1635404600bf6e5971": {
+      "type": "text-and-image",
+      "settings": {
+        "image_content_width": 50,
+        "text_content_width": 50,
+        "bg_section": "#ffffff",
+        "text_color": "#000000",
+        "btn_bg": "#000000",
+        "btn_text": "#ffffff",
+        "btn_border_color": "#000000",
+        "border_radius": false,
+        "image": "shopify:\/\/shop_images\/comfort_without_carbon.jpg",
+        "image_mobile": "shopify:\/\/shop_images\/comfort_without_carbon_mobile.jpg",
+        "link_video": "",
+        "subtitle": "",
+        "title": "<style>\n.img-heading-mobile{display:none}\n@media only screen and (max-width:768px){\n.img-heading-desktop{display:none}\n.img-heading-mobile{display:inline}\n}\n<\/style>\n<img src=\"https:\/\/cdn.shopify.com\/s\/files\/1\/0585\/8181\/1355\/files\/thoai_mai_va_van_bao_ve_moi_truong_8c54c5f5-500b-4283-8d6f-304698fbca00.png?v=1638436019\" class=\"img-heading-desktop\">\n<img src=\"https:\/\/cdn.shopify.com\/s\/files\/1\/0585\/8181\/1355\/files\/thoai-mai-va-van-bao-ve-moi-truong.png?v=1638436837g?v=1638436019\" class=\"img-heading-mobile\">",
+        "text": "<p>Hiện tại, với mỗi sản phẩm Classic Clog, chúng tôi chỉ tạo ra 3.94kg* khí CO2, đây là một con số thấp so với rất nhiều nhãn hàng giày dép thời trang nổi tiếng khác, nhưng chúng tôi sẽ không dừng lại cho đến khi Crocs đạt được Net Zero vào năm 2030.<\/p>",
+        "note": "<p>*Số liệu được đo đạc bởi Higg Product Module 1.0 theo website Higg.org. Thí nghiệm được tiến hành nội bộ, có sự công nhận của bên thứ 3, và được tính từ đầu quy trình sản xuất cho đến hết tuổi thọ của sản phẩm.<\/p>",
+        "h1": false,
+        "button_label": "Tìm Hiểu thêm",
+        "button_link": "https:\/\/www.crocs.com\/comfort-without-carbon.html",
+        "button_style": "primary",
+        "align_text": "left",
+        "layout": "left",
+        "divider": true,
+        "nospacing": false,
+        "full_phone": true,
+        "full_desk": true
+      }
+    },
+    "16354046684f203d8c": {
+      "type": "text-and-image",
+      "settings": {
+        "image_content_width": 50,
+        "text_content_width": 50,
+        "bg_section": "#ffffff",
+        "text_color": "#000000",
+        "btn_bg": "#000000",
+        "btn_text": "#ffffff",
+        "btn_border_color": "#000000",
+        "border_radius": false,
+        "image": "shopify:\/\/shop_images\/comfort_for_our_communities.jpg",
+        "image_mobile": "shopify:\/\/shop_images\/comfort_for_our_communities_mobile.jpg",
+        "link_video": "",
+        "subtitle": "",
+        "title": "<img src=\"https:\/\/cdn.shopify.com\/s\/files\/1\/0585\/8181\/1355\/files\/THOAI_MAI_CHO_CONG_DONG_de2f5a31-2cd9-41cb-8ba1-0e68254951e3.png?v=1638436019\" class=\"img-heading-desktop\">\n<img src=\"https:\/\/cdn.shopify.com\/s\/files\/1\/0585\/8181\/1355\/files\/THOAI-MAI-CHO-CONG-DONG.png?v=1638436837\" class=\"img-heading-mobile\">",
+        "text": "<p>Crocs muốn chung tay cùng cộng đồng trong những thời điểm khó khăn bằng việc trao tặng những đôi giày, các quỹ từ thiện cũng như các hoạt động tình nguyện qua chương trình chia sẻ nội bộ của chúng tôi, Crocs Cares.<\/p>",
+        "note": "",
+        "h1": false,
+        "button_label": "Tìm hiểu thêm",
+        "button_link": "https:\/\/www.crocs.com\/comfort-for-our-communities.html",
+        "button_style": "primary",
+        "align_text": "right",
+        "layout": "right",
+        "divider": true,
+        "nospacing": false,
+        "full_phone": true,
+        "full_desk": true
+      }
+    },
+    "16354047223734e935": {
+      "type": "text-and-image",
+      "settings": {
+        "image_content_width": 50,
+        "text_content_width": 50,
+        "bg_section": "#ffffff",
+        "text_color": "#000000",
+        "btn_bg": "#000000",
+        "btn_text": "#ffffff",
+        "btn_border_color": "#000000",
+        "border_radius": false,
+        "image": "shopify:\/\/shop_images\/COMFORT_FOR_ALL_PEOPLE_desktop.jpg",
+        "image_mobile": "shopify:\/\/shop_images\/COMFORT_FOR_ALL_PEOPLE.jpg",
+        "link_video": "",
+        "subtitle": "",
+        "title": "<img src=\"https:\/\/cdn.shopify.com\/s\/files\/1\/0585\/8181\/1355\/files\/THOAI_MAI_CHO_MOI_NGUOI_35843814-8b86-4994-ad76-cbb51460ea4e.png?v=1638436019\" class=\"img-heading-desktop\">\n<img src=\"https:\/\/cdn.shopify.com\/s\/files\/1\/0585\/8181\/1355\/files\/THOAI-MAI-CHO-MOI-NGUOI.png?v=1638436837\" class=\"img-heading-mobile\">",
+        "text": "<p>Crocs luôn chào đón những thành viên đặc biệt và đảm bảo một môi trường làm việc thoải mái cùng các chương trình phát triển con người.<\/p>",
+        "note": "",
+        "h1": false,
+        "button_label": "TÌM HIỂU THÊM",
+        "button_link": "https:\/\/www.crocs.com\/comfort-for-all-people.html",
+        "button_style": "primary",
+        "align_text": "left",
+        "layout": "left",
+        "divider": true,
+        "nospacing": false,
+        "full_phone": true,
+        "full_desk": true
+      }
+    }
+  },
+  "order": [
+    "main",
+    "1635394466a0189733",
+    "163539472769beb097",
+    "1635394791d5875062",
+    "16353998076b67476b",
+    "1635402507269993e8",
+    "1635404600bf6e5971",
+    "16354046684f203d8c",
+    "16354047223734e935"
+  ]
+}

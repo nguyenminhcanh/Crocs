@@ -1,0 +1,49 @@
+.main-box-total .discountify_discount_wrap {
+  padding: 0px 0;
+}
+.main-box-total .discountify_manual_wrap .discountify_txtbox_title {
+  margin-top: 0 !important;
+}
+.main-box-total .discountify_status {
+    display: none !important;
+}
+.main-box-total .discountify_status_msg { margin-bottom: 0 !important}
+.tdfPlaceDiscountBox { position: absolute !important}
+.tdf-cart-total-parent.tdf-priced {
+    text-align: right;
+}
+.cart__checkout-wrapper .btn.cart__checkout svg {
+    fill: #000;
+    width: 18px;
+    height: 18px;
+}
+.cart__checkout-wrapper .btn.cart__checkout {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+  border-radius: 50px
+}
+
+
+.template-cart .cart__checkout-wrapper button {
+  background: gray !important;
+  color: #000
+}
+.template-cart.btn_ready .cart__checkout-wrapper button {
+    background: var(--accent-color-color)!important;
+}
+.template-cart.btn_ready .cart__checkout-wrapper button:hover {
+  opacity: .7
+}
+
+@media only screen and (max-width: 768px) {
+  .main-box-total .cart-checkout-line.discount-box {
+      gap: 15px;
+  }
+   .main-box-total  .discountify_manual .dscnt_manual_fldwrap { max-width: 150px;}
+  .cart__checkout-wrapper .btn.cart__checkout svg {
+    width: 16px;
+    height: 16px;
+  }
+}

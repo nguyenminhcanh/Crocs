@@ -1,0 +1,94 @@
+{%- assign forTitle = 'title_' | append: i -%}
+{%- assign forContent = 'content_' | append: i -%}
+{%- assign forImage = 'image_' | append: i -%}
+{%- assign forImageSvg = 'svg_' | append: i -%}
+{%- assign forLink = 'link_' | append: i -%}
+{%- assign forWidth = 'width_' | append: i -%}
+{%- assign forSubText = 'sub_' | append: i -%}
+
+{%- assign image = block.settings[forImage] -%}
+{% if image != blank %}
+{%- assign image = block.settings[forImage] -%}
+{% else %}
+  {%- assign image = settings[forImage] -%}
+{% endif %}
+
+{%- assign title = block.settings[forTitle] -%}
+{% if title != blank %}
+{%- assign title = block.settings[forTitle] -%}
+{% else %}
+  {%- assign title = settings[forTitle] -%}
+{% endif %}
+
+{%- assign sub = block.settings[forSubText] -%}
+{% if sub != blank %}
+{%- assign sub = block.settings[forSubText] -%}
+{% else %}
+  {%- assign sub = settings[forSubText] -%}
+{% endif %}
+
+
+{%- assign content = block.settings[forContent] -%}
+{% if content != blank %}
+{%- assign content = block.settings[forContent] -%}
+{% else %}
+  {%- assign content = settings[forContent] -%}
+{% endif %}
+
+{%- assign width = block.settings[forWidth] -%}
+{% if width != blank %}
+{%- assign width = block.settings[forWidth] -%}
+{% else %}
+  {%- assign width = settings[forWidth] -%}
+{% endif %}
+
+{%- assign link = block.settings[forLink] | default: 'javascript:;' -%}
+{% if link != blank %}
+{%- assign link = block.settings[forLink] | default: 'javascript:;' -%}
+{% else %}
+  {%- assign link = settings[forLink] -%}
+{% endif %}
+
+
+{% if title != blank %}
+<div class="product-badge">
+  <a id="block_{{block.id}}" href="{{link}}" class="widget widget-item grid">
+    {%- if image != blank -%}
+
+    <div class="text-center grid__item one-third widget-title-image">
+
+      {%- assign lg_w = block.settings[forWidth] -%}
+      {%- assign w = '_' | append: lg_w | append: 'x.' -%}
+      {%- assign img_url = image | img_url: '1x1' | replace: '_1x1.', w -%}
+      <img class="lazyload" 
+           src="data:image/svg+xml,%3Csvg%20viewBox%3D%220%200%20{{image.width}}%20{{image.height}}%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3C%2Fsvg%3E" 
+           data-src="{{ img_url }}" data-widths="[{{lg_w}}, {{lg_w | times:2}}]" 
+           data-sizes="auto" 
+           alt="{{ image.alt | default: shop.name | escape}}" 
+           style="max-width: {{ lg_w }}px; margin: 0 auto;">
+    </div>
+    {%- endif -%}
+    
+    {% if i == '1' %}
+
+    {%- assign product_badges_1_title = product.metafields.my_fields.p_b_1_title -%}
+    {%- assign product_badges_1_content = product.metafields.my_fields.p_b_1_content -%}
+    {% endif %}
+    <div class="widget-wrap-content{% if image != blank %} grid__item two-thirds{% endif %}">
+      {%- if product_badges_1_title != blank -%}
+      	<h3 class="widget-title"><span class="txt_title" style="font-weight: 600">{{product_badges_1_title}}</span></h3>
+      {%- else -%}
+      {%- if title != blank -%}
+      	<h3 class="widget-title"><span class="txt_title" style="font-weight: 600">{{title}}</span></h3>
+      {%- endif -%}
+      {%- endif -%}
+      
+      {%- if product_badges_1_content != blank -%}
+      <div class="widget-content">{{ product_badges_1_content }}</div>
+      {%- else -%}
+      <div class="widget-content">{{- content -}}{{sub}}</div>
+      {%- endif -%}
+    </div>
+  </a>
+</div>
+{% endif %}

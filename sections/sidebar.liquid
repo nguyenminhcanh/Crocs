@@ -1,0 +1,778 @@
+{% comment %}
+  Promotional Sidebar Section - All in One
+  File: sections/promo-sidebar.liquid
+{% endcomment %}
+
+<!-- ====== PROMOTIONAL SIDEBAR SECTION ====== -->
+<style>
+    :root {
+      --ps-{{ section.id }}-width: {{ section.settings.sidebar_width }}px;
+      --ps-{{ section.id }}-gap: 12px;
+      --ps-{{ section.id }}-z: 10000;
+      --ps-{{ section.id }}-brand: {{ section.settings.brand_color }};
+      --ps-{{ section.id }}-brand-dark: {{ section.settings.brand_color_dark }};
+      --ps-{{ section.id }}-radius: {{ section.settings.border_radius }}px;
+      --ps-{{ section.id }}-position: {{ section.settings.sidebar_position }};
+    }
+
+    /* Toggle tab (vertical badge) */
+    .ps-toggle-{{ section.id }} {
+      position: fixed;
+      top: {{ section.settings.toggle_position }}%;
+      {{ section.settings.sidebar_position }}: 0;
+      transform: translateY(-50%);
+      z-index: var(--ps-{{ section.id }}-z);
+      background: linear-gradient(180deg, var(--ps-{{ section.id }}-brand), var(--ps-{{ section.id }}-brand-dark));
+      color: {{ section.settings.toggle_text_color }};
+      padding: 10px 8px;
+      border-radius: {% if section.settings.sidebar_position == 'right' %}10px 0 0 10px{% else %}0 10px 10px 0{% endif %};
+      font-weight: 800;
+      font-size: {{ section.settings.toggle_font_size }}px;
+      letter-spacing: .4px;
+      text-transform: uppercase;
+      writing-mode: vertical-rl;
+      text-orientation: mixed;
+      cursor: pointer;
+      user-select: none;
+      box-shadow: 0 10px 24px rgba(0,0,0,.18);
+      transition: all 0.3s ease;
+    }
+
+    .ps-toggle-{{ section.id }}:hover {
+      transform: translateY(-50%) scale(1.05);
+    }
+
+    .ps-toggle-{{ section.id }}:focus {
+      outline: 2px solid #fff;
+      outline-offset: -2px;
+    }
+
+    /* Overlay */
+    .ps-overlay-{{ section.id }} {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,{{ section.settings.overlay_opacity | divided_by: 100.0 }});
+      z-index: calc(var(--ps-{{ section.id }}-z) - 1);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity .18s ease;
+    }
+
+    .ps-open-{{ section.id }} .ps-overlay-{{ section.id }} {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    /* Sidebar panel */
+   /* Sidebar panel */
+  .ps-panel-{{ section.id }} {
+    position: fixed;
+    top: 0;
+    {{ section.settings.sidebar_position }}: 0;
+    width: var(--ps-{{ section.id }}-width);
+    height: 100vh;
+    background: {{ section.settings.panel_bg_color }};
+    border-radius: 0;
+    box-shadow: 0 10px 30px rgba(0,0,0,.22);
+    padding: var(--ps-{{ section.id }}-gap);
+    display: grid;
+    grid-template-rows: auto 1fr;
+    gap: var(--ps-{{ section.id }}-gap);
+    z-index: var(--ps-{{ section.id }}-z);
+    transform: translateX({% if section.settings.sidebar_position == 'right' %}100%{% else %}-100%{% endif %});
+    transition: transform .22s cubic-bezier(.2,.8,.2,1);
+  }
+
+  .ps-open-{{ section.id }} .ps-panel-{{ section.id }} {
+    transform: translateX(0);
+  }
+
+    .ps-head-{{ section.id }} {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .ps-title-{{ section.id }} {
+      margin: 0;
+      font-size: {{ section.settings.title_size }}px;
+      font-weight: 800;
+      line-height: 1;
+      text-transform: uppercase;
+      color: {{ section.settings.title_color }};
+    }
+
+    .ps-close-{{ section.id }} {
+      appearance: none;
+      border: 0;
+      cursor: pointer;
+      background: #f3f3f3;
+      width: 34px;
+      height: 34px;
+      border-radius: 100%;
+      display: grid;
+      place-items: center;
+      font-size: 18px;
+      transition: background 0.2s ease;
+    }
+
+    .ps-close-{{ section.id }}:hover {
+      background: #e9e9e9;
+    }
+
+    /* Content list */
+    .ps-list-{{ section.id }} {
+      overflow: auto;
+      display: grid;
+      gap: var(--ps-{{ section.id }}-gap);
+    }
+
+    .ps-item-{{ section.id }} {
+      display: block;
+      border-radius: 12px;
+      {% comment %} overflow: hidden; {% endcomment %}
+      {% comment %} aspect-ratio:1/1; {% endcomment %}
+      border: 1px solid rgba(0,0,0,.06);
+      box-shadow: 0 6px 18px rgba(0,0,0,.08);
+      transition: transform .08s ease, box-shadow .08s ease;
+      margin-bottom:10px;
+    }
+
+    .ps-item-{{ section.id }}:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 10px 24px rgba(0,0,0,.12);
+    }
+
+    .ps-item-{{ section.id }} img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .ps-text-block-{{ section.id }} {
+      padding: 16px;
+      background: {{ section.settings.text_block_bg }};
+      border-radius: 12px;
+      border: 1px solid rgba(0,0,0,.06);
+    }
+
+    .ps-text-block-{{ section.id }} h4 {
+      margin: 0 0 8px;
+      font-size: 14px;
+      font-weight: 700;
+      color: {{ section.settings.text_heading_color }};
+    }
+
+    .ps-button-{{ section.id }} {
+      display: block;
+      width: 100%;
+      padding: 14px 20px;
+      background: {{ section.settings.button_bg_color }};
+      color: {{ section.settings.button_text_color }};
+      text-align: center;
+      text-decoration: none;
+      border-radius: 10px;
+      font-weight: 600;
+      transition: opacity 0.2s ease;
+    }
+
+    .ps-button-{{ section.id }}:hover {
+      opacity: 0.85;
+    }
+
+    /* Countdown timer */
+    .ps-countdown-{{ section.id }} {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      padding: 16px;
+      border-radius: 12px;
+      text-align: center;
+    }
+
+    .ps-countdown-{{ section.id }} .timer {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .ps-countdown-{{ section.id }} .timer-block {
+      background: rgba(255,255,255,0.2);
+      padding: 8px 12px;
+      border-radius: 6px;
+    }
+
+    .ps-countdown-{{ section.id }} .timer-value {
+      font-size: 20px;
+      font-weight: 800;
+      display: block;
+    }
+
+    .ps-countdown-{{ section.id }} .timer-label {
+      font-size: 10px;
+      text-transform: uppercase;
+      opacity: 0.9;
+    }
+
+    /* Mobile responsive adjustments */
+  @media (max-width: 768px) {
+    .ps-toggle-{{ section.id }} {
+      font-size: {{ section.settings.toggle_font_size | minus: 2 }}px;
+      padding: 8px 8px;
+      line-height:1;
+    }
+
+    .ps-panel-{{ section.id }} {
+      width: calc(100vw - 24px);
+      max-width: var(--ps-{{ section.id }}-width);
+      /* Xóa bỏ căn giữa, giữ nguyên vị trí left/right */
+      {{ section.settings.sidebar_position }}: 12px;
+      /* Transform đơn giản cho slide in/out */
+      transform: translateX({% if section.settings.sidebar_position == 'right' %}calc(100% + 24px){% else %}calc(-100% - 24px){% endif %});
+    }
+
+    .ps-open-{{ section.id }} .ps-panel-{{ section.id }} {
+      /* Khi mở, chỉ cần reset về 0 */
+      transform: translateX(0);
+    }
+
+    .ps-countdown-{{ section.id }} .timer-block {
+      padding: 6px 8px;
+    }
+
+    .ps-countdown-{{ section.id }} .timer-value {
+      font-size: 16px;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .ps-panel-{{ section.id }} {
+      width: calc(100vw - 16px);
+      /* Điều chỉnh khoảng cách cho màn hình nhỏ hơn */
+      {{ section.settings.sidebar_position }}: 8px;
+    }
+  }
+
+  {% comment %} luon hien thi ben phai {% endcomment %}
+   @media (max-width: 768px) {
+    .ps-panel-{{ section.id }} {
+      width: calc(100vw - 24px);
+      max-width: var(--ps-{{ section.id }}-width);
+      /* Luôn đặt ở bên phải trên mobile */
+      left: auto !important;
+      right: 0px !important;
+      transform: translateX(calc(100% + 24px));
+    }
+
+    .ps-open-{{ section.id }} .ps-panel-{{ section.id }} {
+      transform: translateX(0);
+    }
+  }
+
+  {% comment %} scrool bar {% endcomment %}
+   /* Content list */
+  .ps-list-{{ section.id }} {
+    overflow: auto;
+    display: block;
+    gap: var(--ps-{{ section.id }}-gap);
+    scrollbar-width: none; /* Firefox */
+    -ms-overflow-style: none; /* IE and Edge */
+  }
+
+  .ps-list-{{ section.id }}::-webkit-scrollbar {
+    display: none; /* Chrome, Safari, Opera */
+  }
+</style>
+
+{% if section.settings.enabled %}
+  <!-- Toggle tab -->
+  <button
+    class="ps-toggle-{{ section.id }}"
+    id="psToggle-{{ section.id }}"
+    aria-controls="psPanel-{{ section.id }}"
+    aria-expanded="false"
+  >
+    {{ section.settings.toggle_text }}
+  </button>
+
+  <!-- Overlay -->
+  <div
+    class="ps-overlay-{{ section.id }}"
+    id="psOverlay-{{ section.id }}"
+    aria-hidden="true"
+  ></div>
+
+  <!-- Sidebar panel -->
+  <aside
+    class="ps-panel-{{ section.id }}"
+    id="psPanel-{{ section.id }}"
+    role="dialog"
+    aria-modal="true"
+    aria-label="{{ section.settings.panel_title }}"
+  >
+    <div class="ps-head-{{ section.id }}">
+      <h4 class="ps-title-{{ section.id }}">{{ section.settings.panel_title }}</h4>
+      <button
+        class="ps-close-{{ section.id }}"
+        id="psClose-{{ section.id }}"
+        aria-label="Close sidebar"
+      >
+        ✕
+      </button>
+    </div>
+
+    <div class="ps-list-{{ section.id }}">
+      {% for block in section.blocks %}
+        {% case block.type %}
+          {% when 'image_banner' %}
+            {% if block.settings.image %}
+              <a
+                class="ps-item-{{ section.id }}"
+                href="{{ block.settings.link | default: '#' }}"
+                {% if block.settings.new_tab %}
+                  target="_blank" rel="noopener"
+                {% endif %}
+              >
+                <img
+                  src="{{ block.settings.image | img_url: '600x' }}"
+                  alt="{{ block.settings.image.alt | default: block.settings.title }}"
+                  width="600"
+                  height="600"
+                  loading="lazy"
+                >
+              </a>
+            {% endif %}
+
+          {% when 'text' %}
+            <div class="ps-text-block-{{ section.id }}">
+              {% if block.settings.heading %}
+                <h4>{{ block.settings.heading }}</h4>
+              {% endif %}
+              {{ block.settings.content }}
+            </div>
+
+          {% when 'button' %}
+            {% if block.settings.button_text and block.settings.button_link %}
+              <a
+                href="{{ block.settings.button_link }}"
+                class="ps-button-{{ section.id }}"
+                {% if block.settings.new_tab %}
+                  target="_blank" rel="noopener"
+                {% endif %}
+              >
+                {{ block.settings.button_text }}
+              </a>
+            {% endif %}
+
+          {% when 'countdown' %}
+            <div class="ps-countdown-{{ section.id }}" data-end="{{ block.settings.end_date }}">
+              <strong>{{ block.settings.countdown_title }}</strong>
+              <div class="timer">
+                <div class="timer-block">
+                  <span class="timer-value" id="days-{{ section.id }}">00</span>
+                  <span class="timer-label">Days</span>
+                </div>
+                <div class="timer-block">
+                  <span class="timer-value" id="hours-{{ section.id }}">00</span>
+                  <span class="timer-label">Hours</span>
+                </div>
+                <div class="timer-block">
+                  <span class="timer-value" id="mins-{{ section.id }}">00</span>
+                  <span class="timer-label">Mins</span>
+                </div>
+                <div class="timer-block">
+                  <span class="timer-value" id="secs-{{ section.id }}">00</span>
+                  <span class="timer-label">Secs</span>
+                </div>
+              </div>
+            </div>
+
+          {% when 'html' %}
+            {{ block.settings.html_content }}
+        {% endcase %}
+      {% endfor %}
+    </div>
+  </aside>
+
+  <script>
+    (function(){
+      const sectionId = '{{ section.id }}';
+      const root = document.documentElement;
+      const toggle = document.getElementById('psToggle-' + sectionId);
+      const panel = document.getElementById('psPanel-' + sectionId);
+      const closeBt = document.getElementById('psClose-' + sectionId);
+      const overlay = document.getElementById('psOverlay-' + sectionId);
+
+      function openPanel(){
+        root.classList.add('ps-open-' + sectionId);
+        toggle.setAttribute('aria-expanded','true');
+        overlay.setAttribute('aria-hidden','false');
+        closeBt.focus({preventScroll:true});
+        document.body.style.overflow = 'hidden';
+      }
+
+      function closePanel(){
+        root.classList.remove('ps-open-' + sectionId);
+        toggle.setAttribute('aria-expanded','false');
+        overlay.setAttribute('aria-hidden','true');
+        toggle.focus({preventScroll:true});
+        document.body.style.overflow = '';
+      }
+
+      toggle.addEventListener('click', openPanel);
+      closeBt.addEventListener('click', closePanel);
+      overlay.addEventListener('click', closePanel);
+
+      // ESC to close
+      document.addEventListener('keydown', (e) => {
+        if(e.key === 'Escape' && root.classList.contains('ps-open-' + sectionId)) closePanel();
+      });
+
+      // Prevent scroll on touch inside panel (iOS)
+      panel.addEventListener('touchmove', (e) => e.stopPropagation(), {passive:true});
+
+      // Auto open on first visit (if enabled)
+      {% if section.settings.auto_open %}
+        const hasVisited = sessionStorage.getItem('ps-visited-' + sectionId);
+        if(!hasVisited){
+          setTimeout(() => {
+            openPanel();
+            sessionStorage.setItem('ps-visited-' + sectionId, 'true');
+          }, {{ section.settings.auto_open_delay | times: 1000 }});
+        }
+      {% endif %}
+
+      // Countdown timer
+      {% for block in section.blocks %}
+        {% if block.type == 'countdown' %}
+          const endDate = new Date('{{ block.settings.end_date }}').getTime();
+
+          const updateCountdown = () => {
+            const now = new Date().getTime();
+            const distance = endDate - now;
+
+            if(distance > 0){
+              const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+              const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+              const mins = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+              const secs = Math.floor((distance % (1000 * 60)) / 1000);
+
+              document.getElementById('days-' + sectionId).textContent = String(days).padStart(2, '0');
+              document.getElementById('hours-' + sectionId).textContent = String(hours).padStart(2, '0');
+              document.getElementById('mins-' + sectionId).textContent = String(mins).padStart(2, '0');
+              document.getElementById('secs-' + sectionId).textContent = String(secs).padStart(2, '0');
+            }
+          };
+
+          updateCountdown();
+          setInterval(updateCountdown, 1000);
+        {% endif %}
+      {% endfor %}
+    })();
+  </script>
+{% endif %}
+
+{% schema %}
+{
+  "name": "Promotional Sidebar",
+  "settings": [
+    {
+      "type": "header",
+      "content": "General Settings"
+    },
+    {
+      "type": "checkbox",
+      "id": "enabled",
+      "label": "Enable sidebar",
+      "default": true
+    },
+    {
+      "type": "select",
+      "id": "sidebar_position",
+      "label": "Sidebar position",
+      "options": [
+        { "value": "left", "label": "Left" },
+        { "value": "right", "label": "Right" }
+      ],
+      "default": "right"
+    },
+    {
+      "type": "header",
+      "content": "Toggle Button"
+    },
+    {
+      "type": "text",
+      "id": "toggle_text",
+      "label": "Toggle button text",
+      "default": "MEGA SALE 9.9"
+    },
+    {
+      "type": "range",
+      "id": "toggle_position",
+      "label": "Vertical position (%)",
+      "min": 20,
+      "max": 80,
+      "step": 5,
+      "default": 50
+    },
+    {
+      "type": "range",
+      "id": "toggle_font_size",
+      "label": "Toggle font size",
+      "min": 10,
+      "max": 16,
+      "step": 1,
+      "default": 12
+    },
+    {
+      "type": "header",
+      "content": "Panel Settings"
+    },
+    {
+      "type": "text",
+      "id": "panel_title",
+      "label": "Panel title",
+      "default": "Special Offers"
+    },
+    {
+      "type": "range",
+      "id": "sidebar_width",
+      "label": "Sidebar width (px)",
+      "min": 250,
+      "max": 400,
+      "step": 10,
+      "default": 300
+    },
+    {
+      "type": "range",
+      "id": "panel_top",
+      "label": "Distance from top (px)",
+      "min": 50,
+      "max": 150,
+      "step": 10,
+      "default": 70
+    },
+    {
+      "type": "range",
+      "id": "title_size",
+      "label": "Title font size",
+      "min": 14,
+      "max": 24,
+      "step": 1,
+      "default": 16
+    },
+    {
+      "type": "range",
+      "id": "border_radius",
+      "label": "Border radius (px)",
+      "min": 0,
+      "max": 20,
+      "step": 2,
+      "default": 14
+    },
+    {
+      "type": "range",
+      "id": "overlay_opacity",
+      "label": "Overlay opacity (%)",
+      "min": 10,
+      "max": 80,
+      "step": 5,
+      "default": 35,
+      "info": "35 = 35% opacity"
+    },
+    {
+      "type": "header",
+      "content": "Colors"
+    },
+    {
+      "type": "color",
+      "id": "brand_color",
+      "label": "Primary brand color",
+      "default": "#ff6a00"
+    },
+    {
+      "type": "color",
+      "id": "brand_color_dark",
+      "label": "Dark brand color",
+      "default": "#e34f00"
+    },
+    {
+      "type": "color",
+      "id": "toggle_text_color",
+      "label": "Toggle text color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "panel_bg_color",
+      "label": "Panel background",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "title_color",
+      "label": "Title color",
+      "default": "#111111"
+    },
+    {
+      "type": "color",
+      "id": "text_block_bg",
+      "label": "Text block background",
+      "default": "#f8f8f8"
+    },
+    {
+      "type": "color",
+      "id": "text_heading_color",
+      "label": "Text heading color",
+      "default": "#333333"
+    },
+    {
+      "type": "color",
+      "id": "button_bg_color",
+      "label": "Button background",
+      "default": "#000000"
+    },
+    {
+      "type": "color",
+      "id": "button_text_color",
+      "label": "Button text color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "header",
+      "content": "Auto Open"
+    },
+    {
+      "type": "checkbox",
+      "id": "auto_open",
+      "label": "Auto open on first visit",
+      "default": false
+    },
+    {
+      "type": "range",
+      "id": "auto_open_delay",
+      "label": "Auto open delay (seconds)",
+      "min": 1,
+      "max": 10,
+      "step": 1,
+      "default": 3
+    }
+  ],
+  "blocks": [
+    {
+      "type": "image_banner",
+      "name": "Image Banner",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Select image"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title (for alt text)"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Link URL"
+        },
+        {
+          "type": "checkbox",
+          "id": "new_tab",
+          "label": "Open in new tab",
+          "default": true
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "name": "Text Block",
+      "settings": [
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "Heading"
+        },
+        {
+          "type": "richtext",
+          "id": "content",
+          "label": "Content"
+        }
+      ]
+    },
+    {
+      "type": "button",
+      "name": "Button",
+      "settings": [
+        {
+          "type": "text",
+          "id": "button_text",
+          "label": "Button text",
+          "default": "Shop Now"
+        },
+        {
+          "type": "url",
+          "id": "button_link",
+          "label": "Button link"
+        },
+        {
+          "type": "checkbox",
+          "id": "new_tab",
+          "label": "Open in new tab",
+          "default": false
+        }
+      ]
+    },
+    {
+      "type": "countdown",
+      "name": "Countdown Timer",
+      "settings": [
+        {
+          "type": "text",
+          "id": "countdown_title",
+          "label": "Title",
+          "default": "Ends in:"
+        },
+        {
+          "type": "text",
+          "id": "end_date",
+          "label": "End date",
+          "info": "Format: YYYY-MM-DD HH:MM:SS",
+          "default": "2024-12-31 23:59:59"
+        }
+      ]
+    },
+    {
+      "type": "html",
+      "name": "Custom HTML",
+      "settings": [
+        {
+          "type": "html",
+          "id": "html_content",
+          "label": "HTML content"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Promotional Sidebar",
+      "blocks": [
+        {
+          "type": "image_banner"
+        },
+        {
+          "type": "image_banner"
+        },
+        {
+          "type": "button"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}
+<!-- ====== /PROMOTIONAL SIDEBAR SECTION ====== -->

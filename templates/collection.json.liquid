@@ -1,0 +1,40 @@
+{%- layout none -%}
+{%- paginate collection.products by 50 -%}
+  [
+  {%- for product in collection.products -%}
+    {%- if product.metafields.dreamship.product -%}
+      {%- assign title = product.metafields.dreamship.product -%}
+    {%- else -%}
+    {%- assign title = product.title -%}
+
+	  {% assign swatch = product-swatch %}
+      {% assign found_option = false %}
+      {% assign is_color = false %}
+      {% assign option_index = 0 %}
+
+      {% for option in product.options %}
+        {% if option == swatch %}
+          {% assign found_option = true %}
+          {% assign option_index = forloop.index0 %}
+          {% assign downcased_option = swatch | downcase %}
+            {% if downcased_option contains 'color' or downcased_option contains 'colour' %}
+            	{% assign is_color = true %}
+            {% endif %}
+        {% endif %}
+      {% endfor %}
+      {% assign values = '' %}
+      {% for variant in product.variants %}
+        {% assign value = variant.options[option_index] %}
+        {% unless values contains value %}
+          {% assign values = values | join: ',' %}
+          {% assign values = values | append: ',' | append: value %}
+          {% assign values = values | split: ',' %}
+        {% endunless %}
+      {% endfor %}
+    {%- endif -%}
+
+
+    {"id": {{- product.id -}},"title": "{{- title -}}","url": "{{- product.url -}}","color":"{{ value  | truncate: 20  }}","price":"{{- product.price | money -}}","price_compare":"{{- product.compare_at_price  | money -}}","saved_amount":"{{ product.compare_at_price | minus: product.price | times: 100.0 | divided_by: product.compare_at_price | round }}%","price_save":"{{- product.compare_at_price | minus: product.price | money -}}","thumbnail": "{{- product.featured_image | img_url: '160x160' -}}","image": "{{- product.featured_image | img_url: 'master' -}}", "product_available": "{{- product.available -}}" ,"tags": {{- product.tags | json -}},"promotion_id": "{{ product.metafields.custom.promotion_id }}","promotions": "{{ product.metafields.custom.promotion_title_1.value }}" }{%-if product.id != collection.products.last.id -%},{%-endif-%}
+  {%- endfor -%}
+  ]
+{%- endpaginate -%}

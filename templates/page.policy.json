@@ -1,0 +1,68 @@
+{
+  "sections": {
+    "main": {
+      "type": "template-policy",
+      "blocks": {
+        "5aa2aea2-8a24-4af2-9048-7071a9990f5f": {
+          "type": "url",
+          "settings": {
+            "nav_side_bar": "d-ch-v-kh-ch-h-ng"
+          }
+        },
+        "4470dce5-afdf-476c-9322-d00feaa3200a": {
+          "type": "page",
+          "settings": {
+            "cl": "medium-up--three-quarters"
+          }
+        }
+      },
+      "block_order": [
+        "5aa2aea2-8a24-4af2-9048-7071a9990f5f",
+        "4470dce5-afdf-476c-9322-d00feaa3200a"
+      ],
+      "settings": {
+        "enable_title": false,
+        "enable_breadcrumb": false,
+        "enable_narrow_page": false
+      }
+    },
+    "16448976444b38d7bc": {
+      "type": "advanced-content",
+      "blocks": {
+        "1644897644b4ff7f46-0": {
+          "type": "image",
+          "disabled": true,
+          "settings": {
+            "title": "Rich text",
+            "text": "<p>Use this text to share information about your brand with your customers. Describe a product, share announcements, or welcome customers to your store.<\/p>",
+            "btn": "Rich text",
+            "link": "",
+            "width": "50%",
+            "alignment": "center"
+          }
+        },
+        "1644897644b4ff7f46-1": {
+          "type": "liquid",
+          "settings": {
+            "code": "{% if page.id == 87061561499 %}\n<style>\n.size-chart{display:none!important}\n<\/style>\n{% if shop.locale == \"vi\" %}\n<div style=\"margin-bottom: 20px;\" class=\"covet-pics-standard-gallery-section\">\n    <h2 style=\"color: #000000; font-size: 22px; text-align: left; margin: 0;\" class=\"covet-pics-standard-gallery-section-title\">\n      #ComeAsYouAre\n    <\/h2>\n    \n      <p style=\"color: #000000; font-size: 14px; text-align: left; margin: 0;\" class=\"covet-pics-standard-gallery-section-subtitle\">\n        Tag @crocsvietnam  to be featured\n      <\/p>\n    \n  <\/div>\n\n<covet-pics-widget gallery-embed-id=\"215980\"><\/covet-pics-widget><script src=\"https:\/\/shopify.covet.pics\/covet-pics-widget-inject.js\"><\/script>\n{% else %}\n<div style=\"margin-bottom: 20px;\" class=\"covet-pics-standard-gallery-section\">\n    <h2 style=\"color: #000000; font-size: 22px; text-align: left; margin: 0;\" class=\"covet-pics-standard-gallery-section-title\">\n      #ComeAsYouAre\n    <\/h2>\n    \n      <p style=\"color: #000000; font-size: 14px; text-align: left; margin: 0;\" class=\"covet-pics-standard-gallery-section-subtitle\">\n        Tag @crocsvietnam to be featured\n      <\/p>\n    \n  <\/div>\n\n<covet-pics-widget gallery-embed-id=\"215981\"><\/covet-pics-widget><script src=\"https:\/\/shopify.covet.pics\/covet-pics-widget-inject.js\"><\/script>\n{% endif %}\n\n{% else %}\n<script> <\/script>\n{% endif %}",
+            "width": "100%",
+            "alignment": "center"
+          }
+        }
+      },
+      "block_order": [
+        "1644897644b4ff7f46-0",
+        "1644897644b4ff7f46-1"
+      ],
+      "settings": {
+        "full_width": false,
+        "space_around": true,
+        "title": ""
+      }
+    }
+  },
+  "order": [
+    "main",
+    "16448976444b38d7bc"
+  ]
+}

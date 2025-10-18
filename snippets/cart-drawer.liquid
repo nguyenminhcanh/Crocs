@@ -1,0 +1,141 @@
+<script class="cartFlagX"></script>{% if settings.cart_type == 'drawer' %}
+  <div id="CartDrawer" class="drawer drawer--right" style="--accent-color-color: #9fd06e">
+    <form id="CartDrawerForm" action="{{ routes.cart_url }}" method="post" novalidate class="drawer__contents">
+      <div class="drawer__fixed-header">
+        <div class="drawer__header CartDrawer__header">
+          <div class="h2 drawer__title CartDrawer__title"><ly-as-453425>
+            {% if shop.locale == 'en'%}
+            <span>Added to cart</span>
+	{% else%}
+            <span>Đã thêm</span>
+	{% endif %}</div>
+          <div class="cart__item-sub">
+            <div class="ajaxcart__subtotal">{{ 'cart.general.subtotal' | t }}: </div>
+            <div data-subtotal><span style="display:none" class="tdf-cart-total-flag"></span>{{ cart.total_price | money }}</div>
+          </div>
+          <div class="drawer__close">
+            <button type="button" class="drawer__close-button js-drawer-close">
+              <svg aria-hidden="true" focusable="false" role="presentation" class="icon icon-close" viewBox="0 0 64 64"><path d="M19 17.61l27.12 27.13m0-27.12L19 44.74"/></svg>
+              <span class="icon__fallback-text">{{ 'cart.general.close_cart' | t }}</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="drawer__inner">       
+        <div class="cartPromotionalMessage" role="alert" aria-live="polite">
+          {{settings.promo_text}}
+          <progress max="100" value="100" aria-hidden="true"></progress>
+        </div>
+        <div class="drawer__scrollable">
+          <div data-products class="appear-animation appear-delay-2 minicart-list"></div>
+
+          {% if settings.cart_notes_enable %}
+            <div class="appear-animation appear-delay-3">
+              <label for="CartNoteDrawer">{{ 'cart.general.note' | t }}</label>
+              <textarea name="note" class="input-full cart-notes" id="CartNoteDrawer">{{ cart.note }}</textarea>
+            </div>
+          {% endif %}
+        </div>
+
+        <div class="drawer__footer">
+          <div data-discounts>
+            {% if cart.cart_level_discount_applications != blank %}
+              <div class="cart__discounts cart__item-sub cart__item-row">
+                <div>{{ 'cart.general.discounts' | t }}</div>
+                <div class="text-right">
+                  {% for cart_discount in cart.cart_level_discount_applications %}
+                    <div class="cart__discount">
+                      <span>{{ cart_discount.title }}</span> (-{{ cart_discount.total_allocated_amount | money }})
+                    </div>
+                  {% endfor %}
+                </div>
+              </div>
+            {% endif %}
+          </div>
+
+          <div class="cart__item-sub cart__item-row">
+            <div class="ajaxcart__subtotal">{{ 'cart.general.subtotal' | t }}</div>
+            <div data-subtotalfooter><span style="display:none" class="tdf-cart-total-flag"></span>{{ cart.total_price | money }}</div>
+          </div>
+
+    {% comment %}
+          {% if settings.cart_terms_conditions_enable %}
+            <div class="cart__item-row cart__terms">
+              <input type="checkbox" id="CartTermsDrawer" class="cart__terms-checkbox">
+              <label for="CartTermsDrawer">
+                {% if settings.cart_terms_conditions_link != blank %}
+                  {{ 'cart.general.terms_html' | t: url: settings.cart_terms_conditions_link }}
+                {% else %}
+                  {{ 'cart.general.terms' | t }}
+                {% endif %}
+              </label>
+            </div>
+          {% endif %}
+ {% endcomment %}
+          <div class="cart__checkout-wrapper">
+            <a name="cart" href="/cart" type="button" class="mb-15 cart__cart-page">
+              {{ 'cart.general.view_cart' | t }} (<span id="cart__item">{{ cart.item_count }}</span>)
+            </a>
+
+  {% if settings.checkout  %}
+            
+            <button type="submit" name="checkout" data-terms-required="{{ settings.cart_terms_conditions_enable }}" class="btn cart__checkout">
+              <span class="symbolset text-white" aria-hidden="true">🔒 </span>{{ 'cart.general.checkout' | t }}
+            </button>
+
+            {% if additional_checkout_buttons and settings.cart_additional_buttons %}
+              <div class="additional-checkout-buttons additional-checkout-buttons--vertical">{{ content_for_additional_checkout_buttons }}</div>
+            {% endif %}
+    {% endif %}
+          </div>
+        </div>
+        {% if settings.enable_crocs_club %}
+        {% assign link = settings.crocs_club_link | default: "javascript:;"%}
+        {% assign image = settings.crocs_club_image | image_url | default: "https://cdn.shopify.com/s/files/1/0599/9172/0117/files/2017_cc_logo.svg?v=1636267247"%}
+        <div class="minicart-crocs-club">
+          <a href="{{link}}" class="hp-crocs-club hp-crocs-club-minicart">
+            <div class="">
+              <div class="col-md-12">
+                <img class="" src="{{image}}" alt="Crocs Club" height="auto"
+                      width="auto" >
+              </div>
+          {% comment %}
+              <div class="col-md-6">
+                <div class="crocsCoupon">
+                  <div class="cx-heading larger" style="color: white"><ly-as-453426>25% OFF</ly-as-453426></div>
+                  <p class="cx-reset-font cx-copy smaller" style="color: white"><ly-as-453427>when you sign up</ly-as-453427></p>
+                </div>
+              </div>
+          {% endcomment %}
+            </div>
+          </a>
+        </div>
+        {% endif %}
+      </div>
+
+      <div class="drawer__cart-empty appear-animation appear-delay-2">
+        <div class="drawer__scrollable">
+          <picture>
+            <source media="(min-width:768px)" srcset="https://cdn.shopify.com/s/files/1/0585/8181/1355/files/Empty_cart_Vn.jpg?v=1714031309">
+            <img class="lazyload" 
+                 data-src="https://cdn.shopify.com/s/files/1/0585/8181/1355/files/Empty_cart_Vn.jpg?v=1714031309"  
+                 data-widths="[180, 360, 540, 750, 900, 1080]"
+                 data-aspectratio="{{ block.settings.image.aspect_ratio }}"
+                 data-sizes="auto" 
+                 alt="crocsvietnam">
+          </picture>
+<!--           {{ 'cart.general.empty' | t }} -->
+        </div>
+      </div>
+    </form>
+  </div>
+{% endif %}
+<style>
+	.drawer__fixed-header {
+        margin-bottom: 0px; 
+    }
+    .drawer__cart-empty {
+		padding: 0px;
+    }
+</style>

@@ -1,0 +1,850 @@
+<script src="https://use.fontawesome.com/f522e7829b.js"></script>
+
+{% style %}
+  {% if template == 'page.order-tracking-result' %}
+    .aio_annBar_header_bar {
+      display: none;
+    }
+    .cart_featured-products {
+      background-color: transparent !important;
+      padding: 0 0 20px !important;
+    }
+    .cart_featured-products .grid--uniform {
+      overflow-x: scroll;
+    }
+    .grid-product.product {
+      min-height: 0;
+    }
+    .page-width .section-header__title {
+      padding: 0 12px;
+    }
+    @media (min-width: 769px) {
+      .cart_featured-products .grid--uniform::-webkit-scrollbar {
+        display: none;
+      }
+    }
+  {% endif %}
+{% endstyle %}
+
+<style>
+  .order-tracking-result-wrapper {
+    /* font-family: 'MontserratCustom', sans-serif !important; */
+    /* font-family: 'NunitoCustom', sans-serif !important; */
+    font-weight: 600;
+    font-size: 18px;
+    line-height: 22px;
+    color: #434343;
+  }
+  .order-tracking-result-wrapper .page-width {
+    padding: 0 12px;
+  }
+  .order-tracking-result-wrapper .back-link {
+    /* font-family: 'Nunito', sans-serif; */
+    font-weight: 800;
+    font-size: 14px;
+    line-height: 19px;
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    margin: 50px 0;
+    width: fit-content;
+    text-underline-offset: 0.12rem;
+    text-decoration-thickness: 0.05rem;
+  }
+  .order-tracking-result-wrapper .order-overall-info {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #434343;
+  }
+  .order-tracking-result-wrapper .order-overall-info .order-no {
+    font-weight: 700;
+    text-transform: uppercase;
+  }
+  .order-tracking-result-wrapper .order-overall-info .order-current-status {
+    font-weight: 600;
+    font-size: 14px;
+    line-height: 17px;
+    border-radius: 100px;
+    padding: 6px 14px;
+  }
+  .order-tracking-result-wrapper .order-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 20px;
+  }
+  .order-tracking-result-wrapper .order-dates .order-dates__date {
+    color: #9C9C9C;
+    font-weight: 500;
+    margin-left: 10px;
+  }
+  .order-tracking-result-wrapper .delivery-date {
+    color: #70C028;
+    margin-left: 10px;
+  }
+  .order-tracking-result-wrapper .order-timeline {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 116px 0;
+    gap: 32px;
+    margin: 0 auto;
+  }
+  .order-tracking-result-wrapper .timeline-step {
+    flex: 1;
+    opacity: 0.4;
+    text-align: center;
+    position: relative;
+    max-width: 212px;
+  }
+  .order-tracking-result-wrapper .timeline-step:not(:first-of-type) .timeline-icon::before {
+    position: absolute;
+    content: '';
+    top: 50%;
+    transform: translateY(-50%);
+    right: calc(100% - 70px);
+    width: 164px;
+    height: 4px;
+    border-radius: 15px;
+    background-color: #70C028;
+  }
+  .order-tracking-result-wrapper .timeline-step .timeline-text {
+    position: absolute;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    left: 0;
+    right: 0;
+    align-items: center;
+  }
+  .order-tracking-result-wrapper .timeline-step:nth-child(odd) .timeline-text {
+    top: calc(100% + 8px);
+  }
+  .order-tracking-result-wrapper .timeline-step:nth-child(even) .timeline-text {
+    bottom: calc(100% + 12px);
+    top: auto !important;
+  }
+  .order-tracking-result-wrapper .timeline-step .label {
+    font-size: 18px;
+    font-weight: 600;
+    line-height: 22px;
+    color: #1E1E1E;
+    text-transform: none;
+  }
+  .order-tracking-result-wrapper .timeline-step .date {
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 17px;
+    color: #9C9C9C;
+  }
+  .order-tracking-result-wrapper .timeline-step .order-tracking-link {
+    font-weight: 500;
+    line-height: 18px;
+    font-size: 14px;
+    color: #006DA4;
+    text-decoration: underline;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    pointer-events: none;
+    text-underline-offset: 0.12rem;
+    text-decoration-thickness: 0.05rem;
+  }
+  .order-tracking-result-wrapper .info-section {
+    display: flex;
+    gap: 24px;
+    margin-bottom: 70px;
+    flex-wrap: wrap;
+  }
+  .order-tracking-result-wrapper .info-section td {
+    border: none;
+    background-color: transparent;
+    padding: 8px 8px 8px 30px;
+    vertical-align: top;
+  }
+  .order-tracking-result-wrapper .info-section td:first-of-type {
+    width: 240px;
+  }
+  .order-tracking-result-wrapper .info-section table {
+    font-size: 16px;
+    font-weight: 400;
+    padding-bottom: 16px;
+    color: #1E1E1E;
+  }
+  .order-tracking-result-wrapper .info-section table tr td:last-of-type {
+    font-weight: 700;
+    padding-left: 8px;
+  }
+  .order-tracking-result-wrapper .info-box {
+    flex: 1;
+    border: 1px solid #CCCCCC;
+    border-radius: 10px;
+  }
+  .order-tracking-result-wrapper .info-box h3 {
+    font-weight: 700;
+    padding: 24px 30px;
+    border-bottom: 1px solid #CCCCCC;
+    margin-bottom: 16px;
+  }
+  .order-tracking-result-wrapper .info-box .pickup-address {
+    font-size: 14px;
+    color: #9C9C9C;
+    display: block;
+    margin-top: 4px;
+  }
+  .order-tracking-result-wrapper h3.products-info {
+    font-weight: 700;
+    font-size: 24px;
+    line-height: 18px;
+    margin-bottom: 24px;
+  }
+  .order-tracking-result-wrapper .product-table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+  .order-tracking-result-wrapper .product-table th,
+  .order-tracking-result-wrapper .product-table td {
+    border: none;
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 120%;
+    color: #1E1E1E;
+  }
+  .order-tracking-result-wrapper .product-table tr td:nth-child(2),
+  .order-tracking-result-wrapper .product-table tr td:nth-child(3) {
+    text-align: center;
+  }
+  .order-tracking-result-wrapper .product-table tr td:nth-child(2) {
+    width: 230px;
+  }
+  .order-tracking-result-wrapper .product-table tr td:first-of-type {
+    width: 370px;
+  }
+  .order-tracking-result-wrapper .product-table tr td:last-of-type {
+    text-align: end;
+  }
+  .order-tracking-result-wrapper .product-table th {
+    padding: 12px 16px;
+  }
+  .order-tracking-result-wrapper .product-table tr {
+    border-bottom: 1px solid #ccc;
+  }
+  .order-tracking-result-wrapper .product-table tbody tr:last-of-type {
+    border-bottom: none;
+  }
+  .order-tracking-result-wrapper .product-table td {
+    vertical-align: top;
+    padding: 24px 12px;
+    font-weight: 500;
+  }
+  .order-tracking-result-wrapper .product-table .price-sale {
+    color: #C00F0C;
+  }
+  .order-tracking-result-wrapper .product-table .old-price {
+    text-decoration: line-through;
+    color: #9C9C9C;
+    font-size: 14px;
+    margin-top: 4px;
+  }
+  .order-tracking-result-wrapper .product-table .home-delivery {
+    font-weight: 700;
+    font-size: 14px;
+    line-height: 18px;
+    color: #70C028;
+  }
+  .order-tracking-result-wrapper .product-table .product-image-name {
+    display: flex;
+    gap: 24px;
+    align-items: flex-start;
+  }
+  .order-tracking-result-wrapper .product-table .product-image-name > div {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    flex: 1;
+  }
+  .order-tracking-result-wrapper .product-table .product-image-name img {
+    width: 86px;
+    min-width: 86px;
+    height: 86px;
+  }
+  .order-tracking-result-wrapper .cancel-link-wrapper {
+    text-align: end;
+    font-size: 14px;
+    font-weight: 500;
+    color: #1E1E1E;
+    margin-bottom: 12px;
+  }
+  .order-tracking-result-wrapper .cancel-link-wrapper-mobile {
+      display: none;
+    }
+  .order-tracking-result-wrapper .cancel-link {
+    text-decoration: underline;
+    color: #006DA4;
+    cursor: pointer;
+    text-underline-offset: 0.12rem;
+    text-decoration-thickness: 0.05rem;
+  }
+  .order-tracking-result-wrapper .timeline-step .order-tracking-link:hover,
+  .order-tracking-result-wrapper .cancel-link:hover {
+    color: #006DA4;
+  }
+  .order-tracking-result-wrapper .back-link:hover {
+    text-decoration: underline;
+  }
+  .order-tracking-result-wrapper .product-table .number-total {
+    display: none;
+  }
+  .order-tracking-result-wrapper .order-price-container {
+    max-width: 420px;
+    margin-left: auto;
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 28px;
+    margin-bottom: 70px;
+  }
+  .order-tracking-result-wrapper .order-price-container .price-line {
+    display: flex;
+    justify-content: space-between;
+  }
+  .order-tracking-result-wrapper .order-price-container .order-total {
+    font-weight: 600;
+  }
+  .order-content-wrapper.display-none {
+    display: none;
+  }
+  .spinner-wrapper {
+    height: calc(100vh - 200px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+  .spinner-wrapper.display-none {
+    display: none;
+  }
+  .loader {
+    font-size: 10px;
+    width: 1em;
+    height: 1em;
+    border-radius: 50%;
+    position: relative;
+    display: block;
+    text-indent: -9999em;
+    animation: spinnerRotate 1.1s infinite ease;
+    transform: translateZ(0);
+  }
+  .message-wrapper {
+    margin-bottom: 68px;
+  }
+  @media (min-width: 768px) {
+    .message-wrapper .back-link {
+      margin-bottom: 28px;
+    }
+  }
+  .error-message {
+    align-items: center;
+  }
+  @keyframes spinnerRotate {
+    0%,
+    100% {
+      box-shadow: 0em -2.6em 0em 0em #000, 1.8em -1.8em 0 0em rgba(0,0,0, 0.2), 2.5em 0em 0 0em rgba(0,0,0, 0.2), 1.75em 1.75em 0 0em rgba(0,0,0, 0.2), 0em 2.5em 0 0em rgba(0,0,0, 0.2), -1.8em 1.8em 0 0em rgba(0,0,0, 0.2), -2.6em 0em 0 0em rgba(0,0,0, 0.5), -1.8em -1.8em 0 0em rgba(0,0,0, 0.7);
+    }
+    12.5% {
+      box-shadow: 0em -2.6em 0em 0em rgba(0,0,0, 0.7), 1.8em -1.8em 0 0em #000, 2.5em 0em 0 0em rgba(0,0,0, 0.2), 1.75em 1.75em 0 0em rgba(0,0,0, 0.2), 0em 2.5em 0 0em rgba(0,0,0, 0.2), -1.8em 1.8em 0 0em rgba(0,0,0, 0.2), -2.6em 0em 0 0em rgba(0,0,0, 0.2), -1.8em -1.8em 0 0em rgba(0,0,0, 0.5);
+    }
+    25% {
+      box-shadow: 0em -2.6em 0em 0em rgba(0,0,0, 0.5), 1.8em -1.8em 0 0em rgba(0,0,0, 0.7), 2.5em 0em 0 0em #000, 1.75em 1.75em 0 0em rgba(0,0,0, 0.2), 0em 2.5em 0 0em rgba(0,0,0, 0.2), -1.8em 1.8em 0 0em rgba(0,0,0, 0.2), -2.6em 0em 0 0em rgba(0,0,0, 0.2), -1.8em -1.8em 0 0em rgba(0,0,0, 0.2);
+    }
+    37.5% {
+      box-shadow: 0em -2.6em 0em 0em rgba(0,0,0, 0.2), 1.8em -1.8em 0 0em rgba(0,0,0, 0.5), 2.5em 0em 0 0em rgba(0,0,0, 0.7), 1.75em 1.75em 0 0em #000, 0em 2.5em 0 0em rgba(0,0,0, 0.2), -1.8em 1.8em 0 0em rgba(0,0,0, 0.2), -2.6em 0em 0 0em rgba(0,0,0, 0.2), -1.8em -1.8em 0 0em rgba(0,0,0, 0.2);
+    }
+    50% {
+      box-shadow: 0em -2.6em 0em 0em rgba(0,0,0, 0.2), 1.8em -1.8em 0 0em rgba(0,0,0, 0.2), 2.5em 0em 0 0em rgba(0,0,0, 0.5), 1.75em 1.75em 0 0em rgba(0,0,0, 0.7), 0em 2.5em 0 0em #000, -1.8em 1.8em 0 0em rgba(0,0,0, 0.2), -2.6em 0em 0 0em rgba(0,0,0, 0.2), -1.8em -1.8em 0 0em rgba(0,0,0, 0.2);
+    }
+    62.5% {
+      box-shadow: 0em -2.6em 0em 0em rgba(0,0,0, 0.2), 1.8em -1.8em 0 0em rgba(0,0,0, 0.2), 2.5em 0em 0 0em rgba(0,0,0, 0.2), 1.75em 1.75em 0 0em rgba(0,0,0, 0.5), 0em 2.5em 0 0em rgba(0,0,0, 0.7), -1.8em 1.8em 0 0em #000, -2.6em 0em 0 0em rgba(0,0,0, 0.2), -1.8em -1.8em 0 0em rgba(0,0,0, 0.2);
+    }
+    75% {
+      box-shadow: 0em -2.6em 0em 0em rgba(0,0,0, 0.2), 1.8em -1.8em 0 0em rgba(0,0,0, 0.2), 2.5em 0em 0 0em rgba(0,0,0, 0.2), 1.75em 1.75em 0 0em rgba(0,0,0, 0.2), 0em 2.5em 0 0em rgba(0,0,0, 0.5), -1.8em 1.8em 0 0em rgba(0,0,0, 0.7), -2.6em 0em 0 0em #000, -1.8em -1.8em 0 0em rgba(0,0,0, 0.2);
+    }
+    87.5% {
+      box-shadow: 0em -2.6em 0em 0em rgba(0,0,0, 0.2), 1.8em -1.8em 0 0em rgba(0,0,0, 0.2), 2.5em 0em 0 0em rgba(0,0,0, 0.2), 1.75em 1.75em 0 0em rgba(0,0,0, 0.2), 0em 2.5em 0 0em rgba(0,0,0, 0.2), -1.8em 1.8em 0 0em rgba(0,0,0, 0.5), -2.6em 0em 0 0em rgba(0,0,0, 0.7), -1.8em -1.8em 0 0em #000;
+    }
+  }
+  @media (max-width: 768px) {
+    .order-tracking-result-wrapper {
+      font-size: 16px;
+      line-height: 20px;
+    }
+    .order-tracking-result-wrapper .back-link {
+      margin: 16px 0;
+      gap: 4px;
+    }
+    .order-tracking-result-wrapper .order-overall-info-container {
+      margin: 0 -12px;
+      padding: 16px 12px;
+      background-color: #F5F5F5;
+      font-weight: 700;
+    }
+    .order-tracking-result-wrapper .order-overall-info .order-no {
+      font-size: 14px;
+    }
+    .order-tracking-result-wrapper .order-overall-info .order-current-status {
+      font-size: 12px;
+    }
+    .order-tracking-result-wrapper .order-meta {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 8px;
+      line-height: 23px;
+      margin-top: 8px;
+    }
+    .order-tracking-result-wrapper .timeline-step .label {
+      font-size: 16px;
+    }
+    .order-tracking-result-wrapper .timeline-step .timeline-icon svg {
+      width: 36px;
+      height: 36px;
+    }
+    .order-tracking-result-wrapper .delivery-date {
+      font-weight: 600;
+    }
+    .order-tracking-result-wrapper .order-timeline {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 38px;
+      max-width: 100%;
+      padding: 30px 0 30px 20px;
+      position: relative;
+    }
+    .order-tracking-result-wrapper .order-timeline::after,
+    .order-tracking-result-wrapper .info-box:first-of-type::after,
+    .order-tracking-result-wrapper .cancel-link-wrapper-mobile::after,
+    .order-tracking-result-wrapper .product-table::after,
+    .order-tracking-result-wrapper .order-price-container::after {
+      position: absolute;
+      content: '';
+      height: 8px;
+      background-color: #F9F9F9;
+      left: -12px;
+      right: -12px;
+      bottom: -8px;
+    }
+    .order-tracking-result-wrapper .order-price-container::after {
+      bottom: -20px;
+    }
+    .order-tracking-result-wrapper .timeline-step {
+      width: 100%;
+      display: flex;
+      gap: 12px;
+      max-width: 100%;
+    }
+    .order-tracking-result-wrapper .timeline-step .timeline-text {
+      position: relative;
+      align-items: flex-start;
+    }
+    .order-tracking-result-wrapper .timeline-step:not(:first-of-type) .timeline-icon::before {
+      width: 2px;
+      height: 30px;
+      top: calc(-100% + 4px);
+      transform: translateY(0);
+      left: 16px;
+    }
+    .order-tracking-result-wrapper .info-box {
+      border: none;
+      position: relative;
+    }
+    /* 2 lines info */
+    .order-tracking-result-wrapper .info-box.order-info tr {
+      display: block;
+    }
+
+    .order-tracking-result-wrapper .info-box.order-info td:first-of-type,
+    .order-tracking-result-wrapper .info-box.order-info td:last-of-type {
+      display: block;
+      width: 100%;
+    }
+    .order-tracking-result-wrapper .info-box.order-info td:first-of-type {
+      padding-bottom: 0;
+      line-height: 22px;
+    }
+    .order-tracking-result-wrapper .info-box.order-info td:last-of-type {
+      text-align: left;
+      padding: 0 0 8px;
+    }
+    .order-tracking-result-wrapper .info-box.order-info .pickup-address {
+      margin-top: 0;
+    }
+    .order-tracking-result-wrapper .info-box.order-info td:has(.pickup-address) {
+      margin-top: 8px;
+    }
+    /* end 2 lines info */
+    .order-tracking-result-wrapper .info-box h3 {
+      border-bottom: none;
+      padding: 24px 0 16px;
+      margin-bottom: 0;
+      font-size: 16px;
+      line-height: 22px;
+    }
+    .order-tracking-result-wrapper .info-box:last-of-type h3 {
+      padding-top: 16px;
+    }
+    .order-tracking-result-wrapper .info-box .pickup-address {
+      margin-top: 8px;
+    }
+    .order-tracking-result-wrapper .info-section {
+      gap: 8px;
+      margin-bottom: 0;
+      flex-direction: column;
+    }
+    .order-tracking-result-wrapper .info-box.order-info td {
+      position: relative;
+    }
+    .order-tracking-result-wrapper .info-box::after {
+      position: absolute;
+      content: '';
+      height: 1px;
+      background-color: #CCCCCC;
+      left: -12px;
+      right: -12px;
+    }
+    .order-tracking-result-wrapper .info-section td:first-of-type {
+      width: 110px;
+    }
+    .order-tracking-result-wrapper .info-section td:last-of-type {
+      text-align: right;
+    }
+    .order-tracking-result-wrapper .info-section td {
+      padding: 8px 0;
+    }
+    .order-tracking-result-wrapper .info-section table {
+      padding-bottom: 4px;
+    }
+    .order-tracking-result-wrapper .cancel-link-wrapper {
+      display: none;
+    }
+    .order-tracking-result-wrapper .cancel-link-wrapper-mobile {
+      display: block;
+      text-align: center;
+      font-size: 14px;
+      line-height: 18px;
+      padding: 12px 0;
+      position: relative;
+    }
+    .order-tracking-result-wrapper h3.products-info {
+      margin: 24px 0 16px;
+      font-size: 16px;
+      font-weight: 700;
+      line-height: 22px;
+    }
+    .order-tracking-result-wrapper .product-table {
+      position: relative;
+      margin-bottom: 24px;
+    }
+    .order-tracking-result-wrapper .product-table thead {
+      display: none;
+    }
+    .order-tracking-result-wrapper .product-table tr td {
+      padding: 20px 0;
+    }
+    .order-tracking-result-wrapper .product-table tr td:not(:first-of-type) {
+      display: none;
+    }
+    .order-tracking-result-wrapper .product-table td {
+      font-weight: 700;
+    }
+    .order-tracking-result-wrapper .product-table .number-total {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 16px;
+    }
+    .order-tracking-result-wrapper .product-table .price-wrapper {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+    .order-tracking-result-wrapper .product-table .price-wrapper .old-price {
+      margin-top: 0;
+    }
+    .order-tracking-result-wrapper .product-table .price-regular {
+      color: #C00F0C;
+    }
+    .order-tracking-result-wrapper .order-price-container {
+      max-width: 100%;
+      margin-bottom: 40px;
+      position: relative;
+      line-height: 22px;
+    }
+    .order-tracking-result-wrapper .order-price-container .price-line:not(:last-of-type) {
+      margin-bottom: 16px;
+    }
+    .order-tracking-result-wrapper .order-price-container .order-total {
+      font-weight: 700;
+    }
+    .message-wrapper {
+      padding: 0;
+    }
+  }
+  @media (min-width: 769px) and (max-width: 1250px) {
+    .order-tracking-result-wrapper .page-width {
+      padding: 0 20px;
+    }
+  }
+  @media (min-width: 769px) and (max-width: 990px) {
+    .order-tracking-result-wrapper .timeline-step:nth-child(even) .timeline-text {
+      top: calc(-100% - 20px);
+    }
+  }
+  @media (min-width: 769px) and (max-width: 1100px) {
+    .order-tracking-result-wrapper .timeline-step:not(:first-of-type) .timeline-icon::before {
+      width: 100px;
+      right: calc(100% - 32px);
+    }
+  }
+  @media (min-width: 769px) and (max-width: 1024px) {
+    .order-tracking-result-wrapper .info-section td:first-of-type {
+      width: 180px;
+    }
+  }
+  {% comment %} new custom {% endcomment %}
+   .order-tracking-result-wrapper .back-link {
+  margin-top: 20px !important;
+  margin-bottom: 20px !important;
+}
+.order-tracking-result-wrapper .order-meta {
+  margin-top: 10px !important;
+}
+.order-tracking-result-wrapper .order-price-container .order-total {
+  font-weight: 800 !important;
+}
+.order-tracking-result-wrapper .order-price-container {
+  margin-right: 10px !important;
+}
+.order-tracking-result-wrapper .product-table th,
+.order-tracking-result-wrapper .product-table td {
+  font-weight: 800 !important;
+}
+.order-tracking-result-wrapper h3.products-info {
+  margin-bottom: 20px !important;
+}
+.order-tracking-result-wrapper .info-section {
+  margin-bottom: 50px !important;
+}
+.order-tracking-result-wrapper .product-table tr td:first-of-type {
+  width: 520px !important;
+}
+.order-tracking-result-wrapper .order-price-container {
+  max-width: 343px !important;
+}
+</style>
+
+<div class="order-tracking-result-wrapper">
+  <div class="page-width">
+    <a href="/pages/tra-cuu-don-hang" class="back-link">
+      <svg width="16" height="17" viewBox="0 0 16 17" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M12.6666 8.49999H3.33331M3.33331 8.49999L7.99998 13.1667M3.33331 8.49999L7.99998 3.83333" stroke="black" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>  
+      {{ 'order_tracking_result.back_to_tracking_search_page' | t }}
+    </a>
+
+    <div class="order-content-wrapper display-none">
+      <div class="order-overall-info-container">
+        <div class="order-overall-info">
+          <span>{{ 'order_tracking_result.order_text' | t }}</span>
+          <span class="order-no"></span>
+          <span class="order-current-status"></span>
+        </div>
+        <div class="order-meta">
+          <div class="order-dates">
+            {{ 'order_tracking_result.order_date' | t }}
+            <span class="order-dates__date"></span>
+          </div>
+          <div class="delivery-date-wrapper">
+            {{ 'order_tracking_result.expected_delivery_date' | t }}
+            <span class="delivery-date"></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="order-timeline">
+        <div class="timeline-step pending">
+          <div class="timeline-icon">
+            {% render 'icon', icon: 'ordered' %}
+          </div>
+          <div class="timeline-text">
+            <span class="label">{{ 'order_tracking_result.order_status.successfully_ordered' | t }}</span>
+            <span class="date"></span>
+          </div>
+        </div>
+        <div class="timeline-step packed">
+          <div class="timeline-icon">
+            {% render 'icon', icon: 'packed' %}
+          </div>
+          <div class="timeline-text">
+            <span class="label">{{ 'order_tracking_result.order_status.packed' | t }}</span>
+            <span class="date"></span>
+          </div>
+        </div>
+        <div class="timeline-step handed_over">
+          <div class="timeline-icon">
+            {% render 'icon', icon: 'in-transit' %}
+          </div>
+          <div class="timeline-text">
+            <span class="label">{{ 'order_tracking_result.order_status.in_transit' | t }}</span>
+            <a href="#" target="_blank" class="order-tracking-link">
+              {{ 'order_tracking_result.order_status.order_tracking' | t }}
+              {% render 'icon', icon: 'external-link' %}
+            </a>
+          </div>
+        </div>
+        <div class="timeline-step completed">
+          <div class="timeline-icon">
+            {% render 'icon', icon: 'delivered' %}
+          </div>
+          <div class="timeline-text">
+            <span class="label">{{ 'order_tracking_result.order_status.delivered_successfully' | t }}</span>
+            <span class="date"></span>
+          </div>
+        </div>
+        <div class="timeline-step canceled">
+          <div class="timeline-icon">
+            {% render 'icon', icon: 'cancel-order' %}
+          </div>
+          <div class="timeline-text">
+            <span class="label">{{ 'order_tracking_result.order_status.canceled' | t }}</span>
+            <span class="date"></span>
+          </div>
+        </div>
+        <div class="timeline-step fail_delivery">
+          <div class="timeline-icon">
+            {% render 'icon', icon: 'delivery-failed' %}
+          </div>
+          <div class="timeline-text">
+            <span class="label">{{ 'order_tracking_result.order_status.fail_delivery' | t }}</span>
+            <span class="date"></span>
+          </div>
+        </div>
+        <div class="timeline-step returned">
+          <div class="timeline-icon">
+            {% render 'icon', icon: 'returned' %}
+          </div>
+          <div class="timeline-text">
+            <span class="label">{{ 'order_tracking_result.order_status.returned' | t }}</span>
+            <span class="date"></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="cancel-link-wrapper">{{ 'order_tracking_result.cancel_order_1' | t }} 
+        <a href="{{ section.settings.link }}" {% if section.settings.new_tab %}target="_blank"{% endif %} class="cancel-link">
+          {{ 'order_tracking_result.cancel_order_2' | t }}
+        </a>
+      </div>
+
+      <div class="info-section">
+        <div class="info-box recipient">
+          <h3>{{ 'order_tracking_result.recipient.recipient_info' | t }}</h3>
+          <table>
+            <tbody>
+              <tr>
+                <td>{{ 'order_tracking_result.recipient.full_name' | t }}</td>
+                <td class="recipient-name"></td>
+              </tr>
+              <tr>
+                <td>{{ 'order_tracking_result.recipient.phone_number' | t }}</td>
+                <td class="recipient-phone"></td>
+              </tr>
+              <tr>
+                <td>{{ 'order_tracking_result.recipient.address' | t }}</td>
+                <td class="recipient-address"></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="info-box order-info">
+          <h3>{{ 'order_tracking_result.order.order_info' | t }}</h3>
+          <table>
+            <tbody>
+              <tr>
+                <td>{{ 'order_tracking_result.order.order_value' | t }}</td>
+                <td class="order-total-price"></td>
+              </tr>
+              <tr>
+                <td>{{ 'order_tracking_result.order.payment_method' | t }}</td>
+                <td class="order-payment-method"></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="cancel-link-wrapper-mobile">{{ 'order_tracking_result.cancel_order_1' | t }} 
+        <a href="{{ section.settings.link }}" {% if section.settings.new_tab %}target="_blank"{% endif %} class="cancel-link">
+          {{ 'order_tracking_result.cancel_order_2' | t }}
+        </a>
+      </div>
+
+      <h3 class="products-info">{{ 'order_tracking_result.order_products.products_info' | t }}</h3>
+      <table class="product-table">
+        <thead>
+          <tr>
+            <th>{{ 'order_tracking_result.order_products.products' | t }}</th>
+            <th style="text-align: center;">{{ 'order_tracking_result.order_products.product_quantity' | t }}</th>
+            <th style="text-align: center;">{{ 'order_tracking_result.order_products.discounted_price' | t }}</th>
+            <th style="text-align: right;">{{ 'order_tracking_result.order_products.total' | t }}</th>
+          </tr>
+        </thead>
+        <tbody class="products-list"></tbody>
+      </table>
+      <div class="order-price-container">
+        <div class="price-line">
+          <span>{{ 'order_tracking_result.order_price.subtotal' | t }}</span>
+          <span class="order-subtotal"></span>
+        </div>
+        <div class="price-line shipping">
+          <span>{{ 'order_tracking_result.order_price.shipping' | t }}</span>
+          <span class="order-shipping"></span>
+        </div>
+        <div class="price-line">
+          <span>{{ 'order_tracking_result.order_price.discount' | t }}</span>
+          <span class="order-discount"></span>
+        </div>
+        <div class="price-line">
+          <span>{{ 'order_tracking_result.order_price.total' | t }}</span>
+          <span class="order-total"></span>
+        </div>
+      </div>
+    </div>
+    <div class="spinner-wrapper">
+      <span class="loader"></span>
+    </div>
+    
+    <div class="message-wrapper">
+      <span class="error-message"></span>
+    </div>
+  </div>
+</div>
+
+
+<script src="{{ 'order-tracking-result.js' | asset_url }}" defer="defer"></script>
+
+{% schema %}
+  {
+    "name": "Order tracking",
+    "settings": [
+      {
+        "type": "url",
+        "id": "link",
+        "label": "Cancel link"
+      },
+      {
+        "type": "checkbox",
+        "id": "new_tab",
+        "label": "Open link in new tab",
+        "default": false
+      }
+    ]
+  }
+{% endschema %}

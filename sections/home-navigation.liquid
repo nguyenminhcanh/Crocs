@@ -1,0 +1,275 @@
+{%- if section.settings.space_around -%}
+  <div class="index-section">
+{%- endif -%}
+{%- unless section.settings.full_width -%}
+  <div class="page-width">
+{%- endunless -%}
+
+{%- liquid
+  assign main_menu = linklists[section.settings.main_menu_link_list]
+-%}
+{% if section.settings.section_1 %}
+  <div id="section-{{ section.id }}-links" class="my-15 py-md-15 border__t_b">
+    <div class="d-flex links__section flex-wrap justify-content-around max-1200 mx-auto py-15" style="row-gap: 30px;">
+      {%- for link in main_menu.links limit: limit offset: offset -%}
+        <a
+          href="{{ link.url }}"
+          class="ok-link ok-link--tertiary ok-link--heavy ok-link--no-underline px-15"
+          data-evg-clickthrough=""
+        >
+          {{ link.title }}
+        </a>
+      {% endfor %}
+    </div>
+  </div>
+{% endif %}
+{% if section.settings.section_2 %}
+  {% if section.settings.title != blank %}
+    <div class="title-custom">
+      <h2>{{ section.settings.title }}</h2>
+    </div>
+  {% endif %}
+  <div class="custom-slide-box">
+    <div id="section-{{ section.id }}-tile-carousel" class="swiper-{{ section.id }} custom-carousel">
+      <ul class="swiper-wrapper">
+        {%- for block in section.blocks -%}
+          <li class="swiper-slide">
+            {% if block.settings.link != blank %}
+              <a href="{{ block.settings.link }}">
+            {% else %}
+              <div>
+            {% endif %}
+            <img
+            src="{{ block.settings.image | image_url: width: 200 }}"
+            srcset="
+              {{ block.settings.image | image_url: width: 360 }} 360w,
+              {{ block.settings.image | image_url: width: 720 }} 720w,
+              {{ block.settings.image | image_url: width: 1080 }} 1080w,
+              {{ block.settings.image | image_url: width: 1200 }} 1200w
+            "
+            sizes="(min-width: 1200px) 1200px, 100vw"
+            alt="{{ block.settings.image.alt | escape }}"
+            loading="lazy"
+          />
+
+            {% if block.settings.text != blank %}
+              <div class="text-box">
+                <p class="text-black cx-copy smaller mb-0">{{ block.settings.text }}</p>
+              </div>
+            {% endif %}
+            {% if block.settings.link != blank %}
+              </a>
+            {% else %}
+              </div>
+            {% endif %}
+          </li>
+        {%- endfor -%}
+      </ul>
+    </div>
+    <div class="swiper-button swiper-button-next {{ section.id }}">{% render 'icon-arrow' %}</div>
+    <div class="swiper-button swiper-button-prev {{ section.id }}">{% render 'icon-arrow' %}</div>
+  </div>
+{% endif %}
+
+{% style %}
+  .title-custom {
+    font-size: 22px;
+    font-weight: bold;
+  line-height: 30px;
+  padding: 15px 0;
+  color: #1c1d1d;
+
+  }
+  .title-custom h2 {
+    margin-bottom: 0;
+  }
+  .custom-slide-box {
+    position: relative;
+  }
+
+
+    .custom-carousel {
+    position: relative;
+    overflow-x: hidden;
+    }
+    .custom-slide-box .swiper-button {
+      background: #f2f2f2b0;
+    }
+  .custom-slide-box .swiper-button svg {
+    height: 27px;
+  }
+  .custom-slide-box .swiper-button.swiper-button-disabled {
+    display: none !important;
+  }
+    .custom-slide-box  .swiper-button-next {
+    transform: rotate(180deg);
+    }
+  .custom-slide-box  .swiper-button-next {
+  right: 0px;
+  }
+  .custom-slide-box  .swiper-button-prev {
+  left: 0px;
+  }
+    @media (min-width: 769px) {
+  .title-custom {
+    padding: 0px 0 15px;
+    }
+
+    }
+    .custom-carousel .swiper-slide {
+    border-radius: 8px;
+    margin-bottom: 0;
+    }
+    .custom-carousel .swiper-slide img {
+      border-radius: 8px;
+      width: 100%;
+      height: 100%;
+      min-height: 124px;
+    }
+    .custom-carousel .swiper-slide a {
+    height: 0;
+    }
+    .custom-carousel .swiper-slide a .text-box {
+    position: absolute;
+    bottom: 5px;
+    left: 0;
+    width: 100%;
+    text-align: center;
+    left: 50%;
+    transform: translatex(-50%);
+    background: #f2f2f2;
+    border-radius: 0 0 8px 8px;
+    z-index: 10;
+    }
+    .custom-carousel .swiper-slide a .text-box p {
+    display: -webkit-box;
+    -webkit-line-clamp: 1;
+    line-clamp: 1;
+    -webkit-box-orient: vertical;
+    margin-bottom: 0;
+    padding: 0 10px;
+    overflow: hidden;
+    margin: 0;
+    mask-image: linear-gradient(to right, #000000 90%, rgba(0, 0, 0, 0));
+    -webkit-mask-image: linear-gradient(to right, #000000 90%, rgba(0, 0, 0, 0));
+    font-family: var(--typeHeaderPrimary), var(--typeHeaderFallback);
+    font-weight: 700;
+    }
+  }
+
+    #section-{{ section.id }}-links .links__section{
+        max-width: 536px !important;
+        margin: 0 auto;
+    }
+{% endstyle %}
+
+{%- unless section.settings.full_width -%}
+  </div>
+{%- endunless -%}
+{%- if section.settings.space_around -%}
+  </div>
+{%- endif -%}
+
+<script>
+  var swiper = new Swiper('.swiper-{{ section.id }}', {
+    slidesPerView: 6,
+    spaceBetween: 10,
+    slidesOffsetAfter: 0,
+    navigation: {
+      nextEl: '.swiper-button-next.{{ section.id }}',
+      prevEl: '.swiper-button-prev.{{ section.id }}',
+    },
+    breakpoints: {
+      350: {
+        slidesPerView: 3,
+        spaceBetween: 4,
+      },
+      767: {
+        slidesPerView: 3,
+        spaceBetween: 8,
+      },
+      991: {
+        slidesPerView: 4,
+        spaceBetween: 8,
+      },
+      1200: {
+        slidesPerView: 6,
+        spaceBetween: 10,
+      },
+    },
+  });
+</script>
+{% schema %}
+{
+  "name": "Navigation Home",
+  "tag": "section",
+  "max_blocks": 20,
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Text",
+      "default": "Popular Collections"
+    },
+    {
+      "type": "checkbox",
+      "id": "full_width",
+      "label": "Full page width",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "section_1",
+      "label": "Show Section 1",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "section_2",
+      "label": "Show Section 2",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "space_around",
+      "label": "Add spacing above and below",
+      "default": true
+    },
+    {
+      "type": "link_list",
+      "id": "main_menu_link_list",
+      "label": "Navigation",
+      "default": "main-menu"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "item",
+      "name": "Item",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image"
+        },
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Text",
+          "default": "Classics"
+        },
+        {
+          "type": "url",
+          "label": "Link",
+          "id": "link"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Navigation Home"
+    }
+  ]
+}
+{% endschema %}

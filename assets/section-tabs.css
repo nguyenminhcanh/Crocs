@@ -1,0 +1,120 @@
+.blog.template-page .main-page-title.page-title  {
+  opacity: 0;
+    visibility: hidden;
+    margin: 0;
+    height: 0;
+}
+section-tabs .tab_links button, section-tabs .tab_links .btn {
+    text-decoration: none;
+    text-transform: capitalize;
+    margin: 8px 2px;
+    font-weight: 600;
+}
+
+section-tabs .tab_links li.active button:before {
+    opacity: 1
+}
+
+section-tabs .tab_links li {
+    display: inline
+}
+
+section-tabs .section-content .tab__content-item {
+    display: none
+}
+
+section-tabs .section-content .tab__content-item.active {
+    display: block
+}
+
+section-tabs .section-content {
+    margin: 25px 0 30px
+}
+
+.tab__video video {
+    width: 100%;
+    height: 100%
+}
+
+section-tabs .section-content .tab__content-item .tab__video {
+    margin: 50px auto
+}
+
+section-tabs .section-content .tab__content-item .tab__text {
+    margin: 50px auto
+}
+
+section-tabs .section-content .tab__content-item .tab__gallery {
+    margin: 50px auto
+}
+
+section-tabs .flickity-button {
+    background: transparent
+}
+
+.tab__gallery .images .image {
+    display: none
+}
+
+.tab__gallery .images .image:first-child, .tab__gallery .images.flickity-enabled .image {
+    display: block
+}
+
+@media only screen and (max-width: 749px) {
+    section-tabs .section-content .tab__video {
+        margin: 0 auto;
+        padding: 0 1.5rem
+    }
+
+    section-tabs img {
+        width: 100%;
+        height: 100%;
+        
+    }
+}
+
+@media only screen and (min-width: 750px) {
+    section-tabs .tab_links button, section-tabs .tab_links a {
+        font-size: 16px;
+        line-height: 20px
+    }
+
+    section-tabs .section-content .tab__content-item .tab__video {
+        margin: 80px auto
+    }
+
+    section-tabs .section-content .tab__content-item .tab__text {
+        margin: 80px auto
+    }
+
+    section-tabs .section-content .tab__content-item .tab__gallery {
+        margin: 80px auto
+    }
+  section-tabs .section-content {
+    margin: 30px 0 30px
+}
+
+}
+
+@media only screen and (min-width: 1200px) {
+    section-tabs .section-content .title {
+        font-size: 30px
+    }
+
+    .tab__gallery .flickity-prev-next-button.previous {
+        left: -50px
+    }
+
+    .tab__gallery .flickity-prev-next-button.next {
+        right: -50px
+    }
+
+    section-tabs .tab_links button:before {
+        bottom: -22px;
+        height: 5px
+    }
+
+    section-tabs .tab_links button, section-tabs .tab_links a {
+        font-size: 14px
+    }
+}

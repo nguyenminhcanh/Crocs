@@ -1,0 +1,425 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-about-us",
+      "blocks": {
+        "b19ea3b3-6623-4588-84fb-1fb47fb8c914": {
+          "type": "image",
+          "settings": {
+            "top_subheading": "",
+            "title": "",
+            "title_size": 80,
+            "subheading": "<div class=\"module_item-inners\">\n   <div class=\"module_item-content\">\n      <div class=\"module-slider_content box\" style=\"background: rgba(0, 0, 0, 0.2);\">\n         <h2 class=\"module-slider_title\">NHỮNG ĐÔI GIÀY THOẢI MÁI VÀ NHẸ NHÀNG NHẤT TRÊN THẾ GIỚI\n<\/h2>\n         <div class=\"module-slider_description\">\n            <p>Crocs tin rằng sự thoải mái chính là chìa khóa mang hạnh phúc đến cho mọi người, và công nghệ Crocs Comfort được ra đời để khiến thế giới trở nên hạnh phúc hơn, bắt nguồn từ chính đôi giày của bạn. Crocs không ngừng phát triển và sáng tạo ra các chất liệu càng ngày càng nhẹ hơn, êm hơn và mềm dẻo hơn cả bạn có thể tưởng tượng.\n<\/p>\n            <p>Crocs nỗ lực không ngừng nghỉ để mọi người đều có thể thoải mái là bản thân với chính đôi giày của họ.\n<\/p>\n         <\/div>\n      <\/div>\n   <\/div>\n<\/div>",
+            "link": "",
+            "link_text": "",
+            "link_2": "",
+            "link_text_2": "",
+            "color_accent": "rgba(0,0,0,0)",
+            "text_align": "vertical-center horizontal-left",
+            "image": "shopify:\/\/shop_images\/2_0ed1c674-745e-4ae6-a07d-22d8e7bdc331.jpg",
+            "image_mobile": "shopify:\/\/shop_images\/2_0ed1c674-745e-4ae6-a07d-22d8e7bdc331.jpg",
+            "overlay_opacity": 0,
+            "focal_point": "20% 100%"
+          }
+        },
+        "61f179a9-bdee-400e-bae5-36e8bbec5ab7": {
+          "type": "image",
+          "settings": {
+            "top_subheading": "",
+            "title": "",
+            "title_size": 80,
+            "subheading": "<div class=\"module_item-inners\">\n   <div class=\"module_item-content\">\n      <div class=\"module-slider_content box\" style=\"background: rgba(0, 0, 0, 0.2);\">\n         <h2 class=\"module-slider_title\">NHỮNG ĐÔI GIÀY THOẢI MÁI VÀ NHẸ NHÀNG NHẤT TRÊN THẾ GIỚI\n<\/h2>\n         <div class=\"module-slider_description\">\n            <p>Crocs tin rằng sự thoải mái chính là chìa khóa mang hạnh phúc đến cho mọi người, và công nghệ Crocs Comfort được ra đời để khiến thế giới trở nên hạnh phúc hơn, bắt nguồn từ chính đôi giày của bạn. Crocs không ngừng phát triển và sáng tạo ra các chất liệu càng ngày càng nhẹ hơn, êm hơn và mềm dẻo hơn cả bạn có thể tưởng tượng.\n<\/p>\n            <p>Crocs nỗ lực không ngừng nghỉ để mọi người đều có thể thoải mái là bản thân với chính đôi giày của họ.\n<\/p>\n         <\/div>\n      <\/div>\n   <\/div>\n<\/div>",
+            "link": "",
+            "link_text": "",
+            "link_2": "",
+            "link_text_2": "",
+            "color_accent": "rgba(0,0,0,0)",
+            "text_align": "vertical-center horizontal-left",
+            "image": "shopify:\/\/shop_images\/10001-100_CLASSIC_CLOG_JIBBITZ_CROCTOBER_FH20_OF_GROUP_0394_copy.jpg",
+            "image_mobile": "shopify:\/\/shop_images\/10001-100_CLASSIC_CLOG_JIBBITZ_CROCTOBER_FH20_OF_GROUP_0394_copy.jpg",
+            "overlay_opacity": 0,
+            "focal_point": "center center"
+          }
+        },
+        "e6be4813-82b3-45ae-bbff-03aab235e862": {
+          "type": "image",
+          "settings": {
+            "top_subheading": "",
+            "title": "",
+            "title_size": 80,
+            "subheading": "<div class=\"module_item-inners\">\n   <div class=\"module_item-content\">\n      <div class=\"module-slider_content box\" style=\"background: rgba(0, 0, 0, 0.2);\">\n         <h2 class=\"module-slider_title\">NHỮNG ĐÔI GIÀY THOẢI MÁI VÀ NHẸ NHÀNG NHẤT TRÊN THẾ GIỚI\n<\/h2>\n         <div class=\"module-slider_description\">\n            <p>Crocs tin rằng sự thoải mái chính là chìa khóa mang hạnh phúc đến cho mọi người, và công nghệ Crocs Comfort được ra đời để khiến thế giới trở nên hạnh phúc hơn, bắt nguồn từ chính đôi giày của bạn. Crocs không ngừng phát triển và sáng tạo ra các chất liệu càng ngày càng nhẹ hơn, êm hơn và mềm dẻo hơn cả bạn có thể tưởng tượng.\n<\/p>\n            <p>Crocs nỗ lực không ngừng nghỉ để mọi người đều có thể thoải mái là bản thân với chính đôi giày của họ.\n<\/p>\n         <\/div>\n      <\/div>\n   <\/div>\n<\/div>",
+            "link": "",
+            "link_text": "",
+            "link_2": "",
+            "link_text_2": "",
+            "color_accent": "rgba(0,0,0,0)",
+            "text_align": "vertical-center horizontal-left",
+            "image": "shopify:\/\/shop_images\/3_241b9926-51a5-4b99-ab2f-0e5fbad2b1c9.jpg",
+            "image_mobile": "shopify:\/\/shop_images\/3_241b9926-51a5-4b99-ab2f-0e5fbad2b1c9.jpg",
+            "overlay_opacity": 0,
+            "focal_point": "center center"
+          }
+        },
+        "f2c73cd9-62b5-437d-91d7-6bc400b8df19": {
+          "type": "image",
+          "settings": {
+            "top_subheading": "",
+            "title": "",
+            "title_size": 80,
+            "subheading": "<div class=\"module_item-inners\">\n   <div class=\"module_item-content\">\n      <div class=\"module-slider_content box\" style=\"background: rgba(0, 0, 0, 0.2);\">\n         <h2 class=\"module-slider_title\">NHỮNG ĐÔI GIÀY THOẢI MÁI VÀ NHẸ NHÀNG NHẤT TRÊN THẾ GIỚI\n<\/h2>\n         <div class=\"module-slider_description\">\n            <p>Crocs tin rằng sự thoải mái chính là chìa khóa mang hạnh phúc đến cho mọi người, và công nghệ Crocs Comfort được ra đời để khiến thế giới trở nên hạnh phúc hơn, bắt nguồn từ chính đôi giày của bạn. Crocs không ngừng phát triển và sáng tạo ra các chất liệu càng ngày càng nhẹ hơn, êm hơn và mềm dẻo hơn cả bạn có thể tưởng tượng.\n<\/p>\n            <p>Crocs nỗ lực không ngừng nghỉ để mọi người đều có thể thoải mái là bản thân với chính đôi giày của họ.\n<\/p>\n         <\/div>\n      <\/div>\n   <\/div>\n<\/div>",
+            "link": "",
+            "link_text": "",
+            "link_2": "",
+            "link_text_2": "",
+            "color_accent": "rgba(0,0,0,0)",
+            "text_align": "vertical-center horizontal-left",
+            "image": "shopify:\/\/shop_images\/Crocs_Ha_Noi.jpg",
+            "image_mobile": "shopify:\/\/shop_images\/Crocs_Ha_Noi.jpg",
+            "overlay_opacity": 0,
+            "focal_point": "center center"
+          }
+        },
+        "94b77ea5-ada1-4d0a-b32a-bd0da3f5eb1f": {
+          "type": "image",
+          "settings": {
+            "top_subheading": "",
+            "title": "",
+            "title_size": 80,
+            "subheading": "<div class=\"module_item-inners\">\n   <div class=\"module_item-content\">\n      <div class=\"module-slider_content box\" style=\"background: rgba(0, 0, 0, 0.2);\">\n         <h2 class=\"module-slider_title\">NHỮNG ĐÔI GIÀY THOẢI MÁI VÀ NHẸ NHÀNG NHẤT TRÊN THẾ GIỚI\n<\/h2>\n         <div class=\"module-slider_description\">\n            <p>Crocs tin rằng sự thoải mái chính là chìa khóa mang hạnh phúc đến cho mọi người, và công nghệ Crocs Comfort được ra đời để khiến thế giới trở nên hạnh phúc hơn, bắt nguồn từ chính đôi giày của bạn. Crocs không ngừng phát triển và sáng tạo ra các chất liệu càng ngày càng nhẹ hơn, êm hơn và mềm dẻo hơn cả bạn có thể tưởng tượng.\n<\/p>\n            <p>Crocs nỗ lực không ngừng nghỉ để mọi người đều có thể thoải mái là bản thân với chính đôi giày của họ.\n<\/p>\n         <\/div>\n      <\/div>\n   <\/div>\n<\/div>",
+            "link": "",
+            "link_text": "",
+            "link_2": "",
+            "link_text_2": "",
+            "color_accent": "rgba(0,0,0,0)",
+            "text_align": "vertical-center horizontal-left",
+            "image": "shopify:\/\/shop_images\/Crocs_Ho_Chi_Minh.jpg",
+            "image_mobile": "shopify:\/\/shop_images\/Crocs_Ho_Chi_Minh.jpg",
+            "overlay_opacity": 0,
+            "focal_point": "center center"
+          }
+        },
+        "96d1c814-b7bb-4be4-91ca-94751aae896c": {
+          "type": "image",
+          "settings": {
+            "top_subheading": "",
+            "title": "",
+            "title_size": 80,
+            "subheading": "<div class=\"module_item-inners\">\n   <div class=\"module_item-content\">\n      <div class=\"module-slider_content box\" style=\"background: rgba(0, 0, 0, 0.2);\">\n         <h2 class=\"module-slider_title\">NHỮNG ĐÔI GIÀY THOẢI MÁI VÀ NHẸ NHÀNG NHẤT TRÊN THẾ GIỚI\n<\/h2>\n         <div class=\"module-slider_description\">\n            <p>Crocs tin rằng sự thoải mái chính là chìa khóa mang hạnh phúc đến cho mọi người, và công nghệ Crocs Comfort được ra đời để khiến thế giới trở nên hạnh phúc hơn, bắt nguồn từ chính đôi giày của bạn. Crocs không ngừng phát triển và sáng tạo ra các chất liệu càng ngày càng nhẹ hơn, êm hơn và mềm dẻo hơn cả bạn có thể tưởng tượng.\n<\/p>\n            <p>Crocs nỗ lực không ngừng nghỉ để mọi người đều có thể thoải mái là bản thân với chính đôi giày của họ.\n<\/p>\n         <\/div>\n      <\/div>\n   <\/div>\n<\/div>",
+            "link": "",
+            "link_text": "",
+            "link_2": "",
+            "link_text_2": "",
+            "color_accent": "rgba(0,0,0,0)",
+            "text_align": "vertical-center horizontal-left",
+            "image": "shopify:\/\/shop_images\/Crocs_Tinh.jpg",
+            "image_mobile": "shopify:\/\/shop_images\/Crocs_Tinh.jpg",
+            "overlay_opacity": 0,
+            "focal_point": "center center"
+          }
+        }
+      },
+      "block_order": [
+        "b19ea3b3-6623-4588-84fb-1fb47fb8c914",
+        "61f179a9-bdee-400e-bae5-36e8bbec5ab7",
+        "e6be4813-82b3-45ae-bbff-03aab235e862",
+        "f2c73cd9-62b5-437d-91d7-6bc400b8df19",
+        "94b77ea5-ada1-4d0a-b32a-bd0da3f5eb1f",
+        "96d1c814-b7bb-4be4-91ca-94751aae896c"
+      ],
+      "settings": {
+        "content_width": false,
+        "section_height": "natural",
+        "mobile_height": "500px",
+        "style": "dots",
+        "autoplay": true,
+        "autoplay_speed": 5,
+        "full_phone": true
+      }
+    },
+    "16384261546f15f297": {
+      "type": "promo-grid",
+      "disabled": true,
+      "blocks": {
+        "db255205-46e6-4c71-956c-780655f9845f": {
+          "type": "image",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/4_61a88f2d-f647-440c-bc22-68844de6f281.jpg",
+            "image_mobile": "shopify:\/\/shop_images\/4_61a88f2d-f647-440c-bc22-68844de6f281.jpg",
+            "link": "",
+            "width": "33"
+          }
+        },
+        "e9b40175-0055-44a2-a08e-e20d2749d623": {
+          "type": "image",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/3_241b9926-51a5-4b99-ab2f-0e5fbad2b1c9.jpg",
+            "image_mobile": "shopify:\/\/shop_images\/3_241b9926-51a5-4b99-ab2f-0e5fbad2b1c9.jpg",
+            "link": "",
+            "width": "33"
+          }
+        },
+        "f38aef60-5f47-40f0-b220-ecd91d5d7ad9": {
+          "type": "image",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/2_0ed1c674-745e-4ae6-a07d-22d8e7bdc331.jpg",
+            "image_mobile": "shopify:\/\/shop_images\/2_0ed1c674-745e-4ae6-a07d-22d8e7bdc331.jpg",
+            "link": "",
+            "width": "33"
+          }
+        },
+        "266e16b0-1fea-4d9d-8ac2-07965bfb3173": {
+          "type": "image",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/2_0ed1c674-745e-4ae6-a07d-22d8e7bdc331.jpg",
+            "image_mobile": "shopify:\/\/shop_images\/2_0ed1c674-745e-4ae6-a07d-22d8e7bdc331.jpg",
+            "link": "",
+            "width": "33"
+          }
+        },
+        "5a03e26d-ce83-4212-a267-378d92ef7f9b": {
+          "type": "image",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/3_241b9926-51a5-4b99-ab2f-0e5fbad2b1c9.jpg",
+            "image_mobile": "shopify:\/\/shop_images\/3_241b9926-51a5-4b99-ab2f-0e5fbad2b1c9.jpg",
+            "link": "",
+            "width": "33"
+          }
+        },
+        "f7920b86-3533-4c36-b7e2-1b73cd92f000": {
+          "type": "image",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/4_61a88f2d-f647-440c-bc22-68844de6f281.jpg",
+            "image_mobile": "shopify:\/\/shop_images\/4_61a88f2d-f647-440c-bc22-68844de6f281.jpg",
+            "link": "",
+            "width": "33"
+          }
+        }
+      },
+      "block_order": [
+        "db255205-46e6-4c71-956c-780655f9845f",
+        "e9b40175-0055-44a2-a08e-e20d2749d623",
+        "f38aef60-5f47-40f0-b220-ecd91d5d7ad9",
+        "266e16b0-1fea-4d9d-8ac2-07965bfb3173",
+        "5a03e26d-ce83-4212-a267-378d92ef7f9b",
+        "f7920b86-3533-4c36-b7e2-1b73cd92f000"
+      ],
+      "settings": {
+        "full_width": false,
+        "gutter_size": 20,
+        "space_above": true,
+        "space_below": true,
+        "heading": "",
+        "textarea": ""
+      }
+    },
+    "16384294083fc968eb": {
+      "type": "promo-grid",
+      "blocks": {
+        "bda09047-ccdd-4862-bf62-eae8409672ab": {
+          "type": "html",
+          "settings": {
+            "custom_html": "<div class=\"module-facts_item\">\n  <div class=\"module-facts_item-number\">\n\n+<span class=\"counter\" data-count=\"700\">700<\/span> triệu\n\n<\/div>\n  <div class=\"module-facts_item-description\">\n    <p><strong>Đôi giày<\/strong> đã được bán trên khắp thế giới kể từ khi Crocs ra đời vào năm 2002\n<\/p>\n<strong>\n  <\/strong>\n<\/div>\n<strong>\n<\/strong>\n<\/div>",
+            "width": "33",
+            "height": 180
+          }
+        },
+        "60e5a8f9-3921-4ba6-8b6d-7a112da31f3d": {
+          "type": "html",
+          "settings": {
+            "custom_html": "<div class=\"module-facts_item\">\n  <div class=\"module-facts_item-number\">\n\n+<span class=\"counter\" data-count=\"90\">90<\/span>\n\n<\/div>\n  <div class=\"module-facts_item-description\">\n    <p><strong>Đất nước<\/strong> có cửa hàng Crocs trên toàn thế giới\n<\/p>\n  <\/div>\n<\/div>",
+            "width": "33",
+            "height": 180
+          }
+        },
+        "3ba27e39-12ec-4a40-9462-5f665db90355": {
+          "type": "html",
+          "settings": {
+            "custom_html": "<div class=\"module-facts_item\">\n  <div class=\"module-facts_item-number\">\n\n+<span class=\"counter\" data-count=\"4000\">4000<\/span>\n\n<\/div>\n  <div class=\"module-facts_item-description\">\n    <p><strong>Nhân viên <\/strong>trên khắp thế giới, từ các văn phòng đại diện, các đối tác và các nhà phân phối hợp tác với Crocs.\n<\/p>\n  <\/div>\n<\/div>",
+            "width": "33",
+            "height": 180
+          }
+        },
+        "efd59cf1-6d85-44cb-8a87-d5bc66bd8e05": {
+          "type": "html",
+          "settings": {
+            "custom_html": "<div class=\"module-facts_item\">\n  <div class=\"module-facts_item-number\">\n\n+<span class=\"counter\" data-count=\"1\">1<\/span> Tỷ\n\n<\/div>\n  <div class=\"module-facts_item-description\">\n    <p><strong>Lợi nhuận ròng<\/strong> đã giúp Crocs nằm trong top 10 những brand giày dép (thời trang)\n<\/p>\n  <\/div>\n<\/div>",
+            "width": "33",
+            "height": 180
+          }
+        },
+        "f6db64a3-a8ee-4ed2-a563-0212a10481f5": {
+          "type": "html",
+          "settings": {
+            "custom_html": "<div class=\"module-facts_item\">\n  <div class=\"module-facts_item-number\">\n\n+<span class=\"counter\" data-count=\"8.1\">8.1<\/span> Tỷ\n\n<\/div>\n  <div class=\"module-facts_item-description\">\n    <p><strong>Số lượng view<\/strong> trên nền tảng Tik Tok với các videos sử dụng #GetCrocd\n<\/p>\n  <\/div>\n<\/div>",
+            "width": "33",
+            "height": 180
+          }
+        },
+        "e3382a05-02ca-4734-8fbd-44ac5ee91b8b": {
+          "type": "html",
+          "settings": {
+            "custom_html": "<div class=\"module-facts_item\">\n  <div class=\"module-facts_item-number\">\n\n+<span class=\"counter\" data-count=\"4\">4<\/span> năm\n<\/div>\n  <div class=\"module-facts_item-description\">\n    <p><strong>Thời gian <\/strong>trung bình nhân viên gắn bó với nhãn hàng Crocs\n<\/p>\n  <\/div>\n<\/div>",
+            "width": "33",
+            "height": 180
+          }
+        }
+      },
+      "block_order": [
+        "bda09047-ccdd-4862-bf62-eae8409672ab",
+        "60e5a8f9-3921-4ba6-8b6d-7a112da31f3d",
+        "3ba27e39-12ec-4a40-9462-5f665db90355",
+        "efd59cf1-6d85-44cb-8a87-d5bc66bd8e05",
+        "f6db64a3-a8ee-4ed2-a563-0212a10481f5",
+        "e3382a05-02ca-4734-8fbd-44ac5ee91b8b"
+      ],
+      "settings": {
+        "full_width": false,
+        "gutter_size": 40,
+        "space_above": true,
+        "space_below": true,
+        "heading": "CỘT MỐC",
+        "textarea": "<p>Vào năm 2002, Crocs ra đời và đã tạo nên một làn sóng trên thị trường với kiểu dáng và chất liệu đặc biệt. Crocs không phải là một nhãn hàng mà ai cũng thích từ ngày đầu tiên.<\/p><p>Và ngày hôm nay, với hàng trăm triệu đôi giày đã được người tiêu dùng tin tưởng sử dụng, Crocs đã và đang khiến cho thế giới trở nên thoải mái hơn mỗi ngày.<\/p>"
+      }
+    },
+    "1638504190c42e3075": {
+      "type": "image-text-overlay",
+      "settings": {
+        "img_show": "33.3%",
+        "im1": "https:\/\/cdn.shopify.com\/s\/files\/1\/0585\/8181\/1355\/files\/team-laura.jpg?v=1638504051",
+        "im2": "https:\/\/cdn.shopify.com\/s\/files\/1\/0585\/8181\/1355\/files\/team-jacob.jpg?v=1638504051",
+        "im3": "https:\/\/cdn.shopify.com\/s\/files\/1\/0585\/8181\/1355\/files\/team-luma.jpg?v=1638504051",
+        "code": "<div class=\"module-team_container-content\">\n          <h3 class=\"uppercase no-margin\">ĐÔI GIÀY GIÚP CHÚNG TÔI TRỞ NÊN KHÁC BIỆT, NHƯNG CON NGƯỜI MỚI LÀ CỐT LÕI GIÚP CHÚNG TÔI TRỞ NÊN ĐẶC BIỆT.\n          <\/h3>\n         \n        <\/div>"
+      }
+    },
+    "1638506572731bcf7a": {
+      "type": "custom-content-slideshow",
+      "blocks": {
+        "7e9d0ea9-f0a8-4804-9054-03b5adb7de91": {
+          "type": "custom",
+          "settings": {
+            "html": "<div class=\"promo-grid\">\n                <div class=\"flex-grid flex-grid--gutters\">\n                  <div class=\"flex-grid__item flex-grid__item--50 flex-grid__item--text flex-grid__item--7e9d0ea9-f0a8-4804-9054-03b5adb7de91 type-custom\">\n<div class=\"module_description\">\n<h2 class=\"uppercase\">CAM KẾT, TẦM NHÌN VÀ GIÁ TRỊ \n<\/h2>\n<p>Crocs tin rằng sự thoải mái chính là chìa khóa của sự hạnh phúc.\n<\/p> \n<p>Chúng tôi muốn xóa bỏ mọi giới hạn hay truyền thống để có thể thoải mái thử nghiệm và thất bại.\n<\/p>\n<p>Dễ dàng tiếp cận, giá cả thân thiện và trên hết là vô cùng thoải mái chính là các giá trị bạn sẽ nhận được khi đến với Crocs.\n<\/p>\n<p>Sản phẩm của Crocs là dành cho tất cả mọi người. Một người đồng hành cùng bạn mỗi ngày, cùng bạn trải nghiệm cuộc sống, cùng bạn khám phá những nguồn cảm hứng và cùng nhau sáng tạo không ngừng nghỉ.<\/p>\n<ul class=\"module-list-links\">\n  \n    <li data-slide=\"1\" class=\"module_link module_link--underlined\"><span class=\"module_link-text\">Cam kết<\/span><\/li>\n    <li data-slide=\"2\" class=\"module_link module_link--underlined\"><span class=\"module_link-text\">Tầm nhìn<\/span><\/li>\n    <li data-slide=\"3\" class=\"module_link module_link--underlined\"><span class=\"module_link-text\">Giá trị<\/span><\/li>\n<\/ul>\n<\/div>\n<\/div>\n                  <div class=\"flex-grid__item flex-grid__item--50 flex-grid__item--image flex-grid__item--7e9d0ea9-f0a8-4804-9054-03b5adb7de91 type-custom\">\n<img class=\"hero__image hero__image--7e9d0ea9-f0a8-4804-9054-03b5adb7de91 small--hide lazyautosizes lazyloaded\" src=\"\/\/cdn.shopify.com\/s\/files\/1\/0585\/8181\/1355\/files\/1_0beb9c7e-f1b4-4cd5-90d9-57c7fabc893e_300x.jpg?v=1638508245\" data-aspectratio=\"1.4002911208151383\" data-sizes=\"auto\" alt=\"\" style=\"object-position: \" data-srcset=\"\/\/cdn.shopify.com\/s\/files\/1\/0585\/8181\/1355\/files\/1_0beb9c7e-f1b4-4cd5-90d9-57c7fabc893e_180x.jpg?v=1638508245 180w, \/\/cdn.shopify.com\/s\/files\/1\/0585\/8181\/1355\/files\/1_0beb9c7e-f1b4-4cd5-90d9-57c7fabc893e_360x.jpg?v=1638508245 360w, \/\/cdn.shopify.com\/s\/files\/1\/0585\/8181\/1355\/files\/1_0beb9c7e-f1b4-4cd5-90d9-57c7fabc893e_540x.jpg?v=1638508245 540w, \/\/cdn.shopify.com\/s\/files\/1\/0585\/8181\/1355\/files\/1_0beb9c7e-f1b4-4cd5-90d9-57c7fabc893e_720x.jpg?v=1638508245 720w, \/\/cdn.shopify.com\/s\/files\/1\/0585\/8181\/1355\/files\/1_0beb9c7e-f1b4-4cd5-90d9-57c7fabc893e_900x.jpg?v=1638508245 900w, \/\/cdn.shopify.com\/s\/files\/1\/0585\/8181\/1355\/files\/1_0beb9c7e-f1b4-4cd5-90d9-57c7fabc893e_1080x.jpg?v=1638508245 1080w, \/\/cdn.shopify.com\/s\/files\/1\/0585\/8181\/1355\/files\/1_0beb9c7e-f1b4-4cd5-90d9-57c7fabc893e_1296x.jpg?v=1638508245 1296w, \/\/cdn.shopify.com\/s\/files\/1\/0585\/8181\/1355\/files\/1_0beb9c7e-f1b4-4cd5-90d9-57c7fabc893e_1512x.jpg?v=1638508245 1512w, \/\/cdn.shopify.com\/s\/files\/1\/0585\/8181\/1355\/files\/1_0beb9c7e-f1b4-4cd5-90d9-57c7fabc893e_1728x.jpg?v=1638508245 1728w, \/\/cdn.shopify.com\/s\/files\/1\/0585\/8181\/1355\/files\/1_0beb9c7e-f1b4-4cd5-90d9-57c7fabc893e_1944x.jpg?v=1638508245 1944w, \/\/cdn.shopify.com\/s\/files\/1\/0585\/8181\/1355\/files\/1_0beb9c7e-f1b4-4cd5-90d9-57c7fabc893e_2160x.jpg?v=1638508245 2160w, \/\/cdn.shopify.com\/s\/files\/1\/0585\/8181\/1355\/files\/1_0beb9c7e-f1b4-4cd5-90d9-57c7fabc893e_2376x.jpg?v=1638508245 2376w, \/\/cdn.shopify.com\/s\/files\/1\/0585\/8181\/1355\/files\/1_0beb9c7e-f1b4-4cd5-90d9-57c7fabc893e_2592x.jpg?v=1638508245 2592w, \/\/cdn.shopify.com\/s\/files\/1\/0585\/8181\/1355\/files\/1_0beb9c7e-f1b4-4cd5-90d9-57c7fabc893e_2808x.jpg?v=1638508245 2808w, \/\/cdn.shopify.com\/s\/files\/1\/0585\/8181\/1355\/files\/1_0beb9c7e-f1b4-4cd5-90d9-57c7fabc893e_3024x.jpg?v=1638508245 3024w\" sizes=\"683px\" srcset=\"\/\/cdn.shopify.com\/s\/files\/1\/0585\/8181\/1355\/files\/1_0beb9c7e-f1b4-4cd5-90d9-57c7fabc893e_180x.jpg?v=1638508245 180w, \/\/cdn.shopify.com\/s\/files\/1\/0585\/8181\/1355\/files\/1_0beb9c7e-f1b4-4cd5-90d9-57c7fabc893e_360x.jpg?v=1638508245 360w, \/\/cdn.shopify.com\/s\/files\/1\/0585\/8181\/1355\/files\/1_0beb9c7e-f1b4-4cd5-90d9-57c7fabc893e_540x.jpg?v=1638508245 540w, \/\/cdn.shopify.com\/s\/files\/1\/0585\/8181\/1355\/files\/1_0beb9c7e-f1b4-4cd5-90d9-57c7fabc893e_720x.jpg?v=1638508245 720w, \/\/cdn.shopify.com\/s\/files\/1\/0585\/8181\/1355\/files\/1_0beb9c7e-f1b4-4cd5-90d9-57c7fabc893e_900x.jpg?v=1638508245 900w, \/\/cdn.shopify.com\/s\/files\/1\/0585\/8181\/1355\/files\/1_0beb9c7e-f1b4-4cd5-90d9-57c7fabc893e_1080x.jpg?v=1638508245 1080w, \/\/cdn.shopify.com\/s\/files\/1\/0585\/8181\/1355\/files\/1_0beb9c7e-f1b4-4cd5-90d9-57c7fabc893e_1296x.jpg?v=1638508245 1296w, \/\/cdn.shopify.com\/s\/files\/1\/0585\/8181\/1355\/files\/1_0beb9c7e-f1b4-4cd5-90d9-57c7fabc893e_1512x.jpg?v=1638508245 1512w, \/\/cdn.shopify.com\/s\/files\/1\/0585\/8181\/1355\/files\/1_0beb9c7e-f1b4-4cd5-90d9-57c7fabc893e_1728x.jpg?v=1638508245 1728w, \/\/cdn.shopify.com\/s\/files\/1\/0585\/8181\/1355\/files\/1_0beb9c7e-f1b4-4cd5-90d9-57c7fabc893e_1944x.jpg?v=1638508245 1944w, \/\/cdn.shopify.com\/s\/files\/1\/0585\/8181\/1355\/files\/1_0beb9c7e-f1b4-4cd5-90d9-57c7fabc893e_2160x.jpg?v=1638508245 2160w, \/\/cdn.shopify.com\/s\/files\/1\/0585\/8181\/1355\/files\/1_0beb9c7e-f1b4-4cd5-90d9-57c7fabc893e_2376x.jpg?v=1638508245 2376w, \/\/cdn.shopify.com\/s\/files\/1\/0585\/8181\/1355\/files\/1_0beb9c7e-f1b4-4cd5-90d9-57c7fabc893e_2592x.jpg?v=1638508245 2592w, \/\/cdn.shopify.com\/s\/files\/1\/0585\/8181\/1355\/files\/1_0beb9c7e-f1b4-4cd5-90d9-57c7fabc893e_2808x.jpg?v=1638508245 2808w, \/\/cdn.shopify.com\/s\/files\/1\/0585\/8181\/1355\/files\/1_0beb9c7e-f1b4-4cd5-90d9-57c7fabc893e_3024x.jpg?v=1638508245 3024w\"><img class=\"hero__image hero__image--7e9d0ea9-f0a8-4804-9054-03b5adb7de91 lazyload medium-up--hide\" src=\"\/\/cdn.shopify.com\/s\/files\/1\/0585\/8181\/1355\/files\/1_0beb9c7e-f1b4-4cd5-90d9-57c7fabc893e_300x.jpg?v=1638508245\" data-src=\"\/\/cdn.shopify.com\/s\/files\/1\/0585\/8181\/1355\/files\/1_0beb9c7e-f1b4-4cd5-90d9-57c7fabc893e_{width}x.jpg?v=1638508245\" data-aspectratio=\"1.4002911208151383\" data-sizes=\"auto\" alt=\"\" style=\"object-position: \"><noscript>\n                      <img class=\"hero__image hero__image--7e9d0ea9-f0a8-4804-9054-03b5adb7de91\" src=\"\/\/cdn.shopify.com\/s\/files\/1\/0585\/8181\/1355\/files\/1_0beb9c7e-f1b4-4cd5-90d9-57c7fabc893e_1400x.jpg?v=1638508245\" alt=\"\">\n                    <\/noscript>\n<\/div>\n                <\/div>\n              <\/div>"
+          }
+        },
+        "bf01d9c3-13a0-4e53-9042-808c78c16b43": {
+          "type": "image",
+          "settings": {
+            "section_height": "750px",
+            "html": "<div class=\"module_item-content\" style=\"\n    position: absolute;\n    top: 50%;\n    left: 0;\n    width: 100%;\n    z-index: 999;\n    text-align: center;\n    transform: translate(0%,-50%);\n    background-image: linear-gradient(to bottom, #009290, #8eccce, #009290);\n    opacity: 0.84;\n\"><div class=\"module_description\" style=\"\n    padding: 30px 0;\n\">\n<h2 class=\"uppercase\" style=\"\n\"><span class=\"underlined\">CAM KẾT\n<\/span><\/h2>\n<p style=\"\n\">Crocs sẽ mang đến cho bạn sự kết hợp của thời trang, mức độ thoải mái cũng như giá trị mang <br> lại, nhưng ở một cách đơn giản nhất cho bạn.\n<\/p>\n<\/div><\/div>",
+            "top_subheading": "",
+            "title": "",
+            "title_size": 80,
+            "subheading": "",
+            "link": "",
+            "link_text": "",
+            "link_2": "",
+            "link_text_2": "",
+            "color_accent": "rgba(0,0,0,0)",
+            "text_align": "vertical-center horizontal-center",
+            "image": "shopify:\/\/shop_images\/10001-7C1_Classic_Clog_SS20_Summer_OF_Early_23_0022.jpg",
+            "image_mobile": "shopify:\/\/shop_images\/10001-7C1_Classic_Clog_SS20_Summer_OF_Early_23_0022.jpg",
+            "overlay_opacity": 0,
+            "focal_point": "center center"
+          }
+        },
+        "5cadc0e6-43b8-49dd-b39c-2a7f1f5a9c62": {
+          "type": "image",
+          "settings": {
+            "section_height": "750px",
+            "html": "<div class=\"module_item-content\" style=\"\n    position: absolute;\n    top: 50%;\n    left: 0;\n    width: 100%;\n    z-index: 999;\n    text-align: center;\n    transform: translate(0%,-50%);\n    background-image: linear-gradient(to bottom, #822c46, #f2718b);\n    opacity: 0.84;\n\"><div class=\"module_description\" style=\"\n    padding: 30px 0;\n\">\n<h2 class=\"uppercase\" style=\"\n\"><span class=\"underlined\">TẦM NHÌN\n<\/span><\/h2>\n<p style=\"\n\">Mọi người đều có thể thoải mái <br>\nlà bản thân với chính đôi giày của họ.\n<\/p>\n<\/div><\/div>",
+            "top_subheading": "",
+            "title": "",
+            "title_size": 80,
+            "subheading": "",
+            "link": "",
+            "link_text": "",
+            "link_2": "",
+            "link_text_2": "",
+            "color_accent": "rgba(0,0,0,0)",
+            "text_align": "vertical-center horizontal-center",
+            "image": "shopify:\/\/shop_images\/Classic_Clog_SS20_OF_Day3_Group_0076_1_1.jpg",
+            "image_mobile": "shopify:\/\/shop_images\/Classic_Clog_SS20_OF_Day3_Group_0076_1_1.jpg",
+            "overlay_opacity": 0,
+            "focal_point": "center center"
+          }
+        },
+        "983cc157-7950-4bd3-8936-98f1ce264473": {
+          "type": "image",
+          "settings": {
+            "section_height": "850px",
+            "html": "<div class=\"module_item-inner\"><div class=\"module_item-content\"><div class=\"module_description\">\n<h4 class=\"uppercase\"><span class=\"underlined\">GIÁ TRỊ \n<\/span><\/h4>\n<h2 class=\"uppercase no-margin-bottom\">NHỮNG GIÁ TRỊ MÀ CHÚNG TÔI ĐANG HƯỚNG TỚI\n<\/h2>\n<div class=\"module-values\">\n    <div class=\"module-values-items-container grid grid--no-gutter grid--no-space\">\n        <div class=\"module-values-item grid_col grid_col--1-of-3 grid_col--md-1-of-1\">\n            <h4 class=\"uppercase\">CHÀO ĐÓN TẤT CẢ MỌI NGƯỜI\n<\/h4>\n            <p>Crocs tôn vinh sự độc nhất của bạn và chúng tôi ủng hộ tất cả mọi sự khác biệt.\n<\/p>\n        <\/div>\n        <div class=\"module-values-item grid_col grid_col--1-of-3 grid_col--md-1-of-1\">\n            <h4 class=\"uppercase\">THIẾT KẾ DÀNH CHO MỌI NGƯỜI\n<\/h4>\n            <p>Con người chính là kim chỉ nam cho Crocs. Chúng tôi thiết kế cho tất cả mọi việc bạn làm và tất cả mọi nơi bạn tới. \n\n<\/p>\n        <\/div>\n        <div class=\"module-values-item grid_col grid_col--1-of-3 grid_col--md-1-of-1\">\n            <h4 class=\"uppercase\">ĐƠN GIẢN VÀ DỄ DÀNG\n<\/h4>\n            <p>Crocs hiểu rằng sự thoải mái của bạn không nhất thiết phải cầu kỳ. Vì vậy ở Crocs, chúng tôi giữ mọi thứ đơn giản, nhẹ nhàng và tiện lợi nhất.\n<\/p>\n        <\/div>\n        <div class=\"module-values-item grid_col grid_col--1-of-3 grid_col--md-1-of-1\">\n            <h4 class=\"uppercase\">SÁNG TẠO NGOÀI TRÍ TƯỞNG TƯỢNG\n<\/h4>\n            <p>Hàng ngày , Crocs không ngừng thử thách các giới hạn về thiết kế và sáng tạo để có thể thỏa mãn nhu cầu thay đổi không ngừng của khách hàng.\n<\/p>\n        <\/div>\n        <div class=\"module-values-item grid_col grid_col--1-of-3 grid_col--md-1-of-1\">\n            <h4 class=\"uppercase\">LUÔN LUÔN LẠC QUAN\n<\/h4>\n            <p>Chúng tôi lựa chọn nhìn vào những cơ hội, tiềm năng một cách tích cực nhất.\n<\/p>\n        <\/div>\n        <div class=\"module-values-item grid_col grid_col--1-of-3 grid_col--md-1-of-1\">\n            <h4 class=\"uppercase\">THOẢI MÁI TỰ TIN\n<\/h4>\n            <p>Crocs tin rằng sự thoải mái sẽ là bước đệm giúp bạn có thể làm mọi việc\n<\/p>\n        <\/div>\n    <\/div>\n<\/div>\n<\/div><\/div><\/div>",
+            "top_subheading": "",
+            "title": "",
+            "title_size": 80,
+            "subheading": "",
+            "link": "",
+            "link_text": "",
+            "link_2": "",
+            "link_text_2": "",
+            "color_accent": "rgba(0,0,0,0)",
+            "text_align": "vertical-center horizontal-center",
+            "image": "shopify:\/\/shop_images\/Still-LIfe_32_0025.jpg",
+            "image_mobile": "shopify:\/\/shop_images\/Still-LIfe_32_0025.jpg",
+            "overlay_opacity": 0,
+            "focal_point": "center center"
+          }
+        }
+      },
+      "block_order": [
+        "7e9d0ea9-f0a8-4804-9054-03b5adb7de91",
+        "bf01d9c3-13a0-4e53-9042-808c78c16b43",
+        "5cadc0e6-43b8-49dd-b39c-2a7f1f5a9c62",
+        "983cc157-7950-4bd3-8936-98f1ce264473"
+      ],
+      "settings": {
+        "content_width": false,
+        "style": "arrows",
+        "autoplay": false,
+        "autoplay_speed": 8,
+        "full_phone": false
+      }
+    },
+    "1638517724d92c3411": {
+      "type": "background-image-text",
+      "settings": {
+        "html": "<div class=\"module-cares_image\"><img src=\"https:\/\/cdn.shopify.com\/s\/files\/1\/0585\/8181\/1355\/files\/Crocs_cares-B.png?v=1638878977\" alt=\"Crocs Cares Logo White\"><\/div>",
+        "subtitle": "",
+        "title": "",
+        "text": "<p>Crocs Cares là chương trình từ thiện của Crocs, thông qua chương trình này, Crocs có cơ hội đến gần hơn với cộng đồng. Cùng Crocs Cares, chúng tôi có thể cảm ơn các nhân viên tuyến đầu, có thể trao niềm tin cho các đời sống có hoàn cảnh khó khăn,… Và chương trình Crocs Cares sẽ không thể nào trở thành hiện thực nếu không có sự tình nguyện tham gia của đội ngũ nhân viên đang làm việc tại Crocs.<\/p>",
+        "button_label": "",
+        "button_link": "",
+        "image": "shopify:\/\/shop_images\/Day_la_ho_t_d_ng_thay_cho_l_i_c_m_n_thi_t_th_c_c_a_Crocs_Vi_t_Nam_d_n_v_i_cac_y_bac_si_da_cham_soc_cac_b_nh_nhan_trong_d_i_d_ch_COVID-19.jpg",
+        "focal_point": "center",
+        "layout": "right",
+        "height": 650,
+        "framed": false,
+        "parallax": false
+      }
+    },
+    "1638517790aedaa45d": {
+      "type": "background-image-text",
+      "settings": {
+        "html": "<div class=\"module-cares_image\"><img src=\"https:\/\/cdn.shopify.com\/s\/files\/1\/0585\/8181\/1355\/files\/Crocs_cares-B.png?v=1638878977\" alt=\"Crocs Cares Logo White\"><\/div>",
+        "subtitle": "",
+        "title": "",
+        "text": "<p>Crocs Cares là chương trình từ thiện của Crocs, thông qua chương trình này, Crocs có cơ hội đến gần hơn với cộng đồng. Cùng Crocs Cares, chúng tôi có thể cảm ơn các nhân viên tuyến đầu, có thể trao niềm tin cho các đời sống có hoàn cảnh khó khăn,… Và chương trình Crocs Cares sẽ không thể nào trở thành hiện thực nếu không có sự tình nguyện tham gia của đội ngũ nhân viên đang làm việc tại Crocs.<\/p>",
+        "button_label": "",
+        "button_link": "",
+        "image": "shopify:\/\/shop_images\/image004.jpg",
+        "focal_point": "center",
+        "layout": "left",
+        "height": 650,
+        "framed": false,
+        "parallax": false
+      }
+    }
+  },
+  "order": [
+    "main",
+    "16384261546f15f297",
+    "16384294083fc968eb",
+    "1638504190c42e3075",
+    "1638506572731bcf7a",
+    "1638517724d92c3411",
+    "1638517790aedaa45d"
+  ]
+}

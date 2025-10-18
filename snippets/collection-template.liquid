@@ -1,0 +1,286 @@
+{%- liquid
+  assign per_row = 4
+  assign paginate_by = per_row | times: 7
+
+  for block in section.blocks
+    case block.type
+    when 'product_grid'
+      assign per_row = block.settings.per_row
+      assign paginate_by = per_row | times: block.settings.rows_per_page
+    endcase
+  endfor
+
+  assign current_filter_size = 0
+
+  for filter in collection.filters
+    assign current_filter_size = current_filter_size | plus: filter.active_values.size
+  endfor
+-%}
+{% style %}
+  .description-custom-box {
+  max-height: 150px;
+  overflow: hidden; 
+  transition: max-height 0.5s ease; 
+}
+  .description-custom-box.expanded {
+    max-height: 100%;
+  }
+  #toggleButton {
+    padding: 10px 0;
+    text-align: left;
+    width: 100%;
+    color: #1155cc;
+    text-decoration: underline;
+    background: #fff;
+}
+  .description-custom-box:not(.expanded) {
+    position: relative;
+}
+.description-custom-box:not(.expanded):after {
+    content: '';
+    display: block;
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    height: 30px;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0) 0%, #ffffff 100%);
+}
+
+  {% endstyle %}
+
+{% paginate collection.products by paginate_by %}
+
+{%- for block in section.blocks -%}
+  <div {{ block.shopify_attributes }}>
+    {%- case block.type -%}
+    {%- when 'collection_description' -%}
+      {%- if collection.description != blank and current_filter_size == 0 -%}
+        <div class="rte collection__description">
+          {{ collection.description }}
+        </div>
+      {%- endif -%}
+    {%- when 'subcollections' -%}
+      {%- if current_filter_size == 0 -%}
+        {%- render 'subcollections', per_row: block.settings.subcollections_per_row -%}
+      {%- endif -%}
+    {% when 'richtext' %}
+
+    {%- assign my_instructions = collection.metafields.global -%}
+
+    {%- if my_instructions.bottom_content_vn != blank or my_instructions.bottom_content_en != blank -%}
+    {% if shop.locale == 'vi'%}
+      <div class="description-custom-box">{{ my_instructions.bottom_content_vn }}</div>
+      <button id="toggleButton" style="display: none;">Xem thêm</button>
+    {% else %}
+      <div class="description-custom-box">{{ my_instructions.bottom_content_en }}</div>
+      <button id="toggleButton" style="display: none;">Xem thêm</button>
+    
+    {% endif %}
+    {%- else -%}
+    {% if  block.settings.title != blank %}
+    <div class="rte collection__richtext ">
+      <h2>{{ block.settings.title | escape }}</h2>
+      <div class="rte">
+        {% if block.settings.text != blank %}
+        {% if block.settings.enlarge_text %}<div class="enlarge-text">{% endif %}
+        {{ block.settings.text }}
+        {% if block.settings.enlarge_text %}</div>{% endif %}
+        {% else %}
+        {{ 'home_page.onboarding.no_content' | t }}
+        {% endif %}
+      </div>
+    </div>
+    {% endif %}
+    {%- endif -%}
+    {%- when 'product_grid' -%}
+    <div class="collection-filter aaa">
+
+      <div class="collection-filter__item collection-filter__item--drawer">
+        <button
+          type="button"
+          class="js-drawer-open-collection-filters btn btn--tertiary"
+          aria-controls="FilterDrawer">
+          <svg aria-hidden="true" focusable="false" role="presentation" class="icon icon-filter" viewBox="0 0 64 64"><path d="M48 42h10M48 42a5 5 0 1 1-5-5 5 5 0 0 1 5 5zM7 42h31M16 22H6M16 22a5 5 0 1 1 5 5 5 5 0 0 1-5-5zM57 22H26"/></svg>
+          <span>{{ 'collections.filters.title_tags' | t }}</span>
+        </button>
+      </div>
+      
+<div class="custom-view-all small--hide">
+                                  <div class="viewAll">
+            <a id="view-all" class="view-all text-link view-options-text" rel="nofollow" href="javascript:void(0)"
+               data-page="View all">
+              <ly-as-453421>{{ 'collections.general.all_of_collection' | t }}</ly-as-453421>
+            </a>
+
+          </div>
+          <span class="product-count">
+            {{ 'collections.general.items_with_count' | t: count: collection.products_count }}
+          </span>
+</div>
+      <div class="collection-filter__item collection-filter__item--count small--hide boost-pfs-filter-total-product aq">
+        
+        {%- if block.settings.enable_collection_count -%}
+                    <div class="viewAll mr-15  small--hide">
+            <a id="view-all" class="view-all text-link view-options-text" rel="nofollow" href="javascript:void(0)"
+               data-page="View all">
+              <ly-as-453421>{{ 'collections.general.all_of_collection' | t }}</ly-as-453421>
+            </a>
+
+          </div>
+          <span class="boost-pfs-filter-total-product">
+            {{ 'collections.general.items_with_count' | t: count: collection.products_count }}
+          </span>
+        {%- endif -%}
+      </div>
+
+      <div class="collection-filter__item collection-filter__item--sort">
+        <div class="collection-filter__sort-container boost-pfs-filter-top-sorting">
+          {% render 'boost-pfs-filter-skeleton', width: 3 %}
+        </div>
+      </div>
+    </div>
+    <div class="boost-pfs-filter-products grid grid--uniform{% if block.settings.mobile_flush_grid %} small--grid--flush{% endif %} {{ collection.handle }}" data-boost-sort="{{ collection.default_sort_by }}" data-scroll-to>
+
+      
+      {%- liquid
+        assign grid_item_width = 'small--one-half medium-up--one-third'
+
+        case per_row
+          when 2
+            assign grid_item_width = 'medium-up--one-half'
+          when 3
+            assign grid_item_width = 'small--one-half medium-up--one-third'
+          when 4
+            assign grid_item_width = 'small--one-half medium-up--one-quarter'
+          when 5
+            assign grid_item_width = 'small--one-half medium-up--one-fifth'
+        endcase
+      -%}
+      
+      
+      {% for product in collection.products %}   
+        {% assign p = forloop.index %}
+      {%- for block in section.blocks -%}
+        
+        {%- case block.type -%}
+        {%- when 'promotion' -%}
+            {% assign position = block.settings.po_promotion | plus:0 %}
+           {% if p == position %}
+              {%- if block.settings.image != blank and block.settings.link != blank -%}
+                {% assign featured_link = block.settings.link %}
+                {% assign featured_image_link = block.settings.image | img_url:'800x' %}
+                {% render 'collection-featured-product', block:block, product:product, featured_link:featured_link,featured_image_link:featured_image_link  %}
+              {% endif %}
+            {% endif %}
+           {%- endcase -%}
+      {%- endfor -%}
+      {% render 'product-grid-item', product: product, grid_item_width: grid_item_width, per_row: per_row %}
+      {% endfor %}
+
+    </div>
+
+    <div class="boost-pfs-filter-bottom-pagination pagination">
+      {% if paginate.pages > 1 %}
+        {% render 'pagination' %}
+      {% endif %}
+    </div>
+    <div class="boost-pfs-filter-load-more"></div>
+    {% comment %}
+    <div class="boost-pfs-quick-shop-modal-container">
+      {%- if settings.quick_shop_enable -%}
+        {%- for product in collection.products -%}
+          {%- if product.available -%}
+            {%- render 'quick-shop-modal' -%}
+          {%- endif -%}
+        {%- endfor -%}
+      {%- endif -%}
+    </div>
+        {% endcomment %}
+    {%- endcase -%}
+  </div>
+{%- endfor -%}
+
+{% endpaginate %}
+
+<script>
+  // Declare boostPFSThemeConfig variable
+  var boostPFSThemeConfig = {
+    label: {
+      sorting: {% assign temp = 'collections.sorting.title' | t %} {% unless temp contains 'translation missing' %} {{ temp | json }} {% else %} "Sorting" {% endunless %},
+      sorting_best_selling: {% assign temp = 'collections.sorting.best_selling' | t %} {% unless temp contains 'translation missing' %} {{ temp | json }} {% else %} "Best Selling" {% endunless %},
+      sorting_featured: {% assign temp = 'collections.sorting.featured' | t %} {% unless temp contains 'translation missing' %} {{ temp | json }} {% else %} "Featured" {% endunless %},
+      sorting_title_ascending: {% assign temp = 'collections.sorting.az' | t %} {% unless temp contains 'translation missing' %} {{ temp | json }} {% else %} "Alphabetically, A-Z" {% endunless %},
+      sorting_title_descending: {% assign temp = 'collections.sorting.za' | t %} {% unless temp contains 'translation missing' %} {{ temp | json }} {% else %} "Alphabetically, Z-A" {% endunless %},
+      sorting_price_ascending: {% assign temp = 'collections.sorting.price_ascending' | t %} {% unless temp contains 'translation missing' %} {{ temp | json }} {% else %} "Lowest Price" {% endunless %},
+      sorting_price_descending: {% assign temp = 'collections.sorting.price_descending' | t %} {% unless temp contains 'translation missing' %} {{ temp | json }} {% else %} "Highest Price" {% endunless %},
+      sorting_date_ascending: {% assign temp = 'collections.sorting.date_ascending' | t %} {% unless temp contains 'translation missing' %} {{ temp | json }} {% else %} "Date, Old to New" {% endunless %},
+      sorting_date_descending: {% assign temp = 'collections.sorting.date_descending' | t %} {% unless temp contains 'translation missing' %} {{ temp | json }} {% else %} "Date, New to Old" {% endunless %},
+      sorting_sale_descending: {% assign temp = 'collections.sorting.sale_descending' | t %} {% unless temp contains 'translation missing' %} {{ temp | json }} {% else %} "% Off" {% endunless %},
+      sorting_relevance: {% assign temp = 'collections.sorting.relevance' | t %} {% unless temp contains 'translation missing' %} {{ temp | json }} {% else %} "Relevance" {% endunless %},
+
+      sold_out: {{ 'products.product.sold_out' | t | json }},
+      sale: {{ 'products.general.sale' | t | json }},
+      new: {{ 'products.general.new' | t | json }},
+      save_html: {{ 'products.general.save_html' | t | json }},
+      regular_price: {{ 'products.general.regular_price' | t | json }},
+      sale_price: {{ 'products.general.sale_price' | t | json }},
+      from_text_html: {{ 'products.general.from_text_html' | t | json }},
+      quick_shop: {{ settings.quick_shop_text | json }},
+      filter: {{ 'collections.filters.title_tags' | t | json}},
+      items_with_count_one: {{ 'collections.general.items_with_count.one' | t | json}},
+      items_with_count_other: {{ 'collections.general.items_with_count.other' | t | json }},
+    },
+    custom: {
+      products_per_page: {% if paginate_by %} {{ paginate_by | json }} {% else %} 24 {% endif %},
+      products_per_row: {% if per_row %} {{ per_row }} {% else %} 4 {% endif %},
+      grid_item_width: {% if grid_item_width != blank %} {{ grid_item_width | json }} {% else %} 'small--one-half medium-up--one-third' {% endif %},
+      vendor_enable: {% if settings.vendor_enable %} {{ settings.vendor_enable | json }} {% else %} false {% endif %},
+      quick_shop_enable: {% if settings.quick_shop_enable %} {{ settings.quick_shop_enable | json }} {% else %} false {% endif %},
+      product_hover_image: {% if settings.product_hover_image %} {{ settings.product_hover_image | json }} {% else %} false {% endif %},
+      product_grid_image_size: {% if settings.product_grid_image_size %} {{ settings.product_grid_image_size | json }} {% else %} 'natural' {% endif %},
+      enable_product_reviews:  {% if settings.enable_product_reviews %} {{ settings.enable_product_reviews | json }} {% else %} false {% endif %},
+      collection_color_swatches: {% if settings.collection_color_swatches %} {{ settings.collection_color_swatches | json }} {% else %} false {% endif %},
+      product_save_amount: {% if settings.product_save_amount %} {{ settings.product_save_amount | json }} {% else %} true {% endif %},
+      product_save_type: {% if settings.product_save_type %} {{ settings.product_save_type | json }} {% else %} 'dollar' {% endif %},
+      product_grid_image_fill: {{ settings.product_grid_image_fill | default: false | json }},
+      banner_link: "{{ collection.metafields.global.featured_link }}",
+      banner_image: "{{ collection.metafields.global.featured_image_link }}",
+    }
+  };
+
+  var boostPFSTemplate = {
+
+    // Grid Template
+    'productGridItemHtml': {% render 'boost-pfs-filter-html', layout: 'productGridItemHtml' %},
+    'productHighLightItemHtml': {% render 'boost-pfs-filter-html', layout: 'productHighLightItemHtml' %},
+
+      // Pagination Template
+    'previousActiveHtml': {% render 'boost-pfs-filter-html', layout: 'previousActiveHtml' %},
+    'previousDisabledHtml': {% render 'boost-pfs-filter-html', layout: 'previousDisabledHtml' %},
+    'nextActiveHtml': {% render 'boost-pfs-filter-html', layout: 'nextActiveHtml' %},
+    'nextDisabledHtml': {% render 'boost-pfs-filter-html', layout: 'nextDisabledHtml' %},
+    'pageItemHtml': {% render 'boost-pfs-filter-html', layout: 'pageItemHtml' %},
+    'pageItemSelectedHtml': {% render 'boost-pfs-filter-html', layout: 'pageItemSelectedHtml' %},
+    'pageItemRemainHtml': {% render 'boost-pfs-filter-html', layout: 'pageItemRemainHtml' %},
+    'paginateHtml': {% render 'boost-pfs-filter-html', layout: 'paginateHtml' %},
+
+    // Sorting Template
+    'sortingHtml': {% render 'boost-pfs-filter-html', layout: 'sortingHtml' %},
+  };
+  const content = document.querySelector('.description-custom-box');
+const toggleButton = document.getElementById('toggleButton');
+
+
+if (content.scrollHeight > 150) {
+  toggleButton.style.display = 'block';
+}
+
+toggleButton.addEventListener('click', function() {
+  content.classList.toggle('expanded');
+  if (content.classList.contains('expanded')) {
+    toggleButton.textContent = 'Rút gọn';
+  } else {
+    toggleButton.textContent = 'Xem thêm';
+  }
+});
+</script>

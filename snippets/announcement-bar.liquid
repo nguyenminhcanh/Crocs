@@ -1,0 +1,186 @@
+{%- assign show_announcement = false -%}
+{%- assign announcement_block_count = 0 -%}
+{%- for block in section.blocks -%}
+  {%- if block.type == 'announcement' -%}
+    {%- assign show_announcement = true -%}
+    {%- assign announcement_block_count = announcement_block_count | plus: 1 -%}
+  {%- endif -%}
+{%- endfor -%}
+
+{% if show_announcement %}
+  <div class="announcement-bar">
+    <div class="page-width">
+      <div class="slideshow-wrapper">
+        <button type="button" class="visually-hidden slideshow__pause" data-id="{{ section.id }}" aria-live="polite">
+        <span class="slideshow__pause-stop">
+          <svg aria-hidden="true" focusable="false" role="presentation" class="icon icon-pause" viewBox="0 0 10 13"><g
+                fill="#000" fill-rule="evenodd"><path d="M0 0h3v13H0zM7 0h3v13H7z"/></g></svg>
+          <span class="icon__fallback-text">{{ 'sections.slideshow.pause_slideshow' | t }}</span>
+        </span>
+          <span class="slideshow__pause-play">
+          <svg aria-hidden="true" focusable="false" role="presentation" class="icon icon-play"
+               viewBox="18.24 17.35 24.52 28.3"><path fill="#323232"
+                                                      d="M22.1 19.151v25.5l20.4-13.489-20.4-12.011z"/></svg>
+          <span class="icon__fallback-text">{{ 'sections.slideshow.play_slideshow' | t }}</span>
+        </span>
+        </button>
+
+        <div
+            id="AnnouncementSliders"
+            class="announcement-sliders"
+            data-compact="{{ section.settings.announcement_compact }}"
+            data-block-count="{{ announcement_block_count }}">
+          {%- assign slide_index = 0 -%}
+          {%- for block in section.blocks -%}
+            {%- if block.type == 'announcement' -%}
+              <div
+                  id="AnnouncementSlide-{{ block.id }}"
+                  class="announcement-slider__slide"
+                  data-index="{{ slide_index }}"
+                  {{ block.shopify_attributes }}>
+                  {%- if block.settings.link_text_1 != blank -%}
+                    <div class="announcement-link">
+                  {%- endif -%}
+                  {%- if block.settings.text != blank -%}
+                    <div class="right_announcement">
+                      <div class="dropdown">
+
+                        <button class="site-nav__link dropbtn small--hide"
+                                onclick="myFunction1()">{{ block.settings.text }}</button>
+                      </div>
+
+                      <div class="dropdown">
+                        <button class="site-nav__link site-nav__link--icon dropbtn small--hide" onclick="myFunction()">
+                  <span>
+                   {{ 'layout.customer.my_account' | t }}
+                  </span>
+                          <svg id="user" class="icon" xmlns="http://www.w3.org/2000/svg" width="21" height="21"
+                               viewBox="0 0 21 21">
+                            <g id="Group_9" data-name="Group 9">
+                              <path id="Path_7" data-name="Path 7"
+                                    d="M17.925,13.575a10.46,10.46,0,0,0-3.99-2.5,6.07,6.07,0,1,0-6.869,0A10.517,10.517,0,0,0,0,21H1.641a8.859,8.859,0,1,1,17.719,0H21A10.432,10.432,0,0,0,17.925,13.575ZM10.5,10.5a4.43,4.43,0,1,1,4.43-4.43A4.435,4.435,0,0,1,10.5,10.5Z"
+                                    transform="translate(0)" fill="#fff"/>
+                            </g>
+                          </svg>
+
+                          <span class="icon__fallback-text">
+                    {%- if customer -%}
+                      {{ 'layout.customer.account' | t }}
+                    {%- else -%}
+                      {{ 'layout.customer.log_in' | t }}
+                    {%- endif -%}
+                  </span>
+                        </button>
+
+
+                        <div id="myDropdown" class="dropdown-content">
+                          {%- if customer -%}
+                            <a href="/account/logout">
+                              {{ 'layout.customer.log_out' | t }}
+                            </a>
+                          {%- else -%}
+                            <a href="/account">
+                              {{ 'layout.customer.log_in' | t }}
+                            </a>
+                          {%- endif -%}
+                          {% for link in linklists.login.links %}
+                            <a href="{{ link.url }}">{{ link.title }}</a>
+                          {% endfor %}
+                        </div>
+                      </div>
+
+                    </div>
+
+                  {%- endif -%}
+                  {%- if block.settings.link_text_1 != blank -%}
+                    <div class="swiper announcement-bar-slide">
+                      <div class="swiper-wrapper">
+                        {% for i in (1..5) %}
+                          {% liquid
+                            assign link_text = 'link_text_' | append: i
+                            assign link = 'link_' | append: i
+                            assign color = 'color_' | append: i
+                          %}
+                          {% if block.settings[link_text] != blank %}
+                            {% if block.settings[link] != blank %}
+                              <a href="{{ block.settings[link] }}" {% if  block.settings[color] != blank %}style="color: {{ block.settings[color] }}" {% endif %}
+                                class="announcement-link-text swiper-slide">
+                            {% else %}
+                              <div  {% if  block.settings[color] != blank %}style="color: {{ block.settings[color] }}" {% endif %}
+                               class="announcement-link-text swiper-slide">
+                            {% endif %}
+                                {{ block.settings[link_text] }}
+                                {% if  block.settings[link] != blank %}
+                              </a>
+                        {% else %}
+                      </div>
+                      {% endif %}
+                      {% endif %}
+                        {% endfor %}
+                      </div>
+                    </div>
+                  {%- endif -%}
+                  {%- if block.settings.link_text_1 != blank -%}
+                    </div>
+                  {%- endif -%}
+              </div>
+              {%- assign slide_index = slide_index | plus: 1 -%}
+            {%- endif -%}
+          {%- endfor -%}
+        </div>
+      </div>
+    </div>
+  </div>
+  <div id="topbar-newsletter" class="topbar-newsletter small--hide">
+    <div class="header-email-signup-inner p-15">
+      <button type="button" id="myBtnClose"
+              class="js-header-email-signup-close header-email-signup-close floatRight d-inline-block text-white text-black-lg mr-lg-0 mr-n15 mt-lg-0 mt-n15 p-15"
+              aria-label="Close">
+      <span class="symbolset text-white text-black-lg d-inline-block" aria-hidden="true">
+        <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" id="Layer_1"
+             x="0px" y="0px" width="121.31px" height="122.876px" viewBox="0 0 121.31 122.876"
+             enable-background="new 0 0 121.31 122.876" xml:space="preserve"><g><path fill-rule="evenodd"
+                                                                                      clip-rule="evenodd"
+                                                                                      d="M90.914,5.296c6.927-7.034,18.188-7.065,25.154-0.068 c6.961,6.995,6.991,18.369,0.068,25.397L85.743,61.452l30.425,30.855c6.866,6.978,6.773,18.28-0.208,25.247 c-6.983,6.964-18.21,6.946-25.074-0.031L60.669,86.881L30.395,117.58c-6.927,7.034-18.188,7.065-25.154,0.068 c-6.961-6.995-6.992-18.369-0.068-25.397l30.393-30.827L5.142,30.568c-6.867-6.978-6.773-18.28,0.208-25.247 c6.983-6.963,18.21-6.946,25.074,0.031l30.217,30.643L90.914,5.296L90.914,5.296z"/></g></svg>
+      </span>
+        <span class="sr-only">Close</span>
+      </button>
+      <h3 id="header-email-signup-desc" class="cx-heading text-white text-black-lg text-center-md"
+          data-success="Thank you for signing up!">{{ section.settings.text_1 }}</h3>
+      <div>
+        <a class="btn" href="/account/register">
+          {{ 'customer.register.title' | t }}
+        </a>
+      </div>
+
+      {% comment %}
+      <div style="margin-bottom:15px;">
+        {%- render 'topbar-newsletter-form', section_id: section.id, snippet_context: 'section' -%}
+      </div>
+       {% endcomment %}
+    </div>
+  </div>
+  <script>
+      function myFunction() {
+          document.getElementById("myDropdown").classList.toggle("show");
+      }
+
+      function myFunction1() {
+          document.getElementById("topbar-newsletter").classList.toggle("show");
+      }
+
+      document.getElementById("myBtnClose").addEventListener("click", function () {
+          document.getElementById("topbar-newsletter").classList.remove("show");
+      });
+
+      var swiper = new Swiper(".announcement-bar-slide", {
+          spaceBetween: 0,
+          autoplay: {
+              delay: 4000,
+              disableOnInteraction: false,
+          },
+      });
+
+  </script>
+
+{% endif %}

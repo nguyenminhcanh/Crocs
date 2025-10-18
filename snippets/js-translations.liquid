@@ -1,0 +1,406 @@
+{% unless request.locale.primary %}
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+        var observer = new MutationObserver(function(mutations) {
+            observer.disconnect();
+            mutations.forEach(function(mutation) {
+                if (mutation.type === 'childList' || mutation.type === 'subtree') {
+                    var translations = [
+                        { class: '.cc_modal-item .cc_modal-location .cc_modal-badge', original: '#ly_cuCòn', translation: 'Còn' },
+                        { class: '.cc_modal-item .cc_modal-location .cc_modal-badge', original: '#ly_cusản phẩm', translation: 'sản phẩm' },
+                        { class: '.aaa-ly-cus-lifetime-p', original: '#ly_cuđiểm', translation: 'điểm' },
+                        { class: '#review-report', original: '#ly_cuđánh giá', translation: 'đánh giá' },
+                        { class: '.aaa-ly-cus-available-p', original: '#ly_cuđiểm tích lũy', translation: 'điểm tích lũy' },
+                        { class: '.aaa-ly-cus-available-p', original: '#ly_cuBạn có', translation: 'Bạn có' },
+                        { class: '.ann_tagline.changefont.aaamessage', original: '#ly_cuHOÀN TIỀN ĐẾN 500K', translation: 'HOÀN TIỀN ĐẾN 500K' },
+                        { class: '.wheelify-cc-spin-a-sale-couponwheel_offers_text', original: '#ly_cuvòng quay đã thực hiện. Quay số nhận ưu đãi từ Crocs ngay hôm nay!', translation: 'vòng quay đã thực hiện. Quay số nhận ưu đãi từ Crocs ngay hôm nay!' },
+                        { class: 'div.rating_progress.aio-product-detail-review-rating-filter.aio-review-text-color > *', original: '#ly_cusao', translation: 'sao' },
+                        { class: '.hightlight_text', original: '#ly_cuđiểm cần tích lũy thêm để nâng thứ hạng', translation: 'điểm cần tích lũy thêm để nâng thứ hạng' },
+                        { class: '.aaa-ly-cus-available-p', original: '#ly_cuđiểm', translation: 'điểm' }
+                        // Add more translations here as needed
+                    ];
+    
+                    translations.forEach(function(item) {
+                        var elements = document.querySelectorAll(item.class);
+                        elements.forEach(function(element) {
+                            var content = element.innerHTML;
+                            if (content && item.original !== item.translation && content.includes(item.original)) {
+                                var translated = content.replace(item.original, item.translation);
+                                element.innerHTML = translated;
+                            }
+                        });
+                    });
+                }
+            });
+            observer.observe(document.body, config);
+        });
+    
+        var config = { childList: true, subtree: true };
+        observer.observe(document.body, config);
+    });
+  </script>
+{% endunless %}
+
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.2.1/jquery.min.js"></script>
+  {% comment %}
+{% unless request.locale.primary %}
+  <script>
+	$(function() {
+  	$('body').bind('DOMSubtreeModified', function() {
+        var elements = $('.aaa-ly-cus-lifetime-p');
+    	for(var i = 0; i < elements.length; i++) {
+      	var element = $(elements[i]);
+      	var content = element.html();
+      	var original = '#ly_cuđiểm';
+      	var translation = 'điểm';
+      	if(content && original != translation && content.includes(original)) {
+        	var translated = element.html().replace(original, translation);
+        	element.html(translated);
+      	}
+    	}
+      
+    	var elements = $('#review-report');
+    	for(var i = 0; i < elements.length; i++) {
+      	var element = $(elements[i]);
+      	var content = element.html();
+      	var original = '#ly_cuđánh giá';
+      	var translation = 'đánh giá';
+      	if(content && original != translation && content.includes(original)) {
+        	var translated = element.html().replace(original, translation);
+        	element.html(translated);
+      	}
+    	}
+
+         	var elements = $('.aaa-ly-cus-available-p');
+    	for(var i = 0; i < elements.length; i++) {
+      	var element = $(elements[i]);
+      	var content = element.html();
+      	var original = '#ly_cuđiểm tích lũy';
+      	var translation = 'điểm tích lũy';
+      	if(content && original != translation && content.includes(original)) {
+        	var translated = element.html().replace(original, translation);
+        	element.html(translated);
+      	}
+    	}
+         	var elements = $('.aaa-ly-cus-available-p');
+    	for(var i = 0; i < elements.length; i++) {
+      	var element = $(elements[i]);
+      	var content = element.html();
+      	var original = '#ly_cuBạn có';
+      	var translation = 'Bạn có';
+      	if(content && original != translation && content.includes(original)) {
+        	var translated = element.html().replace(original, translation);
+        	element.html(translated);
+      	}
+    	}
+
+        var elements = $('.ann_tagline.changefont.aaamessage');
+    	for(var i = 0; i < elements.length; i++) {
+      	var element = $(elements[i]);
+      	var content = element.html();
+      	var original = '#ly_cuHOÀN TIỀN ĐẾN 500K';
+      	var translation = 'HOÀN TIỀN ĐẾN 500K';
+      	if(content && original != translation && content.includes(original)) {
+        	var translated = element.html().replace(original, translation);
+        	element.html(translated);
+      	}
+    	}
+        var elements = $('.wheelify-cc-spin-a-sale-couponwheel_offers_text');
+    	for(var i = 0; i < elements.length; i++) {
+      	var element = $(elements[i]);
+      	var content = element.html();
+      	var original = '#ly_cuvòng quay đã thực hiện. Quay số nhận ưu đãi từ Crocs ngay hôm nay!';
+      	var translation = "vòng quay đã thực hiện. Quay số nhận ưu đãi từ Crocs ngay hôm nay!";
+      	if(content && original != translation && content.includes(original)) {
+        	var translated = element.html().replace(original, translation);
+        	element.html(translated);
+      	}
+    	}
+        var elements = $('div.rating_progress.aio-product-detail-review-rating-filter.aio-review-text-color > *');
+    	for(var i = 0; i < elements.length; i++) {
+      	var element = $(elements[i]);
+      	var content = element.html();
+      	var original = '#ly_cusao';
+      	var translation = 'sao';
+      	if(content && original != translation && content.includes(original)) {
+        	var translated = element.html().replace(original, translation);
+        	element.html(translated);
+      	}
+    	}
+        var elements = $('.hightlight_text');
+    	for(var i = 0; i < elements.length; i++) {
+      	var element = $(elements[i]);
+      	var content = element.html();
+      	var original = '#ly_cuđiểm cần tích lũy thêm để nâng thứ hạng';
+      	var translation = 'điểm cần tích lũy thêm để nâng thứ hạng';
+      	if(content && original != translation && content.includes(original)) {
+        	var translated = element.html().replace(original, translation);
+        	element.html(translated);
+      	}
+    	}
+          var elements = $('.aaa-ly-cus-available-p');
+    	for(var i = 0; i < elements.length; i++) {
+      	var element = $(elements[i]);
+      	var content = element.html();
+      	var original = '#ly_cuđiểm';
+      	var translation = 'điểm';
+      	if(content && original != translation && content.includes(original)) {
+        	var translated = element.html().replace(original, translation);
+        	element.html(translated);
+      	}
+    	}
+  	});
+	});
+  </script>
+  {% endunless %}
+  {% endcomment %}
+
+{% unless request.locale.primary %}
+ <script>
+    $(document).ready(function () {
+      var observedNodes = [];
+      var intersectionObs = null;
+      var mutationCount = 0;
+      var mutationObs = null;
+      var mutationObsConfig = {
+        characterData: true,
+        characterDataOldValue: true,
+        attributes: true,
+        attributeOldValue: true,
+        childList: true,
+        subtree: true,
+      };
+      var customContents_html = {};
+      var customContents_text = {};
+      var customContents_attr = {};
+    
+      function init() {
+            startMutationObserver($('#aioWriteAReview').get(0));
+      }
+    
+      // Mutation Observer
+      function startMutationObserver(observerTarget) {
+  console.log('startMutationObserver: ' + observerTarget);
+        if (!observerTarget) {
+          var target = document.documentElement || document.body; // main window
+        } else {
+          if (observerTarget.nodeName  === 'IFRAME') {
+            try { var target = observerTarget.contentDocument || observerTarget.contentWindow.document; }
+            catch { return false; }
+          } else {
+            var target = observerTarget;
+          }
+        }
+        mutationObs = new MutationObserver(callbackDomChange);
+        mutationObs.observe(target, mutationObsConfig);
+        observedNodes.push(target);
+        try { target.setAttribute('ly-is-observing', 'true'); } catch(e) {}
+      }
+    
+      function stopMutationObserver(target) {
+        if(observedNodes.indexOf(target) > -1) {
+          observedNodes.splice(observedNodes.indexOf(target), 1);
+        }
+        var mutations = mutationObs.takeRecords();
+        mutationObs.disconnect();
+        observedNodes.forEach(node => {
+          mutationObs.observe(node, mutationObsConfig);
+        });
+        try { target.removeAttribute('ly-is-observing'); } catch(e) {}
+      }
+    
+    
+      function callbackDomChange(mutations, mutationObs) {
+        for (var i = 0, length = mutations.length; i < length; i++) {
+          var mutation = mutations[i];
+          var target = mutation.target;
+    
+          // Subtree Events
+          else if (mutation.type === 'childList') {
+            // Added Nodes
+            if(mutation.addedNodes.length > 0) {
+              var elementNodes = getNodesUnder(mutation.target, 'SHOW_ELEMENT');
+              var textNodes = getNodesUnder(mutation.target, 'SHOW_TEXT');
+              var nodes = elementNodes.concat(textNodes);
+              nodes.forEach(function(node) {
+                translate(node, 'mutation -> childList');
+              });
+            }
+          }
+          // CharacterData Events
+          else if (mutation.type === 'characterData') {
+            var target = mutation.target;
+            translate(target, 'mutation -> characterData');
+          }
+        }
+      }
+    
+    
+      function translate(node, info) {
+        if((node.nodeType === 1 && node.hasAttribute('data-ly-locked')) || (node.nodeType === 3 && node.parentNode && node.parentNode.hasAttribute('data-ly-locked'))) {
+          return;
+        }
+        // CC-Hook
+        if (node.nodeName  !== 'SCRIPT' && node.nodeName  !== 'STYLE') {
+          if (node.nodeType === 3) {
+            translateTextNode(node, info);
+          }
+          translateNodeAttrs(node);
+        }
+        // Iframe Observation
+        if (node.nodeName  === 'IFRAME') {
+          // Todo: handle srcdoc iframe content observing
+          if (node.getAttribute('ly-is-observing') == null && node.getAttribute('src') == null && !node.hasAttribute('srcdoc')) {
+            node.setAttribute('ly-is-observing', 'true');
+            startMutationObserver(node);
+          }
+        }
+      }
+    
+      function translateNodeAttrs(node) {
+        if (node.attributes && node.getAttribute('placeholder')) {
+          var src = node.getAttribute('placeholder').trim().replace(/(\r\n|\n|\r)/gim,"").replace(/\s+/g," ").toLowerCase();
+          if(customContents_text[src] && node.getAttribute('placeholder') !== customContents_text[src]) {
+            node.setAttribute('placeholder', customContents_text[src]);
+          }
+        }
+      }
+    
+          function translateNodeAttrs(node) {
+        if (node.attributes && node.getAttribute('value')) {
+          var src = node.getAttribute('value').trim().replace(/(\r\n|\n|\r)/gim,"").replace(/\s+/g," ").toLowerCase();
+          if(customContents_text[src] && node.getAttribute('value') !== customContents_text[src]) {
+            node.setAttribute('value', customContents_text[src]);
+          }
+        }
+      }
+      function translateTextNode(node, info) {
+        if(langify.settings.observeCustomContents === false || !node.textContent || node.textContent.trim().length === 0) {
+          return;
+        }
+        var src = node.textContent.trim().replace(/(\r\n|\n|\r)/gim,"").replace(/\s+/g," ").toLowerCase();
+        if(customContents_text[src] && node.textContent !== customContents_text[src]) {
+          var newContent = node.textContent.replace(node.textContent.trim(), customContents_text[src]);
+          if (newContent != node.textContent) {
+            if(!node.parentNode.hasAttribute('data-ly-mutation-count') || parseInt(node.parentNode.getAttribute('data-ly-mutation-count')) < langify.settings.maxMutations) {
+              var count = node.parentNode.hasAttribute('data-ly-mutation-count') ? parseInt(node.parentNode.getAttribute('data-ly-mutation-count')) : 0;
+              node.parentNode.setAttribute('data-ly-mutation-count', count+1);
+              node.textContent = newContent;
+    
+              mutationCount = mutationCount + 1;
+              console.log('REPLACED (TEXT)', {
+                  oldValue: src,
+                  newValue: customContents_text[src],
+                  mutationCount,
+                }, 'success'
+              );
+            
+              var event = new CustomEvent('langify.observer.aftertranslatetext', { 
+                bubbles: true,
+                detail: {
+                  target: node,
+                  original: src,
+                  translation: customContents_text[src]
+                }
+              });
+              node.dispatchEvent(event);
+            }
+          }
+        }
+      }
+    
+      function getNodesUnder(el, show){
+        var n, a=[], walk=document.createTreeWalker(el, NodeFilter[show] , null, false);
+        while(n=walk.nextNode()) a.push(n);
+        return a;
+      }
+    
+      function spreadCustomContents() {
+        var getFileName = function(url) {
+          if(!url || url == '') return;
+          url = url.substring(0, (url.indexOf("#") == -1) ? url.length : url.indexOf("#"));
+          url = url.substring(0, (url.indexOf("?") == -1) ? url.length : url.indexOf("?"));
+          url = url.substring(url.lastIndexOf("/") + 1, url.length);
+          url = url.replace(/(_[0-9]+x[0-9]*|_{width}x)?(_crop_(top|center|bottom|left|right))?(@[0-9]*x)?(\.progressive)?\.(jpe?g|png|gif|webp)/gi, "");
+          return '/' + url;
+        }
+        Object.entries(customContents).forEach(function(entry) {
+          //if(/<\/?[a-z][\s\S]*>/i.test(entry[0])) customContents_html[entry[0]] = entry[1];
+          //else if(/(http(s?):)?([/|.|\w|\s|-])*\.(?:jpe?g|gif|png)/.test(entry[0])) customContents_image[getFileName(entry[0])] = getFileName(entry[1]);
+          if(/(http(s?):)?([/|.|\w|\s|-])*\.(?:jpe?g|gif|png|webp)/.test(entry[0])) customContents_image[LyHelper.extractImageObject(entry[0]).file] = LyHelper.extractImageObject(entry[1]);
+          else customContents_text[entry[0]] = entry[1];
+        });
+        LyHelper.log('CUSTOM CONTENTS:', {customContents, customContents_text, customContents_image}, 'info')
+      }
+    
+      function triggerCustomContents() {
+        var rootnode = document.getElementsByTagName('body')[0]
+        var walker = document.createTreeWalker(rootnode, NodeFilter.SHOW_ALL, null, false)
+        
+        while (walker.nextNode()) {
+          //LyHelper.log(walker.currentNode.tagName)
+          translate(walker.currentNode, null);
+        }
+      }
+    
+      function stopObserver() {
+        mutationObs.takeRecords();
+        mutationObs.disconnect();
+      }
+    
+      init();
+    });
+
+  </script>
+{% endunless %}
+
+<script>
+  var translated = [];  
+var getTranslationFor = function(key) {
+
+	{%- capture customs -%}{%- render 'ly-get-customs' -%}{%- endcapture -%}
+	{%- assign customs = customs | split : '[ly_custom]' -%}
+
+	{% for custom in customs %}
+	{%- assign used_custom = custom | split: '[ly_custom_split]' -%}
+	{%- assign src = used_custom | first -%}
+	{% assign src = src | replace: '"', 'ly_dq' %}
+	{% assign src = src | replace: "'", 'ly_sq' %}
+	{% assign src = '#ly_cu' | append: src %}
+	{%- assign dst = used_custom | last -%}
+	{%- if dst -%}
+    	if(key.replace('"', 'ly_dq').replace("'", 'ly_sq').trim() == '{{ src | replace: "\", "\\\" | replace: "'", "\\'" | strip_newlines }}') {
+   	return '{{ dst | replace: "\", "\\\" | replace: "'", "\\'" | strip_newlines }}';
+	}
+	{%- endif -%}
+	{% endfor %}
+  	 
+	return key;
+  };
+
+
+  var translateValue = function(id) {
+  	var element = $(id);
+	var content = element.val();
+	if(content) {
+  	var translation = getTranslationFor(content);
+  	if(content != translation) {
+    	element.val(translation);
+  	}
+	}
+  }
+ 
+  $(function() {
+	$('body').bind('DOMSubtreeModified', function() {
+      translateValue('.egg_site_rating_submit.egg_form_group > input[type="button"].egg_form_submit');
+	});
+  });
+</script>
+
+{% unless request.locale.primary %}
+<style>
+  div.rating_progress.aio-product-detail-review-rating-filter.aio-review-text-color > * {
+    text-transform: initial !important;
+}
+  </style>
+{% endunless %}

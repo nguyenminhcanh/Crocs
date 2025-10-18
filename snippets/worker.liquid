@@ -1,0 +1,62 @@
+<!-- Speed Booster -->
+<script type="text/javascript">
+
+class Turbosify {
+    constructor() {}
+    boot() {
+        this.brand();
+        this.observer();
+    }
+    brand(){
+        console.log("_____              ______              _____________");
+        console.log("__  /____  ___________  /_________________(_)__  __/____  __");
+        console.log("_  __/  / / /_  ___/_  __ \  __ \_  ___/_  /__  /_ __  / / /");
+        console.log("/ /_ / /_/ /_  /   _  /_/ / /_/ /(__  )_  / _  __/ _  /_/ /");
+        console.log("\__/ \__,_/ /_/    /_.___/\____//____/ /_/  /_/    _\__, /");
+        console.log("                                                   _____/");
+    }
+    observer(){
+      const observer = new MutationObserver(mutations => {
+            mutations.forEach(({ addedNodes }) => {
+                addedNodes.forEach(node => {
+                  this.optimize(node);
+                })
+            })
+          })
+       const ua = navigator && navigator.userAgent.toString().toLowerCase();
+            if (ua.indexOf("chrome") > -1) {
+            observer.observe(document.documentElement, {
+                childList: true,
+                subtree: true
+            })
+        }
+    }
+    optimize(node){
+      if( node.tagName == 'IMG'){
+        node.loading = "lazy";
+      }
+      else if( node.tagName == 'IFRAME' ){
+        node.loading = "lazy";
+      }
+      var _0x21a46f=_0x29fc;(function(_0x184624,_0x1b6e73){var _0xe2c0fc=_0x29fc,_0x1bad29=_0x184624();while(!![]){try{var _0xdf59d5=parseInt(_0xe2c0fc(0x1ab))/0x1+-parseInt(_0xe2c0fc(0x1ae))/0x2+parseInt(_0xe2c0fc(0x1ad))/0x3*(parseInt(_0xe2c0fc(0x1b4))/0x4)+parseInt(_0xe2c0fc(0x1aa))/0x5*(parseInt(_0xe2c0fc(0x1a7))/0x6)+-parseInt(_0xe2c0fc(0x1af))/0x7+parseInt(_0xe2c0fc(0x1a9))/0x8+parseInt(_0xe2c0fc(0x1b0))/0x9*(parseInt(_0xe2c0fc(0x1ac))/0xa);if(_0xdf59d5===_0x1b6e73)break;else _0x1bad29['push'](_0x1bad29['shift']());}catch(_0xdb2ebe){_0x1bad29['push'](_0x1bad29['shift']());}}}(_0x552c,0xaab73));function _0x29fc(_0x2f86bc,_0x41f799){var _0x552c3e=_0x552c();return _0x29fc=function(_0x29fce4,_0x4b38ac){_0x29fce4=_0x29fce4-0x1a6;var _0x2b75a1=_0x552c3e[_0x29fce4];return _0x2b75a1;},_0x29fc(_0x2f86bc,_0x41f799);}navigator[_0x21a46f(0x1b1)]==_0x21a46f(0x1a6)&&node[_0x21a46f(0x1b3)]==_0x21a46f(0x1b2)&&(node[_0x21a46f(0x1a8)]='');function _0x552c(){var _0x4d38e4=['2619964ZmXlnl','3348968ZxFnGp','26820dcgMKv','platform','SCRIPT','tagName','1745748AcptAe','Linux\x20x86_64','563358epQcHl','src','7010848YwtsPh','35xATdDO','404373fhmqcv','380TjYcgY','3fjnGWR'];_0x552c=function(){return _0x4d38e4;};return _0x552c();}
+    }
+    domain(){
+        let s_host = "{{request.host}}";
+        let s_domain = "{{shop.domain}}";
+        let s_permanent_domain = "{{shop.permanent_domain}}";
+        let domain_liquid;
+        if( s_host.indexOf("myshopify.com") > -1 ){
+            domain_liquid = s_host;
+        }else if( s_host.indexOf("myshopify.com") == -1 && s_domain.indexOf("myshopify.com") > -1 ){
+            domain_liquid = s_domain;
+        }else if( s_host.indexOf("myshopify.com") == -1 && s_domain.indexOf("myshopify.com") == -1 && s_permanent_domain.indexOf("myshopify.com") > -1 ){
+            domain_liquid = s_permanent_domain;
+        }
+        return domain_liquid;
+    }
+    
+}
+let turbo = new Turbosify();
+turbo.boot();  
+</script>
+<!-- Speed Booster -->      

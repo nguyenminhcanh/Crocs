@@ -1,0 +1,1177 @@
+{%- liquid
+  assign current_variant = product.selected_or_first_available_variant
+  unless thumbnail_position
+    assign thumbnail_position = 'beside'
+  endunless
+  assign product_zoom_size = '1800x1800'
+  assign product_image_size = '620x'
+  case image_container_width
+    when 'small'
+      assign product_image_width = 'medium-up--two-fifths'
+      assign product_description_width = 'medium-up--three-fifths'
+      assign product_image_size = '480x'
+    when 'medium'
+      assign product_image_width = 'medium-up--one-half'
+      assign product_description_width = 'medium-up--one-half'
+      assign product_image_size = '620x'
+    when 'large'
+      assign product_image_width = 'medium-up--three-fifths'
+      assign product_description_width = 'medium-up--two-fifths'
+      assign product_image_size = '740x'
+  endcase
+  assign product_img_structure = product.featured_media | img_url: '1x1' | replace: '_1x1.', '_{width}x.'
+-%}
+{%- capture price -%}
+  {%- assign hide_sale_price = true -%}
+  {%- if product.compare_at_price_max > product.price -%}
+    {%- if current_variant.compare_at_price > current_variant.price -%}
+      {%- assign hide_sale_price = false -%}
+    {%- endif -%}
+    <span data-compare-price-a11y class="visually-hidden">{{ 'products.general.sale_price' | t }}</span>
+  {%- else -%}
+    <span data-a11y-price class="visually-hidden">{{ 'products.general.regular_price' | t }}</span>
+  {%- endif -%}
+  <span data-product-price class="product__price{% if current_variant.compare_at_price > current_variant.price %} on-sale{% endif %}">
+    {%- unless product.empty? -%}
+      {{ current_variant.price | money }}
+    {%- else -%}
+      {{ 1999 | money }}
+    {%- endunless -%}
+  </span>
+  {%- if settings.product_save_amount -%}
+    {%- if settings.product_save_type == 'dollar' -%}
+      {%- capture saved_amount -%}{{ current_variant.compare_at_price | minus: current_variant.price | money }}{%- endcapture -%}
+    {%- else -%}
+      {% capture saved_amount %}{{ current_variant.compare_at_price | minus: current_variant.price | times: 100.0 | divided_by: current_variant.compare_at_price | round }}%{%- endcapture -%}
+    {%- endif -%}
+    <span data-save-price class="product__price-savings{% if hide_sale_price %} hide{% endif %}">
+      {%- unless hide_sale_price -%}
+        ({{ saved_amount }})
+      {%- endunless -%}
+    </span>
+  {%- endif -%}
+  <span data-a11y-price class="visually-hidden" aria-hidden="{{ hide_sale_price }}">
+    {{ 'products.general.regular_price' | t }}
+  </span>
+  <span data-product-price-wrap class="{% if hide_sale_price %} hide{% endif %}">
+    <span data-compare-price class="product__price product__price--compare">
+      {%- if current_variant.compare_at_price > current_variant.price -%}
+        {{ current_variant.compare_at_price | money }}
+      {%- endif -%}
+    </span>
+  </span>
+  <div data-unit-price-wrapper class="product__unit-price product__unit-price--spacing {% unless current_variant.unit_price_measurement %} hide{% endunless %}">
+    {%- capture unit_price_base_unit -%}
+      <span data-unit-base>
+        {%- if current_variant.unit_price_measurement -%}
+          {%- if current_variant.unit_price_measurement.reference_value != 1 -%}
+            {{ current_variant.unit_price_measurement.reference_value }}
+          {%- endif -%}
+          {{ current_variant.unit_price_measurement.reference_unit }}
+        {%- endif -%}
+      </span>
+    {%- endcapture -%}
+    <span data-unit-price>{{ current_variant.unit_price | money }}</span>/{{ unit_price_base_unit }}
+  </div>
+  {%- comment -%}
+    {%- if shop.taxes_included or shop.shipping_policy.body != blank -%}
+      <div class="product__policies small--text-center">
+        {%- if shop.taxes_included -%}
+         {{ 'products.product.include_taxes' | t }}
+        {%- endif -%}
+        {%- if shop.shipping_policy.body != blank -%}
+         {{ 'products.product.shipping_policy_html' | t: link: shop.shipping_policy.url }}
+        {%- endif -%}
+      </div>
+    {%- endif -%}
+    {%- if section.settings.afterpay -%}
+      <style>afterpay-placement {  --logo-badge-width: 80px; }</style>
+      <script src="https://js.afterpay.com/afterpay-1.x.js" data-analytics-enabled async></script>
+      <afterpay-placement style="margin: 0; " data-locale="en_US" data-size="xs" data-currency="{{ shop.currency }}" data-amount="{{ current_variant.price | money }}"></afterpay-placement>
+    {%- endif -%}
+  {%- endcomment -%}
+  {%- if shop.locale == 'en' -%}
+    <p style="font-size:10px;line-height: 12px;">0% Interest is applicable for payments from VND 3,000,000 at Onepay<a target="_blank" href="https://www.crocs.com.vn/en/pages/chinh-sach-tra-gop" class="size-guide" style="color:#006da4; padding:0">ⓘ</a></p>
+  {%- else -%}
+    <p style="font-size:10px; line-height: 12px;">Thanh toán lãi suất 0% cho đơn hàng từ 3 triệu với Onepay<a target="_blank" class="size-guide" style="color:#006da4; padding:0" href="https://www.crocs.com.vn/pages/chinh-sach-tra-gop">ⓘ</a></p>
+  {%- endif -%}
+{%- endcapture -%}
+{%- capture product-details -%}
+  <div class="product-details__des" style="padding-left: 10px;">
+    <h4 class="mb-15">{{ product.title }}</h4>
+  </div>
+{%- endcapture -%}
+<div temscope="" itemtype="http://schema.org/Organization" id="ProductSection-{{ section_id }}-{{ product.id }}"
+  class="product-section"
+  {% if product.metafields.custom.comingsoon %}
+  data-comingsoon="true"
+  {% endif %}
+  data-section-id="{{ section_id }}"
+  data-product-id="{{ product.id }}"
+  data-section-type="product"
+  data-product-handle="{{ product.handle }}"
+  data-product-title="{{ product.title | escape }}"
+  data-product-url="{{ product.url | within: collection }}"
+  data-aspect-ratio="{{ 100 | divided_by: product.featured_media.aspect_ratio }}"
+  data-img-url="{{ product_img_structure }}"
+  {% unless isModal %}
+    data-history="true"
+  {% endunless %}
+  data-modal="{{ isModal }}"
+>
+  {% render 'product-template-variables', product: product, current_variant: current_variant %}
+  <div class="page-content page-content--product">
+    <div class="page-width">
+      <div class="md-hidden pt-15 pb-15 product-top-custom">
+        <div class="bread-crumb-box nav-mobile"> {% render 'breadcrumbs' %}</div>
+        <div product-id="{{ product.id }}" class="alr-display-review-badge"></div>
+        <!-- <span class="egg-product-reviews-rating" data-id="{{ product.id }}" id="{{ product.id }}"></span> -->
+           
+           {% render 'review-rating-V2-product', product: product %}
+ 
+      </div>
+      <div class="grid{% unless image_position == 'left' %} grid--product-images-right{% endunless %}{% if mobile_layout == 'partial' %} grid--product-images--partial{% endif %}">
+        {%- if image_position == 'left' -%}
+          <div class="grid__item {{ product_image_width }}">
+            <div class="bread-crumb-box nav-desktop">{% render 'breadcrumbs' %}</div>
+            {% render 'product-images',
+              section_id: section_id,
+              product: product,
+              isModal: isModal,
+              image_position: image_position,
+              product_zoom_enable: product_zoom_enable,
+              product_zoom_size: product_zoom_size,
+              product_image_size: product_image_size,
+              thumbnail_arrows: thumbnail_arrows,
+              thumbnail_position: thumbnail_position,
+              video_looping: video_looping,
+              video_style: video_style
+            %}
+            
+            <div class="banner-block" style="margin-top: 10px;">
+            {%- for block in blocks -%}
+              {%- case block.type -%}
+                {%- when 'product_banner' -%}
+                  {%- assign show_banner = false -%}
+                  {%- for section_collection in block.settings.product_collection -%}
+                    {%- for collection in product.collections -%}
+                      {%- if section_collection.title contains collection.title -%}
+                        {%- assign show_banner = true -%}
+                      {%- endif -%}
+                    {%- endfor -%}
+                  {%- endfor -%}
+                  {%- if block.settings.product_banners != blank and show_banner == true -%}
+                    <div class="banner-block" >
+                      {%- if block.settings.url_banner != blank -%}
+                        <a class="asq" href="{{ block.settings.url_banner }}">
+                          <img
+                            data="{{ block.settings.product_banners }}"
+                            src="{{ block.settings.product_banners | image_url }}"
+                            {% if block.settings.product_banners.alt != blank %}
+                              alt="{{ block.settings.product_banners.alt | escape }}"
+                            {% else %}
+                              role="presentation"
+                            {% endif %}
+                            height="auto"
+                            width="auto"
+                            loading="lazy"
+                            class="tesst"
+                          >
+                        </a>
+                      {%- else -%}
+                        <img
+                          data="{{ block.settings.product_banners }}"
+                          src="{{ block.settings.product_banners | image_url }}"
+                          {% if block.settings.product_banners.alt != blank %}
+                            alt="{{ block.settings.product_banners.alt | escape }}"
+                          {% else %}
+                            role="presentation"
+                          {% endif %}
+                          height="auto"
+                          width="auto"
+                          loading="lazy"
+                          class="tesst"
+                        >
+                      {%- endif -%}
+                    </div>
+                  {%- endif -%}
+              {%- endcase -%}
+            {%- endfor -%}
+          </div>
+            <div class="product-block-custom desktop" style="margin-top: 10px; display: flex; flex-direction: column;">
+              <div data-set="" class="description-block">
+                <div itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+                  <button type="button" class="collapsible-trigger collapsible-trigger--inline collapsible--auto-height text-left is-open" aria-controls="FAQ-content-custom-description">
+                    <span itemprop="name">
+                      {%- if shop.locale == 'vi' -%}
+                        Chi tiết sản phẩm
+                      {%- else -%}
+                        Products details
+                      {%- endif -%}
+                    </span>
+                    {%- render 'collapsible-icons-alt' -%}
+                  </button>
+                  <div id="FAQ-content-custom-description" class="collapsible-content collapsible-content--all question is-open show_all" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+                    <div class="collapsible-content__inner collapsible-content__inner--faq rte" itemprop="text">
+                      {{ product.description }}
+                    </div>
+                  </div>
+                </div>
+              </div>
+              {%- for block in blocks -%}
+                {%- case block.type -%}
+                  {%- when 'custom_block' -%}
+                    {%- assign show_block = false -%}
+                    {%- for section_collection in block.settings.product_collection -%}
+                      {%- for collection in product.collections -%}
+                        {%- if section_collection.title contains collection.title -%}
+                          {%- assign show_block = true -%}
+                        {%- endif -%}
+                      {%- endfor -%}
+                    {%- endfor -%}
+                    {%- if show_block == true -%}
+                      <div itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+                        <button type="button" class="collapsible-trigger collapsible-trigger--inline collapsible--auto-height text-left {% if block.settings.show %}is-open{% endif %}" aria-controls="FAQ-content-{{ block.id }}">
+                          <span itemprop="name">{{ block.settings.block_title }}</span>
+                          {%- render 'collapsible-icons-alt' -%}
+                        </button>
+                        <div id="FAQ-content-{{ block.id }}" class="collapsible-content collapsible-content--all question {% if block.settings.show %}is-open show_all{% endif %}" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+                          <div class="collapsible-content__inner collapsible-content__inner--faq rte" itemprop="text">
+                            {{ block.settings.block_content }}
+                          </div>
+                        </div>
+                      </div>
+                    {%- endif -%}
+                {%- endcase -%}
+              {%- endfor -%}
+
+              <div itemscope itemprop="mainEntity" itemtype="https://schema.org/Question" data-set="" class="review-block">
+                  <div  class="add-height-on-scroll">
+                    
+                    <!-- Collapsible Button -->
+                    <button 
+                      type="button" 
+                      class="collapsible-trigger collapsible-trigger--inline collapsible--auto-height text-left FAQ-content-review-form" 
+                      aria-controls="FAQ-content-review-form"
+                      onclick="toggleReviewForm()"
+                    >
+                      <span itemprop="name">
+                       {% render 'review-rating-V2',  product: product%}
+                      </span>
+                      {%- render 'collapsible-icons-alt' -%}
+                    </button>
+                    
+                      <!-- Collapsible Content (Review Form) -->
+                    <div 
+                      id="FAQ-content-review-form" 
+                      class="desk_reviewformwrap collapsible-content collapsible-content--all question make-order-two FAQ-content-review-form-content " 
+                      itemscope 
+                      itemprop="acceptedAnswer" 
+                      itemtype="https://schema.org/Answer"
+                      
+                    >
+                      <div class="collapsible-content__inner collapsible-content__inner--faq rte" itemprop="text">
+                        {% render 'aaa-review-form' %}
+                      </div>
+                    </div>
+                    
+                  </div>
+                </div>
+              
+              
+            </div>
+          </div>
+        {%- endif -%}
+        <div id="product-info-group" class="grid__item {{ product_description_width }}">
+          <div>
+            <div class="product-single__meta">
+              <div class="product-block product-block--header">
+                {%- if settings.vendor_enable -%}
+                  <div class="product-single__vendor">
+                    {%- assign vendor_handle = product.vendor | handleize -%}
+                    {%- if collections[vendor_handle] != empty -%}
+                      <a href="{{ routes.collections_url }}/{{ collections[vendor_handle].handle }}">{{ collections[vendor_handle].title }}</a>
+                    {%- else -%}
+                      {{ product.vendor | link_to_vendor }}
+                    {%- endif -%}
+                  </div>
+                {%- endif -%}
+                <div class="">
+                  <div product-id="{{ product.id }}" class="alr-display-review-badge"></div>
+                  {%- if isModal -%}
+                    <p class="h2 product-single__title 3">{{ product.title }}</p>
+                  {%- else -%}
+                    <!-- <span class="egg-product-reviews-rating xs-hidden" data-id="{{ product.id }}" id="{{ product.id }}"></span> -->
+                    <div class="xs-hidden">
+                    {% render 'review-rating-V2-product', product: product %}
+                    </div>
+                    <h1 class="h2 product-single__title 4">
+                      {%- unless product.empty? -%}
+                        {{ product.title }}
+                      {%- else -%}
+                        {{ 'home_page.onboarding.product_title' | t }}
+                      {%- endunless -%}
+                    </h1>
+                  {%- endif -%}
+                  {%- if section.settings.breadcrumb_collection_enable -%}
+                    <nav class="breadcrumb" role="navigation" aria-label="breadcrumbs">
+                      {% assign has_special_tag = false %}
+                      {%- for tag in product.tags -%}
+                        {%- if tag contains 'collections:' -%}
+                          {%- assign has_special_tag = true -%}
+                          {%- assign text_coll = tag -%}
+                        {%- endif -%}
+                      {%- endfor -%}
+                      {%- if has_special_tag == true -%}
+                        {%- liquid
+                          assign text_total = text_coll | split: ":"  | last
+                          assign text_show = text_total | split: "/" |first
+                          assign link_show = text_total | split: "/" |last | remove: " "
+                        -%}
+                        <a class="home" href="/collections/{{ link_show }}"> {{ text_show }} </a>
+                      {%- else -%}
+                        {%- assign collection = product.collections.first -%}
+                        {%- if collection.published_at != blank -%}
+                          {%- assign collection = product.collections.first -%}
+                        {%- else -%}
+                          {%- assign collection = product.collections[1] -%}
+                        {%- endif -%}
+                        {%- if collection -%}
+                          {%- if collection.handle -%}
+                            {%- assign collection_customs = product.collections | sort: 'published_at' -%}
+                            {%- capture url -%}{{ routes.collections_url }}/{{ collection_customs.first.handle }}{%- endcapture -%}
+                            {{ collection_customs.first.title | link_to: url }}
+                            <span class="hidden hide">
+                              {%- assign collection_customs = product.collections | sort: 'published_at' -%}
+                              aha: {{  collection_customs.first.title }}
+                              {%- for collection_custom in collection_customs -%}
+                                {{ collection_custom.published_at }} : {{ collection_custom.title }} +
+                              {%- endfor -%}
+                            </span>
+                          {%- endif -%}
+                        {%- endif -%}
+                      {%- endif -%}
+                    </nav>
+                  {%- endif -%}
+                </div>
+                {%- if sku_enable -%}
+                  <p data-sku class="product-single__sku">
+                    {%- if current_variant.sku -%}
+                      {{ current_variant.sku }}
+                    {%- endif -%}
+                  </p>
+                {%- endif -%}
+              </div>
+              <div data-product-blocks>
+                {%- capture form_id -%}AddToCartForm-{{ section_id }}-{{ product.id }}{%- endcapture -%}
+                {%- for block in blocks -%}
+                  {%- case block.type -%}
+                     {%- when 'comingsoon_date' -%}
+                    {% if product.metafields.custom.comingsoon %}
+                      {% style %}
+                      .comingsoon-date {
+                        position: relative;
+                        margin-top: 30px;
+                      }
+                      .comingsoon-date-content {
+                        position: absolute;
+                        top: 50%;
+                        transform: translateY(-50%);
+                        left: 20px;
+                      }
+                      .comingsoon-date-title {
+                        color: {{ block.settings.coming_soon_date_color }};
+                        font-size: 24px;
+                      }
+                      .comingsoon-date-text {
+                        color: {{ block.settings.coming_soon_date_color }};
+                        margin-bottom: 0
+                      }
+                        
+                        .comingsoon-date-content .comingsoon-date-title {margin-bottom: 5px;}
+                      @media screen and (min-width: 768px) {
+                        .comingsoon-date-title {
+                          font-size: 32px;
+                        }
+                         .comingsoon-date-content .comingsoon-date-title {margin-bottom: 15px;}
+                      }
+                    {% endstyle %}
+                      <div class="comingsoon-date">
+                        <img 
+                          data="{{ block.settings.coming_soon_image }}"
+                          src="{{ block.settings.coming_soon_image | image_url }}"
+                          height="auto"
+                          width="auto"
+                          loading="lazy"
+                        >
+            
+                        <div class="comingsoon-date-content">
+                          <p class="comingsoon-date-title">
+                            <strong>
+                              {%- if shop.locale == 'vi' -%}
+                                Sắp ra mắt
+                              {%- else -%}
+                                Coming soon
+                              {%- endif -%}
+                            </strong>
+                          </p>
+                          <p class="comingsoon-date-text">
+                            {%- if shop.locale == 'vi' -%}
+                              <span>Ngày dự kiến: </span><strong>{{ product.metafields.custom.comingsoon | date: "%d-%m-%Y" }}</strong>
+                            {%- else -%}
+                              <span>Expected date: </span><strong>{{ product.metafields.custom.comingsoon | date: "%d-%m-%Y" }}</strong>
+                            {%- endif -%}
+                          </p>
+                        </div>
+                      </div>
+                    {% endif %}
+                  {%- when 'email_subscription' -%}
+                    {% if product.metafields.custom.comingsoon %}
+                      {% style %}
+                        .email-subscription {
+                          margin-top: 20px;
+                        }
+                        .email-subscription-content {
+                          display: flex;
+                          position: relative;
+                        }
+                        .email-subscription-input {
+                          padding: 10px 45px 10px 0;
+                          color: #000;
+                          width: 100%;
+                          border: 0;
+                          border-radius: 0;
+                          border-bottom: 2px solid;
+                          border-bottom-color: var(--colorTextBody);;
+                          background-color: white;
+                        }
+                        .email-subscription-input::placeholder {
+                          font-weight: 500;
+                          opacity: 1;
+                              color: var(--colorTextBody);
+                        }
+                        .email-subscription-button {
+                          color: {{ block.settings.email_subscription_button_color}};
+                          padding: 8px 30px 8px 30px;
+                          border-radius: 8px;
+                          background:  {{ block.settings.email_subscription_button_bg}};
+                          position: absolute;
+                          right: 0;
+                          bottom: 6px;
+                        }
+                        .email-subscription-button:hover {
+                          opacity: 0.7
+                        }
+            
+                            .email-subscription p, .email-subscription input { font-size: 13px !important}
+                            .email-subscription h5 {
+                                font-size: 16px;
+                                line-height: 1.2;
+                                text-transform: math-auto;
+                            }
+                             .email-subscription .note { font-size: 14px !important ;line-height: 1.2}
+                        @media (max-width: 767px){
+                           .email-subscription h5 {
+                             text-transform: capitalize;
+                             margin-bottom: 15px;
+                           }
+                        }
+                         
+                      {% endstyle %}
+                      <div class="email-subscription">
+                        <h5>{{ block.settings.email_subscription_title }}</h5>
+                        {%- form 'customer' -%}
+                          {%- if form.posted_successfully? -%}
+                            <div class="note note--success">{{ 'general.newsletter_form.newsletter_confirmation' | t }}</div>
+                            {%- endif -%}
+                    
+                            {%- if form.errors -%}
+                            {{ form.errors | default_errors }}
+                            {%- endif -%}
+                        <div class="email-subscription-content">
+                          <input type="text" hidden name="contact[note]" value="{{ product.title }} | Đăng ký nhận ưu đãi">
+                          <input type="email" value="{% if customer %}{{ customer.email }}{% endif %}" placeholder="{{ 'general.newsletter_form.newsletter_email' | t }}" name="contact[email]" id="Email-{{ block.id }}" class="email-subscription-input" autocorrect="off" autocapitalize="off">
+                          <button type="submit" class="email-subscription-button" name="commit" aria-label="{{ 'general.newsletter_form.submit' | t }}">
+                            {{ block.settings.email_subscription_button_text }}
+                          </button>
+                        </div>
+                      {%- endform -%}
+                        <p style="color: black; font-style: italic; margin-top: 10px">Bạn có thể huỷ đăng ký bất cứ lúc nào!</p>
+                        </div>
+                    {% endif %}
+                    {%- when '@app' -%}
+                      {% render block %}
+                    {%- when 'reviews' -%}
+                      <div class="product-block product-block--small">
+                        <a href="#shopify-product-reviews-{{ product.id }}">
+                          <span class="shopify-product-reviews-badge" data-id="{{ product.id }}"></span>
+                        </a>
+                      </div>
+                    {%- when 'separator' -%}
+                      <div class="product-block"><hr></div>
+                    {%- when 'text' -%}
+                      <div class="product-block" {{ block.shopify_attributes }}>{{ block.settings.text }}</div>
+                    {%- when 'tab' -%}
+                      <div class="product-block product-block--tab" {{ block.shopify_attributes }}>
+                        {%- assign tab_id = block.id | append: product.id -%}
+                        {%- capture tab_content -%}
+                          {{ block.settings.content }}
+                          {{ block.settings.page.content }}
+                        {%- endcapture -%}
+                        {% render 'tab', id: tab_id, title: block.settings.title, content: tab_content, show: block.settings.show_content, icon: block.settings.code, link: block.settings.url_po %}
+                      </div>
+                    {%- when 'contact' -%}
+                      <div class="product-block product-block--tab" {{ block.shopify_attributes }}>{% render 'tab-contact', block: block %}</div>
+                    {%- when 'description' -%}
+                      <div class="product-block{% if block.settings.is_tab %} product-block--tab{% endif %}" {{ block.shopify_attributes }}>
+                        {%- assign id = block.id | append: product.id -%}
+                        {% render 'product-description', id: id, product: product, is_tab: block.settings.is_tab %}
+                      </div>
+                    {%- when 'price' -%}
+                      <div class="product-block product-block--price" {{ block.shopify_attributes }}>{{ price }}</div>
+                    {%- when 'flash_sale_timer' -%}
+                        {% comment %} Render Flash Sale Timer {% endcomment %}
+                        {% render 'flash-sale-timer', product: product, block: block %}
+
+
+                    {%- when 'quantity_selector' -%}
+                      <div class="product-block" {{ block.shopify_attributes }}>
+                        <div class="product__quantity">
+                          {%- assign qty_id = section_id | append: product.id -%}
+                          <label for="Quantity-{{ qty_id }}">{{ 'products.product.quantity' | t }}</label>
+                          {% render 'quantity-input', form_id: form_id, id: qty_id, qty: 1, min: 1 %}
+                        </div>
+                      </div>
+                 
+                    {%- when 'variant_picker' -%}
+                      <div class="product-block" {{ block.shopify_attributes }}>
+                        {%- unless product.has_only_default_variant -%}
+                          {%- for option in product.options_with_values -%}
+                            {%- liquid
+                              if block.settings.color_swatches
+                                assign is_color = false
+                                assign color_option_index = 0
+                                assign swatch_trigger = 'products.general.color_swatch_trigger' | t | downcase
+                                assign color_option_index = forloop.index0
+                                assign downcased_option = option.name | downcase
+                                if downcased_option contains swatch_trigger
+                                  assign is_color = true
+                                elsif swatch_trigger == 'color' and downcased_option contains 'colour'
+                                  assign is_color = true
+                                elsif swatch_trigger == 'color' and downcased_option contains 'màu sắc'
+                                  assign is_color = true
+                                endif
+                              endif
+                            -%}
+                            {%- if block.settings.picker_type == 'button' -%}
+                              {% render 'variant-button',
+                                product: product,
+                                form_id: form_id,
+                                section_id: section_id,
+                                option: option,
+                                forloop: forloop,
+                                variant_labels: block.settings.variant_labels,
+                                is_color: is_color,
+                                size_note: block.settings.size_note,
+                                  background_note: block.settings.background_color,
+                                color_note: block.settings.text_color,
+                                border_radius_note:  block.settings.button_border_radius,
+                                color_option_index: color_option_index
+                              %}
+                            {%- elsif block.settings.picker_type == 'image' -%}
+                              {% render 'variant-image',
+                                product: product,
+                                form_id: form_id,
+                                section_id: section_id,
+                                option: option,
+                                forloop: forloop,
+                                variant_labels: block.settings.variant_labels,
+                                is_color: is_color,
+                                 size_note: block.settings.size_note,
+                                background_note: block.settings.background_color,
+                                border_radius_note:  block.settings.button_border_radius,
+                                color_note: block.settings.text_color,
+                                
+                                color_option_index: color_option_index
+                              %}
+                            {%- else -%}
+                              {% render 'variant-dropdown',
+                                product: product,
+                                form_id: form_id,
+                                section_id: section_id,
+                                option: option,
+                                forloop: forloop,
+                                 size_note: block.settings.size_note,
+                                  background_note: block.settings.background_color,
+                                border_radius_note:  block.settings.button_border_radius,
+                                color_note: block.settings.text_color,
+                                variant_labels: block.settings.variant_labels
+                              %}
+                            {%- endif -%}
+                          {%- endfor -%}
+                        {%- endunless -%}
+                        {% render 'product-grouping', product: product %}
+                      </div>
+                    {%- when 'buy_buttons' -%}
+                     {% unless product.metafields.custom.comingsoon %}
+                      <div id="button-box" class="product-block button-box" {{ block.shopify_attributes }} >
+                        {%- unless product.empty? -%}
+                          <div class="product-block">
+                            {% render 'product-form',
+                              form_id: form_id,
+                              product: product,
+                              show_dynamic_checkout: block.settings.show_dynamic_checkout,
+                              current_variant: current_variant
+                            %}
+                          </div>
+                        {%- endunless -%}
+                        {%- if block.settings.surface_pickup_enable -%}
+                          <div data-store-availability-holder data-product-name="{{ product.title | escape }}" data-base-url="{{ shop.url }}{{ routes.root_url }}"></div>
+                        {%- endif -%}
+                      </div>
+                    {% endunless %}
+                    {%- when 'sales_point' -%}
+                      {%- unless block.settings.text == blank -%}
+                        <div id="point-show-button" class="product-block product-block--sales-point" {{ block.shopify_attributes }}>
+                          <ul class="sales-points">
+                            <li class="sales-point">
+                              <span class="icon-and-text">
+                                {%- case block.settings.icon -%}
+                                  {%- when 'checkmark' -%}
+                                    <svg aria-hidden="true" focusable="false" role="presentation" class="icon icon-circle-checkmark" viewBox="0 0 64 64"><defs><style>.cls-1 { fill: none; stroke: #000; stroke-width: 2px }</style></defs><path class="cls-1" d="M52.68 24.48A22 22 0 1 1 47 15.93M21 32l8.5 8.5L57 13"/></svg>
+                                  {%- when 'globe' -%}
+                                    <svg aria-hidden="true" focusable="false" role="presentation" class="icon icon-globe" viewBox="0 0 64 64"><defs><style>.cls-1 { fill: none; stroke: #000; stroke-width: 2px }</style></defs><circle class="cls-1" cx="33" cy="32" r="22"/><path class="cls-1" d="M14 21h38M11 32h44M14 43h38M33 10c-12 8-12 37 0 44M33 10c12 8 12 37 0 44"/></svg>
+                                  {%- when 'leaf' -%}
+                                    <svg aria-hidden="true" focusable="false" role="presentation" class="icon icon-leaf" viewBox="0 0 64 64"><defs><style>.cls-1 { fill: none; stroke: #000; stroke-miterlimit: 10; stroke-width: 2px }</style></defs><path class="cls-1" d="M51 12L13 50M35 13v15h16"/><path class="cls-1" d="M52 11c6 24-16.72 47.29-33 32C7 22 29 10 52 11z"/></svg>
+                                  {%- when 'package' -%}
+                                    <svg aria-hidden="true" focusable="false" role="presentation" class="icon icon-package" viewBox="0 0 64 64"><defs><style>.cls-1 { fill: none; stroke: #000; stroke-width: 2px }</style></defs><path class="cls-1" d="M32 56L9.05 42.88V22.12L32 9l22.95 13.12v20.76L32 56z"/><path class="cls-1" d="M32 56V35.23l22.95-13.11M32 35.23L9.05 22.12M42.13 14.79L20.52 28.67v8.75"/></svg>
+                                  {%- when 'lock' -%}
+                                    <svg aria-hidden="true" focusable="false" role="presentation" class="icon icon-lock" viewBox="0 0 64 64"><defs><style>.cls-1 { fill: none; stroke: #000; stroke-width: 2px }</style></defs><path id="svg_2" data-name="svg 2" class="cls-1" d="M20.48 24v-3c0-6.6 5.52-11 11.76-11C39 10 44 15.13 44 21v3"/><path id="svg_4" data-name="svg 4" class="cls-1" d="M11.62 24h41.25v29.77H11.62z"/><path class="cls-1" d="M32.24 37v7"/><circle class="cls-1" cx="32.24" cy="35.5" r="1.5"/></svg>
+                                  {%- when 'truck' -%}
+                                     <!-- <svg aria-hidden="true" focusable="false" role="presentation" class="icon icon-truck" viewBox="0 0 64 64"><defs><style>.cls-1 { fill: none; stroke: #000; stroke-miterlimit: 10; stroke-width: 2px }</style></defs><path class="cls-1" d="M17 47.72H7.38V21h33.14v26.72H24.44M45.92 47.72h-5.4V34.9h17.1v12.82h-4.23M57.62 34.9l-6.41-8.56H40.52"/><circle class="cls-1" cx="20.74" cy="48.26" r="3.74"/><path class="cls-1" d="M45.92 47.73a3.82 3.82 0 1 1 0 .37v-.37"/></svg> -->
+                                      <svg width="24" height="16" viewBox="0 0 24 16" fill="none" xmlns="http://www.w3.org/2000/svg" class="icon" style="fill: black;"><path d="M23.4 11H22.8V7.62187C22.8 7.225 22.6088 6.84375 22.2713 6.5625L18.525 3.44062C18.1875 3.15937 17.73 3 17.2538 3H15.6V1.5C15.6 0.671875 14.7938 0 13.8 0H4.2C3.20625 0 2.4 0.671875 2.4 1.5V3H0.3C0.135 3 0 3.1125 0 3.25V3.75C0 3.8875 0.135 4 0.3 4H10.5C10.665 4 10.8 4.1125 10.8 4.25V4.75C10.8 4.8875 10.665 5 10.5 5H1.5C1.335 5 1.2 5.1125 1.2 5.25V5.75C1.2 5.8875 1.335 6 1.5 6H9.3C9.465 6 9.6 6.1125 9.6 6.25V6.75C9.6 6.8875 9.465 7 9.3 7H0.3C0.135 7 0 7.1125 0 7.25V7.75C0 7.8875 0.135 8 0.3 8H8.1C8.265 8 8.4 8.1125 8.4 8.25V8.75C8.4 8.8875 8.265 9 8.1 9H2.4V13C2.4 14.6562 4.0125 16 6 16C7.9875 16 9.6 14.6562 9.6 13H14.4C14.4 14.6562 16.0125 16 18 16C19.9875 16 21.6 14.6562 21.6 13H23.4C23.73 13 24 12.775 24 12.5V11.5C24 11.225 23.73 11 23.4 11ZM6 14.5C5.00625 14.5 4.2 13.8281 4.2 13C4.2 12.1719 5.00625 11.5 6 11.5C6.99375 11.5 7.8 12.1719 7.8 13C7.8 13.8281 6.99375 14.5 6 14.5ZM18 14.5C17.0063 14.5 16.2 13.8281 16.2 13C16.2 12.1719 17.0063 11.5 18 11.5C18.9938 11.5 19.8 12.1719 19.8 13C19.8 13.8281 18.9938 14.5 18 14.5ZM21 8H15.6V4.5H17.2538L21 7.62187V8Z" fill="black"></path></svg>
+                                {%- endcase -%}
+                                <span>{{ block.settings.text }}</span>
+                              </span>
+                            </li>
+                          </ul>
+                        </div>
+                      {%- endunless -%}
+                    {%- when 'inventory_status' -%}
+                      <div class="product-block product-block--sales-point" {{ block.shopify_attributes }}>
+                        {% render 'product-inventory', product: product, current_variant: current_variant, block: block %}
+                      </div>
+                    {%- when 'share' -%}
+                      <div class="product-block" {{ block.shopify_attributes }}>
+                        {% render 'social-sharing', share_title: product.title, share_permalink: product.url, share_image: product %}
+                      </div>
+                    {%- when 'trust_badge' -%}
+                      <div class="product-block" {{ block.shopify_attributes }}>
+                        <div class="aos-animate" style="max-width: {{ block.settings.trust_image.width }}px; margin: 0 auto;">
+                          <div class="image-wrap" style="height: 0; padding-bottom: {{ 100 | divided_by: block.settings.trust_image.aspect_ratio }}%;">
+                            {%- assign img_url = block.settings.trust_image | img_url: '1x1' | replace: '_1x1.', '_{width}x.' -%}
+                            <img class="lazyload"
+                              data-src="{{ img_url }}"
+                              data-widths="[360, 540, 700, 1024]"
+                              data-aspectratio="{{ block.settings.trust_image.aspect_ratio }}"
+                              data-sizes="auto"
+                              alt="{{ block.settings.trust_image.alt }}">
+                            <noscript>
+                              <img class="lazyloaded" src="{{ block.settings.trust_image | img_url: '540x' }}" alt="{{ block.settings.trust_image.alt }}">
+                            </noscript>
+                          </div>
+                        </div>
+                      </div>
+                    {%- when 'custom' -%}
+                      <div class="product-block" {{ block.shopify_attributes }}>{{ block.settings.code }}</div>
+                    {%- when 'fit-scale-root' -%}
+                      <div id="js-fit-scale" class="fit-scale-root" data-size-lable="size">
+                        <h2 class="fit-scale-title cx-copy larger text-bold" tabindex="-1">{{ block.settings.title }}</h2>
+                        <div class="fit-scale-scale-root" aria-hidden="true">
+                          <div class="fit-scale-min-text">
+                            <ly-as-453413>{% if shop.locale == 'vi' %}Nhỏ{% else %}Small{% endif %}</ly-as-453413>
+                          </div>
+                          <div class="fit-scale">
+                            <div class="fit-scale-dots">
+                              {%- assign fit_scale_root = product.metafields.my_fields.fit_scale_root -%}
+                              {%- for i in (1..5) -%}
+                                {%- if fit_scale_root != blank -%}
+                                  {%- if i == fit_scale_root -%}
+                                    <div class="fit-scale-dot fit-scale-active" data-fit-code="{{ i }}"></div>
+                                  {%- else -%}
+                                    <div class="fit-scale-dot" data-fit-code="{{ i }}"></div>
+                                  {%- endif -%}
+                                {%- else -%}
+                                  {%- if i == 3 -%}
+                                    <div class="fit-scale-dot fit-scale-active" data-fit-code="{{ i }}"></div>
+                                  {%- else -%}
+                                    <div class="fit-scale-dot" data-fit-code="{{ i }}"></div>
+                                  {%- endif -%}
+                                {%- endif -%}
+                              {%- endfor -%}
+                            </div>
+                            <div class="fit-scale-line"></div>
+                          </div>
+                          <div class="fit-scale-max-text">
+                            <ly-as-453414>{% if shop.locale == 'vi' %}Rộng{% else %}Large{% endif %}</ly-as-453414>
+                          </div>
+                        </div>
+                      </div>
+                    {%- when 'size-guide' -%}
+                      {%- liquid
+                        assign handle = block.settings.sc_page
+                        assign sgFlag = block.settings.sc_enable
+                        assign product_tags = product.tags | join: ','
+                        assign current_pid = product.id
+                        assign has_tag = false
+                        if product_tags contains '_productfeatures_' and block.settings.sc_tags
+                          for tag in product.tags
+                            if tag contains '_productfeatures_'
+                              assign tag_starts_with = tag | slice: 0
+                              if tag_starts_with == '_'
+                                assign has_tag = true
+                                assign handle = tag | replace: '_productfeatures_', ''
+                              endif
+                            endif
+                          endfor
+                        endif
+                        assign page = pages[handle]
+                      -%}
+                      {%- if sgFlag -%}
+                        <button class="size-guide" style="color:{{ block.settings.cl }}; padding:0; display:none;" data-trigger="modal" data-target=".modal-1" aria-open="false">IMG DETAIL HERE</button>
+                        <div class="modal-custom modal-1">
+                          <div class="modal__backdrop"></div>
+                          <div class="modal__content">
+                            <div class="modal__header">
+                              <h2>{{ page.title }}</h2>
+                            </div>
+                            <div class="modal__main">
+                              {{ page.content }}
+                            </div>
+                            <div class="modal__footer">
+                              <div class="modal__cancel">
+                                <ly-as-453236>{% if shop.locale == 'vi' %}Bỏ qua{% else %}Cancel{% endif %}</ly-as-453236>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      {%- endif -%}
+                    {% when 'collection' %}
+                      {%- liquid
+                        assign jibbitz = true
+                        for tag in product.tags
+                          if tag contains 'Nojibbitz' or tag contains 'nojibbitz'
+                            assign jibbitz = false
+                          endif
+                        endfor
+                        assign backer = false
+                        for tag in product.tags
+                          if tag contains 'Backer' or tag contains 'backer'
+                            assign backer = true
+                          endif
+                        endfor
+                        assign shoelaces = false
+                        for tag in product.tags
+                          if tag contains 'shoelaces' or tag contains 'Shoelaces'
+                            assign shoelaces = true
+                          endif
+                        endfor
+                      -%}
+                      {%- if jibbitz -%}
+                        {%- liquid
+                          assign per_row = block.settings.per_row
+                          assign product_limit = per_row | times: block.settings.rows
+                          assign home_featured_products = block.settings.home_featured_products
+                          assign title = block.settings.title
+                          assign view_all = block.settings.view_all
+                          assign align_text = block.settings.align_text
+                          assign rows = block.settings.rows
+                          assign divider = block.settings.divider
+                          assign mobile_scrollable = block.settings.mobile_scrollable
+                          assign desk_scrollable = block.settings.desk_scrollable
+                          assign cl = block.settings.cl
+                          assign product_tags = product.tags | join: ','
+                          assign current_pid = product.id
+                          assign has_personalize = false
+                          if product_tags contains '_personalize_' and block.settings.use_tag
+                            for tag in product.tags
+                              if tag contains '_personalize_'
+                                assign tag_starts_with = tag | slice: 0
+                                if tag_starts_with == '_'
+                                  assign has_personalize = true
+                                  assign handle_coll = tag | replace: '_personalize_', ''
+                                  assign home_featured_products = handle_coll
+                                endif
+                              endif
+                            endfor
+                          endif
+                          assign collection = collections[home_featured_products]
+                          for product_item in collection.products
+                            if product_item.id == product.id or product_item.available == false
+                              assign product_limit = product_limit | plus: 1
+                            endif
+                          endfor
+                        -%}
+                        {%- if backer -%}
+                          {%- assign home_featured_products = block.settings.backer -%}
+                          {%- assign collection = collections[home_featured_products] -%}
+                        {%- endif -%}
+                        {%- if shoelaces -%}
+                          {%- assign home_featured_products = block.settings.shoelaces -%}
+                          {%- assign collection = collections[home_featured_products] -%}
+                        {%- endif -%}
+                        <style>.personalize { background-color: {{block.settings.bg}}; padding: 15px; padding-bottom: 40px}</style>
+                        {% render 'personalize',
+                          cl: cl,
+                          rows: rows,
+                          title: title,
+                          per_row: per_row,
+                          divider: divider,
+                          view_all: view_all,
+                          align_text: align_text,
+                          collection: collection,
+                          current_pid: current_pid,
+                          product_limit: product_limit,
+                          desk_scrollable: desk_scrollable,
+                          mobile_scrollable: mobile_scrollable,
+                          home_featured_products: home_featured_products
+                        %}
+                        <div class="ajaxloaderbox">
+                          <span class="cx-brand-font bold text-gray-dark"><ly-as-453237>{{ 'collections.general.loading' | t }}...</ly-as-453237></span>
+                        </div>
+                      {%- endif -%}
+                  {%- endcase -%}
+                {%- else -%}
+                  <div data-blocks-holder data-url="{{ product.url | within: collection }}" data-template="{{ product.template_suffix }}">
+                    <div class="placeholder-content" style="min-height: 86px;"></div>
+                  </div>
+                {%- endfor -%}
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+              <div class="for-mobile-display">
+
+  <!-- Collapsible Content (Review Form) -->
+
+                    <div 
+
+                      id="FAQ-content-review-form" 
+
+                      class="collapsible-content collapsible-content--all question make-order-two FAQ-content-review-form-content " 
+
+                      itemscope 
+
+                      itemprop="acceptedAnswer" 
+
+                      itemtype="https://schema.org/Answer"
+
+                      
+
+                    >
+
+                      <div class="collapsible-content__inner collapsible-content__inner--faq rte" itemprop="text">
+
+                        {% render 'aaa-review-form' %}
+
+                      </div>
+
+                    </div>
+
+                                      
+      <div class="product-block-custom mobile" style="margin-top: 5px; display: flex; flex-direction: column;">
+        <div class="description-block">
+          <div itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+            <button type="button" class="collapsible-trigger collapsible-trigger--inline collapsible--auto-height text-left is-open" aria-controls="FAQ-content-custom-description-mobile">
+              <span itemprop="name">
+                {%- if shop.locale == 'vi' -%}
+                  Chi tiết sản phẩm
+                {%- else -%}
+                  Products details
+                {%- endif -%}
+              </span>
+              {%- render 'collapsible-icons-alt' -%}
+            </button>
+            <div id="FAQ-content-custom-description-mobile" class="collapsible-content collapsible-content--all question is-open show_all" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+              <div class="collapsible-content__inner collapsible-content__inner--faq rte" itemprop="text">{{ product.description }}</div>
+            </div>
+          </div>
+        </div>
+        {%- for block in blocks -%}
+          {%- case block.type -%}
+            {%- when 'custom_block' -%}
+              {%- assign show_block = false -%}
+              {%- for section_collection in block.settings.product_collection -%}
+                {%- for collection in product.collections -%}
+                  {%- if section_collection.title contains collection.title -%}
+                    {%- assign show_block = true -%}
+                  {%- endif -%}
+                {%- endfor -%}
+              {%- endfor -%}
+              {%- if show_block == true -%}
+                <div itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+                  <button type="button" class="collapsible-trigger collapsible-trigger--inline collapsible--auto-height text-left {% if block.settings.show %}is-open{% endif %}" aria-controls="FAQ-content-{{ block.id }}-mobile">
+                    <span itemprop="name">{{ block.settings.block_title }}</span>
+                    {%- render 'collapsible-icons-alt' -%}
+                  </button>
+                  <div id="FAQ-content-{{ block.id }}-mobile" class="collapsible-content collapsible-content--all question {% if block.settings.show %}is-open show_all{% endif %}" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+                    <div class="collapsible-content__inner collapsible-content__inner--faq rte" itemprop="text">
+                      {{ block.settings.block_content }}
+                    </div>
+                  </div>
+                </div>
+              {%- endif -%}
+          {%- endcase -%}
+        {%- endfor -%}
+      </div>
+
+                  <div data-set="" class="review-block">
+
+                         <div itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+
+                  <button type="button" 
+
+                    class="collapsible-trigger collapsible-trigger--inline collapsible--auto-height text-left FAQ-content-review-form FAQ-content-review-form-mobile"
+
+                    aria-controls="FAQ-content-review-form"
+
+                      onclick="toggleReviewForm()"
+
+                   >
+
+                    <span itemprop="name">
+
+                        {% render 'review-rating-V2',  product: product%}
+
+                    </span>
+
+                    {%- render 'collapsible-icons-alt' -%}
+
+                  </button>
+
+                             <!-- Collapsible Content (Review Form) -->
+
+                    <div 
+
+                      id="FAQ-content-review-form-mobile" 
+
+                      class="collapsible-content collapsible-content--all question" 
+
+                      itemscope 
+
+                      itemprop="acceptedAnswer" 
+
+                      itemtype="https://schema.org/Answer"
+
+                      style="display: none;"
+
+                    >
+
+                      <div class="collapsible-content__inner collapsible-content__inner--faq rte" itemprop="text">
+
+                        {% render 'aaa-review-form' %}
+
+                      </div>
+
+                    </div>
+
+                </div>
+
+                  
+
+                </div>
+
+  
+
+                
+      {%- unless image_position == 'left' -%}
+        <div class="grid__item {{ product_image_width }} product-single__sticky">
+          {% render 'product-images',
+            section_id: section_id,
+            product: product,
+            isModal: isModal,
+            image_position: image_position,
+            product_zoom_enable: product_zoom_enable,
+            product_zoom_size: product_zoom_size,
+            product_image_size: product_image_size,
+            thumbnail_arrows: thumbnail_arrows,
+            thumbnail_position: thumbnail_position,
+            video_looping: video_looping,
+            video_style: video_style
+          %}
+        </div>
+      {%- endunless -%}
+    </div>
+  </div>
+</div>
+</div>
+{%- if product.metafields.eggviews.reviews_count -%}
+  <script ait type="application/ld+json">[
+    {
+      "@context": "http://schema.org/",
+      "@type": "Product",
+      "name": "{{ product.title }}",
+      "image": "{{ product.featured_image.src | img_url: '800x' }}",
+      "description": "{{ product.description | truncate: 100 | strip_html }}",
+      "brand": "{{ shop.name }}",
+      "sku": {{ product.selected_or_first_available_variant.sku | json }},
+      "offers": [
+        {%- for variant in product.variants -%}
+          {
+            "@type" : "Offer",
+            {%- if variant.sku != blank -%}
+              "sku": {{ variant.sku | json }},
+            {%- endif -%}
+            "availability" : "http://schema.org/{% if variant.available %}InStock{% else %}OutOfStock{% endif %}",
+            "price" : {{ variant.price | divided_by: 100.00 | json }},
+            "priceCurrency" : {{ cart.currency.iso_code | json }},
+            "url" : {{ shop.url | append: variant.url | json }}
+          }{% unless forloop.last %},{% endunless %}
+    {%- endfor -%}
+      ],
+       "review": {
+          "@type": "Review",
+          "reviewRating": {
+            "@type": "Rating",
+            "ratingValue": "{{ product.metafields.eggviews.reviews_average }}",
+            "bestRating": "5"
+          },
+          "author": {
+            "@type": "Person",
+            "name": "Author"
+          }
+        },
+      "aggregateRating": {
+        "@type": "AggregateRating",
+        "ratingValue": "{{ product.metafields.eggviews.reviews_average }}",
+        "ratingCount": {{ product.metafields.eggviews.reviews_count }}
+      }
+    }
+  ]
+  </script>
+{%- endif -%}
+{%- if shop.locale != 'vi' -%}
+  <style>
+    #Avada-SC-button .Avada-inline-button a {
+      font-size: 0;
+    }
+    #Avada-SC-button .Avada-inline-button a:before {
+      content: "Size guide";
+      line-height: 1.42;
+      text-decoration: none;
+      white-space: normal;
+      font-size: 16px;
+      line-height: 21px;
+      font-weight: 600;
+      text-transform: capitalize;
+    }
+  </style>
+{%- endif -%}
+<script src="{{ 'jquery.zoom.js' | asset_url }}" defer="defer"></script>
+<script>
+  $(document).ready(function () {
+    {%- if shop.locale == 'vi' -%}
+      setInterval(function () {
+        $('.spr-badge-caption').each(function (num, text) {
+          if ($(text).text().includes("No")) {
+            $(text).text('Chưa có đánh giá')
+          }
+        });
+      }, 3000);
+    {%- endif -%}
+    var productZoom = $("[data-zoom-image]");
+      productZoom.each((index, element) => {
+        var $this = $(element);
+        if ($(window).width() < 990) {
+          $this.trigger('zoom.destroy');
+        } else {
+          $this.zoom({
+            url: $this.attr("data-zoom-image"),
+            touch: !1
+          });
+        }
+      });
+  });
+  $(window).scroll(function() {
+    var scroll = $(window).scrollTop();
+    if (scroll >= 181) {
+      document.getElementById('product-info-group').classList.add('product-single__sticky');
+    } else {
+      document.getElementById('product-info-group').classList.remove('product-single__sticky');
+    }
+  });
+  const mediaQuery = window.matchMedia('(max-width: 768px)')
+  // Check if the media query is true
+  if (mediaQuery.matches) {
+    window.addEventListener('scroll', function () {
+      const buttonBox = document.getElementById('point-show-button');
+      document.addEventListener('scroll', inViewport)
+      function inViewport() {
+        const { top, bottom } = buttonBox.getBoundingClientRect();
+        if(window.innerHeight > top && bottom > 0) {
+          buttonBox.classList.add('show-buton');
+        } else {
+          buttonBox.classList.remove('show-buton');
+        }
+        }
+    });
+  }
+
+
+  // aaa js
+
+document.addEventListener("DOMContentLoaded", function() {
+    document.querySelectorAll(".product-review-star-container").forEach(function(element) {
+        element.addEventListener("click", function() {
+            console.log("Rating element clicked"); // Debugging log
+
+            // Selecting elements
+            const button = document.querySelector(".FAQ-content-review-form");
+            const buttonContent = document.querySelector("#FAQ-content-review-form");
+          const buttonmobile = document.querySelector(".FAQ-content-review-form-mobile");
+            const buttonDiv = document.querySelector(".add-height-on-scroll"); // Added missing dot for class
+
+            if (buttonContent) {
+                console.log("Content found, adding class and adjusting height"); // Debugging log
+                buttonContent.classList.add("is-open");
+                buttonmobile.classList.add("is-open");
+                // Add class for height auto
+                buttonContent.style.height = "700px"; 
+                
+                // Alternatively, if using CSS:
+                // buttonContent.classList.add("auto-height"); 
+            }
+
+            if (buttonDiv) {
+                buttonDiv.classList.add("open");
+            }
+
+            if (button) {
+                button.classList.add("is-open");
+                button.scrollIntoView({ behavior: "smooth", block: "center" });
+            } else {
+                console.log("Button not found!"); // Debugging log
+            }
+        });
+    });
+});
+
+window.addEventListener("resize", function () {
+    var element = document.querySelector(".desk_reviewformwrap");
+    if (window.innerWidth < 768 && element) {
+        element.remove();
+    }
+});
+
+// Run on page load as well
+if (window.innerWidth < 768) {
+    var element = document.querySelector(".desk_reviewformwrap");
+    if (element) {
+        element.remove();
+    }
+}
+
+
+</script>

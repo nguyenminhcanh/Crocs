@@ -1,0 +1,184 @@
+{% liquid
+  assign per_row = 4
+  assign paginate_by = per_row | times: 7
+
+  for block in section.blocks
+    case block.type
+    when 'product_grid'
+      assign per_row = block.settings.per_row
+      assign paginate_by = per_row | times: block.settings.rows_per_page
+    endcase
+  endfor
+
+  assign current_filter_size = 0
+
+  for filter in collection.filters
+    assign current_filter_size = current_filter_size | plus: filter.active_values.size
+  endfor
+%}
+Check - {{ collection.metafields.global.featured_image_link }}
+{% paginate collection.products by paginate_by %}
+
+{% for block in section.blocks %}
+<div {{ block.shopify_attributes }}>
+  {% case block.type %}
+  {% when 'collection_description' %}
+  {% if collection.description != blank and current_filter_size == 0 %}
+  <div class="rte collection__description">
+    {{ collection.description }}
+  </div>
+  {% endif %}
+  {% when 'subcollections' %}
+  {% if current_filter_size == 0 %}
+  {% render 'subcollections', per_row: block.settings.subcollections_per_row %}
+  {% endif %}
+  {% when 'richtext' %}
+  
+  {%- assign my_instructions = collection.metafields.global -%}
+  
+  {%- if my_instructions.bottom_content_vn != blank or my_instructions.bottom_content_en != blank -%}
+  {% if shop.locale == 'vi'%}
+  {{ my_instructions.bottom_content_vn }}
+  {% else %}
+   {{ my_instructions.bottom_content_en }}
+  {% endif %}
+  {%- else -%}
+  {% if  block.settings.title != blank %}
+  <div class="rte collection__richtext">
+    <h2>{{ block.settings.title | escape }}</h2>
+    <div class="rte">
+      {% if block.settings.text != blank %}
+      {% if block.settings.enlarge_text %}<div class="enlarge-text">{% endif %}
+      {{ block.settings.text }}
+      {% if block.settings.enlarge_text %}</div>{% endif %}
+      {% else %}
+      {{ 'home_page.onboarding.no_content' | t }}
+      {% endif %}
+    </div>
+  </div>
+  {% endif %}
+  
+  {%- endif -%}
+  {% when 'product_grid' %}
+  <div class="collection-filter">
+    {% liquid
+          assign current_filter_size = 0
+
+          for filter in collection.filters
+            assign current_filter_size = current_filter_size | plus: filter.active_values.size
+          endfor
+        %}
+    <div class="collection-filter__item collection-filter__item--drawer">
+      <button
+              type="button"
+              class="js-drawer-open-collection-filters btn btn--tertiary{% unless current_filter_size == 0 %} btn--tertiary-active{% endunless %}"
+              aria-controls="FilterDrawer">
+        
+        {{ 'collections.filters.title_tags' | t }}
+        {% if current_filter_size > 0 %}
+        ({{ current_filter_size }})
+        {% endif %}
+        <svg class="collapsible-trigger__icon collapsible-trigger__icon--open" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 14 14">
+          <g id="Group_125" data-name="Group 125" transform="translate(-1302.5 -6554.5)">
+            <line id="Line_19" data-name="Line 19" x2="14" transform="translate(1302.5 6561.5)" fill="none" stroke="#000" stroke-width="3.5"></line>
+            <line id="Line_20" data-name="Line 20" x2="14" transform="translate(1309.5 6554.5) rotate(90)" fill="none" stroke="#000" stroke-width="3.5"></line>
+          </g>
+        </svg>
+      </button>
+    </div>
+    <div class="collection-filter__item collection-filter__item--sort">
+      <div class="collection-filter__sort-container">
+        {% assign sort_by = sorting %}
+        <label for="SortBy" class="hidden-label">{{ 'collections.sorting.title' | t }}</label>
+        <select name="SortBy" id="SortBy" data-default-sortby="sorting">
+          <option value="title-ascending"{% if sort_by == collection.default_sort_by %} selected="selected"{% endif %}>{{ 'collections.sorting.title' | t }}</option>
+          {% for option in collection.sort_options %}
+          <option value="{{ option.value }}"{% if option.value == sort_by %} selected="selected"{% endif %}>{{ option.name }}</option>
+          {% endfor %}
+        </select>
+      </div>
+    </div>
+  </div>
+
+  {% if block.settings.enable_collection_count %}
+  <p class="medium-up--hide text-center" data-scroll-to>{{ 'collections.general.items_with_count' | t: count: collection.products_count }}</p>
+  {% endif %}
+
+  <div id="AjaxinateLoop"
+       class="grid grid--uniform{% if block.settings.mobile_flush_grid %} small--grid--flush{% endif %}"{% unless block.settings.enable_collection_count %} data-scroll-to{% endunless %}>
+    {% liquid
+          assign grid_item_width = 'small--one-half medium-up--one-third'
+
+          case per_row
+            when 2
+              assign grid_item_width = 'medium-up--one-half'
+            when 3
+              assign grid_item_width = 'small--one-half medium-up--one-third'
+            when 4
+              assign grid_item_width = 'small--one-half medium-up--one-quarter'
+            when 5
+              assign grid_item_width = 'small--one-half medium-up--one-fifth'
+          endcase
+        %}
+
+    {% if paginate.current_page == 1 %}
+    {% for product in collection.products %}
+    {% if forloop.first == true %}
+    {%- assign my_instructions = collection.metafields.global -%}
+    {%- if my_instructions.featured_link != blank and my_instructions.featured_image_link != blank -%}
+    {% assign featured_link = my_instructions.featured_link %}
+    {% assign featured_image_link = my_instructions.featured_image_link %}
+    {% endif %}
+    {% render 'collection-featured-product', block:block, product:product, featured_link:featured_link,featured_image_link:featured_image_link  %}
+    {% endif %}
+    {% endfor %}
+    {% endif %}
+     
+    
+    {% for product in collection.products %}
+    {%- if my_instructions.featured_link != blank and my_instructions.featured_image_link != blank -%}
+    {% render 'product-grid-item', product: product, grid_item_width: grid_item_width, per_row: per_row %}
+    {% else %}
+    {% unless forloop.first == true %}
+    {% render 'product-grid-item', product: product, grid_item_width: grid_item_width, per_row: per_row %}
+    {% endunless %}
+    {% endif %}
+    {% else %}
+    <div class="grid__item">
+      <p>{{ 'collections.general.no_matches' | t }}</p>
+    </div>
+    {% endfor %}
+    {% if settings.quick_shop_enable %}
+    {% for product in collection.products %}
+    {% render 'quick-shop-modal', product: product %}
+    {% endfor %}
+    {% endif %}
+  </div>
+
+  {% if paginate.pages > 1 %}
+  {% if section.settings.pagination == 'ajax' %}
+  <div class="loadmore_pagination">
+    <input type="hidden" value="{{ paginate.next.url }}" data-next-url>
+    <input type="hidden" value="{{ paginate.pages }}" data-total-pages>
+    <input type="hidden" value="{{ paginate.current_page  }}" data-current-page>
+    <div class="load-more_wrap">
+      <button class="btn js-load-more button button--primary">
+        <span load-more-text><ly-as-453434>{{ 'collections.general.see_more' | t }}</ly-as-453434></span>
+        <span class="hide" loader></span>
+      </button>
+    </div>
+  </div>
+  <div class="ajaxloaderbox">
+    <span class="cx-brand-font bold text-gray-dark"><ly-as-453435>{{ 'collections.general.loading' | t }}...</ly-as-453435></span>
+  </div>
+  {% else %}
+  {% render 'pagination', paginate: paginate %}
+  {% endif %}
+  {% endif %}
+
+
+  {% endcase %}
+</div>
+{% endfor %}
+
+{% endpaginate %}

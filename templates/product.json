@@ -1,0 +1,476 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-product",
+      "blocks": {
+        "c1570fd4-c61c-469c-9033-c2df0ad18f17": {
+          "type": "shopify:\/\/apps\/ait-loyalty-review-affiliate\/blocks\/app-productRvwWidget\/0ac2ae90-3cb2-4597-b945-a3b33462ea90",
+          "disabled": true,
+          "settings": {}
+        },
+        "edaee42e-41f3-4b62-b87f-8e36e7c969f7": {
+          "type": "text",
+          "disabled": true,
+          "settings": {
+            "text": "Text block{{ product.title }}"
+          }
+        },
+        "0c1e109c-416d-4385-89b8-3949c0c75384": {
+          "type": "reviews",
+          "disabled": true,
+          "settings": {}
+        },
+        "price": {
+          "type": "price",
+          "settings": {}
+        },
+        "flash_sale_timer_hDHaN4": {
+          "type": "flash_sale_timer",
+          "settings": {
+            "enable_schedule": true,
+            "start_date": "2025-10-09 00:00:00",
+            "end_date": "2025-10-13 00:00:00",
+            "auto_hide_expired": true,
+            "show_coming_soon": false,
+            "coming_soon_text": "⏰ Flash Sale sắp diễn ra vào lúc 19h!",
+            "trigger_tag": "DD-2510",
+            "title": "MUA 1 TẶNG 1",
+            "message": "🔥 Giảm giá đặc biệt!",
+            "bg_start": "#afef87",
+            "bg_end": "#329dc1",
+            "title_color": "#1c1d1d",
+            "title_size": 16,
+            "message_color": "#ffffff",
+            "message_size": 14,
+            "timer_box_bg": "#1c1d1d",
+            "timer_box_border": "#ffffff4d",
+            "timer_value_color": "#ffffff",
+            "timer_label_color": "#ffffffe6",
+            "show_days": true
+          }
+        },
+        "separator": {
+          "type": "separator",
+          "disabled": true,
+          "settings": {}
+        },
+        "variant_picker": {
+          "type": "variant_picker",
+          "settings": {
+            "size_note": true,
+            "background_color": "#e6f0f9",
+            "text_color": "#333333",
+            "button_border_radius": 8,
+            "variant_labels": true,
+            "picker_type": "image",
+            "color_swatches": true
+          }
+        },
+        "custom_8CHq3Q": {
+          "type": "custom",
+          "name": "Ưu đãi hấp dẫn",
+          "disabled": true,
+          "settings": {
+            "code": "<!DOCTYPE html>\n<html lang=\"vi\">\n<head>\n    <meta charset=\"UTF-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n    <!-- Async load non-critical CSS -->\n    <link rel=\"stylesheet\" href=\"https:\/\/cdn.jsdelivr.net\/npm\/@fortawesome\/fontawesome-free@6.4.0\/css\/all.min.css\"\n        media=\"print\" onload=\"this.media='all'\">\n    <title>Khuyến Mãi<\/title>\n    <style>\n        * {\n            margin: 0;\n            padding: 0;\n            box-sizing: border-box;\n        }\n        \n        .promo-section-pdp {\n            font-family:'Nunito';\n            border: 1px solid #f84e4e;\n            border-radius: 4px;\n            padding: 10px 15px;\n            max-width: 800px;\n            margin: 0 auto;\n            background-color: #fff;\n        }\n\n        .promo-title {\n            color: #000000;\n            font-size: 16px;\n            font-weight: bold;\n            text-transform: uppercase;\n            margin-bottom: 10px;\n            letter-spacing: 1px;\n        }\n\n        .promo-list {\n            list-style: none;\n            padding: 0;\n            margin: 0;\n        }\n\n        .promo-item {\n            color: #000000;\n            font-size: 14px;\n            margin-bottom: 10px;\n            padding-left: 20px;\n            position: relative;\n            line-height: 1.2;\n            font-weight: 500;\n        }\n\n        .promo-item::before {\n            content: \"•\";\n            position: absolute;\n            left: 0; \/* Sửa lỗi: thêm px *\/\n            color: #666;\n            font-size: 16px;\n            top: 0;\n        }\n\n        \/* Sub-list cho voucher *\/\n        .voucher-sublist {\n            list-style: none;\n            margin-top: 10px;\n            margin-left: -20px; \/* Bù lại padding của parent *\/\n        }\n\n        .voucher-sublist .promo-item {\n            margin-bottom: 8px;\n        }\n\n        .highlight-text {\n            color: #050061;\n            font-weight: 600;\n            text-decoration: none;\n            transition: color 0.3s;\n        }\n\n        .highlight-text:hover {\n            color: #ff0000;\n            text-decoration: underline;\n        }\n\n        .voucher-code-pdp {\n            color: #000000;\n            font-weight: bold;\n            background-color: #f0f0f0;\n            padding: 2px 6px;\n            border-radius: 3px;\n            display: inline-block;\n        }\n\n        \/* Responsive *\/\n        @media (max-width: 768px) {\n            .promo-section-pdp {\n                padding: 15px;\n                max-width: 100%;\n            }\n\n            .promo-title {\n                font-size: 15px;\n            }\n\n            .promo-item {\n                font-size: 13px;\n            }\n        }\n\n        @media (max-width: 480px) {\n            .promo-section-pdp {\n                padding: 12px;\n            }\n            \n            .promo-title {\n                font-size: 14px;\n            }\n\n            .promo-item {\n                font-size: 12px;\n                padding-left: 18px;\n            }\n        }\n    <\/style>\n<\/head>\n<body>\n    <div class=\"promo-section-pdp\">\n        <h2 class=\"promo-title\"><i class=\"fa-solid fa-gift\"><\/i>  Ưu Đãi Hấp Dẫn<\/h2>\n        <ul class=\"promo-list\">\n            <li class=\"promo-item\">\n                \"Chơi game - săn voucher\" Cơ hội giảm thêm đến 500K cho mỗi đơn hàng \n                <a href=\"https:\/\/www.crocs.com.vn\/pages\/play-to-win-10-10\" class=\"highlight-text\">(Chơi ngay)<\/a>\n            <\/li>\n            <li class=\"promo-item\">\n                Flash sale \"GIỜ VÀNG GIÁ SỐC\" từ 19h-22h ngày 06\/10 \n                <a href=\"https:\/\/www.crocs.com.vn\/collections\/flash-sale\" class=\"highlight-text\">(Xem ngay)<\/a>\n            <\/li>\n            \n            <!-- <li class=\"promo-item\">\n                Săn voucher độc quyền giới hạn mỗi ngày. Nhập mã :\n                \n                <ul class=\"voucher-sublist\">\n                    <li class=\"promo-item\">\n                        <span class=\"voucher-code-pdp\">DD80<\/span> - Giảm 80K cho đơn hàng từ 1.300.000đ\n                    <\/li>\n                    <li class=\"promo-item\">\n                        <span class=\"voucher-code-pdp\">DD120<\/span> - Giảm 120K cho đơn hàng từ 1.800.000đ\n                    <\/li>\n                    <li class=\"promo-item\">\n                        <span class=\"voucher-code-pdp\">DD200<\/span> - Giảm 200K cho đơn hàng từ 2.200.000đ\n                    <\/li>\n                <\/ul>\n            <\/li> -->\n        <\/ul>\n    <\/div>\n<\/body>\n<\/html>"
+          }
+        },
+        "sales_point": {
+          "type": "sales_point",
+          "settings": {
+            "icon": "truck",
+            "text": "Giao hàng tận nơi"
+          }
+        },
+        "inventory_status": {
+          "type": "inventory_status",
+          "settings": {
+            "inventory_threshold": 10,
+            "inventory_transfers_enable": true
+          }
+        },
+        "crcvn_c_c_uat_click_and_collect_2025_Mn3RP4": {
+          "type": "shopify:\/\/apps\/crcvn-c-c-uat\/blocks\/click-and-collect-2025\/85b3fb19-f81a-41ca-acdd-d226fa0041ab",
+          "settings": {
+            "chinhsach_link": "https:\/\/www.crocs.com.vn\/pages\/crocs-click-and-collect"
+          }
+        },
+        "68c7aa02-a35b-4775-a307-af979cdef359": {
+          "type": "quantity_selector",
+          "disabled": true,
+          "settings": {}
+        },
+        "buy_buttons": {
+          "type": "buy_buttons",
+          "settings": {
+            "show_dynamic_checkout": false,
+            "surface_pickup_enable": true
+          }
+        },
+        "comingsoon_date_7ze4M7": {
+          "type": "comingsoon_date",
+          "settings": {
+            "coming_soon_image": "shopify:\/\/shop_images\/800x176.png",
+            "coming_soon_date_color": "#ffffff"
+          }
+        },
+        "email_subscription_qQ8ewz": {
+          "type": "email_subscription",
+          "settings": {
+            "email_subscription_title": "Đăng ký để cập nhật tin tức về các bộ sưu tập mới và các ưu đãi từ Crocs",
+            "email_subscription_button_text": "Theo dõi ngay",
+            "email_subscription_button_color": "#ffffff",
+            "email_subscription_button_bg": "#074b6e"
+          }
+        },
+        "7a1a6356-21f3-473d-b56c-d0b43b203e10": {
+          "type": "custom",
+          "settings": {
+            "code": "<div class=\"ultimate-countdown\"><\/div>"
+          }
+        },
+        "description": {
+          "type": "description",
+          "disabled": true,
+          "settings": {
+            "is_tab": true
+          }
+        },
+        "tab": {
+          "type": "tab",
+          "disabled": true,
+          "settings": {
+            "title": "Shipping information",
+            "code": "",
+            "show_content": false,
+            "content": "<p>Use collapsible tabs for more detailed information that will help customers make a purchasing decision.<\/p><p>Ex: Shipping and return policies, size guides, and other common questions.<\/p>",
+            "url_po": "",
+            "page": ""
+          }
+        },
+        "contact": {
+          "type": "contact",
+          "disabled": true,
+          "settings": {
+            "title": "Ask a question",
+            "phone": false
+          }
+        },
+        "share": {
+          "type": "share",
+          "disabled": true,
+          "settings": {}
+        },
+        "cd3bbf6b-c391-4a23-81b2-8e0fa6216658": {
+          "type": "fit-scale-root",
+          "disabled": true,
+          "settings": {
+            "title": "Cảm nhận của Khách hàng"
+          }
+        },
+        "922dd77a-47cb-4af5-944e-6d685949aff5": {
+          "type": "size-guide",
+          "settings": {
+            "title": "Hướng dẫn chọn kích thước",
+            "sc_enable": true,
+            "sc_tags": false,
+            "cl": "#006da4",
+            "sc_page": "huong-dan-chon-size"
+          }
+        },
+        "318e7f8b-0ff8-44e0-a6a2-e43996eb736a": {
+          "type": "separator",
+          "settings": {}
+        },
+        "ea6d9b20-d42b-4fa8-9509-091fc1084145": {
+          "type": "tab",
+          "settings": {
+            "title": "{{ product.metafields.custom.promotion_title_1.value }}",
+            "code": "<svg width=\"20px\" height=\"20px\" role=\"img\" class=\"cx-svg cx-svg--tag mr-5\" focusable=\"false\" aria-hidden=\"true\" aria-label=\"gift tag\" xmlns=\"http:\/\/www.w3.org\/2000\/svg\" viewBox=\"0 0 24 22\"><path d=\"M7.5 19 .9 14l4.2-7.2L19.5 4 22 16.2 7.5 19zm-4.8-5.3 5.2 3.8 12.4-2.4-1.9-9.4L5.9 8.1l-3.2 5.6zM6 15.1c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm0-2.6c-.3 0-.6.3-.6.6s.3.6.6.6.6-.3.6-.6-.2-.6-.6-.6z\"><\/path><\/svg>",
+            "show_content": false,
+            "content": "{{ product.metafields.custom.promotion_description_1_new | metafield_tag }}",
+            "url_po": "{{ product.metafields.custom.promotion_link_1.value }}",
+            "page": ""
+          }
+        },
+        "ddd29b24-2234-4a99-b213-97536e290bca": {
+          "type": "tab",
+          "settings": {
+            "title": "{{ product.metafields.custom.promotion_title_2.value }}",
+            "code": "<svg width=\"20px\" height=\"20px\" role=\"img\" class=\"cx-svg cx-svg--tag mr-5\" focusable=\"false\" aria-hidden=\"true\" aria-label=\"gift tag\" xmlns=\"http:\/\/www.w3.org\/2000\/svg\" viewBox=\"0 0 24 22\"><path d=\"M7.5 19 .9 14l4.2-7.2L19.5 4 22 16.2 7.5 19zm-4.8-5.3 5.2 3.8 12.4-2.4-1.9-9.4L5.9 8.1l-3.2 5.6zM6 15.1c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm0-2.6c-.3 0-.6.3-.6.6s.3.6.6.6.6-.3.6-.6-.2-.6-.6-.6z\"><\/path><\/svg>",
+            "show_content": false,
+            "content": "{{ product.metafields.custom.promotion_description_2_new | metafield_tag }}",
+            "url_po": "{{ product.metafields.custom.promotion_link_2.value }}",
+            "page": ""
+          }
+        },
+        "438ec9a0-ca65-42d5-9066-ebf7e3109071": {
+          "type": "tab",
+          "settings": {
+            "title": "{{ product.metafields.custom.promotion_title_3.value }}",
+            "code": "<svg width=\"20px\" height=\"20px\" role=\"img\" class=\"cx-svg cx-svg--tag mr-5\" focusable=\"false\" aria-hidden=\"true\" aria-label=\"gift tag\" xmlns=\"http:\/\/www.w3.org\/2000\/svg\" viewBox=\"0 0 24 22\"><path d=\"M7.5 19 .9 14l4.2-7.2L19.5 4 22 16.2 7.5 19zm-4.8-5.3 5.2 3.8 12.4-2.4-1.9-9.4L5.9 8.1l-3.2 5.6zM6 15.1c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm0-2.6c-.3 0-.6.3-.6.6s.3.6.6.6.6-.3.6-.6-.2-.6-.6-.6z\"><\/path><\/svg>",
+            "show_content": false,
+            "content": "<p>{{ product.metafields.custom.promotion_description_3 | metafield_tag }}<\/p>",
+            "url_po": "{{ product.metafields.custom.promotion_link_3.value }}",
+            "page": ""
+          }
+        },
+        "7ada38ef-a80f-4d03-b062-db292fa27442": {
+          "type": "separator",
+          "settings": {}
+        },
+        "9e78e464-5694-43dd-a958-7d69f2ecf1b3": {
+          "type": "collection",
+          "settings": {
+            "title": "😎 Sáng tạo phong cách riêng",
+            "bg": "#f7f5f8",
+            "cl": "#006da4",
+            "align_text": "left",
+            "home_featured_products": "jibbitz-don",
+            "backer": "phu-kien-jibbitz-charms-cho-sandals",
+            "shoelaces": "phu-kien-jibbitz-cho-day-quai-giay",
+            "number_products": 20,
+            "use_tag": true,
+            "desk_scrollable": true,
+            "mobile_scrollable": true,
+            "view_all": false,
+            "divider": false
+          }
+        },
+        "custom_block_VtAbg7": {
+          "type": "custom_block",
+          "settings": {
+            "block_title": "HƯỚNG DẪN CHỌN SIZE",
+            "block_content": "<p>Nhấp vào <strong>Hướng dẫn chọn kích thước<\/strong> phía trên nút <strong>Mua Hàng<\/strong> để tham khảo bảng quy đổi size dép Crocs cho từng dòng Unisex, Nam, Nữ, Trẻ Em. Hoặc tham khảo bài viết chi tiết <a href=\"https:\/\/www.crocs.com.vn\/pages\/huong-dan-chon-size-giay-dep-crocs\" title=\"https:\/\/www.crocs.com.vn\/pages\/huong-dan-chon-size-giay-dep-crocs\">tại đây<\/a><\/p><p>Bảng quy đổi sẽ giúp bạn xác định size giày Crocs tương ứng với size giày mà bạn thường mang. Ngoài ra, bạn cũng có thể chọn size giày dựa vào kích cỡ bàn chân tương ứng trong cột Chiều dài chân (mm). Đây là thông số chuẩn từ hãng đưa ra nên bạn có thể hoàn toàn yên tâm so sánh.<\/p><p>*<strong>Lưu ý<\/strong>: đối với mỗi dòng giày Crocs sẽ có thiết kế và form dáng khác nhau. Vì vậy, bảng quy đổi chỉ phù hợp cho dòng giày Classic. Với một số bộ sưu tập đặc biệt, bạn lưu ý giúp Crocs về <strong>đề xuất tăng\/giảm size<\/strong> so với bảng quy đổi ( nếu có ) mà Crocs đã gợi ý trong phần CHI TIẾT SẢN PHẨM nhé.<br\/><\/p><p><\/p>",
+            "product_collection": [
+              "tat-ca-san-pham"
+            ]
+          }
+        },
+        "32f487b7-50cd-4e89-9857-cc7352b6455d": {
+          "type": "custom_block",
+          "settings": {
+            "block_title": "CHÍNH SÁCH ĐỔI TRẢ",
+            "block_content": "<p><strong>Điều kiện áp dụng:<\/strong><\/p><ul><li>Tất cả đơn hàng mua sắm tại website Crocs.com.vn<\/li><li>Phụ kiện \/ quà tặng chỉ áp dụng chính sách đổi khi sản phẩm phát sinh lỗi từ nhà sản xuất<\/li><\/ul><p><strong>Thời gian đổi - trả:<\/strong><\/p><ul><li>Sản phẩm nguyên giá: chỉ đổi trả trong vòng 30 ngày.<\/li><li>Sản phẩm khuyến mãi: chỉ áp dụng đổi cùng mã sản phẩm trong vòng 15 ngày.<\/li><\/ul><p><strong>Chi phí đổi - trả:<\/strong><\/p><ul><li>Quý khách được miễn phí chi phí đổi trả nếu việc hoàn trả sản phẩm có nguyên nhân lỗi từ nhà sản xuất, hoặc khi Quý khách thực hiện yêu cầu đổi size sản phẩm.<\/li><li>Đối với những trường hợp còn lại, Quý khách vui lòng thanh toán chi phí hoàn trả là 40.000đ.<\/li><\/ul><p>Tham khảo thêm thông tin tại trang <a href=\"https:\/\/www.crocs.com.vn\/pages\/chinh-sach-doi-tra\" target=\"_blank\"><strong>Chính sách đổi trả<\/strong><\/a><strong>.<\/strong><\/p>",
+            "product_collection": [
+              "tat-ca-san-pham-giay-dep-va-jibbitz"
+            ]
+          }
+        },
+        "3232cf84-71da-43a9-8cd4-9e1347e7e39c": {
+          "type": "custom_block",
+          "settings": {
+            "block_title": "HƯỚNG DẪN BẢO QUẢN",
+            "block_content": "<p>Chất liệu chủ yếu để tạo nên giày dép Crocs là nhựa Croslite, loại nhựa này <strong>không nên để tiếp xúc trực tiếp với ánh nắng mặt trời trong thời gian dài<\/strong>. Dép Crocs của bạn có thể sẽ bị phai màu, co rút, uốn cong hoặc thậm chí bị chảy nếu ánh nắng quá mạnh, ảnh hưởng đến form dáng sản phẩm.<br\/><br\/>Nhựa rất dễ bám bẩn nhưng cũng rất dễ vệ sinh, có những vết bẩn chỉ cần lau bằng khăn ướt là sạch. Vì vậy bạn nên <strong>thường xuyên vệ sinh giày dép Crocs<\/strong>, tránh để vết bẩn bám lâu ngày. <br\/><br\/><strong>Không sử dụng chất tẩy quá mạnh<\/strong> đối với các dòng sản phẩm theo công nghệ nhuộm, phun sơn như Spray Dye, Tie Dye, Solarized. Điều đó sẽ khiến sản phẩm bị bay màu và không còn giữ được màu sắc như ban đầu. <\/p>",
+            "product_collection": [
+              "tat-ca-san-pham"
+            ]
+          }
+        },
+        "f246f31b-2474-441f-88f5-c81d5951b7fc": {
+          "type": "product_banner",
+          "disabled": true,
+          "settings": {
+            "product_banners": "shopify:\/\/shop_images\/JB_2506_EOSS_P1_2__PC_VN.webp",
+            "url_banner": "shopify:\/\/collections\/croctober-2510",
+            "product_collection": [
+              "tat-ca-san-pham"
+            ]
+          }
+        },
+        "12b74089-edad-4d36-bc87-df073868bf5d": {
+          "type": "product_banner",
+          "disabled": true,
+          "settings": {
+            "product_banners": "shopify:\/\/shop_images\/P2_Crotober_viet_only_scheme.webp",
+            "url_banner": "shopify:\/\/collections\/double-day-2509",
+            "product_collection": [
+              "double-day-2509",
+              "phu-kien-jibbitz"
+            ]
+          }
+        },
+        "product_banner_cpkHi8": {
+          "type": "product_banner",
+          "disabled": true,
+          "settings": {
+            "product_banners": "shopify:\/\/shop_images\/BELLA_PRODUCT_VN_1.webp",
+            "url_banner": "shopify:\/\/products\/giay-clog-unisex-crocs-bella-glitter-210452-6gd-ballerina-pink",
+            "product_collection": [
+              "bella-hồng"
+            ]
+          }
+        }
+      },
+      "block_order": [
+        "c1570fd4-c61c-469c-9033-c2df0ad18f17",
+        "edaee42e-41f3-4b62-b87f-8e36e7c969f7",
+        "0c1e109c-416d-4385-89b8-3949c0c75384",
+        "price",
+        "flash_sale_timer_hDHaN4",
+        "separator",
+        "variant_picker",
+        "custom_8CHq3Q",
+        "sales_point",
+        "inventory_status",
+        "crcvn_c_c_uat_click_and_collect_2025_Mn3RP4",
+        "68c7aa02-a35b-4775-a307-af979cdef359",
+        "buy_buttons",
+        "comingsoon_date_7ze4M7",
+        "email_subscription_qQ8ewz",
+        "7a1a6356-21f3-473d-b56c-d0b43b203e10",
+        "description",
+        "tab",
+        "contact",
+        "share",
+        "cd3bbf6b-c391-4a23-81b2-8e0fa6216658",
+        "922dd77a-47cb-4af5-944e-6d685949aff5",
+        "318e7f8b-0ff8-44e0-a6a2-e43996eb736a",
+        "ea6d9b20-d42b-4fa8-9509-091fc1084145",
+        "ddd29b24-2234-4a99-b213-97536e290bca",
+        "438ec9a0-ca65-42d5-9066-ebf7e3109071",
+        "7ada38ef-a80f-4d03-b062-db292fa27442",
+        "9e78e464-5694-43dd-a958-7d69f2ecf1b3",
+        "custom_block_VtAbg7",
+        "32f487b7-50cd-4e89-9857-cc7352b6455d",
+        "3232cf84-71da-43a9-8cd4-9e1347e7e39c",
+        "f246f31b-2474-441f-88f5-c81d5951b7fc",
+        "12b74089-edad-4d36-bc87-df073868bf5d",
+        "product_banner_cpkHi8"
+      ],
+      "custom_css": [
+        ".template-product .breadcrumb {margin-top: 10px; margin-bottom: 10px;}",
+        "ul.sales-points {margin-top: 12px;}"
+      ],
+      "settings": {
+        "sku_enable": false,
+        "afterpay": true,
+        "breadcrumb_collection_enable": true,
+        "image_position": "left",
+        "image_size": "medium",
+        "product_zoom_enable": false,
+        "thumbnail_position": "below",
+        "thumbnail_arrows": false,
+        "mobile_layout": "full",
+        "enable_video_looping": true,
+        "product_video_style": "muted",
+        "cl_badge": "#ffffff",
+        "bg_badge": "#2a7ab0"
+      }
+    },
+    "16356995156523b9a4": {
+      "type": "product-description",
+      "blocks": {
+        "c1fd89f0-8aa4-410b-a347-f4575d9db77f": {
+          "type": "description",
+          "settings": {
+            "cl": "medium-up--one-half",
+            "offset": ""
+          }
+        },
+        "fa6fb1a9-fa1e-4cbd-b176-394ba2ecdaca": {
+          "type": "product-badges",
+          "settings": {
+            "cl": "medium-up--two-fifths",
+            "offset": "offset-md-1",
+            "title_1": "{{ product.metafields.custom.product_badges_title_1.value }}",
+            "content_1": "<p>{{ product.metafields.custom.product_badges_content_1 | metafield_tag }}<\/p>",
+            "image_1": "{{ product.metafields.custom.product_badges_image_1.value }}",
+            "link_1": "{{ product.metafields.custom.product_badges_link_1.value }}",
+            "width_1": 250,
+            "title_2": "{{ product.metafields.custom.product_badges_title_2.value }}",
+            "content_2": "<p>{{ product.metafields.custom.product_badges_content_2 | metafield_tag }}<\/p>",
+            "image_2": "{{ product.metafields.custom.product_badges_image_2.value }}",
+            "link_2": "{{ product.metafields.custom.product_badges_link_2.value }}",
+            "width_2": 250,
+            "title_3": "{{ product.metafields.custom.product_badges_title_3.value }}",
+            "content_3": "<p>{{ product.metafields.custom.product_badges_content_3 | metafield_tag }}<\/p>",
+            "image_3": "{{ product.metafields.custom.product_badges_image_3.value }}",
+            "link_3": "{{ product.metafields.custom.product_badges_link_3.value }}",
+            "width_3": 250,
+            "title_4": "{{ product.metafields.custom.product_badges_title_4.value }}",
+            "content_4": "<p>{{ product.metafields.custom.product_badges_content_4 | metafield_tag }}<\/p>",
+            "sub_4": "",
+            "image_4": "{{ product.metafields.custom.product_badges_image_4.value }}",
+            "link_4": "{{ product.metafields.custom.product_badges_link_4.value }}",
+            "width_4": 250,
+            "title_5": "",
+            "content_5": "",
+            "sub_5": "",
+            "link_5": "",
+            "width_5": 100
+          }
+        }
+      },
+      "block_order": [
+        "c1fd89f0-8aa4-410b-a347-f4575d9db77f",
+        "fa6fb1a9-fa1e-4cbd-b176-394ba2ecdaca"
+      ],
+      "disabled": true,
+      "settings": {}
+    },
+    "alireviews-widget-166335": {
+      "type": "alireviews-widget-166335",
+      "disabled": true,
+      "settings": {}
+    },
+    "16672144816cfac46d": {
+      "type": "apps",
+      "blocks": {
+        "21cd3072-95dd-4e98-a168-b3110aa9536a": {
+          "type": "shopify:\/\/apps\/ait-loyalty-review-affiliate\/blocks\/app-reviewFormBlock\/0ac2ae90-3cb2-4597-b945-a3b33462ea90",
+          "settings": {
+            "minHeightSetting": "100",
+            "mobileMinHeightSetting": "120"
+          }
+        }
+      },
+      "block_order": [
+        "21cd3072-95dd-4e98-a168-b3110aa9536a"
+      ],
+      "settings": {
+        "full_width": false,
+        "space_around": true
+      }
+    },
+    "product-recommendations": {
+      "type": "product-recommendations",
+      "settings": {
+        "show_product_recommendations": true,
+        "product_recommendations_heading": "Có thể bạn cũng thích",
+        "cl_bg": "#f7f5f8",
+        "title_color": "#000000",
+        "related_count": 6
+      }
+    },
+    "recently-viewed": {
+      "type": "recently-viewed",
+      "settings": {
+        "recent_count": 5,
+        "cl_bg": "#f7f5f8",
+        "title_color": "#000000"
+      }
+    },
+    "sub": {
+      "type": "product-full-width",
+      "disabled": true,
+      "settings": {
+        "max_width": true
+      }
+    },
+    "collection-return": {
+      "type": "collection-return",
+      "disabled": true,
+      "settings": {}
+    }
+  },
+  "order": [
+    "main",
+    "16356995156523b9a4",
+    "alireviews-widget-166335",
+    "16672144816cfac46d",
+    "product-recommendations",
+    "recently-viewed",
+    "sub",
+    "collection-return"
+  ]
+}

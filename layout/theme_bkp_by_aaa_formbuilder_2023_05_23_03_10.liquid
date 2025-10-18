@@ -1,0 +1,281 @@
+{% comment %}ly_liquid_scripts_begin{% endcomment %}{% capture ly_liquid_content %}{% comment %}ly_liquid_scripts_end{% endcomment %}<!doctype html>
+<html class="no-js" lang="{{ request.locale.iso_code }}" dir="{% comment %}ly_dir_replace_for_[{{ settings.text_direction }}]_begin{% endcomment %}{%- assign language_code = '_' | append: request.locale.iso_code -%}{%- if '_ar_he_fa_ur' contains language_code -%}{%- assign dir = 'rtl' -%}{%- else -%}{%- assign dir = '{{ settings.text_direction }}' -%}{%- endif -%} {{- dir -}}{% comment %}ly_dir_replace_end{% endcomment %}">
+  <head>
+    {% include '__opt-theme-preload' %}
+    <!-- Google Tag Manager -->
+    <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+                                                          new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+    j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+      'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+                                })(window,document,'script','dataLayer','GTM-MW5PLMX');</script>
+    <!-- End Google Tag Manager -->
+
+    <!-- Google tag (gtag.js) -->
+
+
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'UA-211863945-1');
+</script>
+ <!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer2','GTM-KCRQKM5');</script>
+<!-- End Google Tag Manager -->
+
+  
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-C6ZHGPDZFR"></script>
+  <script>
+    dataLayer.push({ ecommerce: null })
+    window.dataLayer = window.dataLayer2 || [];
+    function gtag2(){dataLayer.push(arguments);}
+    gtag2('js', new Date());
+  
+    gtag2('config', 'G-C6ZHGPDZFR');
+  </script>
+
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="theme-color" content="{{ settings.color_button }}">
+    <link rel="canonical" href="{{ canonical_url }}">
+    <link rel="preconnect" href="https://cdn.shopify.com">
+    <link rel="preconnect" href="https://fonts.shopifycdn.com">
+    <link rel="dns-prefetch" href="https://productreviews.shopifycdn.com">
+    <link rel="dns-prefetch" href="https://ajax.googleapis.com">
+    <link rel="dns-prefetch" href="https://maps.googleapis.com">
+    <link rel="dns-prefetch" href="https://maps.gstatic.com">
+
+    <!-- Preconnect Domains -->
+    <link rel="preconnect" href="https://cdn.shopify.com" />
+    <link rel="preconnect" href="https://v.shopify.com" />
+    <link rel="preconnect" href="https://cdn.shopifycloud.com" />
+    <link rel="preconnect" href="https://monorail-edge.shopifysvc.com">
+    <!-- fallback for browsers that don't support preconnect -->
+    <link rel="dns-prefetch" href="https://fonts.shopifycdn.com" />
+    <link rel="dns-prefetch" href="https://cdn.shopify.com" />
+    <link rel="dns-prefetch" href="https://v.shopify.com" />
+    <link rel="dns-prefetch" href="https://cdn.shopifycloud.com" />
+    <link rel="dns-prefetch" href="https://monorail-edge.shopifysvc.com">  
+
+    <!-- Preload Assets -->
+    <script rel="preload" href="{{ 'vendor-scripts-v10.js' | asset_url | split: '?' | first }}" as="script"></script>
+    <script rel="preload" href="{{ 'theme.min.js' | asset_url }}" as="script"></script>
+  
+   <script rel="preload" href="{{ 'tms-translator.js' | asset_url }}" as="script"></script>
+  <script rel="preload" href="https://shopify.covet.pics/covet-pics-widget-inject.js" as="script"></script>
+  <script rel="preload" href="https://www.googletagmanager.com/gtag/js?id=UA-211863945-1" as="script"></script>
+  <script rel="preload" href="//staticxx.s3.amazonaws.com/aio_stats_lib_v1.min.js?v=1.0" as="script"></script>
+    <script rel="preload" href="{{ 'custom.min.js' | asset_url }}" as="script"></script>
+  
+
+    {% include '__opt-theme-script' %}
+    {%- if settings.favicon != blank -%}
+    <link rel="shortcut icon" href="{{ settings.favicon | img_url: '32x32' }}" type="image/png" />
+    {%- endif -%}
+    {%- render 'seo-title' -%}
+    {%- if page_description -%}
+    <meta name="description" content="{{ page_description | escape }}">
+    {%- endif -%}
+    {%- render 'social-meta-tags' -%}
+    {%- render 'font-face' -%}
+    {{ 'theme.css' | asset_url | stylesheet_tag }}
+    {{ 'responsive.min.css' | asset_url | stylesheet_tag }}
+  {{ 'config.css' | asset_url | stylesheet_tag }}
+    {%- render 'css-variables' -%}
+    {% if template contains "product" or template contains "cart" %}
+    {{ 'product-page.css' | asset_url | stylesheet_tag }}
+    {% endif %}
+    {{ 'drawer.css' | asset_url | stylesheet_tag }}
+    <script>
+      if (window.location.pathname == '/en/pages/store-locator' || window.location.pathname == '/pages/store-locator' ) {
+        for(let i=1000; i<10000; i=i+500) {
+          setTimeout(() => {
+            if (document.querySelector('.section-header__title')) {
+              document.querySelector('.section-header__title').remove();
+            }
+          }, i)
+        }
+      }
+  
+      document.documentElement.className = document.documentElement.className.replace('no-js', 'js');
+      window.theme = window.theme || {};
+      theme.routes = {
+        home: "{{ routes.root_url }}",
+        cart: "{{ routes.cart_url | append: '.js' }}",
+        cartPage: "{{ routes.cart_url }}",
+        cartAdd: "{{ routes.cart_add_url | append: '.js' }}",
+        cartChange: "{{ routes.cart_change_url | append: '.js' }}",
+        search: "{{routes.search_url}}"
+      };
+      theme.strings = {
+        soldOut: {{ 'products.product.sold_out' | t | json }},
+        unavailable: {{ 'products.product.unavailable' | t | json }},
+        inStockLabel: {{ 'products.product.in_stock_label' | t | json }},
+        stockLabel: {{ 'products.product.stock_label' | t: count: '[count]' | json }},
+        willNotShipUntil: {{ 'products.product.will_not_ship_until' | t: date: '[date]' | json }},
+        willBeInStockAfter: {{ 'products.product.will_be_in_stock_after' | t: date: '[date]' | json }},
+        waitingForStock: {{ 'products.product.waiting_for_stock' | t | json }},
+        savePrice: {{ 'products.general.save_html' | t: saved_amount: '[saved_amount]' | json }},
+        cartEmpty: {{ 'cart.general.empty' | t | json }},
+        cartTermsConfirmation: {{ 'cart.general.terms_confirm' | t | json }},
+        searchCollections: {{ 'general.search.collections' | t | json }},
+        searchPages: {{ 'general.search.pages' | t | json }},
+        searchArticles: {{ 'general.search.articles' | t | json }}
+      };
+      theme.settings = {
+        dynamicVariantsEnable: true,
+        cartType: {{ settings.cart_type | json }},
+        isCustomerTemplate: {% if request.page_type contains 'customers/' %}true{% else %}false{% endif %},
+        moneyFormat: {{ shop.money_format | json }},
+        saveType: {{ settings.product_save_type | json }},
+        productImageSize: {{ settings.product_grid_image_size | json }},
+        productImageCover: {{ settings.product_grid_image_fill }},
+        predictiveSearch: {{ settings.predictive_search_enabled }},
+        predictiveSearchType: {{ settings.search_type | json }},
+        quickView: {{ settings.quick_shop_enable }},
+        themeName: 'Impulse',
+        themeVersion: "5.1.2"
+      };
+    </script>
+
+    {% render 'treedify' %}{{ content_for_header }}
+    <script type="lazyload" data-src="{{ 'vendor-scripts-v10.js' | asset_url | split: '?' | first }}"></script>
+    {%- if shop.enabled_currencies.size > 1 -%}
+    <link rel="preload" as="style" href="{{ 'currency-flags.css' | asset_url | split: '?' | first }}" onload="this.onload=null;this.rel='stylesheet'">
+    <link rel="stylesheet" href="{{ 'currency-flags.css' | asset_url | split: '?' | first }}">
+    {%- endif -%}
+
+    <script type="lazyload" data-src="{{ 'theme.min.js' | asset_url }}"></script>
+    
+  <script type="lazyload" data-src="{{ 'tms-translator.js' | asset_url }}"></script>
+   <script type="lazyload" data-src="https://shopify.covet.pics/covet-pics-widget-inject.js"></script>
+   <script type="lazyload" data-src="https://www.googletagmanager.com/gtag/js?id=UA-211863945-1"></script>
+  <script type="lazyload" data-src="{{ 'custom.min.js' | asset_url }}"></script>
+
+
+    {%- if request.page_type contains 'customers/' -%}
+    <script src="{{ 'shopify_common.js' | shopify_asset_url }}" defer="defer"></script>
+    {%- endif -%}
+  
+    {% render 'weglot_hreftags' %}
+    {% render 'weglot_switcher' %}
+
+    {% if template.suffix contains 'full-width'  %}
+    {% include 'bss-store-locator-header' %}
+    {% include 'bss-store-locator-popup' %}
+    {% endif %}
+    {% if content_for_header contains 'product_label' %}{% include 'bss-product-labels-configs' %}{% endif %}
+<style>.changebackground {background-repeat: no-repeat;background-size: 100% !important;} </style>
+    {% render 'aio-script' %} 
+  
+    <!--begin-boost-pfs-filter-css-->
+    {% render 'boost-pfs-style' %}
+    <!--end-boost-pfs-filter-css-->
+
+    {% include '__opt-theme-header' %}
+    {% comment %}ly_dir_styles_begin{% endcomment %}{%- assign language_code = '_' | append: request.locale.iso_code -%}{%- if '_ar_he_fa_ur' contains language_code -%}{{- 'ly-rtl.css' | asset_url | stylesheet_tag -}}{%- endif -%}{% comment %}ly_dir_styles_end{% endcomment %}
+    {% include 'alireviews_core' %} 
+    {% include 'alireviews_custom' %} 
+  {% include 'scapp-customerinfo' %} 
+{% render 'prime-css' %} 
+
+{{ 'add-to-cart-events.js' | asset_url | script_tag }}
+<script src="//staticxx.s3.amazonaws.com/aio_stats_lib_v1.min.js?v=1.0"></script></head>
+  <script>
+  
+</script>
+<style>
+  #bss-btn-wrapper {
+    margin-bottom: 20px !important;
+  }
+  .arv-collection {
+    height: max-content !important;
+}
+  </style>
+  <body class="{{ template.suffix  }} template-{{ template | replace: '.', ' ' | truncatewords: 1, '' | handle }}{% if request.path == '/challenge' %} template-challange{% endif %}" data-center-text="{{ settings.type_body_align_text }}" data-button_style="{{ settings.button_style }}" data-type_header_capitalize="{{ settings.type_header_capitalize }}" data-type_headers_align_text="{{ settings.type_headers_align_text }}" data-type_product_capitalize="{{ settings.type_product_capitalize }}" data-swatch_style="{{ settings.swatch_style }}" {% if settings.disable_animations %}data-disable-animations="true"{% endif %}>
+   {% if template contains "product" %}
+
+   {% endif %}
+    <a class="in-page-link visually-hidden skip-link" href="#MainContent">{{ 'general.accessibility.skip_to_content' | t }}</a>
+    <div id="PageContainer" class="page-container">
+      <div class="transition-body">
+        {%- section 'header' -%}
+        <main class="main-content main-{{template}}" id="MainContent">
+          {% include 'bss-title-store-locator' %}
+          {{ content_for_layout }}
+          <noscript class="endOfLayoutContentX" type="text/mark"></noscript>{% render 'treedify_script' %}
+        </main>
+        {%- section 'text-with-icons' -%}
+        {%- section 'footer-promotions' -%}
+        {%- section 'footer' -%}
+      </div>
+    </div>
+    {%- section 'newsletter-popup' -%}
+    {%- liquid
+    render 'video-modal'
+    render 'photoswipe-template'
+  -%}
+
+    {%- if request.page_type contains 'customers/' -%}
+    {% include 'social-login' %}
+   {% endif %}
+
+    <!-- Google Tag Manager (noscript) -->
+    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-MW5PLMX"
+                      height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+    <!-- End Google Tag Manager (noscript) -->
+
+    <!--begin-boost-pfs-js-->
+    {% render 'boost-pfs' %}
+    <!--end-boost-pfs-js-->
+    {% render 'aio_loyalty_snippet' %}
+    {% if content_for_header contains 'product_label' %}{% include 'bss-product-label-js' %}{% include 'bss-label-style-css' %}{% endif %}
+
+<script>
+  
+</script>
+
+    <button onclick="topFunction()" id="myBtn" title="Go to top">
+      <img src="https://img.icons8.com/ios/50/000000/long-arrow-up.png"/>
+    </button>  
+
+    
+  
+<!-- **BEGIN** Hextom TMS Translator // Main Include - DO NOT MODIFY -->
+    <script src="{{ 'tms-translator.js' | asset_url }}" defer="defer"></script>
+    <!-- **END** Hextom TMS Translator // Main Include - DO NOT MODIFY -->
+        
+        {% render 'primeb-js' %}
+
+
+    
+    
+    <script>setInterval(function(){$(".ai-app-site-btn").length>1&&$(".ai-app-site-btn").slice(1).remove(),$(".frontend_review_popup").length>1&&$(".frontend_review_popup").slice(1).remove(),"block"==$(".egg_site_back_to_review_btn").css("display")?"none"==$(".site_review_rating_form_cont").css("display")&&$(".site_review_rating_form_cont").css("display","block"):$(".site_review_rating_form_cont").css("display","none")},100);</script>
+
+{% if content_for_header contains 'store-locator.bsscommerce.com' %}{% include 'bss-title-store-locator-liquid' %}{% include 'bss-store-locator-js-liquid' %}{% endif %}{% if content_for_header contains 'store-locator-api.bsscommerce.com' %}{% include 'bss-store-locator-js-liquid' %}{% endif %}  
+    {% include 'js-translations' %}
+
+{% if request.locale.iso_code == 'en' %}
+  <style>
+    #newsletter-detail-section-6365 {
+      background-image: url(https://cdn.shopify.com/s/files/1/0585/8181/1355/files/POPUP_800X1000_EN_-_SUBCROCS_200K_-_EN.jpg?v=1681112082) !important;
+      background-color: #FFFFFF;
+      background-size: 100% 100%;
+      background-position: center;
+    }
+  </style>
+{% endif %}    
+    <!-- langify-v2-scripts-begin -->{% comment %}ly_liquid_scripts_begin{% endcomment %}{% endcapture %}{% render 'ly-liquid-scripts' content: ly_liquid_content %}{% comment %}ly_liquid_scripts_end{% endcomment %}{% comment %}ly_core_scripts_begin{% endcomment %}{% render 'ly-core-scripts' %}{% comment %}ly_core_scripts_end{% endcomment %}{% comment %}ly_switcher_factory_begin{% endcomment %}{% render 'ly-switcher-factory' %}{% comment %}ly_switcher_factory_end{% endcomment %}<!-- langify-v2-scripts-end --></body>
+
+
+  
+</html>
+
+
+

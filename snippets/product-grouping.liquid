@@ -1,0 +1,193 @@
+{% comment %}
+---------------- PRODUCT GROUPING  ----------------
+{% endcomment %}
+
+{% assign group_tags = product.tags | where: "group-" %}
+{% assign has_group_tags = false %}
+{% if group_tags.size > 0 %}
+  {% assign has_group_tags = true %}
+{% endif %}
+
+<script src="https://code.jquery.com/jquery-3.6.0.min.js" integrity="sha256-/xUj+3OJU5yExlq6GSYGSHk7tPXikynS7ogEvDej/m4=" crossorigin="anonymous"></script>
+
+{% for tag in group_tags %}
+<script>
+    (function() {
+        const requestUrl = "/collections/all/{{ tag }}?view=json";
+        const request = new XMLHttpRequest();
+        
+        // Helper function to create product thumbnail HTML
+        function createProductThumbnail(product) {
+            return `
+                <a class="ProductGroupThumbnailImage swatch-element color" href="${product.url}">
+                    <label class='color-swatch' 
+                           data-color="${product.color}" 
+                           data-price="${product.price}" 
+                           data-price-compare="${product.price_compare}" 
+                           data-saved-amount="${product.saved_amount}" 
+                           data-price-save="${product.price_save}" 
+                           data-imagefeatured="${product.image}" 
+                           data-image="${product.thumbnail}"
+                           style="background-image: url('${product.thumbnail}')">
+                    </label>
+                    <!-- Uncomment if you want to add titles or other info -->
+                    <!-- <span>${product.title}</span> -->
+                </a>
+            `;
+        }
+
+        // Helper function to append product and set active class
+        function appendProduct(container, product) {
+            const $container = $(container);
+            const thumbnailHtml = createProductThumbnail(product);
+            
+            // Create container div if it doesn't exist
+            let $thumbnailContainer = $container.find('.product-thumbnails-container');
+            if ($thumbnailContainer.length === 0) {
+                $thumbnailContainer = $('<div class="product-thumbnails-container"></div>');
+                $container.append($thumbnailContainer);
+            }
+            
+            $thumbnailContainer.append(thumbnailHtml);
+            
+            const $lastThumbnail = $thumbnailContainer.find('.ProductGroupThumbnailImage').last();
+            if (product.id === {{ product.id }}) {
+                $lastThumbnail.addClass('active');
+            }
+        }
+
+        // Helper function to handle promotion products
+        function handlePromotionProduct(product) {
+            if (!product.promotions) return;
+            
+            const promotionId = product.promotion_id;
+            if (promotionId >= 1 && promotionId <= 10) {
+                const $container = $(`#ProductGroupThumbnails .product-has-b1g1 .product-id-${promotionId}`);
+                
+                // Add price block
+                $container.append(`
+                    <div class="product-block--price">
+                        <span style="color:#71c029; font-size: 12px; line-height: 12px; margin-bottom:4px; margin-top: 6px; display: block;">
+                            ${product.price} - <span>${product.promotions}</span>
+                        </span>
+                    </div>
+                `);
+                
+                // Add product thumbnail
+                appendProduct($container[0], product);
+            }
+        }
+
+        request.open("GET", requestUrl);
+        request.onload = function() {
+            if (request.status >= 200 && request.status < 300) {
+                let products = JSON.parse(request.response);
+                
+                // Sort products A-Z
+                products.sort((a, b) => a.title.localeCompare(b.title));
+
+                // Process each product
+                products.forEach(product => {
+                    // Check if product has Jibbitz™ Charms tag
+                    const hasJibbitzTag = product.tags.includes('Jibbitz™ Charms');
+                    
+                    console.log(product);
+
+                    if (hasJibbitzTag) {
+                        // Handle Jibbitz products - append directly to main container
+                        appendProduct('#ProductGroupThumbnails', product);
+                    } else {
+                        // Handle custom products
+                        const percentSale = product.saved_amount.slice(0, -1);
+                        const hasSale = product.price_compare.slice(0, -1) !== '0';
+                        
+                        if (hasSale) {
+                            // Handle sale products
+                            const $saleContainer = $(`.product-has-sale .sale-tag-${percentSale}`);
+                            
+                            if ($saleContainer.length > 0) {
+                                appendProduct($saleContainer[0], product);
+                            } else {
+                                // Create new sale tag container
+                                const $newSaleContainer = $(`
+                                    <div class="sale-tag-${percentSale}" style="order: ${percentSale}">
+                                        <div class="product-block--price">
+                                            <span class="product__price on-sale">${product.price}</span>
+                                            <span class="product__price-savings">(${product.saved_amount})</span>
+                                            <span class="product__price product__price--compare">${product.price_compare}</span>
+                                        </div>
+                                    </div>
+                                `);
+                                
+                                $('#ProductGroupThumbnails .product-has-sale').addClass('has-product').append($newSaleContainer);
+                                appendProduct($newSaleContainer[0], product);
+                            }
+                        } else {
+                            // Handle non-sale products
+                            if (product.promotions) {
+                                handlePromotionProduct(product);
+                            } else {
+                                // Regular products without promotions
+                                const $noSaleContainer = $('#ProductGroupThumbnails .product-no-sale');
+                                $noSaleContainer.addClass('has-product-custom');
+                                $noSaleContainer.find('.product-block--price.price-box').append(`<span>${product.price}</span>`);
+                                appendProduct($noSaleContainer[0], product);
+                            }
+                        }
+                    }
+                });
+
+                // Setup select functionality
+                $('#ProductGroupSelect').val({{ product.id }});
+                $('#ProductGroupSelect').change(function() {
+                    const url = $("#ProductGroupSelect option:selected")[0].attributes['data-url'].value;
+                    location.replace(url);
+                });
+            }
+        };
+        request.send();
+    })();
+</script>
+{% endfor %}
+
+<script>
+    // Mouse hover functionality for desktop
+    $(document).ready(function() {
+        const isDesktop = document.body.clientWidth > 768;
+        
+        if (isDesktop) {
+            // Use event delegation for better performance
+            $('body').on('mouseenter', '.ProductGroupThumbnailImage label', function(e) {
+                const $this = $(this);
+                const color = $this.data('color');
+                const price = $this.data('price');
+                const savedAmount = $this.data('saved-amount');
+                const bgImage = $this.data('imagefeatured');
+                
+                // Uncomment and modify as needed
+                /*
+                $('.hover-image').css({
+                    'z-index': 2,
+                    'background-image': `url(${bgImage})`
+                });
+                
+                const priceDisplay = $this.data('price-compare') > '0₫' 
+                    ? `${color} - <span class="price_color">{% if shop.locale == 'vi'%}Giá: ${price}{% else %}Price: ${price}{% endif %}</span> <span>(-${savedAmount})</span>`
+                    : `${color} - <span class="price_color">{% if shop.locale == 'vi'%}Giá: ${price}{% else %}Price: ${price}{% endif %}</span>`;
+                
+                $('#select_value_color').html(priceDisplay);
+                */
+            });
+            
+            $('body').on('mouseleave', '.ProductGroupThumbnailImage label', function(e) {
+                const activeColor = $('.ProductGroupThumbnailImage.active label').data('color');
+                $('.hover-image').css('z-index', 0);
+                $('#select_value_color').text(activeColor);
+            });
+        }
+    });
+</script>
+
+{% comment %}
+---------------- END PRODUCT GROUPING  ----------------
+{% endcomment %}

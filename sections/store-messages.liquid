@@ -1,0 +1,655 @@
+{% if section.settings.enabled %}
+{%- if section.settings.show_only_homepage == false or template == 'index' -%}
+  <div id="section-{{ section.id }}" class="store-messages-section">
+    {% style %}
+      #section-{{ section.id }} {
+        --background: {{ section.settings.background_color }};
+        --text-primary: {{ section.settings.text_color_primary }};
+        --text-secondary: {{ section.settings.text_color_secondary }};
+        --padding-vertical: {{ section.settings.padding_vertical }}px;
+        --font-family: 'Nunito', system-ui, -apple-system, sans-serif;
+      }
+
+      #section-{{ section.id }} .store-messages-wrapper {
+        background-color: var(--background);
+        padding: var(--padding-vertical) 0;
+        position: relative;
+        contain: layout style paint;
+      }
+
+      #section-{{ section.id }} .store-messages-container {
+        position: relative;
+        overflow: hidden;
+        will-change: auto;
+      }
+
+      #section-{{ section.id }} .store-messages {
+        display: flex;
+        align-items: center;
+        transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        will-change: transform;
+      }
+
+      #section-{{ section.id }} .message {
+        flex: 0 0 100%;
+        text-align: center;
+        padding: 0 20px;
+        position: relative;
+      }
+
+      #section-{{ section.id }} .message .title {
+        font-family: var(--font-family);
+        line-height: 1.2;
+        color: var(--text-primary);
+        font-size: {{ section.settings.heading_size }}px;
+        margin: 0 0 5px 0;
+        font-weight: 600;
+        font-display: swap;
+      }
+
+      #section-{{ section.id }} .message .tagline {
+        font-family: var(--font-family);
+        color: var(--text-secondary);
+        font-size: {{ section.settings.subheading_size }}px;
+        line-height: 1.4;
+        font-display: swap;
+      }
+
+      #section-{{ section.id }} .message a {
+        text-decoration: none;
+        display: block;
+      }
+
+      /* Navigation dots */
+      #section-{{ section.id }} .navigation-dots {
+        display: none;
+        justify-content: center;
+        gap: 6px;
+        margin-top: 12px;
+        padding: 0 20px;
+        contain: layout;
+      }
+
+      #section-{{ section.id }} .dot {
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background-color: var(--text-primary);
+        opacity: 0.2;
+        cursor: pointer;
+        transition: opacity 0.2s ease, width 0.2s ease;
+        will-change: opacity, width;
+      }
+
+      #section-{{ section.id }} .dot.active {
+        opacity: 1;
+        width: 20px;
+        border-radius: 3px;
+      }
+
+      /* Mobile styles */
+      @media screen and (max-width: 749px) {
+        #section-{{ section.id }} .store-messages-wrapper {
+          padding: 12px 0;
+        }
+
+        #section-{{ section.id }} .message .title {
+          font-size: {{ section.settings.heading_size_mobile }}px;
+          margin-bottom: 2px;
+        }
+
+        #section-{{ section.id }} .message .tagline {
+          font-size: {{ section.settings.subheading_size_mobile }}px;
+        }
+
+        {%- if section.blocks.size > 1 and section.settings.show_navigation -%}
+          #section-{{ section.id }} .navigation-dots {
+            display: flex;
+          }
+        {%- endif -%}
+
+        {%- if section.settings.mobile_show -%}
+          #section-{{ section.id }} .store-messages-container {
+            display: none;
+          }
+          #section-{{ section.id }} .navigation-dots {
+            display: none;
+          }
+        {%- endif -%}
+      }
+
+      /* Desktop styles */
+      @media screen and (min-width: 750px) {
+        #section-{{ section.id }} .mobile-only {
+          display: none;
+        }
+
+        #section-{{ section.id }} .store-messages-container {
+          margin: 0 auto;
+          padding: 0 20px;
+        }
+
+        #section-{{ section.id }} .store-messages {
+          will-change: auto;
+        }
+
+        {%- if section.blocks.size > 1 -%}
+          #section-{{ section.id }} .message {
+            flex: 0 0 calc(100% / {{ section.blocks.size }});
+          }
+        {%- endif -%}
+      }
+
+      /* Mobile message styles */
+      #section-{{ section.id }} .store-messages-mobile {
+        font-family: var(--font-family);
+        text-align: center;
+        padding: 0 20px;
+      }
+
+      #section-{{ section.id }} .store-messages-mobile a {
+        text-decoration: none;
+        color: var(--text-primary);
+        font-size: {{ section.settings.subheading_size_mobile }}px;
+      }
+
+      /* Touch optimization */
+      @media (hover: none) and (pointer: coarse) {
+        #section-{{ section.id }} .store-messages-container {
+          cursor: grab;
+          -webkit-tap-highlight-color: transparent;
+          touch-action: pan-y pinch-zoom;
+        }
+        
+        #section-{{ section.id }} .store-messages-container:active {
+          cursor: grabbing;
+        }
+
+        #section-{{ section.id }} .dot {
+          min-width: 44px;
+          min-height: 44px;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+        }
+
+        #section-{{ section.id }} .dot::before {
+          content: '';
+          width: 6px;
+          height: 6px;
+          border-radius: 50%;
+          background-color: var(--text-primary);
+        }
+
+        #section-{{ section.id }} .dot.active::before {
+          width: 20px;
+          border-radius: 3px;
+        }
+      }
+    {% endstyle %}
+
+    <div class="store-messages-wrapper">
+      {%- if section.blocks.size > 0 -%}
+        <div class="store-messages-container" data-slider-container>
+          <div class="store-messages" data-slider data-message-count="{{ section.blocks.size }}">
+            {%- for block in section.blocks -%}
+              <div class="message message-{{ forloop.index }}" data-slide="{{ forloop.index0 }}" {{ block.shopify_attributes }}>
+                {%- if block.settings.link_url != blank -%}
+                  <a href="{{ block.settings.link_url }}" aria-label="{{ block.settings.heading | escape }}">
+                {%- endif -%}
+                
+                {%- if block.settings.heading != blank -%}
+                  <h3 class="title">{{ block.settings.heading | escape }}</h3>
+                {%- endif -%}
+                
+                {%- if block.settings.subheading != blank -%}
+                  <span class="tagline">{{ block.settings.subheading | escape }}</span>
+                {%- endif -%}
+                
+                {%- if block.settings.link_url != blank -%}
+                  </a>
+                {%- endif -%}
+              </div>
+            {%- endfor -%}
+          </div>
+
+          {%- if section.blocks.size > 1 and section.settings.show_navigation -%}
+            <div class="navigation-dots" role="tablist" aria-label="Slide navigation" data-dots>
+              {%- for block in section.blocks -%}
+                <button 
+                  class="dot{% if forloop.first %} active{% endif %}" 
+                  data-dot="{{ forloop.index0 }}"
+                  role="tab"
+                  aria-selected="{% if forloop.first %}true{% else %}false{% endif %}"
+                  aria-label="Go to slide {{ forloop.index }}"
+                  tabindex="{% if forloop.first %}0{% else %}-1{% endif %}">
+                </button>
+              {%- endfor -%}
+            </div>
+          {%- endif -%}
+        </div>
+      {%- endif -%}
+
+      {%- if section.settings.mobile_show -%}
+        <div class="store-messages-mobile mobile-only">
+          {%- if section.settings.mobile_url != blank -%}
+            <a href="{{ section.settings.mobile_url }}" aria-label="{{ section.settings.mobile_text | escape }}">
+          {%- endif -%}
+          
+          {%- if section.settings.mobile_text != blank -%}
+            <span>{{ section.settings.mobile_text | escape }}</span>
+          {%- endif -%}
+          
+          {%- if section.settings.mobile_url != blank -%}
+            </a>
+          {%- endif -%}
+        </div>
+      {%- endif -%}
+    </div>
+  </div>
+
+  {%- if section.blocks.size > 1 -%}
+    <script type="module">
+      const initSlider = () => {
+        const section = document.querySelector('#section-{{ section.id }}');
+        if (!section) return;
+
+        const sliderContainer = section.querySelector('[data-slider-container]');
+        const slider = section.querySelector('[data-slider]');
+        const dots = section.querySelectorAll('[data-dot]');
+        const slides = section.querySelectorAll('[data-slide]');
+        
+        if (!slider || slides.length <= 1) return;
+
+        let currentIndex = 0;
+        let autoRotateInterval = null;
+        let touchStartX = 0;
+        let touchEndX = 0;
+        let isDragging = false;
+        let rafId = null;
+        
+        const rotateDelay = {{ section.settings.auto_rotate_speed }} * 1000;
+        const autoRotate = {{ section.settings.auto_rotate }};
+        const isMobileDevice = () => window.innerWidth < 750;
+
+        const updateSlider = () => {
+          if (rafId) cancelAnimationFrame(rafId);
+          
+          rafId = requestAnimationFrame(() => {
+            if (isMobileDevice()) {
+              slider.style.transform = `translateX(-${currentIndex * 100}%)`;
+              
+              dots.forEach((dot, index) => {
+                const isActive = index === currentIndex;
+                dot.classList.toggle('active', isActive);
+                dot.setAttribute('aria-selected', isActive);
+                dot.tabIndex = isActive ? 0 : -1;
+              });
+            } else {
+              slider.style.transform = 'translateX(0)';
+            }
+          });
+        };
+
+        const goToSlide = (index) => {
+          if (index < 0) index = slides.length - 1;
+          if (index >= slides.length) index = 0;
+          
+          currentIndex = index;
+          updateSlider();
+        };
+
+        const nextSlide = () => goToSlide(currentIndex + 1);
+        const prevSlide = () => goToSlide(currentIndex - 1);
+
+        const startAutoRotate = () => {
+          if (!autoRotate || !isMobileDevice()) return;
+          
+          stopAutoRotate();
+          autoRotateInterval = setInterval(nextSlide, rotateDelay);
+        };
+
+        const stopAutoRotate = () => {
+          if (autoRotateInterval) {
+            clearInterval(autoRotateInterval);
+            autoRotateInterval = null;
+          }
+        };
+
+        // Optimized touch handling
+        const handleTouchStart = (e) => {
+          if (!isMobileDevice()) return;
+          
+          touchStartX = e.touches[0].clientX;
+          isDragging = true;
+          stopAutoRotate();
+        };
+
+        const handleTouchMove = (e) => {
+          if (!isDragging || !isMobileDevice()) return;
+          
+          touchEndX = e.touches[0].clientX;
+        };
+
+        const handleTouchEnd = () => {
+          if (!isDragging || !isMobileDevice()) return;
+          
+          isDragging = false;
+          const swipeThreshold = 50;
+          const diff = touchStartX - touchEndX;
+          
+          if (Math.abs(diff) > swipeThreshold) {
+            if (diff > 0) {
+              nextSlide();
+            } else {
+              prevSlide();
+            }
+          }
+          
+          touchStartX = 0;
+          touchEndX = 0;
+          
+          setTimeout(startAutoRotate, 100);
+        };
+
+        // Keyboard navigation
+        const handleKeydown = (e) => {
+          if (!isMobileDevice()) return;
+          
+          switch(e.key) {
+            case 'ArrowLeft':
+              prevSlide();
+              stopAutoRotate();
+              setTimeout(startAutoRotate, 3000);
+              break;
+            case 'ArrowRight':
+              nextSlide();
+              stopAutoRotate();
+              setTimeout(startAutoRotate, 3000);
+              break;
+          }
+        };
+
+        // Event listeners with passive flag for better scrolling
+        if (sliderContainer) {
+          sliderContainer.addEventListener('touchstart', handleTouchStart, { passive: true });
+          sliderContainer.addEventListener('touchmove', handleTouchMove, { passive: true });
+          sliderContainer.addEventListener('touchend', handleTouchEnd, { passive: true });
+          sliderContainer.addEventListener('keydown', handleKeydown);
+        }
+
+        // Dot navigation
+        dots.forEach((dot, index) => {
+          dot.addEventListener('click', () => {
+            goToSlide(index);
+            stopAutoRotate();
+            setTimeout(startAutoRotate, 3000);
+          });
+        });
+
+        // Intersection Observer for performance
+        const observer = new IntersectionObserver((entries) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              startAutoRotate();
+            } else {
+              stopAutoRotate();
+            }
+          });
+        }, { threshold: 0.1 });
+
+        if (sliderContainer) {
+          observer.observe(sliderContainer);
+        }
+
+        // Handle resize with debounce
+        let resizeTimer;
+        const handleResize = () => {
+          clearTimeout(resizeTimer);
+          stopAutoRotate();
+          
+          resizeTimer = setTimeout(() => {
+            updateSlider();
+            startAutoRotate();
+          }, 250);
+        };
+
+        window.addEventListener('resize', handleResize, { passive: true });
+
+        // Page Visibility API
+        document.addEventListener('visibilitychange', () => {
+          if (document.hidden) {
+            stopAutoRotate();
+          } else if (isMobileDevice()) {
+            startAutoRotate();
+          }
+        });
+
+        // Initialize
+        updateSlider();
+        if (isMobileDevice()) {
+          startAutoRotate();
+        }
+
+        // Cleanup function
+        return () => {
+          stopAutoRotate();
+          observer.disconnect();
+          window.removeEventListener('resize', handleResize);
+          if (rafId) cancelAnimationFrame(rafId);
+        };
+      };
+
+      // Initialize when DOM is ready
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initSlider);
+      } else {
+        initSlider();
+      }
+    </script>
+  {%- endif -%}
+{%- endif -%}
+{% endif %}
+
+{% schema %}
+{
+  "name": "Store Messages",
+  "class": "section-store-messages",
+  "tag": "section",
+  "max_blocks": 5,
+  "settings": [
+    {
+      "type": "header",
+      "content": "General Settings"
+    },
+    {
+      "type": "checkbox",
+      "id": "enabled",
+      "label": "Enable sidebar",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_only_homepage",
+      "label": "Show only on homepage",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "auto_rotate",
+      "label": "Auto-rotate messages (mobile)",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "auto_rotate_speed",
+      "label": "Auto-rotate speed (seconds)",
+      "min": 3,
+      "max": 10,
+      "step": 1,
+      "default": 5
+    },
+    {
+      "type": "checkbox",
+      "id": "show_navigation",
+      "label": "Show navigation dots (mobile)",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "Colors"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background color",
+      "default": "#f4f6f8"
+    },
+    {
+      "type": "color",
+      "id": "text_color_primary",
+      "label": "Heading color",
+      "default": "#171717"
+    },
+    {
+      "type": "color",
+      "id": "text_color_secondary",
+      "label": "Subheading color",
+      "default": "#4c4c4b"
+    },
+    {
+      "type": "header",
+      "content": "Typography"
+    },
+    {
+      "type": "range",
+      "id": "heading_size",
+      "label": "Heading size (desktop)",
+      "min": 12,
+      "max": 24,
+      "step": 1,
+      "unit": "px",
+      "default": 16
+    },
+    {
+      "type": "range",
+      "id": "heading_size_mobile",
+      "label": "Heading size (mobile)",
+      "min": 12,
+      "max": 20,
+      "step": 1,
+      "unit": "px",
+      "default": 14
+    },
+    {
+      "type": "range",
+      "id": "subheading_size",
+      "label": "Subheading size (desktop)",
+      "min": 10,
+      "max": 18,
+      "step": 1,
+      "unit": "px",
+      "default": 14
+    },
+    {
+      "type": "range",
+      "id": "subheading_size_mobile",
+      "label": "Subheading size (mobile)",
+      "min": 10,
+      "max": 16,
+      "step": 1,
+      "unit": "px",
+      "default": 12
+    },
+    {
+      "type": "header",
+      "content": "Spacing"
+    },
+    {
+      "type": "range",
+      "id": "padding_vertical",
+      "label": "Vertical padding",
+      "min": 5,
+      "max": 30,
+      "step": 1,
+      "unit": "px",
+      "default": 15
+    },
+    {
+      "type": "header",
+      "content": "Mobile Settings"
+    },
+    {
+      "type": "checkbox",
+      "id": "mobile_show",
+      "label": "Show single mobile message instead",
+      "default": false,
+      "info": "Display a single message on mobile devices instead of slider"
+    },
+    {
+      "type": "text",
+      "id": "mobile_text",
+      "label": "Mobile message text",
+      "default": "Free shipping on orders over $50"
+    },
+    {
+      "type": "url",
+      "id": "mobile_url",
+      "label": "Mobile message link"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "message",
+      "name": "Message",
+      "settings": [
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "Heading",
+          "default": "Store Message"
+        },
+        {
+          "type": "text",
+          "id": "subheading",
+          "label": "Subheading",
+          "default": "Add important information here"
+        },
+        {
+          "type": "url",
+          "id": "link_url",
+          "label": "Link URL"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Store Messages",
+      "blocks": [
+        {
+          "type": "message",
+          "settings": {
+            "heading": "Free Shipping",
+            "subheading": "On orders over $50"
+          }
+        },
+        {
+          "type": "message",
+          "settings": {
+            "heading": "Easy Returns",
+            "subheading": "30-day return policy"
+          }
+        },
+        {
+          "type": "message",
+          "settings": {
+            "heading": "Secure Payment",
+            "subheading": "100% secure checkout"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

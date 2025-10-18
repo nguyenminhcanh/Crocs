@@ -1,0 +1,30 @@
+{
+  "sections": {
+    "main": {
+      "type": "order-tracking-result",
+      "settings": {
+        "link": "https:\/\/docs.google.com\/forms\/d\/e\/1FAIpQLSfYIDoIb3bpPhpB3OQz6LCPKHII_PTKC8rbuFe6TGNlZfHodQ\/viewform",
+        "new_tab": true
+      }
+    },
+    "cart_featured_collection_aX9FcH": {
+      "type": "cart-featured-collection",
+      "settings": {
+        "title": "Có thể bạn cũng thích",
+        "align_text": "left",
+        "home_featured_products": "hang-moi",
+        "per_row": 4,
+        "rows": 1,
+        "desk_scrollable": true,
+        "mobile_scrollable": true,
+        "view_all": true,
+        "divider": false,
+        "bottom_view_all": false
+      }
+    }
+  },
+  "order": [
+    "main",
+    "cart_featured_collection_aX9FcH"
+  ]
+}

@@ -1,0 +1,78 @@
+{%- liquid
+  assign output_tab = true
+  if title == blank and content == blank
+    assign output_tab = false
+  endif
+-%}
+{%- if output_tab -%}
+  {%- if show -%}
+  <div class="collapsibles-wrapper collapsibles-wrapper--border-bottom open">
+    <button type="button" class="label collapsible-trigger collapsible-trigger-btn collapsible-trigger-btn--borders collapsible--auto-height is-open" aria-controls="Product-content-{{ id }}">
+   <span>
+      {{ icon }}
+      {% if shop.locale == 'vi'%}
+        {% if des %} 
+     Chi tiết sản phẩm
+     {% else %}
+       {{ title }}
+          {% endif %}
+      {% else %}
+      {{ title }}
+      {% endif %}
+    </span>
+      {%- render 'collapsible-icons' -%}
+      
+    </button>
+    <div id="Product-content-{{ id }}" class="collapsible-content collapsible-content--all is-open">
+      <div class="collapsible-content__inner rte">
+        
+        {{ content }}{%  if link != blank  %}<p class="mr-15" ><a href="{{ link }}">Xem chi tiết</a></p>{% endif %}
+      </div>
+    </div>
+  </div>
+  {% else %} 
+  <div class="collapsibles-wrapper collapsibles-wrapper--border-bottom">
+    <button type="button" class="label collapsible-trigger collapsible-trigger-btn collapsible-trigger-btn--borders collapsible--auto-height" aria-controls="Product-content-{{ id }}">
+    <span>  
+    {{ icon }}
+      {% if shop.locale == 'vi'%}
+     {{ title }}
+      {% else %}
+      {{ title }}
+      {% endif %}
+    </span>
+      {%- render 'collapsible-icons' -%}
+      
+    </button>
+    <div id="Product-content-{{ id }}" class="collapsible-content collapsible-content--all">
+      <div class="collapsible-content__inner rte">
+        {{ content }} {%  if link != blank  %}<span><a href="{{ link }}">Xem chi tiết</a></span>{% endif %}
+      </div>
+    </div>
+  </div>
+  {% endif %}
+ {% comment %}
+  <div class="collapsibles-wrapper collapsibles-wrapper--border-bottom" id="product__review-mobile">
+    <button type="button" class="label collapsible-trigger collapsible-trigger-btn collapsible-trigger-btn--borders collapsible--auto-height" aria-controls="Product-content-Reviews">
+      {% if shop.locale == 'vi'%}
+      Đánh giá
+      {% else %}
+      Reviews
+      {% endif %}
+      {%- render 'collapsible-icons' -%}
+    </button>
+    {% comment %}
+    <div id="Product-content-Reviews" class="collapsible-content collapsible-content--all">
+      <div class="collapsible-content__inner rte">
+        <div class="product__review"> 
+          <div class="page-width">
+            <div id="shopify-product-reviews" data-id="{{product.id}}">{{ product.metafields.spr.reviews }}</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    {% endcomment %}
+  </div>
+{% endcomment %}
+{%- endif -%}
+

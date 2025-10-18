@@ -1,0 +1,198 @@
+{{ 'collection-header.css' | asset_url | stylesheet_tag }}
+<style>
+  .template-collection .menu-box .site-nav .site-nav__item.custom-active .grid__item  {
+    width: 182px;
+  }
+</style>
+{% assign disable_sticky_header = false %}
+{% liquid
+  assign dropdown_alignment = 'left'
+  if section.settings.main_menu_alignment == 'left-center' or section.settings.main_menu_alignment == 'center-split' or section.settings.main_menu_alignment == 'center'
+    assign dropdown_alignment = 'center'
+  endif
+%}
+{% assign main_menu = linklists[section.settings.main_menu_link_list] %}
+{% assign disable_sticky_header = false %}
+{% if collection.metafields.my_fields.videocollection != blank %}
+  <video autoplay="autoplay" preload="auto" muted="" loop="" playsinline="" autobuffer="" class="videoCollection" id="video">
+    <source src="{{ collection.metafields.my_fields.videocollection }}" type="video/mp4">
+  </video>
+{% endif %}
+{% if section.settings.enable %}
+  {% if section.settings.collection_image_enable %}
+    <div
+      id="CollectionHeaderSection"
+      data-section-id="{{ section.id }}"
+      data-section-type="collection-header"
+      {% if section.settings.parallax %}data-parallax="true"{% endif %}>
+      {% assign img_url = collection.metafields.custom.header_banner_desktop.value | img_url: '1x1' | replace: '_1x1.', '_{width}x.' %}
+      {% assign img_url_mobile = collection.metafields.custom.header_banner_mobile.value | img_url: '1x1' | replace: '_1x1.', '_{width}x.' %}
+      <div class="collection-hero">
+        {% if section.settings.parallax %}
+          <div class="parallax-container">
+            <div class="parallax-image">
+        {% endif %}
+          <img class="collection-hero__image image-fit lazyload"
+            src=""
+            data-src="{{ img_url }}"
+            data-aspectratio="{{ collection.image.aspect_ratio }}"
+            data-widths="[720, 900, 1080, 1800, 2400]"
+            data-sizes="auto"
+            alt="{{ collection.image.alt | escape }}">
+          <noscript>
+            <img class="collection-hero__image image-fit"
+              src="{{ collection.image | img_url: '1400x' }}"
+              alt="{{ collection.image.alt | escape }}">
+          </noscript>
+          {% if collection.custom.headerbanner_mobile != null %}
+            <img class="collection-hero__image image-fit lazyload image_mobile"
+              src=""
+              data-src="{{ img_url_mobile }}"
+              data-aspectratio="{{ collection.image.aspect_ratio }}"
+              data-widths="[180, 360, 540, 720]"
+              data-sizes="auto"
+              alt="{{ collection.image.alt | escape }}">
+          {% endif %}
+        {% if section.settings.parallax %}
+            </div>
+          </div>
+        {% endif %}
+        <div class="collection-hero__content">
+          <div class="page-width">
+            <header class="section-header section-header--hero">
+              <div class="section-header__shadow">               
+                {% if collection.description != blank  %}
+                <div class="collection__description">{{ collection.description }}</div>
+                {% endif %}
+              </div>
+              <div class="small--hide">
+               {% render 'breadcrumbs' %}
+              </div>
+            </header>
+          </div>
+        </div>
+      </div>
+    </div>
+  {% else %}
+    {% if collection.metafields.custom.header_banner_desktop.value != blank %}
+      {% assign img_url = collection.metafields.custom.header_banner_desktop.value | img_url: '1x1' | replace: '_1x1.', '_{width}x.' %}
+      {% assign img_url_mobile = collection.metafields.custom.header_banner_mobile.value | img_url: '1x1' | replace: '_1x1.', '_{width}x.' %}
+      <div class="banner-collections">
+        <div class="collection-hero-banner{% if collection.metafields.custom.header_banner_mobile.value != blank %} has-image-mobile{% endif %}">
+          <img class="collection-hero__image image-fit lazyload"
+            src=""
+            data-src="{{ img_url }}"
+            data-aspectratio="{{ collection.image.aspect_ratio }}"
+            data-widths="[720, 900, 1080, 1800, 2400]"
+            data-sizes="auto"
+            alt="{{ collection.image.alt | escape }}">
+          <noscript>
+            <img class="collection-hero__image image-fit"
+              src="{{ collection.image | img_url: '1400x' }}"
+              alt="{{ collection.image.alt | escape }}">
+          </noscript>
+          {% if collection.metafields.custom.header_banner_mobile.value != blank %}
+            <img class="collection-hero__image image-fit lazyload image_mobile"
+            src=""
+            data-src="{{ img_url_mobile }}"
+            data-aspectratio="{{ collection.image.aspect_ratio }}"
+            data-widths="[180, 360, 540, 720]"
+            data-sizes="auto"
+            alt="{{ collection.image.alt | escape }}">
+          {% endif %}
+        </div>
+      </div>
+    {% endif %}
+    {% assign disable_sticky_header = true %}
+    <div class="page-width page-content page-content--top">
+      <header class="section-header section-header--flush">
+        <div class="menu-box">{%- render 'nav-header-collection', main_menu: main_menu, dropdown_alignment: dropdown_alignment -%}</div>
+        {% if collection.description != blank  %}
+          <div class="collection__description">{{ collection.description }}</div>
+        {% endif %}
+        <div class="collection-top hidden-desktop">
+          <div>{% render 'breadcrumbs' %}</div>
+          <div class="collection-filter__item collection-filter__item--count ">
+            <div class="viewAll mr-15 hidden-xs small--hide">
+              <a id="view-all" class="view-all text-link view-options-text" rel="nofollow" href="javascript:void(0)" data-page="View all"><ly-as-453421>{{ 'collections.general.all_of_collection' | t }}</ly-as-453421></a>  
+            </div>
+            <span class="boost-pfs-filter-total-product"> {{ 'collections.general.items_with_count' | t: count: collection.products_count }}</span>
+          </div>
+        </div>
+      </header>
+    </div>
+  {% endif %}
+{% else %}
+  {% assign disable_sticky_header = true %}
+{% endif %}
+{% if disable_sticky_header %}
+  {% comment %}
+    Div to trigger theme.CollectionHeader JS
+  {% endcomment %}
+{% endif %}
+<script>
+  var swiper = new Swiper(".swiperCollection", {
+    slidesPerView: "auto",
+    spaceBetween: 10,
+    slidesOffsetAfter:0,
+    navigation: {
+      nextEl: ".swiper-button-next",
+      prevEl: ".swiper-button-prev",
+    },
+    breakpoints: {
+      350: {
+        slidesPerView: 3,
+        spaceBetween: 4,
+      },
+      767: {
+        slidesPerView: 3,
+        spaceBetween: 8,
+      },
+      991: {
+        slidesPerView: 4,
+        spaceBetween: 8,
+      },
+      1200: {
+        slidesPerView: 7,
+        spaceBetween: 10,
+      },
+    },
+  });
+  var bannerElements = document.getElementsByClassName("banner-collections");
+  if (bannerElements.length > 0) {
+    var bannerElement = bannerElements[0];
+    var customerSection = document.getElementsByClassName("custom-section")[0];
+    customerSection.classList.add("has-banner");
+  }
+</script>
+{% schema %}
+{
+  "name": "Collection header",
+  "class": "custom-section",
+  "settings": [
+  {
+    "type": "link_list",
+    "id": "main_menu_link_list",
+    "label": "Navigation",
+    "default": "main-menu"
+  },
+  {
+    "type": "checkbox",
+    "id": "enable",
+    "label": "Enable header",
+    "default": true
+  },
+  {
+    "type": "checkbox",
+    "id": "collection_image_enable",
+    "label": "Show collection image",
+    "default": true
+  },
+  {
+    "type": "checkbox",
+    "id": "parallax",
+    "label": "Parallax image",
+    "default": true
+  }]
+}
+{% endschema %}

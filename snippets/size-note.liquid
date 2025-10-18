@@ -1,0 +1,75 @@
+{% comment %}
+  Size Note Feature - Add this code to your product template
+  This will display a note above the size selection based on product tags
+{% endcomment %}
+
+{% assign has_downsize_tag = false %}
+{% assign has_upsize_tag = false %}
+
+{% for tag in product.tags %}
+  {% if tag == 'Downsize' %}
+    {% assign has_downsize_tag = true %}
+  {% endif %}
+  {% if tag == 'Upsize' %}
+    {% assign has_upsize_tag = true %}
+  {% endif %}
+{% endfor %}
+
+{% if has_downsize_tag or has_upsize_tag %}
+<div class="size-note">
+  <div class="size-note__icon">
+    <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="12" r="10"></circle>
+      <line x1="12" y1="16" x2="12" y2="12"></line>
+      <line x1="12" y1="8" x2="12.01" y2="8"></line>
+    </svg>
+  </div>
+  <div class="size-note__content">
+    {% if has_downsize_tag %}
+      <p> {{ 'custom.product.downsize'  | t }}</p>
+    {% elsif has_upsize_tag %}
+      <p>{{ 'custom.product.upsize'  | t }}</p>
+    {% endif %}
+  </div>
+</div>
+
+<style>
+  .size-note {
+    display: flex;
+    align-items: flex-start;
+    padding: 12px 16px;
+    margin-bottom: 16px;
+    line-height: 1.5;
+  }
+  
+  .size-note__icon {
+    flex-shrink: 0;
+    margin-right: 6px;
+  }
+  
+  .size-note__content {
+    flex: 1;
+  }
+  .size-note__content p { margin: 0}  
+  /* You can customize these variables to match your theme */
+  :root {
+    --size-note-bg-color: {{ background_note }};
+    --size-note-text-color: {{ color_note}};
+    --size-note-icon-color: {{ color_note }};
+    --size-note-font-size: 12px;
+    --size-note-border-radius: {{ border_radius_note }}px;
+  }
+  
+  /* Customizable version using CSS variables */
+  .size-note {
+    background-color: var(--size-note-bg-color);
+    color: var(--size-note-text-color);
+    font-size: var(--size-note-font-size);
+    border-radius: var(--size-note-border-radius);
+  }
+  
+  .size-note__icon {
+    color: var(--size-note-icon-color);
+  }
+</style>
+{% endif %}

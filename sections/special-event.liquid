@@ -1,0 +1,229 @@
+<style>
+.special_event_wrapper {
+  width: auto;
+  height: auto;
+  display: flex;
+  justify-content: flex-end;
+  align-items: flex-end;
+  flex-direction: column;
+  position: fixed;
+  bottom: 5vh;
+  left: 30px;
+  cursor: pointer;
+  z-index: 9;
+  padding: 1.5rem 1rem 1.5rem 0;
+  overflow: hidden;
+}
+.special_event_wrapper .special_event_icon {
+  height: auto;
+  width: 90px;
+  overflow: visible;
+  position: relative;
+  display: block;
+  animation: grow 0.5s 1s ease both alternate, zoom 0.8s 4s ease infinite alternate;
+}
+.special_event_icon .pink_shap {
+  animation: fade_in 0.5s ease-in both alternate;
+}
+.special_event_icon .behide_flower {
+  animation: fade_in 0.5s 0.5s ease-in both alternate;
+}
+.special_event_icon .right_flower_top {
+  animation: fade_in 0.5s 0.5s ease-in both alternate;
+}
+.special_event_icon .right_flower_center {
+  animation: fade_in 0.5s 1s ease-in both alternate;
+}
+.special_event_icon .right_flower_bottom {
+  animation: fade_in 0.5s 1.5s ease-in both alternate;
+}
+.special_event_icon .logo_event {
+  animation: fade_in 0.5s 2.2s ease-in both alternate;
+}
+.special_event_icon .left_flower_top {
+  animation: fade_in 0.5s 1.7s ease-in both alternate;
+}
+.special_event_icon .left_flower_bottom {
+  animation: fade_in 0.5s 3.2s ease-in both alternate;
+}
+.special_event_icon .wink {
+  animation: fade_in 0.5s 2.7s ease-in infinite alternate;
+  opacity: 0;
+}
+.special_event_icon .event_name {
+  animation: fade_in 0.5s 2.7s ease-in both alternate;
+}
+
+@keyframes fade_in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes grow {
+  from {
+    transform: scale(0);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+@keyframes zoom {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.05);
+  }
+}
+
+
+/* Modal Section */
+.modal-open .modal:before {
+  background-color: rgba(0, 0, 0, 0.5);
+}
+.modal-content{
+  background:none; 
+  border:none; 
+  overflow: visible;
+}
+.modal-backdrop {
+  z-index: 1040;
+}
+.close_cta {
+  position: absolute;
+  right: -15px;
+  top: -15px;
+  width: 30px;
+  height: 30px;
+  opacity: 1;
+  background-color: rgba(0, 0, 0, 0.8);
+  border-radius: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  z-index: 99;
+}
+.close_cta:before,
+.close_cta:after {
+  position: absolute;
+  content: "";
+  height: 15px;
+  width: 1px;
+  background-color: rgba(255, 255, 255, 1);
+}
+.close_cta:before {
+  transform: rotate(45deg);
+}
+.close_cta:after {
+  transform: rotate(-45deg);
+}
+
+/* hide icon */
+.closebox {
+  width: 16px;
+  height: 16px;
+  position: relative;
+  z-index: 10;
+  cursor: pointer;
+  animation: icon_close 0.5s 1s linear both;
+}
+
+@media (max-width: 720px) {
+  .special_event_wrapper {
+    left: 5px;
+    bottom: 0vh;
+  }
+  .spevent-button {
+    margin-left: 10px;
+  }
+  .close_cta {
+    right: 4%;
+    top: -5%;
+    width: 30px;
+    height: 30px;
+  }
+  .close_cta:before,
+  .close_cta:after {
+    height: 15px;
+  }
+  .spevent_popup {
+    z-index: 8002;
+  }
+  .modal-backdrop {
+    z-index: 8001;
+  }
+}
+
+/* icon effect */
+
+@keyframes icon_close {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+</style>
+{% if section.settings.html != blank  %}
+<div class="special_event_wrapper" id="special_event_wrapper" data-eventname="Chinese New Year">
+  <div class="close_spevent" onclick="hidebox('special_event_wrapper')">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" class="closebox">
+            <g id="close" transform="translate(-612 -548)">
+            <circle id="Ellipse_2" data-name="Ellipse 2" cx="8" cy="8" r="8" transform="translate(612 548)"></circle>
+            <path id="Union_2" data-name="Union 2" d="M2,2,0,4,2,2,0,0,2,2,4,0,2,2,4,4Z" transform="translate(618 554)" fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path>
+            </g>
+        </svg>
+  </div>
+  <div class="special_event" id="special_event" data-toggle="modal" data-target="#event_popup">
+    <div class="spevent-button" id="spevent-button">
+        <a href="{{ section.settings.url }}">
+          {{  section.settings.html   }}
+        </a>
+    </div>
+  </div>
+</div>
+{% endif %}
+<script>
+  function hidebox(id) {
+    var x = document.getElementById(id);
+    if (x.style.display === "none") {
+      x.style.display = "block";
+    } else {
+      x.style.display = "none";
+    }
+  }
+</script>
+{% schema %}
+  {
+    "name": "Special event",
+    "settings": [
+      {
+        "type": "html",
+        "id": "html",
+        "label": "Svg icon(HTML)"
+      },
+      {
+        "type": "url",
+        "label": "Url",
+        "id": "url"
+      }
+    ],
+     "presets": [
+    {
+      "name": "Special event"
+    }
+  ],
+  "disabled_on": {
+    "groups": [
+      "header",
+      "footer"
+    ]
+  }
+  }
+{% endschema %}

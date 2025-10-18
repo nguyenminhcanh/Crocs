@@ -1,0 +1,24 @@
+{% if section.settings.html != blank %}
+	{{section.settings.html}}
+{% endif %}
+{% schema %}
+  {
+    "name": "Html",
+    "settings": [
+      {
+        "type":"html",
+        "label":"Html",
+        "id":"html"
+      }
+	],
+	"presets": [{
+      "name": "Html"
+    }]
+  }
+{% endschema %}
+
+{% stylesheet %}
+{% endstylesheet %}
+
+{% javascript %}
+{% endjavascript %}
